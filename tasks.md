@@ -47,7 +47,7 @@
 - [x] Verify shared-storage browse/open/read on the physical ARM64 phone.
 - [x] Verify private workspace creation and selection on the physical ARM64 phone.
 - [BLOCKED] SAF bridge is not implemented. Private workspaces and optional all-files direct access are the supported paths; adding a persisted grant registry needs a product decision.
-- [BLOCKED] Physical-phone QA covered deny and allow-once; revocation while backgrounded was not re-run after the final build.
+- [x] Re-run on the final debug build on emulator-5554: all-files op granted, app backgrounded, op revoked at package and UID level, app resumed with private workspace intact.
 - [x] Emulator share-sheet import verified: external `text/plain` SEND opened the share sheet and `QA_SHARE_TEST` appeared in the composer; sending created a real session.
 
 ## Milestone 4 — Core agent loop
