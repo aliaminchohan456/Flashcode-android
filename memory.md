@@ -163,6 +163,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Publication (2026-11-29)
+
+- Private GitHub repo 'aliaminchohan456/opencode-android-local-first' created; default branch 'feature/local-first-runtime'. Premium README with screenshots, architecture diagram, QA evidence and limits is committed and pushed.
+- Release 'v1.0.0' published with unsigned APK 'opencode-android-local-first-v1.0.0.apk' (156,525,798 bytes, SHA-256 '6CC369D9F0055F2D61EB0424C8E0ADF2C59D0BEBADB23651D3C07B8B4F237E57'). `:app:assembleRelease` succeeded (14m 49s, 451 tasks); both ABI runtime entries match the manifest.
+- Repo topics set: android, kotlin, jetpack-compose, opencode, ai-agent, local-first, material-3.
+
 ### Subagent QA (2026-11-29)
 
 - Live 'task' tool runs on emulator-5554 produced real subagent results in the transcript; the '1 subagent' capsule and its background-work panel were observed while running. Tapping into the pushed subagent page was not captured before the run completed, so that specific navigation remains unverified on device.

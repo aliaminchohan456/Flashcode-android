@@ -119,7 +119,7 @@ More evidence and decisions are in [tasks.md](tasks.md) and [memory.md](memory.m
 
 ## Releases
 
-Prebuilt debug and release artifacts are attached to [GitHub Releases](../../releases). The release APK is unsigned; sign it with your own key before distributing:
+The current artifact is [v1.0.0](../../releases/tag/v1.0.0): `opencode-android-local-first-v1.0.0.apk` (156,525,798 bytes), SHA-256 `6CC369D9F0055F2D61EB0424C8E0ADF2C59D0BEBADB23651D3C07B8B4F237E57`. Both ABI runtime entries match the pinned manifest. The release APK is unsigned; sign it with your own key before distributing:
 
 `powershell
 apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release-unsigned.apk
