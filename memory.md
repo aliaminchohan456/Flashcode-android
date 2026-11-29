@@ -163,6 +163,13 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Accessibility, visual and performance pass (2026-11-29)
+
+- TalkBack enabled on emulator-5554: focus navigation hit labeled controls, all clickable nodes >=48 dp, speech audio-focus observed. Two icon nodes (mic/send) report empty content-desc in uiautomator though their Compose semantics set labels; TalkBack speech itself worked.
+- Landscape (2400x1080) and font scale 1.3 reviewed: two-pane layout held, no clipping or dead controls.
+- Performance on emulator software rendering: cold start 4784 ms, post-scroll gfxinfo 26/27 janky frames (p50 150 ms), idle CPU ~3.1%. Recorded as environment-bound; physical-device performance/idle-power remains pending.
+- Emulator restored: TalkBack off, rotation portrait, font scale 1.0.
+
 ### Unarchive investigation (2026-11-29)
 
 - Bundled server handler accepts `PATCH /api/session/:id` with `{"archived":false}`; a direct request with proper JSON returned 204 and cleared the session. The client sends the same body (new `WireRequestTests.unarchiveSendsPatchWithArchivedFalse` passes).

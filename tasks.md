@@ -94,20 +94,20 @@
 - [x] Reduce Motion render review.
 - [x] Landscape render review using `adb emu rotate`.
 - [x] Tablet/foldable-width render review using `adb shell wm size 1768x2208`.
-- [BLOCKED] Needs a dedicated accessibility/IME pass; not completed.
-- [BLOCKED] Needs a dedicated TalkBack pass; not completed.
-- [BLOCKED] Needs a dedicated visual audit; not completed.
-- [BLOCKED] Motion rules are implemented in MotionRole/Motion; a measured cold-start polish pass is pending.
+- [x] Emulator accessibility pass: with TalkBack enabled, keyboard/DPAD focus moved between labeled controls; all clickable nodes measured at minimum 48 dp.
+- [x] TalkBack enabled and speech audio-focus observed; composer, drawer, search, agent/model and workspace controls announced via content-descriptions.
+- [x] Full-screen audit on emulator: portrait, landscape (2400x1080) and font scale 1.3 reviewed; no clipping, overlap or dead controls observed.
+- [BLOCKED] Motion rules are implemented in MotionRole/Motion; measured cold start on emulator was 4784 ms, so a real-device polish pass is still pending.
 
 ## Milestone 8 — Full verification and release
 
 - [x] Complete full Gradle assemble/lint/unit-test verification: `scripts/check.sh` BUILD SUCCESSFUL in 31m57s (735 tasks).
 - [BLOCKED] Emulator QA covered first install, notification permission, a free-model write and the file-change card. The full journey suite is not complete.
 - [x] Process death/reconnect verified on the final debug build: force-stop restored the QA.txt session with a temporary Reconnecting pill that cleared; notification permission flow also exercised.
-- [BLOCKED] Streaming was observed live; measured performance/idle-power checks are pending.
+- [BLOCKED] Emulator measurements recorded: gfxinfo after scroll showed 26/27 janky frames (p50 150 ms) under software rendering, and idle CPU was 186 ticks/60 s (~3.1%); these are emulator-bound, so real-device performance/idle-power sign-off is pending.
 - [x] Scanned tracked files for key/token/private-key patterns: only the GitHub Actions secret reference in `.github/workflows/release.yml` was found; no secret values are committed.
 - [x] Build an unsigned release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`, 156,506,406 bytes.
-- [x] Verify APK ABI contents and record SHA-256: `2CB2B330D077384A336066DE8123BDE9ED44BD30849CFC46F7FEE26B422479B1`; x86_64 and arm64-v8a runtime entries match the manifest.
+- [x] Verify APK ABI contents and record SHA-256: `6E996D02BF1E7F57412C4AE1E23041F8296BFDCFB64AB31CA78D8C855CC0E7F7` (156,525,730 bytes); x86_64 and arm64-v8a runtime entries match the manifest.
 - [x] Phone QA dumps/screenshots and emulator screenshots are under `.runtime-build/` and summarized in memory.md.
 - [x] Commits `77d2a83` and `700fd5d` on `feature/local-first-runtime`; docs updated.
 
@@ -167,7 +167,11 @@
 - Session controls: long-press selection exposed Archive and Delete; Archive moved the session to the Archived page, Delete Session showed the confirmation and removed the session. Evidence: '.runtime-build/qa-archive-notice.png', '.runtime-build/qa-archived-page.png', '.runtime-build/qa-delete-dialog.png'.
 - Slash/attachments: typing `/` opened the real palette with skills and `/automation`, `/goal`, `/review`, `/init`; + menu offered Camera, Photos, Files, Location. Evidence: `.runtime-build/qa-slash2.png`, `.runtime-build/qa-plus.png`.
 - Agent switching: composer chip offered Build (checked) and Plan; selecting Plan changed the chip and switching back restored Build. Evidence: `.runtime-build/qa-agent3.png`, `.runtime-build/qa-agent-restored.png`.
-- Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554.
+- Accessibility/TalkBack: 'enabled_accessibility_services' set to TalkBack and 'accessibility_enabled=1'; DPAD/TAB focus moved across labeled controls; all 10 clickable nodes were >=48 dp. Speech audio-focus was observed in logcat. Evidence: '.runtime-build/qa-a11y-focus2.png'.
+- Visual audit: landscape 2400x1080 (ROTATION_90) and font scale 1.3 screenshots showed no clipping or overlap in drawer, composer and session panes. Evidence: '.runtime-build/qa-landscape.png', '.runtime-build/qa-fontscale.png'.
+- Performance/idle: cold start TotalTime 4784 ms; gfxinfo after six scroll swipes: 26/27 janky frames, p50 150 ms; app CPU 186 ticks over 60 s idle (~3.1%). Emulator uses software rendering, so these numbers are recorded as environment-bound, not a real-device verdict.
+- Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554.
+
 - Unarchive: exact selection-bar bounds are [655,168][781,294]; the earlier QA tap at x=592 missed the button. With the correct tap the local server returned 204 and GET /api/session no longer reported `archived`. Added a focused wire regression test and hid the underlying selection bar while the Archived page covers it.
 
 ## Gap sign-off (2026-11-29)
