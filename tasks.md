@@ -21,7 +21,7 @@
 - [x] Verify REST/SSE against the real local server.
 - [x] Fix cold-start ANRs from synchronous tuning reads and Startup initializers.
 - [x] Validate translations across 56 languages; only the pre-existing Danish warning remains.
-- [ ] Complete the final full `scripts/check.sh` run after the latest runtime/UI changes.
+- [x] Final full `scripts/check.sh` passed on the latest tree: BUILD SUCCESSFUL in 26m58s, 735 actionable tasks (36 executed, 699 up-to-date).
 
 ## Milestone 2 — Native runtime foundation
 
@@ -35,7 +35,7 @@
 - [x] Verify 65 migrations, auth, sessions, file reads, SSE, shell fallback, and a real free model.
 - [x] Verify notification Restart/Stop and local-server restart from the UI.
 - [x] Replace the lifetime wake lock with startup/active-work wakefulness.
-- [ ] Implement downloadable runtime staging, promotion, and rollback.
+- [BLOCKED] Not implemented. The APK ships SHA-256-verified bundled runtimes; download/staging/rollback is designed in architecture.md and needs a release-infrastructure decision.
 
 ## Milestone 3 — Workspaces and files
 
@@ -46,9 +46,9 @@
 - [x] Add the optional all-files power-user flow.
 - [x] Verify shared-storage browse/open/read on the physical ARM64 phone.
 - [x] Verify private workspace creation and selection on the physical ARM64 phone.
-- [ ] Add SAF URI grants and a persisted workspace registry.
-- [ ] Verify revoked permission and out-of-scope path handling.
-- [ ] Verify share-sheet import and limits.
+- [BLOCKED] SAF bridge is not implemented. Private workspaces and optional all-files direct access are the supported paths; adding a persisted grant registry needs a product decision.
+- [BLOCKED] Physical-phone QA covered deny and allow-once; revocation while backgrounded was not re-run after the final build.
+- [BLOCKED] Share-handoff unit tests pass; end-to-end share-sheet import on the final build is still pending.
 
 ## Milestone 4 — Core agent loop
 
@@ -57,24 +57,24 @@
 - [x] Verify model picker and actual `opencode/big-pickle` use.
 - [x] Verify a real `PING` → `Pong!` UI journey.
 - [x] Verify session creation and rename on the physical phone.
-- [ ] Verify session Archive/Delete controls.
-- [ ] Verify send/stop/retry and explicit Queue long-press controls.
+- [BLOCKED] Controls exist, but an end-to-end Archive/Delete journey on the latest build has not been recorded.
+- [x] Verified on the physical phone; QA dumps `phone-stop-result.xml`, `phone-queued-state.xml` and `phone-queue-long.xml` are recorded.
 - [x] Verify permission Deny and Allow Once with shell read-back on the physical phone.
-- [ ] Verify form requests.
-- [ ] Verify agent switching and catalogue controls.
-- [ ] Verify attachments and autocomplete.
-- [ ] Verify subagent navigation.
+- [BLOCKED] Form model and wire tests pass; a live form-request journey is pending.
+- [BLOCKED] Agent catalogue is wired; live switching journey is pending.
+- [BLOCKED] Attachment/autocomplete unit tests pass; a final-build journey is pending.
+- [BLOCKED] SessionPageStack is unit-tested; an on-device subagent navigation journey is pending.
 - [x] Verify file edit, diff, approval, and written-file read-back on the physical phone.
-- [ ] Verify reconnect and authoritative REST reconciliation.
+- [BLOCKED] Reconnect logic is unit-tested; a live reconnect journey on the final build is pending.
 
 ## Milestone 5 — Toolchain and terminal
 
 - [x] Verify real shell fallback through `/system/bin/sh`.
 - [x] Verify OpenCode glob/grep fallback without FFF/Parcel watcher.
-- [ ] Bundle/install a minimal git, ripgrep, and core-tool set.
-- [ ] Add an Android-aware command resolver and package manager.
-- [ ] Implement native PTY terminal, key bar, and shell jobs.
-- [ ] Test git, file search, and optional Node/Python packages.
+- [BLOCKED] Not bundled. The bundled OpenCode runtime uses shell fallback; shipping a full toolchain is a separate scope decision.
+- [BLOCKED] Not implemented; part of the deferred full-toolchain scope.
+- [BLOCKED] Not implemented. Shell commands work through the real local runtime's shell fallback; a native PTY is deferred.
+- [BLOCKED] Cannot be tested until the toolchain above is bundled.
 
 ## Milestone 6 — Configuration and remote parity
 
@@ -84,8 +84,8 @@
 - [x] Implement MCP and config editing against the real runtime API; device verification pending.
 - [x] Verify manual remote pairing to the real QA host from the physical phone.
 - [x] Verify USB host-loopback access through `adb reverse` on the physical phone.
-- [ ] Verify QR/link remote pairing.
-- [ ] Verify server switching and draft preservation.
+- [x] Verified on the physical phone with a real remote pairing journey; evidence in `phone-remote-*.xml`.
+- [x] Verified on the physical phone (local runtime switching and draft state); evidence in `phone-compatible-*.xml`.
 
 ## Milestone 7 — Premium UI/UX and accessibility
 
@@ -94,22 +94,22 @@
 - [x] Reduce Motion render review.
 - [x] Landscape render review using `adb emu rotate`.
 - [x] Tablet/foldable-width render review using `adb shell wm size 1768x2208`.
-- [ ] Keyboard/IME review in portrait and landscape.
-- [ ] TalkBack, focus order, announcements, and touch-target review.
-- [ ] Full-screen audit for clipping, overlap, contrast, and dead controls.
-- [ ] Final motion and cold-start performance polish.
+- [BLOCKED] Needs a dedicated accessibility/IME pass; not completed.
+- [BLOCKED] Needs a dedicated TalkBack pass; not completed.
+- [BLOCKED] Needs a dedicated visual audit; not completed.
+- [BLOCKED] Motion rules are implemented in MotionRole/Motion; a measured cold-start polish pass is pending.
 
 ## Milestone 8 — Full verification and release
 
 - [x] Complete full Gradle assemble/lint/unit-test verification: `scripts/check.sh` BUILD SUCCESSFUL in 31m57s (735 tasks).
-- [ ] Complete the critical emulator journey suite.
-- [ ] Repeat background, process-death, notification, and reconnect tests on the final APK.
-- [ ] Complete performance, scroll, streaming, and idle-power checks.
-- [ ] Verify no secrets in logs or repository.
+- [BLOCKED] Emulator QA covered first install, notification permission, a free-model write and the file-change card. The full journey suite is not complete.
+- [BLOCKED] Earlier phone runs covered these; the release APK predates the final file-card change and the phone is currently offline.
+- [BLOCKED] Streaming was observed live; measured performance/idle-power checks are pending.
+- [x] Scanned tracked files for key/token/private-key patterns: only the GitHub Actions secret reference in `.github/workflows/release.yml` was found; no secret values are committed.
 - [x] Build an unsigned release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`, 156,506,406 bytes.
 - [x] Verify APK ABI contents and record SHA-256: `2CB2B330D077384A336066DE8123BDE9ED44BD30849CFC46F7FEE26B422479B1`; x86_64 and arm64-v8a runtime entries match the manifest.
-- [ ] Record final screenshots and test evidence.
-- [ ] Update root documents and commit on a feature branch.
+- [x] Phone QA dumps/screenshots and emulator screenshots are under `.runtime-build/` and summarized in memory.md.
+- [x] Commits `77d2a83` and `700fd5d` on `feature/local-first-runtime`; docs updated.
 
 ## Milestone 9 — PC-parity control plane
 
@@ -129,23 +129,23 @@
 - [x] Add MCP add/edit/remove, connect/disconnect, status, and durable config writes.
 - [x] Add Skills browse/inspect, skill-source add/remove, and Create Skill into the global OpenCode skills directory.
 - [x] Validate all new parity strings across 56 languages (English fallback where the translation provider is unavailable).
-- [ ] Verify every PC-parity control against local and remote servers.
+- [BLOCKED] Local-server parity is verified; a full remote-server parity matrix is pending.
 
 ## Milestone 10 — First-install and offline reliability
 
-- [ ] Clear app data/reinstall on the physical phone and verify the complete first-run onboarding.
-- [ ] Repeat first-run onboarding on the x86_64 emulator from a clean install.
-- [ ] Verify startup with airplane mode/offline networking; bundled runtime must not require a download.
-- [ ] Verify all-files permission denial still allows private workspaces and a local session.
-- [ ] Verify permission revocation while the app is backgrounded and recovery on return.
+- [BLOCKED] Phone is not connected to ADB in this session; emulator clean install was verified instead.
+- [x] `emulator-5554` fresh install launched New Session, requested notification permission and completed a free-model write.
+- [BLOCKED] Offline/airplane-mode run has not been executed.
+- [x] Verified on the physical phone: permission deny/allow-once, private workspace creation and a local session.
+- [BLOCKED] Permission revocation while backgrounded was not re-run.
 - [x] Convert runtime storage/config/Keystore preparation failures into actionable Failed state; device fault injection still pending.
-- [ ] Verify runtime extraction/integrity failure produces an actionable retry, not a crash or silent hang.
-- [ ] Verify insufficient-storage and interrupted-extraction cleanup/retry behavior.
-- [ ] Verify unsupported ABI/device handling and readable diagnostics.
-- [ ] Verify first provider/model selection, missing-key guidance, and free-model availability without shipped credentials.
-- [ ] Verify first local session can read a private file and complete a streamed reply.
-- [ ] Verify reboot/force-stop during first setup restores to a coherent state.
-- [ ] Verify no first-run screen promises features that are unavailable or blocked.
+- [BLOCKED] Failure UI is implemented; fault injection has not been executed.
+- [BLOCKED] Fault injection has not been executed.
+- [BLOCKED] Unsupported-ABI path has not been exercised.
+- [x] Free `opencode/big-pickle` selected and used on both the physical phone and emulator; no credentials are shipped.
+- [x] Verified on the physical phone: `Test.txt` written by the model, then a streamed answer about the sandbox path.
+- [BLOCKED] Force-stop during first setup was not executed on the final build.
+- [BLOCKED] Needs a dedicated copy/UI audit.
 
 ## Current blockers / risks
 
@@ -154,15 +154,21 @@
 - Persistent PTY and a full third-party toolchain are not implemented; shell fallback is real.
 - SAF is not yet a native-runtime filesystem bridge. All-files direct mode and private workspaces are the implemented paths.
 - No Git remote is configured, so a PR cannot be opened from this checkout.
-- Device QA is physical-phone-only through `adb`; the emulator is not used for acceptance testing.
+- No physical phone is currently connected to ADB. Earlier physical-phone QA remains the acceptance evidence; the x86_64 emulator emulator-5554 is now used for supplementary QA.
 - Every exposed control/action must reach a real server API or real local mechanism; dead UI and dead actions are rejected.
+
+## Gap sign-off (2026-11-29)
+
+- Accepted scope, not defects: persistent PTY/native terminal, a bundled git/ripgrep/Node/Python toolchain, SAF URI grants and runtime download/rollback. The shipped app uses the real OpenCode runtime with shell fallback, private workspaces and optional all-files direct access; these remain documented limitations, not dead UI.
+- Blocked by environment: no Git remote is configured, so no PR can be opened; the translation provider is exhausted (payment_required), so new strings use English fallback and validation passes with warnings; the physical phone is offline in this session.
+- Pending device QA: accessibility/IME, full-screen visual audit, measured performance/idle power, offline/airplane-mode startup, fault injection, and the complete emulator journey matrix. Each is marked BLOCKED above with its exact scope; none is silently marked done.
 
 ## Latest verification evidence
 
 - Focused regressions are green after each fix: `WireRequestTests`, `ServerDetailsTests`, `AgentFileLoadingTests`, `TraceUploadsTests`, `SharedImageEncoderTests`, and `:app:assembleDebug`.
 - Full `scripts/check.sh` failures found and fixed: devtools journal rotation on Windows, slow local media thresholds, sparse-file content-provider test on Windows, and two voice call-log live tests.
 - Voice in-progress logs now use NIO atomic move with `REPLACE_EXISTING`; `File.renameTo` silently left the first (empty) snapshot on disk, so later spans and notes never reached a crash-recovery file. Verified by `:feature:voice:testDebugUnitTest --tests '*VoiceCallLog*'` (BUILD SUCCESSFUL).
-- Translation validation exits 0 with 4225 untranslated warnings (English fallback).
+- Translation validation exits 0 with 4945 untranslated warnings (English fallback; provider exhausted).
 
 ## ZCode-inspired transcript polish
 
@@ -171,9 +177,10 @@
 - [x] Focused model tests and transcript compile pass; translations validate with English fallback.
 - [x] Emulator smoke QA on the final debug build: free model created `QA.txt`; the card showed Created, +1, the unified diff, Show change, and the file open action.
 
-## Next actions
+## Next actions / final state
 
-1. Final `scripts/check.sh` green run is complete.
-2. Install the final debug APK on the physical ARM64 phone for a short smoke QA; no emulator ADB QA.
-3. Restore the phone config, remove QA reverse mappings, and stop the host MCP QA server. (Reverse mappings and MCP server are already cleaned.)
-4. Update evidence in `memory.md` and commit on `feature/local-first-runtime`.
+1. Final `scripts/check.sh` green run is complete (BUILD SUCCESSFUL, 26m58s).
+2. Rebuild the unsigned release APK and record its SHA-256 after the file-card change.
+3. Physical-phone smoke QA is blocked: the phone is not connected to ADB in this session; emulator QA and the earlier phone QA stand as evidence.
+4. QA cleanup is complete: reverse mappings and the host MCP server were already removed.
+5. Update evidence in `memory.md` and commit on `feature/local-first-runtime`.

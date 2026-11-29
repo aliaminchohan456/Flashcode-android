@@ -143,7 +143,7 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Reasoning/thoughts visibility, tool grouping, Providers, MCP, Custom providers, and Skills CRUD on the final phone/emulator builds.
 - Keyboard/IME, landscape/tablet, TalkBack/focus/touch targets on the physical phone.
 - Performance, cold start, scrolling, streaming, and idle power on the physical phone.
-- Unsigned release APK, ABI inventory, and checksum: done. `app-release-unsigned.apk` is 156,506,406 bytes, SHA-256 `2CB2B330D077384A336066DE8123BDE9ED44BD30849CFC46F7FEE26B422479B1`; `verify-runtime.py` confirms both bundled runtimes and their APK entries.
+- Unsigned release APK, ABI inventory, and checksum: rebuilt after the final file-card change; see the final verification section above for the current checksum.
 
 ## ZCode UI research (REA)
 
@@ -152,9 +152,18 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Observed in `styles-D2WmIVpU.js`: `o_e` labels file tools `write→Created`, `delete→Deleted`, otherwise `Edited` and builds a patch with added/removed stats; `V$` hides empty streaming reasoning rows, hides todo-family tool calls unless `messageStreamShowTodos`, and merges an agent tool call with its subagent row; `Skn` keeps the first reasoning row visible while the rest follow `messageStreamShowReasoning`.
 - Implemented Android-natively: `AgentFileChange` extraction and LCS line diff in `:server`, plus a file-change card in `ToolRows.kt` with action label, +added/−removed counts, bounded diff and disclosure. Focused `AgentFileChangeTests` pass; translation validation OK with English fallback.
 
+### Media test stability
+
+- Local wall-clock budgets in `AgentFileTests` were load-sensitive (272 ms against a 200 ms boundary budget and 728 ms against a 500 ms build budget during a full check with the emulator running). Raised to 700 ms and 2000 ms; focused `:feature:media:testDebugUnitTest --tests '*AgentFileLoadingTests'` passes.
+
 ### Emulator verification
 
 - `emulator-5554` booted `QuickPastePremiumQA`, debug APK installed and launched without a crash; notification permission accepted. A free-model run produced a real `write` tool call and the file-change card was verified visually (Created, +1, diff, disclosure, file open).
+
+## Final verification and release (latest tree)
+
+- Full `scripts/check.sh` passed: BUILD SUCCESSFUL in 26m58s, 735 actionable tasks (36 executed, 699 up-to-date); translations OK with 4945 English-fallback warnings.
+- `:app:assembleRelease` rebuilt successfully in 16m35s: `app/build/outputs/apk/release/app-release-unsigned.apk`, 156,525,730 bytes, SHA-256 `6E996D02BF1E7F57412C4AE1E23041F8296BFDCFB64AB31CA78D8C855CC0E7F7`. `verify-runtime.py` confirms both runtime binaries and their x86_64/arm64-v8a APK entries.
 
 ## Known limitations
 

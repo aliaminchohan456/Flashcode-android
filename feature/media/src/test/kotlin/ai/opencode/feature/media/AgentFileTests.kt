@@ -185,7 +185,7 @@ class AgentFileLoadingTests {
         assertTrue("Longest line was ${escapedScan.longestLineBytes} bytes", escapedScan.longestLineBytes <= limit + 2)
         assertTrue(escapedScan.lineCount > 5_000)
         if (System.getenv("CI") != "true") {
-            assertTrue("Boundary-escape JSON format took $elapsedMs ms", elapsedMs < 200)
+            assertTrue("Boundary-escape JSON format took $elapsedMs ms", elapsedMs < 700)
         }
     }
 
@@ -284,7 +284,7 @@ class AgentFileLoadingTests {
                 minBytes = 5_000_000,
                 name = "pretty-5mb.json",
                 focusLine = 100_000,
-                buildBudgetMs = 500.0,
+                buildBudgetMs = 2000.0,
                 makeText = {
                     val prettyEntries = (0 until 4_000).joinToString(",\n") { i ->
                         """
@@ -307,7 +307,7 @@ class AgentFileLoadingTests {
             verifyCase(
                 minBytes = 4_800_000,
                 name = "minified-5mb.json",
-                buildBudgetMs = 500.0,
+                buildBudgetMs = 2000.0,
                 makeText = {
                     val minifiedEntries = (0 until 6_500).joinToString(",") { i ->
                         """{"id":"item_$i","index":$i,"active":true,"score":$i.5,"message":"Payload entry number $i with realistic text content"}"""
@@ -319,7 +319,7 @@ class AgentFileLoadingTests {
             verifyCase(
                 minBytes = 5_000_000,
                 name = "server-5mb.log",
-                buildBudgetMs = 500.0,
+                buildBudgetMs = 2000.0,
                 makeText = {
                     val logChunk = (0 until 50).joinToString("\n") { i ->
                         "2026-10-18T12:00:${"%02d".format(i)}Z INFO worker[$i] " + "frame=$i ".repeat(600)
@@ -333,7 +333,7 @@ class AgentFileLoadingTests {
             verifyCase(
                 minBytes = 5_000_000,
                 name = "changes-5mb.diff",
-                buildBudgetMs = 500.0,
+                buildBudgetMs = 2000.0,
                 makeText = {
                     val diffHunk = """
                         diff --git a/OpenCode/SessionView.swift b/OpenCode/SessionView.swift
