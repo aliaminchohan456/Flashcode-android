@@ -163,6 +163,10 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Subagent QA (2026-11-29)
+
+- Live 'task' tool runs on emulator-5554 produced real subagent results in the transcript; the '1 subagent' capsule and its background-work panel were observed while running. Tapping into the pushed subagent page was not captured before the run completed, so that specific navigation remains unverified on device.
+
 ### Form request QA (2026-11-29)
 
 - Live 'question' tool form on emulator-5554: options Red/Blue with descriptions rendered natively; selection filled the composer and Send resumed the agent. No fatal exception. Evidence under '.runtime-build/qa-form-*.png'.
