@@ -181,3 +181,51 @@ class FileAttachmentWireTests {
         }
     }
 }
+
+class AgentFileChangeTests {
+    private fun call(name: String, values: Map<String, OpenCodeJSONValue>) = OpenCodeToolCall(
+        callID = "c1",
+        name = name,
+        status = OpenCodeToolCall.Status.Completed,
+        input = OpenCodeJSONValue.Object(values),
+        output = emptyList(),
+        metadata = emptyMap(),
+    )
+
+    @Test
+    fun writeToolProducesCreatedCard() {
+        val change = call("write", mapOf("path" to OpenCodeJSONValue.Str("src/A.kt"), "content" to OpenCodeJSONValue.Str("alpha\nbeta"))).fileChanges.single()
+        assertEquals(AgentFileChange.Action.Created, change.action)
+        assertEquals("src/A.kt", change.path)
+        assertEquals(2, change.added)
+        assertEquals(0, change.removed)
+        assertTrue(change.patch!!.contains("+++ b/src/A.kt"))
+        assertTrue(change.patch.contains("+beta"))
+    }
+
+    @Test
+    fun editToolProducesEditedCardWithCompactDiff() {
+        val change = call("edit", mapOf(
+            "filePath" to OpenCodeJSONValue.Str("src/A.kt"),
+            "oldString" to OpenCodeJSONValue.Str("alpha\nbeta"),
+            "newString" to OpenCodeJSONValue.Str("alpha\ngamma"),
+            "additions" to OpenCodeJSONValue.Number(1.0),
+            "deletions" to OpenCodeJSONValue.Number(1.0),
+        )).fileChanges.single()
+        assertEquals(AgentFileChange.Action.Edited, change.action)
+        assertEquals(1, change.added)
+        assertEquals(1, change.removed)
+        assertTrue(change.patch!!.contains("-beta"))
+        assertTrue(change.patch.contains("+gamma"))
+        assertTrue(change.patch.contains(" alpha"))
+    }
+
+    @Test
+    fun deleteToolProducesDeletedCardAndReadProducesNone() {
+        val delete = call("delete", mapOf("path" to OpenCodeJSONValue.Str("src/A.kt"))).fileChanges.single()
+        assertEquals(AgentFileChange.Action.Deleted, delete.action)
+        assertEquals(null, delete.patch)
+        assertTrue(call("read", mapOf("path" to OpenCodeJSONValue.Str("src/A.kt"))).fileChanges.isEmpty())
+    }
+}
+

@@ -23,8 +23,10 @@ import ai.opencode.feature.transcript.markdown.ui.TranscriptBand
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.transcriptDragSource
 import ai.opencode.server.model.AgentDisplayName
+import ai.opencode.server.model.AgentFileChange
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
+import ai.opencode.server.model.fileChanges
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
 import ai.opencode.server.model.nonEmpty
@@ -384,16 +386,100 @@ private const val foldedOutputLines = 16
  * above a hairline, then the wrapped result. Long output folds after a screenful. Never raw JSON:
  * scalars read as text, structures as compact JSON per argument.
  */
+
+
+/**
+ * ZCode-style file change card: the action and file on one line, +added/-removed next to it,
+ * and a bounded unified diff underneath.
+ */
+@Composable
+private fun FileChangeCard(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, change: AgentFileChange) {
+    val context = LocalTranscriptRowContext.current
+    val colors = OpenCodeTheme.colors
+    val key = id + "-change"
+    val expanded = context.disclosure.isOpen(Kind, key)
+    val toggle = { context.disclosure.toggle(Kind, key, entry.id, crossFades = true) }
+    val actionLabel = when (change.action) {
+        AgentFileChange.Action.Created -> stringResource(R.string.transcript_file_created)
+        AgentFileChange.Action.Deleted -> stringResource(R.string.transcript_file_deleted)
+        AgentFileChange.Action.Edited -> stringResource(R.string.transcript_file_edited)
+    }
+    val actionColor = when (change.action) {
+        AgentFileChange.Action.Deleted -> colors.danger
+        else -> colors.text
+    }
+    val file = call.fileReference
+    val name = file?.name ?: change.path.substringAfterLast('/').ifEmpty { change.path }
+    val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = TranscriptMetrics.clustered)
+            .clip(shape)
+            .background(colors.userBubble)
+            .border(0.5.dp, colors.border, shape),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = TranscriptMetrics.minimumHitSide)
+                .rowHitTarget(
+                    target = Modifier.rowClickable(role = Role.Button, onClickLabel = stringResource(R.string.transcript_file_change_click_label)) {
+                        if (file != null) context.send(TranscriptAction.OpenFile(file)) else toggle()
+                    },
+                )
+                .padding(horizontal = TranscriptMetrics.standard, vertical = TranscriptMetrics.compact),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OpenCodeIcon(file?.symbolName ?: "doc.text", contentDescription = null, size = 16.dp, tint = colors.secondaryText)
+            Text(actionLabel, style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium), color = actionColor)
+            Text(name, Modifier.weight(1f), style = TranscriptFonts.toolFont, color = colors.text, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            if (change.added > 0) Text(stringResource(R.string.transcript_file_added, change.added), style = OpenCodeTextStyles.caption2, color = colors.secondaryText)
+            if (change.removed > 0) Text(stringResource(R.string.transcript_file_removed, change.removed), style = OpenCodeTextStyles.caption2, color = colors.secondaryText)
+        }
+        val patch = change.patch
+        if (patch != null) {
+            HorizontalDivider(thickness = 0.5.dp, color = colors.border)
+            SelectionContainer {
+                Text(
+                    patch,
+                    Modifier.padding(horizontal = TranscriptMetrics.standard, vertical = TranscriptMetrics.compact),
+                    style = TranscriptFonts.toolFont,
+                    color = colors.secondaryText,
+                    maxLines = if (expanded) Int.MAX_VALUE else 4,
+                    overflow = TextOverflow.Clip,
+                )
+            }
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = TranscriptMetrics.minimumHitSide)
+                    .rowHitTarget(top = 0.dp, bottom = 0.dp, target = Modifier.rowClickable { toggle() }),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    stringResource(if (expanded) R.string.transcript_file_hide_change else R.string.transcript_file_show_change),
+                    Modifier.padding(horizontal = TranscriptMetrics.standard),
+                    style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                    color = colors.secondaryText,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, headerDetail: String? = null) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
+    val change = call.fileChanges.firstOrNull()
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null
     val command = if (shellCommand == headerDetail) null else shellCommand
     val arguments = call.arguments.filter { (_, value) -> value != headerDetail }
     val output = call.output.joinToString("\n").trim('\n', '\r')
     val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
-    val hasInput = command != null || arguments.isNotEmpty()
+    val hasInput = change == null && (command != null || arguments.isNotEmpty())
     Column(
         Modifier
             .padding(end = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered)
@@ -404,6 +490,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
             .background(colors.canvas)
             .border(0.5.dp, colors.border, shape),
     ) {
+        if (change != null) FileChangeCard(entry, id, call, change)
         if (hasInput) {
             SelectionContainer {
                 Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {

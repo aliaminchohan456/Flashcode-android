@@ -145,6 +145,17 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Performance, cold start, scrolling, streaming, and idle power on the physical phone.
 - Unsigned release APK, ABI inventory, and checksum: done. `app-release-unsigned.apk` is 156,506,406 bytes, SHA-256 `2CB2B330D077384A336066DE8123BDE9ED44BD30849CFC46F7FEE26B422479B1`; `verify-runtime.py` confirms both bundled runtimes and their APK entries.
 
+## ZCode UI research (REA)
+
+- Target: `C:\Program Files\ZCode\resources\app.asar`, Electron 3.6.5/4.0.0, SHA-256 `99f33f89fa570458d39bd56bd6f0fb84b9822d321f43a2c65ba5b1241f4253a6`; 17 unpacked native entries have packaging-time integrity mismatches, so REA ran with `record-and-continue` and marks those bytes untrusted.
+- Evidence `ev_2e88621ea05bb807a56d9d98379beb83b22d5ae9ab46be0f61efe3a40ab2f432`: 4 selected sources, 1.9 MB JS, 408k AST nodes; static only, bundle never executed.
+- Observed in `styles-D2WmIVpU.js`: `o_e` labels file tools `write→Created`, `delete→Deleted`, otherwise `Edited` and builds a patch with added/removed stats; `V$` hides empty streaming reasoning rows, hides todo-family tool calls unless `messageStreamShowTodos`, and merges an agent tool call with its subagent row; `Skn` keeps the first reasoning row visible while the rest follow `messageStreamShowReasoning`.
+- Implemented Android-natively: `AgentFileChange` extraction and LCS line diff in `:server`, plus a file-change card in `ToolRows.kt` with action label, +added/−removed counts, bounded diff and disclosure. Focused `AgentFileChangeTests` pass; translation validation OK with English fallback.
+
+### Emulator verification
+
+- `emulator-5554` booted `QuickPastePremiumQA`, debug APK installed and launched without a crash; notification permission accepted. A free-model run produced a real `write` tool call and the file-change card was verified visually (Created, +1, diff, disclosure, file open).
+
 ## Known limitations
 
 - ARM64 execution is verified on the physical ARM64 phone; the supplied emulator remains x86_64.

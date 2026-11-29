@@ -164,6 +164,13 @@
 - Voice in-progress logs now use NIO atomic move with `REPLACE_EXISTING`; `File.renameTo` silently left the first (empty) snapshot on disk, so later spans and notes never reached a crash-recovery file. Verified by `:feature:voice:testDebugUnitTest --tests '*VoiceCallLog*'` (BUILD SUCCESSFUL).
 - Translation validation exits 0 with 4225 untranslated warnings (English fallback).
 
+## ZCode-inspired transcript polish
+
+- [x] REA-analyzed ZCode's message streaming, reasoning disclosure, tool grouping and file-change presentation with retained evidence.
+- [x] Added file-change cards (Created/Edited/Deleted, +added/−removed, compact unified diff, disclosure, file open).
+- [x] Focused model tests and transcript compile pass; translations validate with English fallback.
+- [x] Emulator smoke QA on the final debug build: free model created `QA.txt`; the card showed Created, +1, the unified diff, Show change, and the file open action.
+
 ## Next actions
 
 1. Final `scripts/check.sh` green run is complete.

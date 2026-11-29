@@ -74,6 +74,14 @@
     <string name="transcript_tool_hide_click_label">Hide tool input and output</string>
     <string name="transcript_tool_show_click_label">Show tool input and output</string>
     <string name="transcript_tool_denied">Denied</string>
+    <string name="transcript_file_created">Created</string>
+    <string name="transcript_file_edited">Edited</string>
+    <string name="transcript_file_deleted">Deleted</string>
+    <string name="transcript_file_added">+%1$d</string>
+    <string name="transcript_file_removed">&#8722;%1$d</string>
+    <string name="transcript_file_show_change">Show change</string>
+    <string name="transcript_file_hide_change">Hide change</string>
+    <string name="transcript_file_change_click_label">Show file change</string>
     <string name="transcript_show_less">Show Less</string>
     <plurals name="transcript_tool_output_show_all">
         <item quantity="one">Show All %1$d Lines</item>
