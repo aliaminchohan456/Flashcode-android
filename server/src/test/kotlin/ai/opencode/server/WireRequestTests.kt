@@ -751,4 +751,16 @@ class WireRequestTests {
         for (address in blocked) assertTrue("should block $address", refused(address))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
     }
+    @Test
+    fun unarchiveSendsPatchWithArchivedFalse() = runTest {
+        withFixture(WireFixture { Reply.Json(204, "") }) { fixture ->
+            OpenCodeClient.liveValue.unarchiveSession(fixture.server, "ses_unarchive")
+
+            val request = fixture.requests.single()
+            assertEquals("PATCH", request.method)
+            assertEquals("/api/session/ses_unarchive", request.path)
+            assertEquals(json("""{"archived":false}"""), request.json())
+        }
+    }
+
 }

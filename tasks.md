@@ -57,7 +57,7 @@
 - [x] Verify model picker and actual `opencode/big-pickle` use.
 - [x] Verify a real `PING` → `Pong!` UI journey.
 - [x] Verify session creation and rename on the physical phone.
-- [x] Emulator: long-press selection offered Archive/Delete; Archive moved the session to the Archived page (count 1), Delete Session showed the confirmation and removed it from Recents. Unarchive did not take effect on the local server and remains a known gap.
+- [x] Emulator: long-press selection offered Archive/Delete; Archive moved the session to the Archived page (count 1), Delete Session showed the confirmation and removed it from Recents, and Unarchive sent PATCH `{"archived":false}` and cleared the server's `time.archived`.
 - [x] Verified on the physical phone; QA dumps `phone-stop-result.xml`, `phone-queued-state.xml` and `phone-queue-long.xml` are recorded.
 - [x] Verify permission Deny and Allow Once with shell read-back on the physical phone.
 - [BLOCKED] Form model and wire tests pass; a live form-request journey is pending.
@@ -167,7 +167,8 @@
 - Session controls: long-press selection exposed Archive and Delete; Archive moved the session to the Archived page, Delete Session showed the confirmation and removed the session. Evidence: '.runtime-build/qa-archive-notice.png', '.runtime-build/qa-archived-page.png', '.runtime-build/qa-delete-dialog.png'.
 - Slash/attachments: typing `/` opened the real palette with skills and `/automation`, `/goal`, `/review`, `/init`; + menu offered Camera, Photos, Files, Location. Evidence: `.runtime-build/qa-slash2.png`, `.runtime-build/qa-plus.png`.
 - Agent switching: composer chip offered Build (checked) and Plan; selecting Plan changed the chip and switching back restored Build. Evidence: `.runtime-build/qa-agent3.png`, `.runtime-build/qa-agent-restored.png`.
-- Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554. Unarchive did not take effect on the local server and is recorded as a remaining gap.
+- Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554.
+- Unarchive: exact selection-bar bounds are [655,168][781,294]; the earlier QA tap at x=592 missed the button. With the correct tap the local server returned 204 and GET /api/session no longer reported `archived`. Added a focused wire regression test and hid the underlying selection bar while the Archived page covers it.
 
 ## Gap sign-off (2026-11-29)
 

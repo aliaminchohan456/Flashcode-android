@@ -353,7 +353,7 @@ fun HomeDrawer(
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 SelectionHeaderSwap(
-                    active = selection.isActive,
+                    active = selection.isActive && !archivedTransition.isVisible,
                     bar = {
                         val (main, overflow) = selectionActions(store, selection, pins = !inboxSidebarOn)
                         DrawerSelectionBar(count = shownCount, onClose = selection::clear, actions = main, overflow = overflow)

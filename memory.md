@@ -163,6 +163,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Unarchive investigation (2026-11-29)
+
+- Bundled server handler accepts `PATCH /api/session/:id` with `{"archived":false}`; a direct request with proper JSON returned 204 and cleared the session. The client sends the same body (new `WireRequestTests.unarchiveSendsPatchWithArchivedFalse` passes).
+- The apparent emulator failure was a QA tap at x=592, outside the unarchive button (bounds [655,168][781,294]). Tapping the correct center (718,231) unarchived the session on the final debug APK.
+- Hardened `HomeViewDrawer`: the underlying selection bar is inactive while the Archived page covers the list, so its Archive action cannot receive a tap meant for Unarchive.
+
 ### Composer QA (2026-11-29)
 
 - Slash palette and + attachment menu verified on emulator; agent chip switched Build to Plan and back.
