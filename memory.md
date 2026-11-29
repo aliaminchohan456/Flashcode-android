@@ -163,6 +163,10 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Setup recovery pass (2026-11-29)
+
+- 'pm clear' + force-stop during first setup + relaunch: local runtime restarted and the app returned to a coherent New Session state with no fatal exception. Evidence screenshots under '.runtime-build/'.
+
 ### Accessibility, visual and performance pass (2026-11-29)
 
 - TalkBack enabled on emulator-5554: focus navigation hit labeled controls, all clickable nodes >=48 dp, speech audio-focus observed. Two icon nodes (mic/send) report empty content-desc in uiautomator though their Compose semantics set labels; TalkBack speech itself worked.

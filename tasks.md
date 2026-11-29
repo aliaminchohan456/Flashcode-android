@@ -144,7 +144,7 @@
 - [BLOCKED] Unsupported-ABI path has not been exercised.
 - [x] Free `opencode/big-pickle` selected and used on both the physical phone and emulator; no credentials are shipped.
 - [x] Verified on the physical phone: `Test.txt` written by the model, then a streamed answer about the sandbox path.
-- [BLOCKED] Force-stop during first setup was not executed on the final build.
+- [x] Emulator: `pm clear`, launch, force-stop after ~2 s during setup, relaunch; runtime restarted, New Session/home/composer restored with no fatal exception.
 - [BLOCKED] Needs a dedicated copy/UI audit.
 
 ## Current blockers / risks
@@ -167,6 +167,7 @@
 - Session controls: long-press selection exposed Archive and Delete; Archive moved the session to the Archived page, Delete Session showed the confirmation and removed the session. Evidence: '.runtime-build/qa-archive-notice.png', '.runtime-build/qa-archived-page.png', '.runtime-build/qa-delete-dialog.png'.
 - Slash/attachments: typing `/` opened the real palette with skills and `/automation`, `/goal`, `/review`, `/init`; + menu offered Camera, Photos, Files, Location. Evidence: `.runtime-build/qa-slash2.png`, `.runtime-build/qa-plus.png`.
 - Agent switching: composer chip offered Build (checked) and Plan; selecting Plan changed the chip and switching back restored Build. Evidence: `.runtime-build/qa-agent3.png`, `.runtime-build/qa-agent-restored.png`.
+- Setup fault: 'pm clear' then force-stop ~2 s after launch during setup, relaunch: 'libopencode_server.so' restarted and New Session/home/composer returned with no fatal exception. Evidence: '.runtime-build/qa-setup-recovery.png', '.runtime-build/qa-setup-ready.png'.
 - Accessibility/TalkBack: 'enabled_accessibility_services' set to TalkBack and 'accessibility_enabled=1'; DPAD/TAB focus moved across labeled controls; all 10 clickable nodes were >=48 dp. Speech audio-focus was observed in logcat. Evidence: '.runtime-build/qa-a11y-focus2.png'.
 - Visual audit: landscape 2400x1080 (ROTATION_90) and font scale 1.3 screenshots showed no clipping or overlap in drawer, composer and session panes. Evidence: '.runtime-build/qa-landscape.png', '.runtime-build/qa-fontscale.png'.
 - Performance/idle: cold start TotalTime 4784 ms; gfxinfo after six scroll swipes: 26/27 janky frames, p50 150 ms; app CPU 186 ticks over 60 s idle (~3.1%). Emulator uses software rendering, so these numbers are recorded as environment-bound, not a real-device verdict.
