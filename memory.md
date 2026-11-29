@@ -163,6 +163,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Further emulator QA (2026-11-29)
+
+- Share-sheet: external `text/plain` SEND opened `ShareActivity`, shared text landed in the composer, and sending created a real session.
+- Session controls: long-press exposed Archive/Delete; Archive produced an Archived page with count 1, Delete Session asked for confirmation and removed the session. Unarchive did not take effect on the local server and remains an open gap.
+- Cold start: `am start -W` reported Status ok, TotalTime 4784 ms on emulator-5554.
+
 ### Emulator verification
 
 - `emulator-5554` booted `QuickPastePremiumQA`, debug APK installed and launched without a crash; notification permission accepted. A free-model run produced a real `write` tool call and the file-change card was verified visually (Created, +1, diff, disclosure, file open).

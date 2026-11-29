@@ -48,7 +48,7 @@
 - [x] Verify private workspace creation and selection on the physical ARM64 phone.
 - [BLOCKED] SAF bridge is not implemented. Private workspaces and optional all-files direct access are the supported paths; adding a persisted grant registry needs a product decision.
 - [BLOCKED] Physical-phone QA covered deny and allow-once; revocation while backgrounded was not re-run after the final build.
-- [BLOCKED] Share-handoff unit tests pass; end-to-end share-sheet import on the final build is still pending.
+- [x] Emulator share-sheet import verified: external `text/plain` SEND opened the share sheet and `QA_SHARE_TEST` appeared in the composer; sending created a real session.
 
 ## Milestone 4 — Core agent loop
 
@@ -57,7 +57,7 @@
 - [x] Verify model picker and actual `opencode/big-pickle` use.
 - [x] Verify a real `PING` → `Pong!` UI journey.
 - [x] Verify session creation and rename on the physical phone.
-- [BLOCKED] Controls exist, but an end-to-end Archive/Delete journey on the latest build has not been recorded.
+- [x] Emulator: long-press selection offered Archive/Delete; Archive moved the session to the Archived page (count 1), Delete Session showed the confirmation and removed it from Recents. Unarchive did not take effect on the local server and remains a known gap.
 - [x] Verified on the physical phone; QA dumps `phone-stop-result.xml`, `phone-queued-state.xml` and `phone-queue-long.xml` are recorded.
 - [x] Verify permission Deny and Allow Once with shell read-back on the physical phone.
 - [BLOCKED] Form model and wire tests pass; a live form-request journey is pending.
@@ -65,7 +65,7 @@
 - [BLOCKED] Attachment/autocomplete unit tests pass; a final-build journey is pending.
 - [BLOCKED] SessionPageStack is unit-tested; an on-device subagent navigation journey is pending.
 - [x] Verify file edit, diff, approval, and written-file read-back on the physical phone.
-- [BLOCKED] Reconnect logic is unit-tested; a live reconnect journey on the final build is pending.
+- [x] Emulator force-stop/relaunch restored the session and the transient Reconnecting pill cleared; no crash.
 
 ## Milestone 5 — Toolchain and terminal
 
@@ -163,6 +163,9 @@
 - Permission revocation: all-files op granted, app sent to background, op revoked at package and UID level, app resumed to the private `home` session; composer accepted `PING`; no fatal exception. Evidence: `.runtime-build/qa-revoke2.png`, `.runtime-build/qa-revoke-compose.png`.
 - Process death / reconnect: `am force-stop` then relaunch restored the QA.txt session. A transient `Reconnecting to On this phone…` pill appeared and cleared within ~20 s; no fatal exception. Evidence: `.runtime-build/qa-restore-before.png`, `.runtime-build/qa-restore-after.png`.
 - Environment restored afterwards: airplane_mode_on = 0, Wi-Fi/data enabled, all-files op back to default.
+- Share sheet: external 'text/plain' SEND launched 'ShareActivity' and the shared text appeared in the composer; sending it created a real session. Evidence: '.runtime-build/qa-share2.png'.
+- Session controls: long-press selection exposed Archive and Delete; Archive moved the session to the Archived page, Delete Session showed the confirmation and removed the session. Evidence: '.runtime-build/qa-archive-notice.png', '.runtime-build/qa-archived-page.png', '.runtime-build/qa-delete-dialog.png'.
+- Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554. Unarchive did not take effect on the local server and is recorded as a remaining gap.
 
 ## Gap sign-off (2026-11-29)
 
