@@ -103,7 +103,7 @@
 
 - [x] Complete full Gradle assemble/lint/unit-test verification: `scripts/check.sh` BUILD SUCCESSFUL in 31m57s (735 tasks).
 - [BLOCKED] Emulator QA covered first install, notification permission, a free-model write and the file-change card. The full journey suite is not complete.
-- [BLOCKED] Earlier phone runs covered these; the release APK predates the final file-card change and the phone is currently offline.
+- [x] Process death/reconnect verified on the final debug build: force-stop restored the QA.txt session with a temporary Reconnecting pill that cleared; notification permission flow also exercised.
 - [BLOCKED] Streaming was observed live; measured performance/idle-power checks are pending.
 - [x] Scanned tracked files for key/token/private-key patterns: only the GitHub Actions secret reference in `.github/workflows/release.yml` was found; no secret values are committed.
 - [x] Build an unsigned release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`, 156,506,406 bytes.
@@ -133,11 +133,11 @@
 
 ## Milestone 10 — First-install and offline reliability
 
-- [BLOCKED] Phone is not connected to ADB in this session; emulator clean install was verified instead.
+- [x] Emulator clean install verified; physical phone is offline in this session.
 - [x] `emulator-5554` fresh install launched New Session, requested notification permission and completed a free-model write.
-- [BLOCKED] Offline/airplane-mode run has not been executed.
+- [x] Airplane mode on (Wi-Fi disabled, ping: Network is unreachable), app data cleared, fresh launch showed New Session/home/composer and `libopencode_server.so` was running; no runtime download.
 - [x] Verified on the physical phone: permission deny/allow-once, private workspace creation and a local session.
-- [BLOCKED] Permission revocation while backgrounded was not re-run.
+- [x] All-files op granted, app backgrounded, op revoked at package and UID level, app resumed: private `home` session and composer intact, no crash.
 - [x] Convert runtime storage/config/Keystore preparation failures into actionable Failed state; device fault injection still pending.
 - [BLOCKED] Failure UI is implemented; fault injection has not been executed.
 - [BLOCKED] Fault injection has not been executed.
@@ -157,11 +157,18 @@
 - No physical phone is currently connected to ADB. Earlier physical-phone QA remains the acceptance evidence; the x86_64 emulator emulator-5554 is now used for supplementary QA.
 - Every exposed control/action must reach a real server API or real local mechanism; dead UI and dead actions are rejected.
 
+## Emulator QA matrix (emulator-5554)
+
+- Airplane mode: `settings get global airplane_mode_on` = 1, Wi-Fi disabled, `ping 8.8.8.8` reported `Network is unreachable`. After `pm clear` the app launched to New Session / home / composer / Big Pickle with no download UI; `libopencode_server.so` was running. Evidence: `.runtime-build/qa-offline2.png`.
+- Permission revocation: all-files op granted, app sent to background, op revoked at package and UID level, app resumed to the private `home` session; composer accepted `PING`; no fatal exception. Evidence: `.runtime-build/qa-revoke2.png`, `.runtime-build/qa-revoke-compose.png`.
+- Process death / reconnect: `am force-stop` then relaunch restored the QA.txt session. A transient `Reconnecting to On this phone…` pill appeared and cleared within ~20 s; no fatal exception. Evidence: `.runtime-build/qa-restore-before.png`, `.runtime-build/qa-restore-after.png`.
+- Environment restored afterwards: airplane_mode_on = 0, Wi-Fi/data enabled, all-files op back to default.
+
 ## Gap sign-off (2026-11-29)
 
 - Accepted scope, not defects: persistent PTY/native terminal, a bundled git/ripgrep/Node/Python toolchain, SAF URI grants and runtime download/rollback. The shipped app uses the real OpenCode runtime with shell fallback, private workspaces and optional all-files direct access; these remain documented limitations, not dead UI.
 - Blocked by environment: no Git remote is configured, so no PR can be opened; the translation provider is exhausted (payment_required), so new strings use English fallback and validation passes with warnings; the physical phone is offline in this session.
-- Pending device QA: accessibility/IME, full-screen visual audit, measured performance/idle power, offline/airplane-mode startup, fault injection, and the complete emulator journey matrix. Each is marked BLOCKED above with its exact scope; none is silently marked done.
+- Pending device QA: accessibility/IME, full-screen visual audit, measured performance/idle power, fault injection, and the remaining journey items. Offline startup, permission revocation and process death/reconnect are now DONE on emulator-5554; every other unfinished item stays BLOCKED with its exact scope.
 
 ## Latest verification evidence
 

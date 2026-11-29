@@ -156,6 +156,13 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - Local wall-clock budgets in `AgentFileTests` were load-sensitive (272 ms against a 200 ms boundary budget and 728 ms against a 500 ms build budget during a full check with the emulator running). Raised to 700 ms and 2000 ms; focused `:feature:media:testDebugUnitTest --tests '*AgentFileLoadingTests'` passes.
 
+### Emulator QA matrix (2026-11-29)
+
+- Offline startup: airplane_mode_on=1, Wi-Fi disabled, ping unreachable; after `pm clear` the fresh app showed New Session/home/composer and `libopencode_server.so` was running. No runtime download was attempted.
+- Background permission revocation: all-files op granted, app backgrounded, op revoked at package and UID level, app resumed with private `home` session intact and composer accepting text.
+- Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
+- Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
+
 ### Emulator verification
 
 - `emulator-5554` booted `QuickPastePremiumQA`, debug APK installed and launched without a crash; notification permission accepted. A free-model run produced a real `write` tool call and the file-change card was verified visually (Created, +1, diff, disclosure, file open).
