@@ -1,0 +1,20 @@
+{
+    "opencodeCommit":  "6f46fd53cf5d874f5f97e62ad5319a5c502693f7",
+    "bunVersion":  "1.4.5",
+    "schemaVersion":  1,
+    "version":  "2.4.1-android",
+    "artifacts":  [
+                      {
+                          "abi":  "x86_64",
+                          "sha256":  "ec4abf490851f7610393441eadf8fae0d439e01d654c218b520b8a72ed000fb1",
+                          "file":  "libopencode_server.so",
+                          "size":  147602144
+                      },
+                      {
+                          "abi":  "arm64-v8a",
+                          "sha256":  "7b6929136456f1eb93e462dd855a26536986dd5327c4b91900dddd2875f15c4b",
+                          "file":  "libopencode_server.so",
+                          "size":  142156264
+                      }
+                  ]
+}

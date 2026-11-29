@@ -1,0 +1,196 @@
+# Project Memory — OpenCode Android
+
+**Last updated:** 2026-11-29  
+**Goal:** a premium Android-native, local-first OpenCode V2 client with real on-device execution and official remote compatibility.
+
+## Current state
+
+- The official `anomalyco/opencode-android` Compose client is the foundation.
+- Real OpenCode `2.4.1-android` server executables run on Android Bionic for x86_64 and ARM64.
+- The app starts the engine as a child process, binds it to `127.0.0.1:4099`, authenticates with a Keystore-backed random password, and connects through the official client.
+- Local startup, sessions, REST/SSE, shell fallback, a fixture tool loop, and the actual free model `opencode/big-pickle` have passed on `emulator-5554`.
+- The UI completed a real `PING` → `Pong!` journey.
+- Background service persistence, force-stop recovery, notification Restart/Stop, and restart from the stopped local-server row have passed.
+- Runtime integrity now checks ABI, size, SHA-256, and `/api/info` version before connecting.
+- Local folder browsing starts at `/storage/emulated/0` with all-files access, or at the private workspace root without it. It no longer starts at inaccessible `/`.
+- Private workspaces can be created with validated, collision-safe names.
+- The service holds a partial wake lock only during startup or active local work.
+- Physical ARM64 phone QA now covers shared-storage browse/read, private workspace creation, permission deny/allow-once, shell execution, file-write diff approval, manual remote pairing, and session rename.
+- Session Goals now use the real opencode.goal RPC and live changed events, with create/view/pause/resume/clear UI implemented.
+- Full final Gradle verification, remaining phone accessibility/performance journeys, and the release artifact are still in progress.
+
+## Environment
+
+- Workspace: `C:\Users\aliam\Desktop\Opencode Android App`
+- OS: Windows 11, `win32`
+- JDK: Temurin 17.0.16
+- Node: v24.16.0; npm 11.13.0; Bun 1.4.5
+- Android SDK: `D:\Android\Sdk`
+- ADB: platform-tools 37.0.1
+- Emulator: `QuickPastePremiumQA`, Android 15/API 35, Google APIs x86_64, 1080×2400, 420 dpi
+- ADB serial: `emulator-5554`
+- Primary physical test device: Infinix_X6860, serial `1266925482000950`, Android 15, ARM64
+- Debug application ID: `ai.opencode.mobilecode.debug`
+- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+## Research sources
+
+| Repository | Commit / release | Local path |
+| --- | --- | --- |
+| anomalyco/opencode | `6f46fd53cf5d874f5f97e62ad5319a5c502693f7` | `.research/opencode` |
+| anomalyco/opencode-android | `a99673e435abecb0cf1810390d24a31e4b277ddd` | `.research/opencode-android` |
+| anomalyco/opencode-rune | shallow checkout | `.research/opencode-rune` |
+| anomalyco/models.dev | shallow checkout | `.research/models.dev` |
+| Dajeovv/opencode-android | `5.0.4`, `3b7646ce66489c5a854f27ff0fb5cc8c2e4215e8` | `.research/opencode-android-native` |
+| Hope2333/opencode-termux | `Push261128` | `.research/opencode-termux-native` |
+| scarif-labs/horus | shallow checkout | `.research/horus` |
+
+## Key decisions
+
+1. Keep the official module graph and transport; add local execution under `:server/runtime`.
+2. Use the real OpenCode V2 server, not a Kotlin agent simulation or WebView shell.
+3. Package executables as extracted JNI libraries named `libopencode_server.so`.
+4. Keep the listener loopback-only with a strong per-install Basic credential.
+5. Use app-private workspaces by default and all-files access as an explicit power-user option.
+6. Start local browsing at the accessible storage root and prevent climbing above it.
+7. Keep PTY disabled initially; use OpenCode's real shell fallback.
+8. Request notification permission in parallel with startup.
+9. Observe runtime state in `AppFeature`; Stop removes local Home, and tapping the stopped local server starts it again.
+10. Move service Stop/Restart process termination to IO.
+11. Hold a wake lock for startup and active local work, never merely because the service exists.
+12. Verify bundled runtime integrity and server identity before connecting.
+13. Use the physical ARM64 phone as the primary QA device; keep the x86_64 emulator for complementary regression checks.
+14. Implement Goals through the real `opencode.goal` RPC/plugin, never a local simulation.
+
+## Runtime artifact contract
+
+Manifest: `server/src/main/assets/opencode-runtime.json`
+
+| ABI | Size | SHA-256 |
+| --- | ---: | --- |
+| x86_64 | 147,602,144 | `ec4abf490851f7610393441eadf8fae0d439e01d654c218b520b8a72ed000fb1` |
+| arm64-v8a | 142,156,264 | `7b6929136456f1eb93e462dd855a26536986dd5327c4b91900dddd2875f15c4b` |
+
+Build script: `scripts/build-runtime.ps1`  
+Runtime sources: `scripts/runtime/android-server.ts`, `scripts/runtime/build-android.ts`
+
+The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. File read/write, glob/grep fallback, shell, sessions, permissions, REST, and SSE remain real.
+
+## Android integration notes
+
+- Runtime HOME/config/state live under canonical app-private paths.
+- `HOME`, `TMPDIR`, `PATH`, `SHELL`, XDG paths, port, password, and disable flags are passed explicitly.
+- `/api/info` must return the exact manifest version after size/hash verification.
+- OpenCode project requests use `location[directory]`.
+- The local server is registered as `On this phone`.
+- Android grants are evaluated through `Environment.isExternalStorageManager()` and appops, not `run-as`.
+- Shared-folder verification must happen through the app or native server process.
+- Robolectric's Windows encoded-path bug is handled by resolving the project 8.3 short path in `build.gradle.kts`.
+
+## Verification evidence
+
+### Passed
+
+- Bun Android x64 compile and execution: `android-bun-smoke android x64 1.4.5`.
+- OpenCode x86_64 and ARM64 server builds.
+- Android x86_64 startup with 65 database migrations.
+- Authenticated `/api/info`: version `2.4.1-android`, PID, loopback URL.
+- Session creation, file read, and SSE on the emulator.
+- Fixture-driven `read` tool completed with real file output.
+- Actual free model returned exact `OPENCODE_FREE_OK`.
+- Shell fallback executed `pwd && cat test.txt`.
+- App model picker listed Big Pickle and other free models.
+- Real UI `PING` → streamed `Pong!`.
+- Backgrounding kept the foreground service and engine alive.
+- Force-stop/relaunch restarted the engine and restored the cached session.
+- Notification Restart changed engine PID `12354` → `12510` and reconnected.
+- Notification Stop removed the engine and showed the actionable stopped state.
+- Tapping `On this phone` restarted the engine as PID `12652` and restored the session.
+- Dark mode, 200% font scale, and Reduce Motion rendered without crashes.
+- Landscape rendered through `adb emu rotate`; the Project sheet used a centered readable width.
+- Tablet-width rendering passed at 1768×2208 through `adb shell wm size`; the sheet remained centered and controls stayed reachable.
+- Targeted app tests passed after runtime-state changes: 167 tests, 0 failures at the prior checkpoint.
+- Translation validation passed 56 languages with one Danish warning for `session_background_work_stop_script_label` before the Goals strings were added.
+- Physical phone displayed the verified ARM64 runtime as `Local OpenCode ready (arm64-v8a, 2.4.1-android)`.
+- Physical phone browsed `/storage/emulated/0` and created `QA-Workspace` under the private workspace root.
+- Physical phone read `/sdcard/Download/test.txt` as `hello shared storage`.
+- Physical phone denied and allowed-once a shell permission; the approved shell returned `shared-storage-ok`.
+- Physical phone approved a file-write diff; `/sdcard/Download/qa-created.txt` contains `created by OpenCode Android QA`.
+- Physical phone paired manually to the real remote QA host and renamed the resulting session.
+- Stopping the host-side Bun QA server correctly produced “Couldn't connect to QA Host”; the phone was then switched back to “On this phone” and local sessions were verified. QA Host remains saved but is not active.
+- Goals server transport and unit-test sources compile successfully (`:server:compileDebugKotlin :server:compileDebugUnitTestKotlin`).
+- Physical phone Goal lifecycle passed on the real local runtime: create objective, reviewer-driven Paused, Resume to Active, user Pause (“Paused by the user”), Clear confirmation, and return to the empty Goal sheet. The header Goal control appeared only while a goal existed.
+- Composer Goals now also support the CLI-like `/` palette (commands, skills, subagents), direct typed `/goal <objective>` execution, and a persistent floating Goal bar above the input.
+- Reasoning/thoughts now decode from REST and SSE into separate transcript rows; Settings > Sessions controls Hidden/Collapsed/Expanded and default tool-group disclosure.
+- New parity strings validate across all 56 languages. The external translation provider is exhausted; missing strings were filled from the local repo dictionary and English fallback, so validation exits 0 with untranslated warnings only.
+- Local runtime preparation now validates directory creation and converts storage/config/Keystore setup failures into `Failed` state with detail instead of leaving `Starting` stuck.
+- Targeted diagnostics retest passed: exit 0, six tests.
+
+### Fixed during the latest pass
+
+- Folder browser no longer asks the native engine to list `/`.
+- Local ancestor navigation is bounded to shared/private storage.
+- Private workspace creation is implemented.
+- Runtime manifest/hash/version verification is implemented.
+- Service lifecycle is serialized and wake locks follow startup/active work.
+- The canonical check must be run through Git Bash, not Windows' WSL `bash.exe`.
+
+### Final verification
+
+- Final full `scripts/check.sh` passed on the latest tree: BUILD SUCCESSFUL in 31m57s, 735 actionable tasks (77 executed, 658 up-to-date). Translation validation: 56 languages, 4561 warnings only.
+- Session Archive/Delete, explicit Queue long-press, forms, attachments/autocomplete, and subagents on the final phone build.
+- Goal create/pause/resume/clear and live event updates on local and remote servers.
+- Reasoning/thoughts visibility, tool grouping, Providers, MCP, Custom providers, and Skills CRUD on the final phone/emulator builds.
+- Keyboard/IME, landscape/tablet, TalkBack/focus/touch targets on the physical phone.
+- Performance, cold start, scrolling, streaming, and idle power on the physical phone.
+- Unsigned release APK, ABI inventory, and checksum: done. `app-release-unsigned.apk` is 156,506,406 bytes, SHA-256 `2CB2B330D077384A336066DE8123BDE9ED44BD30849CFC46F7FEE26B422479B1`; `verify-runtime.py` confirms both bundled runtimes and their APK entries.
+
+## Known limitations
+
+- ARM64 execution is verified on the physical ARM64 phone; the supplied emulator remains x86_64.
+- Persistent PTY and a full git/ripgrep/Node/Python toolchain are not implemented.
+- Linux glibc binaries cannot be assumed to run on Bionic.
+- SAF URI grants are not yet bridged into the native runtime. Implemented workspace paths are private storage and optional all-files direct mode.
+- Runtime download/update/staging/rollback is designed but not implemented; the current APK bundles verified runtimes.
+- Android behavior across OEMs cannot be proven on one emulator.
+- There is no Git remote, so a PR cannot be opened from this checkout.
+- Device QA is physical-phone-only through `adb`; the emulator is not used for acceptance testing.
+- Latest physical-phone QA: slash palette showed real `/init`, `/review`, `/goal`, `/automation` commands plus skills; direct `/goal say GOAL_QA_OK` created a real active goal with floating Pause/Stop controls and completed with a reviewer reason.
+- Hy4 flash Free was selected on the physical phone and wrote `Test.txt` with a real paragraph via a tool; live UI showed `Working` then `Used 1 tool` and partial text before completion. The follow-up `where are you running now` streamed partial text at t1 and completed at t2 with the app sandbox path.
+- A real remote MCP server (`@modelcontextprotocol/server-everything` over Streamable HTTP) connected from Settings; config persistence was fixed to send `application/octet-stream` and the definition survives relaunch.
+- Create Skill now writes `SKILL.md` into the global `.config/opencode/skills/<name>` folder; after relaunch the phone showed 4 skills including the new global `PHONEQA` skill alongside Browser/OpenCode/Report.
+- Every visible control and action must reach a real server API or a real local mechanism; no dead UI or dead actions.
+
+## Test artifacts
+
+- `test-results/runtime-state-tests-3.log`: prior successful targeted app tests.
+- `test-results/gradle-full-2.log`: original Robolectric encoded-path failure.
+- `test-results/after-stop.xml`: stopped local-server UI evidence.
+- `test-results/after-local-tap.xml`: restored session after local restart.
+- Shared test file: `/sdcard/Download/opencode-shared-test.txt`, content `shared-storage-ok`.
+
+## First-install acceptance matrix
+
+The release must also work for a brand-new user with no saved server, provider, workspace, or runtime extraction:
+
+1. Clean install/app-data clear on physical ARM64 and emulator x86_64.
+2. Offline/airplane-mode startup: the bundled server must extract and start without a network download.
+3. Deny all-files access: private workspace onboarding and local session must remain usable.
+4. Revoke permission mid-session: show a recoverable state and preserve drafts.
+5. Corrupt/incomplete extraction or low storage: actionable error, cleanup, and retry; no crash or indefinite spinner.
+6. Unsupported ABI: explicit compatibility message and diagnostics.
+7. No provider/key: guide the user to provider setup or available free models; never fabricate success.
+8. First private-file read and streamed model reply; then force-stop/reboot recovery.
+9. Audit every first-run control for loading, empty, error, retry, and accessibility states.
+
+## Latest release and cleanup evidence
+
+- `:app:assembleRelease` succeeded in 22m44s (455 tasks); the APK is unsigned as designed for CI to sign with the Play upload key.
+- Voice in-progress call logs now update on disk: NIO atomic move with `REPLACE_EXISTING` replaced `File.renameTo`, which silently left the first empty snapshot on Windows. Focused `:feature:voice:testDebugUnitTest --tests '*VoiceCallLog*'` passes.
+- QA reverse mappings (`4010`, `4096`, `4112`) were removed and the host MCP server on `4112` was stopped.
+
+## Next actions
+
+1. Final `scripts/check.sh` green verification is complete.
+2. Install the final debug APK on the physical phone for smoke QA.
+3. Commit on `feature/local-first-runtime` and report exact remaining limitations.
