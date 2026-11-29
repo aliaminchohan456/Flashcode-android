@@ -61,8 +61,8 @@
 - [x] Verified on the physical phone; QA dumps `phone-stop-result.xml`, `phone-queued-state.xml` and `phone-queue-long.xml` are recorded.
 - [x] Verify permission Deny and Allow Once with shell read-back on the physical phone.
 - [BLOCKED] Form model and wire tests pass; a live form-request journey is pending.
-- [BLOCKED] Agent catalogue is wired; live switching journey is pending.
-- [BLOCKED] Attachment/autocomplete unit tests pass; a final-build journey is pending.
+- [x] Emulator: the composer agent chip opened Build/Plan, selecting Plan changed the chip, and switching back restored Build.
+- [x] Emulator: typing `/` opened the real slash palette (skills plus `/automation`, `/goal`, `/review`, `/init` with descriptions); the + menu offered Camera, Photos, Files and Location.
 - [BLOCKED] SessionPageStack is unit-tested; an on-device subagent navigation journey is pending.
 - [x] Verify file edit, diff, approval, and written-file read-back on the physical phone.
 - [x] Emulator force-stop/relaunch restored the session and the transient Reconnecting pill cleared; no crash.
@@ -165,6 +165,8 @@
 - Environment restored afterwards: airplane_mode_on = 0, Wi-Fi/data enabled, all-files op back to default.
 - Share sheet: external 'text/plain' SEND launched 'ShareActivity' and the shared text appeared in the composer; sending it created a real session. Evidence: '.runtime-build/qa-share2.png'.
 - Session controls: long-press selection exposed Archive and Delete; Archive moved the session to the Archived page, Delete Session showed the confirmation and removed the session. Evidence: '.runtime-build/qa-archive-notice.png', '.runtime-build/qa-archived-page.png', '.runtime-build/qa-delete-dialog.png'.
+- Slash/attachments: typing `/` opened the real palette with skills and `/automation`, `/goal`, `/review`, `/init`; + menu offered Camera, Photos, Files, Location. Evidence: `.runtime-build/qa-slash2.png`, `.runtime-build/qa-plus.png`.
+- Agent switching: composer chip offered Build (checked) and Plan; selecting Plan changed the chip and switching back restored Build. Evidence: `.runtime-build/qa-agent3.png`, `.runtime-build/qa-agent-restored.png`.
 - Cold start: 'am start -W' reported Status: ok, TotalTime 4784 ms on emulator-5554. Unarchive did not take effect on the local server and is recorded as a remaining gap.
 
 ## Gap sign-off (2026-11-29)

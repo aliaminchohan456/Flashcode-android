@@ -163,6 +163,10 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Composer QA (2026-11-29)
+
+- Slash palette and + attachment menu verified on emulator; agent chip switched Build to Plan and back.
+
 ### Further emulator QA (2026-11-29)
 
 - Share-sheet: external `text/plain` SEND opened `ShareActivity`, shared text landed in the composer, and sending created a real session.
