@@ -94,15 +94,16 @@ class ToolchainClient {
                     val entries = archive.entries()
                     while (entries.hasMoreElements()) {
                         val entry = entries.nextElement()
-                        val file = File(target, entry.name)
-                        if (!file.canonicalPath.startsWith(target.canonicalPath)) continue
+                        val usr = File(target, "usr")
+                        val file = File(usr, entry.name)
+                        if (!file.canonicalPath.startsWith(usr.canonicalPath)) continue
                         if (entry.isDirectory) file.mkdirs() else {
                             file.parentFile?.mkdirs()
                             archive.getInputStream(entry).use { input -> file.outputStream().use { input.copyTo(it) } }
                         }
                     }
                 }
-                Runtime.getRuntime().exec(arrayOf("chmod", "-R", "755", File(target, "usr/bin").path)).waitFor()
+                Runtime.getRuntime().exec(arrayOf("chmod", "-R", "755", File(File(target, "usr"), "bin").path)).waitFor()
                 File(target, "manifest.json").writeText(Json.encodeToString(manifest))
                 shared(ServerSharedKeys.toolchainVersion).set(manifest.version)
                 AppLog.app.info { "toolchain installed: ${manifest.version}" }
