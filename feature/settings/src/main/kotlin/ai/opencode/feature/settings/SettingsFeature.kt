@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
@@ -85,6 +86,8 @@ sealed interface SettingsPage {
  * pair, add, remove, retry, notifications, What's New's try actions, close).
  */
 class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
+    internal enum class CancelID { RuntimeDownload }
+
     data class State(
         /** The server in use; null only before Home hands it over. */
         val server: OpenCodeServer? = null,
@@ -172,6 +175,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data object RuntimeCheckTapped : Action
         data class RuntimeChecked(val result: Result<RuntimeUpdater.Manifest?>) : Action
         data object RuntimeDownloadTapped : Action
+        data object RuntimeDownloadCancelled : Action
         data class RuntimeProgress(val fraction: Float) : Action
         data class RuntimeDownloaded(val result: Result<Unit>) : Action
         data object RuntimeApplyTapped : Action
@@ -337,10 +341,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             }
         }
         Action.RuntimeDownloadTapped -> {
+            if (state.runtimeStatus == "downloading") return Reduced(state)
             val updater = dependency(RuntimeUpdater.Key)
             Reduced(
                 state.copy(runtimeStatus = "downloading", runtimeProgress = 0f, runtimeError = null),
-                Effect.run { send ->
+                Effect.run<Action> { send ->
                     val fresh = dependency(RuntimeUpdater.Key).check().getOrNull()
                     if (fresh == null) {
                         send(Action.RuntimeDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
@@ -348,9 +353,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                         val result = updater.download(fresh) { send(Action.RuntimeProgress(it)) }.map { Unit }
                         send(Action.RuntimeDownloaded(result))
                     }
-                },
+                }.cancellable(CancelID.RuntimeDownload, cancelInFlight = true),
             )
         }
+        Action.RuntimeDownloadCancelled -> Reduced(
+            state.copy(runtimeStatus = "bundled", runtimeProgress = 0f, runtimeError = null),
+            Effect.cancel(CancelID.RuntimeDownload),
+        )
         is Action.RuntimeProgress -> Reduced(state.copy(runtimeProgress = action.fraction))
         is Action.RuntimeDownloaded -> Reduced(
             state.copy(

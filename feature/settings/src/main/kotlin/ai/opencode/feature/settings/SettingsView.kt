@@ -331,7 +331,9 @@ private fun LazyListScope.runtimeSettingsSection(store: SettingsStore) {
                 LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
             }
             SettingsButtonRow(stringResource(R.string.settings_runtime_check), onClick = { store.send(SettingsFeature.Action.RuntimeCheckTapped) })
-            if (status == "available" || status == "current") {
+            if (status == "downloading") {
+                SettingsButtonRow(stringResource(R.string.settings_runtime_cancel), onClick = { store.send(SettingsFeature.Action.RuntimeDownloadCancelled) })
+            } else if (status == "available" || status == "current") {
                 SettingsButtonRow(stringResource(R.string.settings_runtime_download), onClick = { store.send(SettingsFeature.Action.RuntimeDownloadTapped) })
             }
             if (status == "ready") {

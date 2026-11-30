@@ -319,6 +319,7 @@
     <string name="settings_runtime_check">Check for updates</string>
     <string name="settings_runtime_download">Download runtime</string>
     <string name="settings_runtime_apply">Apply and restart</string>
+    <string name="settings_runtime_cancel">Cancel download</string>
     <string name="settings_runtime_rollback">Use bundled runtime</string>
     <string name="settings_runtime_status">Status: %1$s</string>
     <string name="settings_folders_title">Folders</string>
