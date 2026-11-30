@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android sozlamalarini ochish</string>
     <string name="settings_notifications_turn_on">Bildirishnomalarni yoqish</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">OpenCode’dan plaginni o‘rnatishni so‘raydigan sessiya ochiladi. Xabarni yuboring, keyin yana tekshiring.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverga OpenCode notify plagini kerak.</string>
+    <string name="settings_notifications_set_up_footer">FlashCode’dan plaginni o‘rnatishni so‘raydigan sessiya ochiladi. Xabarni yuboring, keyin yana tekshiring.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverga FlashCode notify plagini kerak.</string>
     <string name="settings_notifications_notify_plugin">Bildirishnoma plagini</string>
     <string name="settings_notifications_plugin_installed">O‘rnatilgan</string>
     <string name="settings_notifications_plugin_not_running">Ishlamayapti</string>
     <string name="settings_notifications_plugin_not_installed">O‘rnatilmagan</string>
     <string name="settings_notifications_plugin_check_failed">Holatni tekshirib bo‘lmadi</string>
-    <string name="settings_notifications_set_up">OpenCode bilan sozlash</string>
+    <string name="settings_notifications_set_up">FlashCode bilan sozlash</string>
     <string name="settings_notifications_check_again">Qayta tekshirish</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Ish topshiruvchi</string>
     <string name="settings_delegator_other_server_note">“%1$s” boshqa serverda. Bu serverdagisini tanlang yoki serverni almashtiring.</string>
-    <string name="settings_delegator_mode_footer">Ichki vosita OpenAI’da sessiyasiz ishlaydi. OpenCode sessiyasi serveringizdagi sessiyada ishlaydi.</string>
+    <string name="settings_delegator_mode_footer">Ichki vosita OpenAI’da sessiyasiz ishlaydi. FlashCode sessiyasi serveringizdagi sessiyada ishlaydi.</string>
     <string name="settings_delegator_built_in">Ichki</string>
-    <string name="settings_delegator_opencode_session">OpenCode sessiyasi</string>
+    <string name="settings_delegator_opencode_session">FlashCode sessiyasi</string>
     <string name="settings_delegator_target_header">Mo‘ljal sessiya</string>
     <string name="settings_delegator_target_footer">Avtomatik rejim bu serverdagi “Voice” sessiyasidan foydalanadi. Ko‘rilayotgan sessiya esa ekrandagi sessiyadan foydalanadi.</string>
     <string name="settings_delegator_automatic">Avtomatik</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Buferda juftlash havolasi yo‘q. opencode pair chiqargan havolani nusxalab, qayta urinib ko‘ring.</string>
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
-    <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
+    <string name="settings_pairing_computer_hint">Kompyuteringizda FlashCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Fikrlar</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

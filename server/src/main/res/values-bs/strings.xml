@@ -60,19 +60,19 @@
     <string name="server_run_retry_in_seconds">%1$s · ponovni pokušaj za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni pokušaj u toku</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nije moguće pristupiti OpenCode serveru</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Nije moguće pristupiti FlashCode serveru</string>
     <string name="server_error_folder_gone">Fascikla više ne postoji</string>
-    <string name="server_error_uploads_unsupported">Ovaj server ne podržava prilaganje datoteka. Ažuriraj OpenCode na računaru.</string>
-    <string name="server_error_archiving_unsupported">Ovaj server ne podržava arhiviranje. Ažuriraj OpenCode na svom računaru.</string>
+    <string name="server_error_uploads_unsupported">Ovaj server ne podržava prilaganje datoteka. Ažuriraj FlashCode na računaru.</string>
+    <string name="server_error_archiving_unsupported">Ovaj server ne podržava arhiviranje. Ažuriraj FlashCode na svom računaru.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nema dozvolu za pristup uređajima na lokalnoj mreži. U postavkama uključi dozvolu Uređaji u blizini za OpenCode pa pokušaj ponovo.</string>
+    <string name="server_local_network_denied">FlashCode nema dozvolu za pristup uređajima na lokalnoj mreži. U postavkama uključi dozvolu Uređaji u blizini za FlashCode pa pokušaj ponovo.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez naslova</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Ljuska</string>
     <string name="server_tool_shell_killed">Ljuska je prisilno zaustavljena</string>
     <string name="server_tool_shell_exit_code">Komanda je završena s kodom %1$d</string>
@@ -84,12 +84,12 @@
     <string name="server_connection_resolved_address">Razriješena adresa (provjera nakon neuspjeha): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ovaj tailnet naziv razriješen je u adresu izvan Tailscale raspona, pa se Tailscale DNS možda ne koristi. U aplikaciji Tailscale uključi opciju Koristi Tailscale DNS postavke, a isključi Privatni DNS ili bilo koji VPN profil koji mijenja DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokalna mreža</string>
     <string name="server_connection_route_loopback">Povratna petlja</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nije web adresa</string>
     <string name="server_pairing_origin_bad_scheme">ne počinje s http:// ili https://</string>
     <string name="server_pairing_origin_no_host">nema naziv hosta</string>
@@ -98,11 +98,11 @@
     <string name="server_pairing_origin_port">ima port izvan raspona 1–65535</string>
     <string name="server_pairing_origin_path">sadrži putanju, a server mora biti u korijenu svoje adrese</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Veza je prekinuta nakon slanja poruke, pa je poruka možda stigla.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Ponovo pokreni `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ovaj server ne podržava linkove za uparivanje. Ažuriraj OpenCode na računaru ili unesi server ručno.</string>
+    <string name="server_error_pairing_unsupported">Ovaj server ne podržava linkove za uparivanje. Ažuriraj FlashCode na računaru ili unesi server ručno.</string>
     <string name="server_error_notification_previews_need_https">Šifrirani pregledi obavještenja zahtijevaju HTTPS vezu sa serverom.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -126,7 +126,7 @@
     <string name="server_tool_failed">Alat nije uspio</string>
     <string name="server_error_list_folder">Server nije mogao prikazati sadržaj ove fascikle</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nije moguće učitati projekte i sesije</string>
     <string name="server_error_load_session_family">Nije moguće učitati grupu povezanih sesija</string>
     <string name="server_error_update_session">Nije moguće ažurirati sesiju</string>

@@ -138,7 +138,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Za dovoljenje ni bilo mogoče zaprositi. Poskusite znova.</string>
-    <string name="drawer_notifications_open_settings_error">Nastavitev ni bilo mogoče odpreti. Odprite nastavitve Androida in izberite Obvestila → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nastavitev ni bilo mogoče odpreti. Odprite nastavitve Androida in izberite Obvestila → FlashCode.</string>
     <string name="drawer_delete_session_error">Seje »%1$s« ni bilo mogoče izbrisati.</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d seje ni bilo mogoče izbrisati.</item>

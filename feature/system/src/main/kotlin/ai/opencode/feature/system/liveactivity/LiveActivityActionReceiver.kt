@@ -39,10 +39,10 @@ class LiveActivityActionReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_END_CALL = "ai.opencode.mobilecode.live.END_CALL"
-        const val ACTION_TOGGLE_MUTE = "ai.opencode.mobilecode.live.TOGGLE_MUTE"
-        const val ACTION_STOP_DICTATION = "ai.opencode.mobilecode.live.STOP_DICTATION"
-        const val ACTION_DISMISSED = "ai.opencode.mobilecode.live.DISMISSED"
+        const val ACTION_END_CALL = "ai.flashcode.android.live.END_CALL"
+        const val ACTION_TOGGLE_MUTE = "ai.flashcode.android.live.TOGGLE_MUTE"
+        const val ACTION_STOP_DICTATION = "ai.flashcode.android.live.STOP_DICTATION"
+        const val ACTION_DISMISSED = "ai.flashcode.android.live.DISMISSED"
         private const val EXTRA_KIND = "kind"
         private const val EXTRA_ID = "id"
 

@@ -66,19 +66,19 @@
     <string name="server_run_retry_in_seconds">%1$s · повтор через %2$d с</string>
     <string name="server_run_retry_now">%1$s · повтор</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Не удалось подключиться к серверу OpenCode</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Не удалось подключиться к серверу FlashCode</string>
     <string name="server_error_folder_gone">Папка больше не существует</string>
-    <string name="server_error_uploads_unsupported">Этот сервер не поддерживает вложения файлов. Обновите OpenCode на компьютере.</string>
-    <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивацию. Обновите OpenCode на компьютере.</string>
+    <string name="server_error_uploads_unsupported">Этот сервер не поддерживает вложения файлов. Обновите FlashCode на компьютере.</string>
+    <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивацию. Обновите FlashCode на компьютере.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">У OpenCode нет доступа к устройствам в локальной сети. В настройках разрешите OpenCode доступ к устройствам поблизости и попробуйте снова.</string>
+    <string name="server_local_network_denied">У FlashCode нет доступа к устройствам в локальной сети. В настройках разрешите FlashCode доступ к устройствам поблизости и попробуйте снова.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сессия без названия</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Оболочка</string>
     <string name="server_tool_shell_killed">Оболочка принудительно завершена</string>
     <string name="server_tool_shell_exit_code">Команда завершилась с кодом %1$d</string>
@@ -90,12 +90,12 @@
     <string name="server_connection_resolved_address">Определённый адрес (проверка после сбоя): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Это имя в сети Tailscale разрешилось в адрес вне диапазона Tailscale. Возможно, DNS Tailscale не используется. В приложении Tailscale включите использование настроек DNS Tailscale, а также отключите частный DNS и профили VPN, меняющие DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локальная сеть</string>
     <string name="server_connection_route_loopback">Петлевой интерфейс</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">не является веб-адресом</string>
     <string name="server_pairing_origin_bad_scheme">не начинается с http:// или https://</string>
     <string name="server_pairing_origin_no_host">не содержит имени хоста</string>
@@ -104,11 +104,11 @@
     <string name="server_pairing_origin_port">содержит порт вне диапазона 1–65535</string>
     <string name="server_pairing_origin_path">содержит путь, а сервер должен находиться в корне адреса</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Соединение прервалось после отправки сообщения. Возможно, оно уже доставлено.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Этот код сопряжения истёк или уже использован. Снова выполните `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки для сопряжения. Обновите OpenCode на компьютере или добавьте сервер вручную.</string>
+    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки для сопряжения. Обновите FlashCode на компьютере или добавьте сервер вручную.</string>
     <string name="server_error_notification_previews_need_https">Для зашифрованного предпросмотра уведомлений нужно подключение к серверу по HTTPS.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -132,7 +132,7 @@
     <string name="server_tool_failed">Ошибка инструмента</string>
     <string name="server_error_list_folder">Сервер не смог получить содержимое этой папки</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Не удалось загрузить проекты и сессии</string>
     <string name="server_error_load_session_family">Не удалось загрузить связанные сессии</string>
     <string name="server_error_update_session">Не удалось обновить сессию</string>

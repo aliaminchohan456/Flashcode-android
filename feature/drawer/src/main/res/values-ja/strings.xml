@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">権限をリクエストできませんでした。もう一度試してください。</string>
-    <string name="drawer_notifications_open_settings_error">設定を開けませんでした。Androidの設定を開き、通知 → OpenCodeを選んでください。</string>
+    <string name="drawer_notifications_open_settings_error">設定を開けませんでした。Androidの設定を開き、通知 → FlashCodeを選んでください。</string>
     <string name="drawer_delete_session_error">「%1$s」を削除できませんでした</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">%1$d件のセッションを削除できませんでした</item>

@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Танзимоти Android-ро кушоед</string>
     <string name="settings_notifications_turn_on">Огоҳиҳоро фаъол кунед</string>
     <string name="settings_notifications_server_header">Сервер</string>
-    <string name="settings_notifications_set_up_footer">Сессияеро мекушояд, ки аз OpenCode насби плагинро мепурсад. Паёмро фиристед, сипас аз нав санҷед.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ба сервер плагини notify-и OpenCode лозим аст.</string>
+    <string name="settings_notifications_set_up_footer">Сессияеро мекушояд, ки аз FlashCode насби плагинро мепурсад. Паёмро фиристед, сипас аз нав санҷед.</string>
+    <string name="settings_notifications_plugin_needed_footer">Ба сервер плагини notify-и FlashCode лозим аст.</string>
     <string name="settings_notifications_notify_plugin">Плагини notify</string>
     <string name="settings_notifications_plugin_installed">Насб шудааст</string>
     <string name="settings_notifications_plugin_not_running">Иҷро намешавад</string>
     <string name="settings_notifications_plugin_not_installed">Насб нашудааст</string>
     <string name="settings_notifications_plugin_check_failed">Ҳолат санҷида нашуд</string>
-    <string name="settings_notifications_set_up">Бо OpenCode танзим кунед</string>
+    <string name="settings_notifications_set_up">Бо FlashCode танзим кунед</string>
     <string name="settings_notifications_check_again">Аз нав санҷед</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Супоранда</string>
     <string name="settings_delegator_other_server_note">«%1$s» дар сервери дигар аст. Якеро аз ин сервер интихоб кунед ё серверро иваз кунед.</string>
-    <string name="settings_delegator_mode_footer">Навъи дарунсохт дар OpenAI бе сессия кор мекунад. Сессияи OpenCode дар сессияи сервери шумо кор мекунад.</string>
+    <string name="settings_delegator_mode_footer">Навъи дарунсохт дар OpenAI бе сессия кор мекунад. Сессияи FlashCode дар сессияи сервери шумо кор мекунад.</string>
     <string name="settings_delegator_built_in">Дарунсохт</string>
-    <string name="settings_delegator_opencode_session">Сессияи OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сессияи FlashCode</string>
     <string name="settings_delegator_target_header">Сессияи мақсаднок</string>
     <string name="settings_delegator_target_footer">«Худкор» сессияи «Овоз»-ро дар ин сервер истифода мебарад. «Сессияи намоишшуда» сессияи рӯйи экранро истифода мебарад.</string>
     <string name="settings_delegator_automatic">Худкор</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Дар буфер истиноди ҷуфткунӣ нест. Истинодеро, ки opencode pair нишон медиҳад, нусхабардорӣ карда, аз нав кӯшиш кунед.</string>
     <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
     <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
-    <string name="settings_pairing_computer_hint">Дар компютер Танзимотҳо → Ҷуфткунӣ-и OpenCode-ро кушоед ё %1$s-ро дар терминал иҷро кунед.</string>
+    <string name="settings_pairing_computer_hint">Дар компютер Танзимотҳо → Ҷуфткунӣ-и FlashCode-ро кушоед ё %1$s-ро дар терминал иҷро кунед.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Сабти гуфтугӯ</string>
     <string name="settings_sessions_thoughts_title">Хаёлҳо</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

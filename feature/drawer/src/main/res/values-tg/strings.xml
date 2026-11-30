@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Дархости иҷозат нашуд. Аз нав кӯшиш кунед.</string>
-    <string name="drawer_notifications_open_settings_error">Кушодани танзимот нашуд. Танзимоти Android-ро кушоед ва Огоҳиҳо → OpenCode-ро интихоб кунед.</string>
+    <string name="drawer_notifications_open_settings_error">Кушодани танзимот нашуд. Танзимоти Android-ро кушоед ва Огоҳиҳо → FlashCode-ро интихоб кунед.</string>
     <string name="drawer_delete_session_error">Нест кардани «%1$s» нашуд</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Нест кардани %1$d сессия нашуд</item>

@@ -5,7 +5,7 @@
     <string name="system_open_session">Отвори сесију</string>
     <string name="widget_start_call_description">Покреће гласовни позив у изабраној или последњој приказаној сесији.</string>
     <string name="widget_open_session_description">Отвара изабрану сесију.</string>
-    <string name="widget_new_session_description">Отвара нову OpenCode сесију.</string>
+    <string name="widget_new_session_description">Отвара нову FlashCode сесију.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Изабрано</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Сесија</string>
     <string name="system_project_type_name">Пројекат</string>
-    <string name="system_intent_open_session_description">Отвара сесију у OpenCode.</string>
-    <string name="system_intent_new_session_description">Покреће нову сесију у OpenCode.</string>
+    <string name="system_intent_open_session_description">Отвара сесију у FlashCode.</string>
+    <string name="system_intent_new_session_description">Покреће нову сесију у FlashCode.</string>
     <string name="system_intent_start_voice_call_title">Покрени гласовни позив</string>
-    <string name="system_intent_start_voice_call_description">Покреће гласовни позив са OpenCode у сесији. Ако сесија није изабрана, позив почиње у последњој приказаној сесији.</string>
+    <string name="system_intent_start_voice_call_description">Покреће гласовни позив са FlashCode у сесији. Ако сесија није изабрана, позив почиње у последњој приказаној сесији.</string>
     <string name="system_intent_background_call_title">Покрени гласовни позив у позадини</string>
-    <string name="system_intent_background_call_description">Покреће гласовни позив са OpenCode без отварања апликације. Позив се приказује у статусној траци и на закључаном екрану.</string>
+    <string name="system_intent_background_call_description">Покреће гласовни позив са FlashCode без отварања апликације. Позив се приказује у статусној траци и на закључаном екрану.</string>
     <string name="system_delivery_type_name">Начин слања</string>
     <string name="system_delivery_steer">Усмери</string>
     <string name="system_delivery_queue">Стави у ред чекања</string>
-    <string name="system_ask_title">Питај OpenCode</string>
-    <string name="system_ask_description">Шаље поруку у OpenCode сесију без отварања апликације.</string>
+    <string name="system_ask_title">Питај FlashCode</string>
+    <string name="system_ask_description">Шаље поруку у FlashCode сесију без отварања апликације.</string>
     <string name="system_ask_message_title">Порука</string>
-    <string name="system_ask_message_placeholder">Шта OpenCode треба да уради?</string>
+    <string name="system_ask_message_placeholder">Шта FlashCode треба да уради?</string>
     <string name="system_ask_session_title">Сесија</string>
     <string name="system_ask_started_new_session">Покренута је нова сесија у %1$s</string>
     <string name="system_ask_queued_for">У реду чекања за „%1$s“</string>
     <string name="system_ask_sent_to">Послато у „%1$s“</string>
     <string name="system_ask_your_session">ваша сесија</string>
-    <string name="system_ask_no_server">Прво отворите OpenCode и повежите се са сервером.</string>
-    <string name="system_ask_no_project">Прво отворите OpenCode и покрените сесију.</string>
+    <string name="system_ask_no_server">Прво отворите FlashCode и повежите се са сервером.</string>
+    <string name="system_ask_no_project">Прво отворите FlashCode и покрените сесију.</string>
     <string name="system_ask_empty_message">Нема ничега за слање.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Слање у OpenCode није успело. %1$s</string>
+    <string name="system_ask_send_failed">Слање у FlashCode није успело. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Утишано</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Дељене ставке</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Додирни за наставак у OpenCode</string>
+    <string name="system_share_continue_notification_body">Додирни за наставак у FlashCode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ваш сервер</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Није могуће отпремити датотеке на %1$s</string>
     <string name="system_share_problem_sign_in">Није могуће пријавити се на %1$s</string>
     <string name="system_share_problem_send">Није могуће послати у %1$s</string>
-    <string name="system_share_problem_no_credentials">Отвори OpenCode једном за слање одавде</string>
+    <string name="system_share_problem_no_credentials">Отвори FlashCode једном за слање одавде</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d слика</item>
         <item quantity="few">%d слике</item>
@@ -118,12 +118,12 @@
         <item quantity="few">Нису додате %d датотеке</item>
         <item quantity="other">Није додато %d датотека</item>
     </plurals>
-    <string name="system_share_save_failed_title">Чување за OpenCode није успело</string>
-    <string name="system_share_continue_description">Настави у OpenCode</string>
+    <string name="system_share_save_failed_title">Чување за FlashCode није успело</string>
+    <string name="system_share_continue_description">Настави у FlashCode</string>
     <string name="system_share_no_server_title">Прво се повежи са сервером</string>
-    <string name="system_share_no_server_message">Отвори OpenCode и повежи се са рачунаром, па поново подели.</string>
+    <string name="system_share_no_server_message">Отвори FlashCode и повежи се са рачунаром, па поново подели.</string>
     <string name="system_share_send_later">Пошаљи касније</string>
-    <string name="system_share_saved_continue">Сачувано. Отвори OpenCode за наставак</string>
+    <string name="system_share_saved_continue">Сачувано. Отвори FlashCode за наставак</string>
     <string name="system_share_loading_description">Учитавање дељених ставки</string>
     <string name="system_share_image_description">Слика</string>
     <string name="system_share_image_position_description">Слика %1$d од %2$d</string>

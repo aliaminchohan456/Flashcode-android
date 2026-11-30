@@ -112,7 +112,7 @@ import androidx.compose.ui.unit.dp
  * through the gallery and file viewer, Mermaid cards, link rows with the hold menu, image links)
  * plus the in-app browser. Not product UI.
  *
- * `adb shell am start -n ai.opencode.mobilecode.debug/ai.opencode.feature.media.lab.MediaLabActivity
+ * `adb shell am start -n ai.flashcode.android.debug/ai.opencode.feature.media.lab.MediaLabActivity
  *   --es server http://10.0.2.2:4118 [--es session <id>] [--es section images|files|mermaid|links|tools]`
  */
 class MediaLabActivity : ComponentActivity() {

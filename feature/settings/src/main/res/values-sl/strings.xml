@@ -58,14 +58,14 @@
     <string name="settings_notifications_open_android_settings">Odpri nastavitve Androida</string>
     <string name="settings_notifications_turn_on">Vklopi obvestila</string>
     <string name="settings_notifications_server_header">Strežnik</string>
-    <string name="settings_notifications_set_up_footer">Odpre sejo s pozivom, naj OpenCode namesti vtičnik. Pošlji ga in nato znova preveri.</string>
-    <string name="settings_notifications_plugin_needed_footer">Strežnik potrebuje vtičnik OpenCode notify.</string>
+    <string name="settings_notifications_set_up_footer">Odpre sejo s pozivom, naj FlashCode namesti vtičnik. Pošlji ga in nato znova preveri.</string>
+    <string name="settings_notifications_plugin_needed_footer">Strežnik potrebuje vtičnik FlashCode notify.</string>
     <string name="settings_notifications_notify_plugin">Vtičnik za obvestila</string>
     <string name="settings_notifications_plugin_installed">Nameščen</string>
     <string name="settings_notifications_plugin_not_running">Ne deluje</string>
     <string name="settings_notifications_plugin_not_installed">Ni nameščen</string>
     <string name="settings_notifications_plugin_check_failed">Stanja ni bilo mogoče preveriti</string>
-    <string name="settings_notifications_set_up">Nastavi z OpenCode</string>
+    <string name="settings_notifications_set_up">Nastavi z FlashCode</string>
     <string name="settings_notifications_check_again">Preveri znova</string>
 
     <!-- Sessions -->
@@ -88,9 +88,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">»%1$s« je na drugem strežniku. Izberi enega na tem strežniku ali zamenjaj strežnik.</string>
-    <string name="settings_delegator_mode_footer">Vgrajeni način uporablja OpenAI brez seje. Seja OpenCode deluje v seji na tvojem strežniku.</string>
+    <string name="settings_delegator_mode_footer">Vgrajeni način uporablja OpenAI brez seje. Seja FlashCode deluje v seji na tvojem strežniku.</string>
     <string name="settings_delegator_built_in">Vgrajeno</string>
-    <string name="settings_delegator_opencode_session">Seja OpenCode</string>
+    <string name="settings_delegator_opencode_session">Seja FlashCode</string>
     <string name="settings_delegator_target_header">Ciljna seja</string>
     <string name="settings_delegator_target_footer">Samodejno uporabi sejo »Voice« na tem strežniku. Prikazana seja uporabi sejo na zaslonu.</string>
     <string name="settings_delegator_automatic">Samodejno</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">V odložišču ni povezave za seznanjanje. Kopiraj povezavo, ki jo izpiše opencode pair, in poskusi znova.</string>
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
-    <string name="settings_pairing_computer_hint">Na računalniku v OpenCode odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
+    <string name="settings_pairing_computer_hint">Na računalniku v FlashCode odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Prepis</string>
     <string name="settings_sessions_thoughts_title">Razmišljanja</string>
@@ -311,5 +311,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Hap cilësimet e Android</string>
     <string name="settings_notifications_turn_on">Aktivizo njoftimet</string>
     <string name="settings_notifications_server_header">Serveri</string>
-    <string name="settings_notifications_set_up_footer">Hap një sesion me një kërkesë që OpenCode të instalojë shtojcën. Dërgoje, pastaj kontrollo sërish.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverit i duhet shtojca notify e OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Hap një sesion me një kërkesë që FlashCode të instalojë shtojcën. Dërgoje, pastaj kontrollo sërish.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverit i duhet shtojca notify e FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Shtojca notify</string>
     <string name="settings_notifications_plugin_installed">E instaluar</string>
     <string name="settings_notifications_plugin_not_running">Jo në ekzekutim</string>
     <string name="settings_notifications_plugin_not_installed">E painstaluar</string>
     <string name="settings_notifications_plugin_check_failed">Statusi nuk u kontrollua dot</string>
-    <string name="settings_notifications_set_up">Konfiguro me OpenCode</string>
+    <string name="settings_notifications_set_up">Konfiguro me FlashCode</string>
     <string name="settings_notifications_check_again">Kontrollo sërish</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Deleguesi</string>
     <string name="settings_delegator_other_server_note">“%1$s” është në një server tjetër. Zgjidh një në këtë server ose ndërro serverin.</string>
-    <string name="settings_delegator_mode_footer">Opsioni i integruar punon në OpenAI, pa sesion. Sesioni OpenCode punon në një sesion në serverin tënd.</string>
+    <string name="settings_delegator_mode_footer">Opsioni i integruar punon në OpenAI, pa sesion. Sesioni FlashCode punon në një sesion në serverin tënd.</string>
     <string name="settings_delegator_built_in">I integruar</string>
-    <string name="settings_delegator_opencode_session">Sesioni OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesioni FlashCode</string>
     <string name="settings_delegator_target_header">Sesioni i synuar</string>
     <string name="settings_delegator_target_footer">Automatik përdor një sesion “Zëri” në këtë server. Sesioni në ekran përdor atë që po shikon.</string>
     <string name="settings_delegator_automatic">Automatik</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Nuk ke lidhje çiftimi në kujtesën e fragmenteve. Kopjo lidhjen që shfaq opencode pair, pastaj provo sërish.</string>
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
-    <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në OpenCode, ose ekzekuto %1$s në një terminal.</string>
+    <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në FlashCode, ose ekzekuto %1$s në një terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkripti</string>
     <string name="settings_sessions_thoughts_title">Mendime</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

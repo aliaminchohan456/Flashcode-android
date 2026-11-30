@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">İzin istenemedi. Tekrar deneyin.</string>
-    <string name="drawer_notifications_open_settings_error">Ayarlar açılamadı. Android Ayarlarını açıp Bildirimler → OpenCode seçeneğini seçin.</string>
+    <string name="drawer_notifications_open_settings_error">Ayarlar açılamadı. Android Ayarlarını açıp Bildirimler → FlashCode seçeneğini seçin.</string>
     <string name="drawer_delete_session_error">“%1$s” silinemedi</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d oturum silinemedi</item>

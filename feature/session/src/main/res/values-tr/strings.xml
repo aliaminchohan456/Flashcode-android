@@ -39,7 +39,7 @@
     <string name="session_folder_title">Klasör</string>
     <string name="session_folder_select">Seç</string>
     <string name="session_folder_new_workspace">Yeni Özel Çalışma Alanı</string>
-    <string name="session_folder_new_workspace_description">OpenCode\'in uygulama depolamasında özel bir çalışma alanı oluşturun.</string>
+    <string name="session_folder_new_workspace_description">FlashCode\'in uygulama depolamasında özel bir çalışma alanı oluşturun.</string>
     <string name="session_folder_workspace_name">Çalışma Alanı Adı</string>
     <string name="session_folder_workspace_name_invalid">Ada eğik çizgi kullanmayın.</string>
     <string name="session_folder_workspace_create_failed">Çalışma alanı oluşturulamadı.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Duraklatıldı</string>
     <string name="session_goal_status_complete">Tamamlandı</string>
     <string name="session_goal_empty_title">Bir amaca doğru çalışmaya devam et</string>
-    <string name="session_goal_empty_message">OpenCode, amaç gerçekleşene kadar çalışmaya devam eder; size ihtiyaç duyduğunda duraklatılır veya tur sınırına ulaşınca durur.</string>
+    <string name="session_goal_empty_message">FlashCode, amaç gerçekleşene kadar çalışmaya devam eder; size ihtiyaç duyduğunda duraklatılır veya tur sınırına ulaşınca durur.</string>
     <string name="session_goal_objective_label">Amaç</string>
-    <string name="session_goal_objective_placeholder">OpenCode ne yapmalı?</string>
+    <string name="session_goal_objective_placeholder">FlashCode ne yapmalı?</string>
     <string name="session_goal_start">Hedefi başlat</string>
     <string name="session_goal_pause">Duraklat</string>
     <string name="session_goal_resume">Devam et</string>

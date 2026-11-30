@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Rugsat sorap bolmady. Täzeden synanyş.</string>
-    <string name="drawer_notifications_open_settings_error">Sazlamalary açyp bolmady. Android sazlamalaryny açyň we Bildirişler → OpenCode saýlaň.</string>
+    <string name="drawer_notifications_open_settings_error">Sazlamalary açyp bolmady. Android sazlamalaryny açyň we Bildirişler → FlashCode saýlaň.</string>
     <string name="drawer_delete_session_error">“%1$s” pozup bolmady</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d sessiýany pozup bolmady</item>

@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Obre la configuració d\'Android</string>
     <string name="settings_notifications_turn_on">Activa les notificacions</string>
     <string name="settings_notifications_server_header">Servidor</string>
-    <string name="settings_notifications_set_up_footer">Obre una sessió amb una petició perquè OpenCode instal·li el connector. Envia-la i torna-ho a comprovar.</string>
-    <string name="settings_notifications_plugin_needed_footer">El servidor necessita el connector notify d\'OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Obre una sessió amb una petició perquè FlashCode instal·li el connector. Envia-la i torna-ho a comprovar.</string>
+    <string name="settings_notifications_plugin_needed_footer">El servidor necessita el connector notify d\'FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Connector notify</string>
     <string name="settings_notifications_plugin_installed">Instal·lat</string>
     <string name="settings_notifications_plugin_not_running">No està en execució</string>
     <string name="settings_notifications_plugin_not_installed">No instal·lat</string>
     <string name="settings_notifications_plugin_check_failed">No s\'ha pogut comprovar l\'estat</string>
-    <string name="settings_notifications_set_up">Configura amb OpenCode</string>
+    <string name="settings_notifications_set_up">Configura amb FlashCode</string>
     <string name="settings_notifications_check_again">Torna-ho a comprovar</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">«%1$s» és en un altre servidor. Tria\'n un d\'aquest servidor o canvia de servidor.</string>
-    <string name="settings_delegator_mode_footer">L\'integrat funciona amb OpenAI, sense cap sessió. Sessió d\'OpenCode funciona en una sessió al teu servidor.</string>
+    <string name="settings_delegator_mode_footer">L\'integrat funciona amb OpenAI, sense cap sessió. Sessió d\'FlashCode funciona en una sessió al teu servidor.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sessió d\'OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sessió d\'FlashCode</string>
     <string name="settings_delegator_target_header">Sessió de destinació</string>
     <string name="settings_delegator_target_footer">Automàtic fa servir una sessió «Veu» en aquest servidor. Sessió en pantalla fa servir la que tens a la pantalla.</string>
     <string name="settings_delegator_automatic">Automàtic</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">El porta-retalls no conté cap enllaç d\'aparellament. Copia l\'enllaç que mostra opencode pair i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenCode, o executa %1$s en un terminal.</string>
+    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'FlashCode, o executa %1$s en un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcripció</string>
     <string name="settings_sessions_thoughts_title">Raonament</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

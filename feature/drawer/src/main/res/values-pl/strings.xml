@@ -138,7 +138,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Nie udało się poprosić o uprawnienie. Spróbuj ponownie.</string>
-    <string name="drawer_notifications_open_settings_error">Nie udało się otworzyć ustawień. Otwórz ustawienia Androida i wybierz Powiadomienia → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nie udało się otworzyć ustawień. Otwórz ustawienia Androida i wybierz Powiadomienia → FlashCode.</string>
     <string name="drawer_delete_session_error">Nie udało się usunąć „%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nie udało się usunąć %1$d sesji</item>

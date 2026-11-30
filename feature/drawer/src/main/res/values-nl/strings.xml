@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Toestemming vragen mislukt. Probeer het opnieuw.</string>
-    <string name="drawer_notifications_open_settings_error">Instellingen openen mislukt. Open de Android-instellingen en kies Meldingen → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Instellingen openen mislukt. Open de Android-instellingen en kies Meldingen → FlashCode.</string>
     <string name="drawer_delete_session_error">“%1$s” verwijderen mislukt</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d sessie verwijderen mislukt</item>

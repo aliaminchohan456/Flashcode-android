@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mape</string>
     <string name="session_folder_select">Atlasīt</string>
     <string name="session_folder_new_workspace">Jauna privāta darbvieta</string>
-    <string name="session_folder_new_workspace_description">Izveidojiet privātu darbvietu OpenCode lietotnes krātuvē.</string>
+    <string name="session_folder_new_workspace_description">Izveidojiet privātu darbvietu FlashCode lietotnes krātuvē.</string>
     <string name="session_folder_workspace_name">Darbvietas nosaukums</string>
     <string name="session_folder_workspace_name_invalid">Ievadiet nosaukumu bez slīpsvītrām.</string>
     <string name="session_folder_workspace_create_failed">Neizdevās izveidot darbvietu.</string>
@@ -258,9 +258,9 @@
     <string name="session_goal_status_paused">Apturēts</string>
     <string name="session_goal_status_complete">Sasniegts</string>
     <string name="session_goal_empty_title">Turpini darbu pie mērķa</string>
-    <string name="session_goal_empty_message">OpenCode turpina darbu, līdz mērķis ir sasniegts, pauzē, kad vajag tavu palīdzību, vai sasniedz apļu ierobežojumu.</string>
+    <string name="session_goal_empty_message">FlashCode turpina darbu, līdz mērķis ir sasniegts, pauzē, kad vajag tavu palīdzību, vai sasniedz apļu ierobežojumu.</string>
     <string name="session_goal_objective_label">Mērķis</string>
-    <string name="session_goal_objective_placeholder">Ko OpenCode vajadzētu izdarīt?</string>
+    <string name="session_goal_objective_placeholder">Ko FlashCode vajadzētu izdarīt?</string>
     <string name="session_goal_start">Sākt mērķi</string>
     <string name="session_goal_pause">Pauzēt</string>
     <string name="session_goal_resume">Turpināt</string>

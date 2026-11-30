@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">ፈቃድ መጠየቅ አልተቻለም። እንደገና ሞክር።</string>
-    <string name="drawer_notifications_open_settings_error">ቅንብሮችን መክፈት አልተቻለም። የAndroid ቅንብሮችን ክፈትና ማሳወቂያዎች → OpenCode ምረጥ።</string>
+    <string name="drawer_notifications_open_settings_error">ቅንብሮችን መክፈት አልተቻለም። የAndroid ቅንብሮችን ክፈትና ማሳወቂያዎች → FlashCode ምረጥ።</string>
     <string name="drawer_delete_session_error">“%1$s”ን መሰረዝ አልተቻለም</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d ክፍለ ጊዜን መሰረዝ አልተቻለም</item>

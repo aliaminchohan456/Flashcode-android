@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android सेटिंग्स खोलें</string>
     <string name="settings_notifications_turn_on">सूचनाएँ चालू करें</string>
     <string name="settings_notifications_server_header">सर्वर</string>
-    <string name="settings_notifications_set_up_footer">ऐसा सेशन खोलता है जो OpenCode से प्लग-इन इंस्टॉल करने को कहता है। संदेश भेजें, फिर दोबारा जाँचें।</string>
-    <string name="settings_notifications_plugin_needed_footer">सर्वर को OpenCode notify प्लग-इन चाहिए।</string>
+    <string name="settings_notifications_set_up_footer">ऐसा सेशन खोलता है जो FlashCode से प्लग-इन इंस्टॉल करने को कहता है। संदेश भेजें, फिर दोबारा जाँचें।</string>
+    <string name="settings_notifications_plugin_needed_footer">सर्वर को FlashCode notify प्लग-इन चाहिए।</string>
     <string name="settings_notifications_notify_plugin">Notify प्लग-इन</string>
     <string name="settings_notifications_plugin_installed">इंस्टॉल है</string>
     <string name="settings_notifications_plugin_not_running">चल नहीं रहा है</string>
     <string name="settings_notifications_plugin_not_installed">इंस्टॉल नहीं है</string>
     <string name="settings_notifications_plugin_check_failed">स्थिति की जाँच नहीं हो सकी</string>
-    <string name="settings_notifications_set_up">OpenCode से सेट अप करें</string>
+    <string name="settings_notifications_set_up">FlashCode से सेट अप करें</string>
     <string name="settings_notifications_check_again">फिर से जाँचें</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">कार्य सौंपने वाला</string>
     <string name="settings_delegator_other_server_note">“%1$s” दूसरे सर्वर पर है। इस सर्वर से कोई चुनें या सर्वर बदलें।</string>
-    <string name="settings_delegator_mode_footer">बिल्ट-इन विकल्प बिना सेशन के OpenAI पर चलता है। OpenCode सेशन आपके सर्वर पर एक सेशन में काम करता है।</string>
+    <string name="settings_delegator_mode_footer">बिल्ट-इन विकल्प बिना सेशन के OpenAI पर चलता है। FlashCode सेशन आपके सर्वर पर एक सेशन में काम करता है।</string>
     <string name="settings_delegator_built_in">बिल्ट-इन</string>
-    <string name="settings_delegator_opencode_session">OpenCode सेशन</string>
+    <string name="settings_delegator_opencode_session">FlashCode सेशन</string>
     <string name="settings_delegator_target_header">लक्ष्य सेशन</string>
     <string name="settings_delegator_target_footer">स्वचालित विकल्प इस सर्वर पर “Voice” सेशन का उपयोग करता है। स्क्रीन पर खुला सेशन विकल्प उसी सेशन का उपयोग करता है।</string>
     <string name="settings_delegator_automatic">स्वचालित</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्ड में पेयरिंग लिंक नहीं है। opencode pair से दिखने वाला लिंक कॉपी करें, फिर से कोशिश करें।</string>
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
-    <string name="settings_pairing_computer_hint">कंप्यूटर पर OpenCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
+    <string name="settings_pairing_computer_hint">कंप्यूटर पर FlashCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">ट्रांसक्रिप्ट</string>
     <string name="settings_sessions_thoughts_title">विचार</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

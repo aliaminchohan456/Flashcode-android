@@ -134,7 +134,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Não foi possível solicitar permissão. Tente novamente.</string>
-    <string name="drawer_notifications_open_settings_error">Não foi possível abrir as configurações. Abra as configurações do Android e selecione Notificações → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Não foi possível abrir as configurações. Abra as configurações do Android e selecione Notificações → FlashCode.</string>
     <string name="drawer_delete_session_error">Não foi possível excluir “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Não foi possível excluir %1$d sessão</item>

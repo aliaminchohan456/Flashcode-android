@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">ขอสิทธิ์ไม่ได้ ลองอีกครั้ง</string>
-    <string name="drawer_notifications_open_settings_error">เปิดการตั้งค่าไม่ได้ เปิดการตั้งค่า Android แล้วเลือกการแจ้งเตือน → OpenCode</string>
+    <string name="drawer_notifications_open_settings_error">เปิดการตั้งค่าไม่ได้ เปิดการตั้งค่า Android แล้วเลือกการแจ้งเตือน → FlashCode</string>
     <string name="drawer_delete_session_error">ลบ “%1$s” ไม่ได้</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">ลบ %1$d เซสชันไม่ได้</item>

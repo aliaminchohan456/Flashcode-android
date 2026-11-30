@@ -39,7 +39,7 @@
     <string name="session_folder_title">폴더</string>
     <string name="session_folder_select">선택</string>
     <string name="session_folder_new_workspace">새 비공개 워크스페이스</string>
-    <string name="session_folder_new_workspace_description">OpenCode 앱 저장소에 비공개 워크스페이스를 만드세요.</string>
+    <string name="session_folder_new_workspace_description">FlashCode 앱 저장소에 비공개 워크스페이스를 만드세요.</string>
     <string name="session_folder_workspace_name">워크스페이스 이름</string>
     <string name="session_folder_workspace_name_invalid">슬래시 없이 이름을 입력하세요.</string>
     <string name="session_folder_workspace_create_failed">워크스페이스를 만들지 못했습니다.</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">일시정지</string>
     <string name="session_goal_status_complete">완료</string>
     <string name="session_goal_empty_title">목표를 향해 계속 진행</string>
-    <string name="session_goal_empty_message">OpenCode는 목표를 달성할 때까지 계속하고, 입력이 필요하면 일시정지하며, 라운드 한도에 도달하면 멈춥니다.</string>
+    <string name="session_goal_empty_message">FlashCode는 목표를 달성할 때까지 계속하고, 입력이 필요하면 일시정지하며, 라운드 한도에 도달하면 멈춥니다.</string>
     <string name="session_goal_objective_label">목표</string>
-    <string name="session_goal_objective_placeholder">OpenCode가 무엇을 하길 원하나요?</string>
+    <string name="session_goal_objective_placeholder">FlashCode가 무엇을 하길 원하나요?</string>
     <string name="session_goal_start">목표 시작</string>
     <string name="session_goal_pause">일시정지</string>
     <string name="session_goal_resume">재개</string>

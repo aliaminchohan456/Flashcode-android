@@ -5,7 +5,7 @@
     <string name="system_open_session">Avaa istunto</string>
     <string name="widget_start_call_description">Aloittaa äänipuhelun valitsemassasi tai viimeksi katsomassasi istunnossa.</string>
     <string name="widget_open_session_description">Avaa valitsemasi istunnon.</string>
-    <string name="widget_new_session_description">Avaa uuden OpenCode-istunnon.</string>
+    <string name="widget_new_session_description">Avaa uuden FlashCode-istunnon.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valittu</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Istunto</string>
     <string name="system_project_type_name">Projekti</string>
-    <string name="system_intent_open_session_description">Avaa istunnon OpenCodessa.</string>
-    <string name="system_intent_new_session_description">Aloittaa uuden istunnon OpenCodessa.</string>
+    <string name="system_intent_open_session_description">Avaa istunnon FlashCodessa.</string>
+    <string name="system_intent_new_session_description">Aloittaa uuden istunnon FlashCodessa.</string>
     <string name="system_intent_start_voice_call_title">Aloita äänipuhelu</string>
-    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun OpenCoden kanssa istunnossa. Jos istuntoa ei ole valittu, puhelu alkaa viimeksi katsomassasi istunnossa.</string>
+    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun FlashCoden kanssa istunnossa. Jos istuntoa ei ole valittu, puhelu alkaa viimeksi katsomassasi istunnossa.</string>
     <string name="system_intent_background_call_title">Aloita äänipuhelu taustalla</string>
-    <string name="system_intent_background_call_description">Aloittaa äänipuhelun OpenCoden kanssa avaamatta sovellusta. Puhelu näkyy tilapalkissa ja lukitusnäytöllä.</string>
+    <string name="system_intent_background_call_description">Aloittaa äänipuhelun FlashCoden kanssa avaamatta sovellusta. Puhelu näkyy tilapalkissa ja lukitusnäytöllä.</string>
     <string name="system_delivery_type_name">Lähetystapa</string>
     <string name="system_delivery_steer">Ohjaa</string>
     <string name="system_delivery_queue">Lisää jonoon</string>
-    <string name="system_ask_title">Kysy OpenCodelta</string>
-    <string name="system_ask_description">Lähettää viestin OpenCode-istuntoon avaamatta sovellusta.</string>
+    <string name="system_ask_title">Kysy FlashCodelta</string>
+    <string name="system_ask_description">Lähettää viestin FlashCode-istuntoon avaamatta sovellusta.</string>
     <string name="system_ask_message_title">Viesti</string>
-    <string name="system_ask_message_placeholder">Mitä OpenCoden pitäisi tehdä?</string>
+    <string name="system_ask_message_placeholder">Mitä FlashCoden pitäisi tehdä?</string>
     <string name="system_ask_session_title">Istunto</string>
     <string name="system_ask_started_new_session">Uusi istunto aloitettu projektissa %1$s</string>
     <string name="system_ask_queued_for">Lisätty istunnon ”%1$s” jonoon</string>
     <string name="system_ask_sent_to">Lähetetty istuntoon ”%1$s”</string>
     <string name="system_ask_your_session">istuntosi</string>
-    <string name="system_ask_no_server">Avaa ensin OpenCode ja yhdistä palvelimeen.</string>
-    <string name="system_ask_no_project">Avaa ensin OpenCode ja aloita istunto.</string>
+    <string name="system_ask_no_server">Avaa ensin FlashCode ja yhdistä palvelimeen.</string>
+    <string name="system_ask_no_project">Avaa ensin FlashCode ja aloita istunto.</string>
     <string name="system_ask_empty_message">Ei lähetettävää.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Lähetys OpenCodeen epäonnistui. %1$s</string>
+    <string name="system_ask_send_failed">Lähetys FlashCodeen epäonnistui. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Mykistetty</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Jaetut kohteet</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Jatka OpenCodessa napauttamalla</string>
+    <string name="system_share_continue_notification_body">Jatka FlashCodessa napauttamalla</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">palvelimesi</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Tiedostoja ei voitu lähettää palvelimelle %1$s</string>
     <string name="system_share_problem_sign_in">Kirjautuminen palvelimelle %1$s epäonnistui</string>
     <string name="system_share_problem_send">Lähetys kohteeseen %1$s epäonnistui</string>
-    <string name="system_share_problem_no_credentials">Avaa OpenCode kerran, jotta voit lähettää täältä</string>
+    <string name="system_share_problem_no_credentials">Avaa FlashCode kerran, jotta voit lähettää täältä</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d kuva</item>
         <item quantity="other">%d kuvaa</item>
@@ -114,12 +114,12 @@
         <item quantity="one">%d tiedostoa ei voitu lisätä</item>
         <item quantity="other">%d tiedostoa ei voitu lisätä</item>
     </plurals>
-    <string name="system_share_save_failed_title">Tallennus OpenCodea varten epäonnistui</string>
-    <string name="system_share_continue_description">Jatka OpenCodessa</string>
+    <string name="system_share_save_failed_title">Tallennus FlashCodea varten epäonnistui</string>
+    <string name="system_share_continue_description">Jatka FlashCodessa</string>
     <string name="system_share_no_server_title">Yhdistä ensin palvelimeen</string>
-    <string name="system_share_no_server_message">Avaa OpenCode ja yhdistä tietokoneeseesi. Jaa sitten uudelleen.</string>
+    <string name="system_share_no_server_message">Avaa FlashCode ja yhdistä tietokoneeseesi. Jaa sitten uudelleen.</string>
     <string name="system_share_send_later">Lähetä myöhemmin</string>
-    <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla OpenCode</string>
+    <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla FlashCode</string>
     <string name="system_share_loading_description">Ladataan jaettuja kohteita</string>
     <string name="system_share_image_description">Kuva</string>
     <string name="system_share_image_position_description">Kuva %1$d / %2$d</string>

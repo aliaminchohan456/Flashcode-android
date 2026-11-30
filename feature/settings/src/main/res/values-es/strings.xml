@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Abrir ajustes de Android</string>
     <string name="settings_notifications_turn_on">Activar notificaciones</string>
     <string name="settings_notifications_server_header">Servidor</string>
-    <string name="settings_notifications_set_up_footer">Abre una sesión con una solicitud para que OpenCode instale el complemento. Envíala y vuelve a comprobar.</string>
-    <string name="settings_notifications_plugin_needed_footer">El servidor necesita el complemento notify de OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Abre una sesión con una solicitud para que FlashCode instale el complemento. Envíala y vuelve a comprobar.</string>
+    <string name="settings_notifications_plugin_needed_footer">El servidor necesita el complemento notify de FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Complemento notify</string>
     <string name="settings_notifications_plugin_installed">Instalado</string>
     <string name="settings_notifications_plugin_not_running">No está en ejecución</string>
     <string name="settings_notifications_plugin_not_installed">No instalado</string>
     <string name="settings_notifications_plugin_check_failed">No se pudo comprobar el estado</string>
-    <string name="settings_notifications_set_up">Configurar con OpenCode</string>
+    <string name="settings_notifications_set_up">Configurar con FlashCode</string>
     <string name="settings_notifications_check_again">Volver a comprobar</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">«%1$s» está en otro servidor. Elige uno de este servidor o cambia de servidor.</string>
-    <string name="settings_delegator_mode_footer">El modo integrado usa OpenAI, sin sesión. El modo Sesión de OpenCode usa una sesión en tu servidor.</string>
+    <string name="settings_delegator_mode_footer">El modo integrado usa OpenAI, sin sesión. El modo Sesión de FlashCode usa una sesión en tu servidor.</string>
     <string name="settings_delegator_built_in">Integrado</string>
-    <string name="settings_delegator_opencode_session">Sesión de OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesión de FlashCode</string>
     <string name="settings_delegator_target_header">Sesión de destino</string>
     <string name="settings_delegator_target_footer">Automático usa una sesión “Voice” en este servidor. Sesión en pantalla usa la que estás viendo.</string>
     <string name="settings_delegator_automatic">Automático</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">El portapapeles no contiene un enlace de emparejamiento. Copia el enlace que muestra opencode pair y vuelve a intentarlo.</string>
     <string name="settings_pairing_point_camera">Apunta la cámara al código QR</string>
     <string name="settings_pairing_paste_link">Pegar enlace de emparejamiento</string>
-    <string name="settings_pairing_computer_hint">En tu ordenador, abre Ajustes → Emparejamiento en OpenCode o ejecuta %1$s en un terminal.</string>
+    <string name="settings_pairing_computer_hint">En tu ordenador, abre Ajustes → Emparejamiento en FlashCode o ejecuta %1$s en un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcripción</string>
     <string name="settings_sessions_thoughts_title">Razonamientos</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

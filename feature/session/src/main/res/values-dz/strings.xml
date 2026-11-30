@@ -39,7 +39,7 @@
     <string name="session_folder_title">སྣོད་འཛིན།</string>
     <string name="session_folder_select">སེལ་འཐུ་འབད།</string>
     <string name="session_folder_new_workspace">སྒེར་གྱི་ལཱ་གི་ས་སྒོ་གསརཔ།</string>
-    <string name="session_folder_new_workspace_description">OpenCode གི་གློག་རིམ་བསག་མཛོད་ནང་ སྒེར་གྱི་ལཱ་གི་ས་སྒོ་གསར་བསྐྲུན་འབད།</string>
+    <string name="session_folder_new_workspace_description">FlashCode གི་གློག་རིམ་བསག་མཛོད་ནང་ སྒེར་གྱི་ལཱ་གི་ས་སྒོ་གསར་བསྐྲུན་འབད།</string>
     <string name="session_folder_workspace_name">ལཱ་གི་ས་སྒོའི་མིང་།</string>
     <string name="session_folder_workspace_name_invalid">གསེག་རྟགས་མེད་པའི་མིང་བཙུགས།</string>
     <string name="session_folder_workspace_create_failed">ལཱ་གི་ས་སྒོ་བཟོ་མ་ཚུགས།</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">བཀག་ཡོད་</string>
     <string name="session_goal_status_complete">ཡར་རྒྱས་བྱུང་བ</string>
     <string name="session_goal_empty_title">དམིག་ཏུ་རྒྱ་ལུ་ལག་ལེན་གཏོང་དེ་</string>
-    <string name="session_goal_empty_message">OpenCode གིས་དམིག་ཏུ་རྒྱ་དེ་ངོ་མཐུན་བྱུང་མུ་ཚར་གཅིག་ལག་ལེན་གཏོང་བཞིན་པའི་ལྟར་ཡོད། ཁྱོད་ལུ་དགོས་པའི་སྐབས་སུ་བཀག་ནི་ཡིན། ཡང་ན་ འདི་གི་སྐོར་གྱི་ཁ་ཚད་ལུ་སླེབས་པའི་སྐབས་སུ་བཀག་ནི་ཡིན།</string>
+    <string name="session_goal_empty_message">FlashCode གིས་དམིག་ཏུ་རྒྱ་དེ་ངོ་མཐུན་བྱུང་མུ་ཚར་གཅིག་ལག་ལེན་གཏོང་བཞིན་པའི་ལྟར་ཡོད། ཁྱོད་ལུ་དགོས་པའི་སྐབས་སུ་བཀག་ནི་ཡིན། ཡང་ན་ འདི་གི་སྐོར་གྱི་ཁ་ཚད་ལུ་སླེབས་པའི་སྐབས་སུ་བཀག་ནི་ཡིན།</string>
     <string name="session_goal_objective_label">དམིག་ཏུ་རྒྱ</string>
-    <string name="session_goal_objective_placeholder">OpenCode གིས་ག་ར་གྲུབ་པར་བྱེད་དགོས་སམ?</string>
+    <string name="session_goal_objective_placeholder">FlashCode གིས་ག་ར་གྲུབ་པར་བྱེད་དགོས་སམ?</string>
     <string name="session_goal_start">དམིག་ཏུ་རྒྱ་ཅན་འགོ་འཁྲིད</string>
     <string name="session_goal_pause">བཀག་</string>
     <string name="session_goal_resume">མངོན་མཐུན་</string>

@@ -39,7 +39,7 @@
     <string name="session_folder_title">Qovluq</string>
     <string name="session_folder_select">Seç</string>
     <string name="session_folder_new_workspace">Yeni şəxsi iş sahəsi</string>
-    <string name="session_folder_new_workspace_description">OpenCode-un tətbiq yaddaşında şəxsi iş sahəsi yaradın.</string>
+    <string name="session_folder_new_workspace_description">FlashCode-un tətbiq yaddaşında şəxsi iş sahəsi yaradın.</string>
     <string name="session_folder_workspace_name">İş sahəsinin adı</string>
     <string name="session_folder_workspace_name_invalid">Çəp xətt olmadan ad daxil edin.</string>
     <string name="session_folder_workspace_create_failed">İş sahəsi yaratmaq mümkün olmadı.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Dayanıb</string>
     <string name="session_goal_status_complete">Tamamlandı</string>
     <string name="session_goal_empty_title">Məqsədi yerinə yetirməyə davam et</string>
-    <string name="session_goal_empty_message">OpenCode məqsədə çatana qədər davam edir, sizə ehtiyac olduqda dayanır və ya dövr limitinə çatır.</string>
+    <string name="session_goal_empty_message">FlashCode məqsədə çatana qədər davam edir, sizə ehtiyac olduqda dayanır və ya dövr limitinə çatır.</string>
     <string name="session_goal_objective_label">Məqsəd</string>
-    <string name="session_goal_objective_placeholder">OpenCode nəyi həyata keçirsin?</string>
+    <string name="session_goal_objective_placeholder">FlashCode nəyi həyata keçirsin?</string>
     <string name="session_goal_start">Məqsədi başlat</string>
     <string name="session_goal_pause">Dayandır</string>
     <string name="session_goal_resume">Davam et</string>

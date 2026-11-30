@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Deschide setările Android</string>
     <string name="settings_notifications_turn_on">Activează notificările</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">Deschide o sesiune cu o solicitare către OpenCode de a instala pluginul. Trimite solicitarea, apoi verifică din nou.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverul are nevoie de pluginul notify pentru OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Deschide o sesiune cu o solicitare către FlashCode de a instala pluginul. Trimite solicitarea, apoi verifică din nou.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverul are nevoie de pluginul notify pentru FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin notify</string>
     <string name="settings_notifications_plugin_installed">Instalat</string>
     <string name="settings_notifications_plugin_not_running">Nu rulează</string>
     <string name="settings_notifications_plugin_not_installed">Neinstalat</string>
     <string name="settings_notifications_plugin_check_failed">Nu s-a putut verifica starea</string>
-    <string name="settings_notifications_set_up">Configurează cu OpenCode</string>
+    <string name="settings_notifications_set_up">Configurează cu FlashCode</string>
     <string name="settings_notifications_check_again">Verifică din nou</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s” este pe alt server. Alege unul de pe acest server sau schimbă serverul.</string>
-    <string name="settings_delegator_mode_footer">Modul integrat folosește OpenAI, fără sesiune. Modul Sesiune OpenCode funcționează într-o sesiune pe serverul tău.</string>
+    <string name="settings_delegator_mode_footer">Modul integrat folosește OpenAI, fără sesiune. Modul Sesiune FlashCode funcționează într-o sesiune pe serverul tău.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sesiune OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesiune FlashCode</string>
     <string name="settings_delegator_target_header">Sesiune țintă</string>
     <string name="settings_delegator_target_footer">Automat folosește o sesiune „Voice” de pe acest server. Sesiunea afișată o folosește pe cea de pe ecran.</string>
     <string name="settings_delegator_automatic">Automat</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Clipboardul nu conține un link de asociere. Copiază linkul afișat de opencode pair, apoi încearcă din nou.</string>
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
-    <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
+    <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în FlashCode sau rulează %1$s într-un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcriere</string>
     <string name="settings_sessions_thoughts_title">Gânduri</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

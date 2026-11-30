@@ -39,7 +39,7 @@
     <string name="session_folder_title">ෆෝල්ඩරය</string>
     <string name="session_folder_select">තෝරන්න</string>
     <string name="session_folder_new_workspace">නව පුද්ගලික වැඩ අවකාශය</string>
-    <string name="session_folder_new_workspace_description">OpenCode යෙදුම් ගබඩාවේ පුද්ගලික වැඩ අවකාශයක් සාදන්න.</string>
+    <string name="session_folder_new_workspace_description">FlashCode යෙදුම් ගබඩාවේ පුද්ගලික වැඩ අවකාශයක් සාදන්න.</string>
     <string name="session_folder_workspace_name">වැඩ අවකාශයේ නම</string>
     <string name="session_folder_workspace_name_invalid">තිර ඉරි නොමැති නමක් ඇතුළත් කරන්න.</string>
     <string name="session_folder_workspace_create_failed">වැඩ අවකාශය සෑදීමට නොහැකි විය.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">විරාම ගෙන ඇත</string>
     <string name="session_goal_status_complete">සම්පූර්ණයි</string>
     <string name="session_goal_empty_title">ඉලක්කයක් තේරා ඉදිරියට යන්න</string>
-    <string name="session_goal_empty_message">OpenCode ඉලක්කය ඉටුවන තුර දිගටම ක්‍රියා කරයි. ඔබ අවශ්‍ය වන විට හෝ රවුන්ඩ් සීමාවට ළඟා වන විට විරාම ගනී.</string>
+    <string name="session_goal_empty_message">FlashCode ඉලක්කය ඉටුවන තුර දිගටම ක්‍රියා කරයි. ඔබ අවශ්‍ය වන විට හෝ රවුන්ඩ් සීමාවට ළඟා වන විට විරාම ගනී.</string>
     <string name="session_goal_objective_label">ඉලක්කය</string>
-    <string name="session_goal_objective_placeholder">OpenCode මොකක් කළ යුතුද?</string>
+    <string name="session_goal_objective_placeholder">FlashCode මොකක් කළ යුතුද?</string>
     <string name="session_goal_start">ඉලක්කය අරඹන්න</string>
     <string name="session_goal_pause">විරාම ගන්න</string>
     <string name="session_goal_resume">නැවත අරඹන්න</string>

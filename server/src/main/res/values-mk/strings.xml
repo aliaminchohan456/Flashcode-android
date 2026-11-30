@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · се обидува повторно за %2$d с</string>
     <string name="server_run_retry_now">%1$s · се обидува повторно</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Не може да се пристапи до серверот OpenCode</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Не може да се пристапи до серверот FlashCode</string>
     <string name="server_error_folder_gone">Папката повеќе не постои</string>
-    <string name="server_error_uploads_unsupported">Овој сервер не поддржува приложување датотеки. Ажурирај го OpenCode на компјутерот.</string>
-    <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај OpenCode на твојот компјутер.</string>
+    <string name="server_error_uploads_unsupported">Овој сервер не поддржува приложување датотеки. Ажурирај го FlashCode на компјутерот.</string>
+    <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај FlashCode на твојот компјутер.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode нема дозвола за пристап до уреди на локалната мрежа. Во Поставки, вклучи „Уреди во близина“ за OpenCode, па обиди се повторно.</string>
+    <string name="server_local_network_denied">FlashCode нема дозвола за пристап до уреди на локалната мрежа. Во Поставки, вклучи „Уреди во близина“ за FlashCode, па обиди се повторно.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесија без наслов</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Школка</string>
     <string name="server_tool_shell_killed">Школката е присилно запрена</string>
     <string name="server_tool_shell_exit_code">Наредбата заврши со код %1$d</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">Разрешена адреса (проверка по неуспехот): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ова име на tailnet се разреши во адреса надвор од опсегот на Tailscale, па можеби не се користи DNS на Tailscale. Во апликацијата Tailscale, вклучи „Користи ги поставките за DNS на Tailscale“ и исклучи „Приватен DNS“ или кој било VPN-профил што го менува DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локална мрежа</string>
     <string name="server_connection_route_loopback">Повратна врска</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">не е веб-адреса</string>
     <string name="server_pairing_origin_bad_scheme">не почнува со http:// или https://</string>
     <string name="server_pairing_origin_no_host">нема име на хост</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">има порта надвор од опсегот 1–65535</string>
     <string name="server_pairing_origin_path">содржи патека, а серверот мора да биде во коренот на адресата</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Врската се прекина по испраќањето на пораката, па таа можеби пристигнала.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Кодот за спарување истече или веќе е искористен. Изврши `opencode pair --remote` повторно.</string>
-    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го OpenCode на компјутерот или внеси го серверот рачно.</string>
+    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го FlashCode на компјутерот или внеси го серверот рачно.</string>
     <string name="server_error_notification_previews_need_https">За шифрирани прегледи на известувањата е потребна HTTPS врска со серверот.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -120,7 +120,7 @@
     <string name="server_tool_failed">Алатката не успеа</string>
     <string name="server_error_list_folder">Серверот не успеа да ја прикаже содржината на папката</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Не успеа вчитувањето на проектите и сесиите</string>
     <string name="server_error_load_session_family">Не успеа вчитувањето на групата поврзани сесии</string>
     <string name="server_error_update_session">Не успеа ажурирањето на сесијата</string>

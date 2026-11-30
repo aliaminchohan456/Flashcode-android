@@ -90,7 +90,7 @@ class SystemActionActivity : Activity() {
     }
 
     companion object {
-        const val ACTION_SYSTEM = "ai.opencode.mobilecode.SYSTEM_ACTION"
+        const val ACTION_SYSTEM = "ai.flashcode.android.SYSTEM_ACTION"
         private const val EXTRA_SERVER = "server"
         private const val EXTRA_DESTINATION = "destination"
         private const val EXTRA_SESSION = "session"

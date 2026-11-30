@@ -60,19 +60,19 @@
     <string name="server_run_retry_in_seconds">%1$s · atkārtos pēc %2$d s</string>
     <string name="server_run_retry_now">%1$s · atkārto</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Neizdevās sasniegt OpenCode serveri</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Neizdevās sasniegt FlashCode serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
-    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenCode savā datorā.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenCode savā datorā.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini FlashCode savā datorā.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini FlashCode savā datorā.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj OpenCode piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
+    <string name="server_local_network_denied">FlashCode nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj FlashCode piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez nosaukuma</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Čaula</string>
     <string name="server_tool_shell_killed">Čaula piespiedu kārtā apturēta</string>
     <string name="server_tool_shell_exit_code">Komanda beidza darbu ar kodu %1$d</string>
@@ -84,12 +84,12 @@
     <string name="server_connection_resolved_address">Noteiktā adrese (meklēta pēc kļūmes): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Šim tailnet nosaukumam noteiktā adrese ir ārpus Tailscale diapazona, tāpēc Tailscale DNS, iespējams, netiek izmantots. Tailscale lietotnē ieslēdz Tailscale DNS iestatījumu izmantošanu un izslēdz privāto DNS vai jebkuru VPN profilu, kas maina DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokālais tīkls</string>
     <string name="server_connection_route_loopback">Atgriezeniskā cilpa</string>
     <string name="server_connection_route_internet">Internets</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nav tīmekļa adrese</string>
     <string name="server_pairing_origin_bad_scheme">nesākas ar http:// vai https://</string>
     <string name="server_pairing_origin_no_host">nesatur resursdatora nosaukumu</string>
@@ -98,11 +98,11 @@
     <string name="server_pairing_origin_port">satur portu ārpus diapazona 1–65535</string>
     <string name="server_pairing_origin_path">satur ceļu, bet serverim jābūt adreses saknē</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveris</string>
     <string name="server_friendly_name_numbered">Serveris %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Pēc ziņas nosūtīšanas savienojums pārtrūka, tāpēc ziņa, iespējams, ir saņemta.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Palaid `opencode pair --remote` vēlreiz.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini OpenCode datorā vai ievadi serveri manuāli.</string>
+    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini FlashCode datorā vai ievadi serveri manuāli.</string>
     <string name="server_error_notification_previews_need_https">Šifrētiem paziņojumu priekšskatījumiem vajadzīgs HTTPS savienojums ar serveri.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -126,7 +126,7 @@
     <string name="server_tool_failed">Instrumenta darbība neizdevās</string>
     <string name="server_error_list_folder">Serveris nevarēja nolasīt mapes saturu</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Neizdevās ielādēt projektus un sesijas</string>
     <string name="server_error_load_session_family">Neizdevās ielādēt sesiju saimi</string>
     <string name="server_error_update_session">Neizdevās atjaunināt sesiju</string>

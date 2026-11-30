@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Atvērt Android iestatījumus</string>
     <string name="settings_notifications_turn_on">Ieslēgt paziņojumus</string>
     <string name="settings_notifications_server_header">Serveris</string>
-    <string name="settings_notifications_set_up_footer">Atver sesiju ar lūgumu OpenCode instalēt spraudni. Nosūti ziņu un pārbaudi vēlreiz.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverim nepieciešams OpenCode paziņojumu spraudnis.</string>
+    <string name="settings_notifications_set_up_footer">Atver sesiju ar lūgumu FlashCode instalēt spraudni. Nosūti ziņu un pārbaudi vēlreiz.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverim nepieciešams FlashCode paziņojumu spraudnis.</string>
     <string name="settings_notifications_notify_plugin">Paziņojumu spraudnis</string>
     <string name="settings_notifications_plugin_installed">Instalēts</string>
     <string name="settings_notifications_plugin_not_running">Nedarbojas</string>
     <string name="settings_notifications_plugin_not_installed">Nav instalēts</string>
     <string name="settings_notifications_plugin_check_failed">Neizdevās pārbaudīt statusu</string>
-    <string name="settings_notifications_set_up">Iestatīt ar OpenCode</string>
+    <string name="settings_notifications_set_up">Iestatīt ar FlashCode</string>
     <string name="settings_notifications_check_again">Pārbaudīt vēlreiz</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Deleģētājs</string>
     <string name="settings_delegator_other_server_note">“%1$s” ir citā serverī. Izvēlies kādu šajā serverī vai pārslēdz serveri.</string>
-    <string name="settings_delegator_mode_footer">Iebūvētais darbojas ar OpenAI bez sesijas. OpenCode sesija darbojas tavā serverī.</string>
+    <string name="settings_delegator_mode_footer">Iebūvētais darbojas ar OpenAI bez sesijas. FlashCode sesija darbojas tavā serverī.</string>
     <string name="settings_delegator_built_in">Iebūvēts</string>
-    <string name="settings_delegator_opencode_session">OpenCode sesija</string>
+    <string name="settings_delegator_opencode_session">FlashCode sesija</string>
     <string name="settings_delegator_target_header">Mērķa sesija</string>
     <string name="settings_delegator_target_footer">Automātiskā izvēle izmanto šī servera sesiju “Voice”. Atvērtās sesijas izvēle izmanto ekrānā redzamo sesiju.</string>
     <string name="settings_delegator_automatic">Automātiski</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Starpliktuvē nav saites savienošanai pārī. Nokopē saiti, ko izvada opencode pair, un mēģini vēlreiz.</string>
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
-    <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
+    <string name="settings_pairing_computer_hint">Datorā atver FlashCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkripts</string>
     <string name="settings_sessions_thoughts_title">Domāšana</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

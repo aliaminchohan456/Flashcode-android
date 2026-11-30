@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mappa</string>
     <string name="session_folder_select">Velja</string>
     <string name="session_folder_new_workspace">Nýtt einkavinnusvæði</string>
-    <string name="session_folder_new_workspace_description">Búðu til einkavinnusvæði í geymslu OpenCode-forritsins.</string>
+    <string name="session_folder_new_workspace_description">Búðu til einkavinnusvæði í geymslu FlashCode-forritsins.</string>
     <string name="session_folder_workspace_name">Heiti vinnusvæðis</string>
     <string name="session_folder_workspace_name_invalid">Sláðu inn heiti án skástrika.</string>
     <string name="session_folder_workspace_create_failed">Ekki tókst að búa til vinnusvæðið.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Í bið</string>
     <string name="session_goal_status_complete">Lokið</string>
     <string name="session_goal_empty_title">Vinna að markmiði</string>
-    <string name="session_goal_empty_message">OpenCode heldur áfram þar til markmiðinu er náð, gerir hlé þegar það þarf á þér að halda, eða þegar hámarksfjöldi umferða er náður.</string>
+    <string name="session_goal_empty_message">FlashCode heldur áfram þar til markmiðinu er náð, gerir hlé þegar það þarf á þér að halda, eða þegar hámarksfjöldi umferða er náður.</string>
     <string name="session_goal_objective_label">Markmið</string>
-    <string name="session_goal_objective_placeholder">Hvað á OpenCode að gera?</string>
+    <string name="session_goal_objective_placeholder">Hvað á FlashCode að gera?</string>
     <string name="session_goal_start">Byrja markmið</string>
     <string name="session_goal_pause">Gera hlé</string>
     <string name="session_goal_resume">Halda áfram</string>

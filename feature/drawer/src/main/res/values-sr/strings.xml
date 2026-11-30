@@ -134,7 +134,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Није могуће затражити дозволу. Покушајте поново.</string>
-    <string name="drawer_notifications_open_settings_error">Није могуће отворити подешавања. Отворите подешавања Android система и изаберите Обавештења → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Није могуће отворити подешавања. Отворите подешавања Android система и изаберите Обавештења → FlashCode.</string>
     <string name="drawer_delete_session_error">Није могуће избрисати „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Није могуће избрисати %1$d сесију</item>

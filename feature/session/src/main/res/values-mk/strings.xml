@@ -39,7 +39,7 @@
     <string name="session_folder_title">Папка</string>
     <string name="session_folder_select">Избери</string>
     <string name="session_folder_new_workspace">Нов приватен работен простор</string>
-    <string name="session_folder_new_workspace_description">Креирајте приватен работен простор во складиштето на апликацијата OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Креирајте приватен работен простор во складиштето на апликацијата FlashCode.</string>
     <string name="session_folder_workspace_name">Име на работен простор</string>
     <string name="session_folder_workspace_name_invalid">Внесете име без коси линии.</string>
     <string name="session_folder_workspace_create_failed">Не успеа да се креира работниот простор.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Паузирана</string>
     <string name="session_goal_status_complete">Завршена</string>
     <string name="session_goal_empty_title">Продолжи кон целта</string>
-    <string name="session_goal_empty_message">OpenCode продолжува додека целта не се постигне, паузира кога му требаш или кога ќе го стигне лимитот на кругови.</string>
+    <string name="session_goal_empty_message">FlashCode продолжува додека целта не се постигне, паузира кога му требаш или кога ќе го стигне лимитот на кругови.</string>
     <string name="session_goal_objective_label">Цел</string>
-    <string name="session_goal_objective_placeholder">Што треба OpenCode да направи?</string>
+    <string name="session_goal_objective_placeholder">Што треба FlashCode да направи?</string>
     <string name="session_goal_start">Започни ја целта</string>
     <string name="session_goal_pause">Паузирај</string>
     <string name="session_goal_resume">Продолжи</string>

@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android සැකසුම් විවෘත කරන්න</string>
     <string name="settings_notifications_turn_on">දැනුම්දීම් සක්‍රිය කරන්න</string>
     <string name="settings_notifications_server_header">සේවාදායකය</string>
-    <string name="settings_notifications_set_up_footer">ප්ලගීනය ස්ථාපනය කරන ලෙස OpenCode වෙතින් ඉල්ලන සැසියක් විවෘත කරයි. ඉල්ලීම යවා නැවත පරීක්ෂා කරන්න.</string>
-    <string name="settings_notifications_plugin_needed_footer">සේවාදායකයට OpenCode notify ප්ලගීනය අවශ්‍යයි.</string>
+    <string name="settings_notifications_set_up_footer">ප්ලගීනය ස්ථාපනය කරන ලෙස FlashCode වෙතින් ඉල්ලන සැසියක් විවෘත කරයි. ඉල්ලීම යවා නැවත පරීක්ෂා කරන්න.</string>
+    <string name="settings_notifications_plugin_needed_footer">සේවාදායකයට FlashCode notify ප්ලගීනය අවශ්‍යයි.</string>
     <string name="settings_notifications_notify_plugin">දැනුම්දීමේ ප්ලගීනය</string>
     <string name="settings_notifications_plugin_installed">ස්ථාපනය කර ඇත</string>
     <string name="settings_notifications_plugin_not_running">ක්‍රියාත්මක නැත</string>
     <string name="settings_notifications_plugin_not_installed">ස්ථාපනය කර නැත</string>
     <string name="settings_notifications_plugin_check_failed">තත්ත්වය පරීක්ෂා කිරීමට නොහැකි විය</string>
-    <string name="settings_notifications_set_up">OpenCode සමඟ සකසන්න</string>
+    <string name="settings_notifications_set_up">FlashCode සමඟ සකසන්න</string>
     <string name="settings_notifications_check_again">නැවත පරීක්ෂා කරන්න</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">වැඩ පවරන්නා</string>
     <string name="settings_delegator_other_server_note">“%1$s” ඇත්තේ වෙනත් සේවාදායකයකයි. මෙම සේවාදායකයෙන් එකක් තෝරන්න, නැත්නම් සේවාදායකය මාරු කරන්න.</string>
-    <string name="settings_delegator_mode_footer">යෙදුමට ඇතුළත් විකල්පය සැසියක් නොමැතිව OpenAI මත ක්‍රියාත්මක වේ. OpenCode සැසිය ඔබේ සේවාදායකයේ සැසියක් තුළ ක්‍රියාත්මක වේ.</string>
+    <string name="settings_delegator_mode_footer">යෙදුමට ඇතුළත් විකල්පය සැසියක් නොමැතිව OpenAI මත ක්‍රියාත්මක වේ. FlashCode සැසිය ඔබේ සේවාදායකයේ සැසියක් තුළ ක්‍රියාත්මක වේ.</string>
     <string name="settings_delegator_built_in">යෙදුමට ඇතුළත්</string>
-    <string name="settings_delegator_opencode_session">OpenCode සැසිය</string>
+    <string name="settings_delegator_opencode_session">FlashCode සැසිය</string>
     <string name="settings_delegator_target_header">භාවිත කරන සැසිය</string>
     <string name="settings_delegator_target_footer">ස්වයංක්‍රීය තේරීම මෙම සේවාදායකයේ “Voice” සැසියක් භාවිත කරයි. බලන සැසිය තේරුවොත් තිරයේ ඇති සැසිය භාවිත කරයි.</string>
     <string name="settings_delegator_automatic">ස්වයංක්‍රීය</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">පසුරු පුවරුවේ යුගල කිරීමේ සබැඳියක් නැත. opencode pair පෙන්වන සබැඳිය පිටපත් කර නැවත උත්සාහ කරන්න.</string>
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
-    <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
+    <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ FlashCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">පිටපත</string>
     <string name="settings_sessions_thoughts_title">සිතීම්</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

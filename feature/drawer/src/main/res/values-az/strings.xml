@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">İcazə istənilə bilmədi. Yenidən cəhd edin.</string>
-    <string name="drawer_notifications_open_settings_error">Tənzimləmələr açıla bilmədi. Android tənzimləmələrini açın və Bildirişlər → OpenCode seçin.</string>
+    <string name="drawer_notifications_open_settings_error">Tənzimləmələr açıla bilmədi. Android tənzimləmələrini açın və Bildirişlər → FlashCode seçin.</string>
     <string name="drawer_delete_session_error">“%1$s” silinə bilmədi</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d sessiya silinə bilmədi</item>

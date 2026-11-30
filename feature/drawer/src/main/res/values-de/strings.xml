@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Berechtigung konnte nicht angefragt werden. Versuche es erneut.</string>
-    <string name="drawer_notifications_open_settings_error">Einstellungen konnten nicht geöffnet werden. Öffne die Android-Einstellungen und wähle Benachrichtigungen → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Einstellungen konnten nicht geöffnet werden. Öffne die Android-Einstellungen und wähle Benachrichtigungen → FlashCode.</string>
     <string name="drawer_delete_session_error">„%1$s“ konnte nicht gelöscht werden</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d Sitzung konnte nicht gelöscht werden</item>

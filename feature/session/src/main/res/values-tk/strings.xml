@@ -39,7 +39,7 @@
     <string name="session_folder_title">Papka</string>
     <string name="session_folder_select">Saýla</string>
     <string name="session_folder_new_workspace">Täze Hususy Iş Gurnasy</string>
-    <string name="session_folder_new_workspace_description">OpenCode-yň programma ammarında hususy iş gurnasy dörediň.</string>
+    <string name="session_folder_new_workspace_description">FlashCode-yň programma ammarında hususy iş gurnasy dörediň.</string>
     <string name="session_folder_workspace_name">Iş Gurnasynyň Ady</string>
     <string name="session_folder_workspace_name_invalid">Adyňyza «/» nyşanyny girizmäň.</string>
     <string name="session_folder_workspace_create_failed">Iş gurnasyny döredip bolmady.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Saklanýar</string>
     <string name="session_goal_status_complete">Tamamlandy</string>
     <string name="session_goal_empty_title">Maksada çenli işlemegi dowam et</string>
-    <string name="session_goal_empty_message">OpenCode maksada ýetýänçä işleýär, size gereklik çykanda saklaýar ýa-da dowam ýörgüleriniň sanyna ýetýär.</string>
+    <string name="session_goal_empty_message">FlashCode maksada ýetýänçä işleýär, size gereklik çykanda saklaýar ýa-da dowam ýörgüleriniň sanyna ýetýär.</string>
     <string name="session_goal_objective_label">Maksat</string>
-    <string name="session_goal_objective_placeholder">OpenCode näme ýetirmeli?</string>
+    <string name="session_goal_objective_placeholder">FlashCode näme ýetirmeli?</string>
     <string name="session_goal_start">Maksady başlat</string>
     <string name="session_goal_pause">Sakla</string>
     <string name="session_goal_resume">Dowam et</string>

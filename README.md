@@ -1,4 +1,8 @@
-# OpenCode Android — Local First
+# FlashCode — Local First
+
+<p align="center">
+  <img src="docs/images/flashcode-logo.png" width="120" alt="FlashCode logo">
+</p>
 
 <p align="center">
   <img src="docs/images/qa-form-submitted.png" width="240" alt="Native question form in a session">
@@ -22,7 +26,7 @@
 
 ## What this is
 
-OpenCode Android is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It is **not** a web wrapper and **not** a mock chat UI: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on `127.0.0.1:4099`, and talks to it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with an Android-native UI.
+FlashCode is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It is **not** a web wrapper and **not** a mock chat UI: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on `127.0.0.1:4099`, and talks to it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with an Android-native UI.
 
 It starts offline, including in airplane mode. No account, cloud relay or companion desktop is required.
 
@@ -67,11 +71,11 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 Download the installable APK from [Releases](../../releases/tag/v1.0.0), or build from source.
 
 ```powershell
-adb install -r opencode-android-v1.0.0.apk
-adb shell am start -n ai.opencode.mobilecode/ai.opencode.app.MainActivity
+adb install -r flashcode-v1.0.0.apk
+adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
-The first launch extracts and starts the local engine. App-private workspaces need no permission; grant all-files access only if you want OpenCode to work in shared storage.
+The first launch extracts and starts the local engine. App-private workspaces need no permission; grant all-files access only if you want FlashCode to work in shared storage.
 
 ## Build from source
 
@@ -115,7 +119,7 @@ Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.
 
 ## Release artifact
 
-[v1.0.0](../../releases/tag/v1.0.0) — `opencode-android-v1.0.0.apk`, 156,664,641 bytes, SHA-256 `508DDD88B6E42240EB81E682D69351D96CE15D1D002649E4DDAD6C8F5AFF6D18`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
+[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,664,641 bytes, SHA-256 `508DDD88B6E42240EB81E682D69351D96CE15D1D002649E4DDAD6C8F5AFF6D18`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
 apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release-unsigned.apk
@@ -123,7 +127,7 @@ apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release
 
 ## Known limitations
 
-- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented; OpenCode's shell and glob/grep fallbacks work.
+- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented; The bundled runtime's shell and glob/grep fallbacks work.
 - SAF URI grants are not bridged into the native runtime. Private workspaces and optional all-files direct access are supported.
 - Runtime download/update/rollback is not implemented; runtimes are bundled and checksummed.
 - Frame-time and idle-power numbers are emulator-bound; real-device sign-off is pending.

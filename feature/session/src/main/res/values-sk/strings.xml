@@ -39,7 +39,7 @@
     <string name="session_folder_title">Priečinok</string>
     <string name="session_folder_select">Vybrať</string>
     <string name="session_folder_new_workspace">Nový súkromný pracovný priestor</string>
-    <string name="session_folder_new_workspace_description">Vytvorte súkromný pracovný priestor v úložisku aplikácie OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Vytvorte súkromný pracovný priestor v úložisku aplikácie FlashCode.</string>
     <string name="session_folder_workspace_name">Názov pracovného priestoru</string>
     <string name="session_folder_workspace_name_invalid">Zadajte názov bez lomítok.</string>
     <string name="session_folder_workspace_create_failed">Pracovný priestor sa nepodarilo vytvoriť.</string>
@@ -266,9 +266,9 @@
     <string name="session_goal_status_paused">Pozastavený</string>
     <string name="session_goal_status_complete">Dokončený</string>
     <string name="session_goal_empty_title">Pracujte na cieli</string>
-    <string name="session_goal_empty_message">OpenCode pokračuje, kým sa cieľ nesplní, pozastaví sa, keď vás potrebuje, alebo dosiahne limit počtu kôl.</string>
+    <string name="session_goal_empty_message">FlashCode pokračuje, kým sa cieľ nesplní, pozastaví sa, keď vás potrebuje, alebo dosiahne limit počtu kôl.</string>
     <string name="session_goal_objective_label">Cieľ</string>
-    <string name="session_goal_objective_placeholder">Čo má OpenCode spraviť?</string>
+    <string name="session_goal_objective_placeholder">Čo má FlashCode spraviť?</string>
     <string name="session_goal_start">Spustiť cieľ</string>
     <string name="session_goal_pause">Pozastaviť</string>
     <string name="session_goal_resume">Pokračovať</string>

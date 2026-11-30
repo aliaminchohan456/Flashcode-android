@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">Android སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
     <string name="settings_notifications_turn_on">བརྡ་བསྐུལ་ཨོན་འབད།</string>
     <string name="settings_notifications_server_header">སར་བར།</string>
-    <string name="settings_notifications_set_up_footer">OpenCode ལུ་པ་ལག་ཨིན་བཙུགས་གནང་ཟེར་ཞུ་མི་ལཱ་ཡུན་ཅིག་ཁ་ཕྱེཝ་ཨིན། དེ་བཏང་སྟེ་ ལོག་ཞིབ་དཔྱད་འབད།</string>
-    <string name="settings_notifications_plugin_needed_footer">སར་བར་ལུ་ OpenCode notify པ་ལག་ཨིན་དགོཔ་ཨིན།</string>
+    <string name="settings_notifications_set_up_footer">FlashCode ལུ་པ་ལག་ཨིན་བཙུགས་གནང་ཟེར་ཞུ་མི་ལཱ་ཡུན་ཅིག་ཁ་ཕྱེཝ་ཨིན། དེ་བཏང་སྟེ་ ལོག་ཞིབ་དཔྱད་འབད།</string>
+    <string name="settings_notifications_plugin_needed_footer">སར་བར་ལུ་ FlashCode notify པ་ལག་ཨིན་དགོཔ་ཨིན།</string>
     <string name="settings_notifications_notify_plugin">བརྡ་བསྐུལ་པ་ལག་ཨིན།</string>
     <string name="settings_notifications_plugin_installed">བཙུགས་ཡོདཔ།</string>
     <string name="settings_notifications_plugin_not_running">གཡོག་མི་བཀོལ་བས།</string>
     <string name="settings_notifications_plugin_not_installed">མ་བཙུགས་པས།</string>
     <string name="settings_notifications_plugin_check_failed">གནས་སྟངས་ཞིབ་དཔྱད་འབད་མ་ཚུགས།</string>
-    <string name="settings_notifications_set_up">OpenCode དང་གཅིག་ཁར་གཞི་སྒྲིག་འབད།</string>
+    <string name="settings_notifications_set_up">FlashCode དང་གཅིག་ཁར་གཞི་སྒྲིག་འབད།</string>
     <string name="settings_notifications_check_again">ལོག་ཞིབ་དཔྱད་འབད།</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ལཱ་འགན་སྤྲོད་མི།</string>
     <string name="settings_delegator_other_server_note">“%1$s” སར་བར་གཞན་ཅིག་ནང་ཡོད། སར་བར་འདི་ནང་ལས་གཅིག་གདམ་ཁ་རྐྱབས་ ཡང་ན་སར་བར་སོར།</string>
-    <string name="settings_delegator_mode_footer">ནང་ཚུད་ཡོད་མི་དེ་ ལཱ་ཡུན་མེད་པར་ OpenAI གུ་གཡོག་བཀོལཝ་ཨིན། OpenCode ལཱ་ཡུན་དེ་ ཁྱོད་ཀྱི་སར་བར་གུ་ལཱ་ཡུན་ཅིག་ནང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="settings_delegator_mode_footer">ནང་ཚུད་ཡོད་མི་དེ་ ལཱ་ཡུན་མེད་པར་ OpenAI གུ་གཡོག་བཀོལཝ་ཨིན། FlashCode ལཱ་ཡུན་དེ་ ཁྱོད་ཀྱི་སར་བར་གུ་ལཱ་ཡུན་ཅིག་ནང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="settings_delegator_built_in">ནང་ཚུད་ཡོདཔ།</string>
-    <string name="settings_delegator_opencode_session">OpenCode ལཱ་ཡུན།</string>
+    <string name="settings_delegator_opencode_session">FlashCode ལཱ་ཡུན།</string>
     <string name="settings_delegator_target_header">ལཱ་ཡུན་དམིགས་ཡུལ།</string>
     <string name="settings_delegator_target_footer">རང་བཞིན་གྱིས་སར་བར་འདི་ནང་ “སྐད་” ལཱ་ཡུན་ལག་ལེན་འཐབ་ཨིན། བལྟ་བའི་ལཱ་ཡུན་གྱིས་གསལ་གཞི་གུ་ཡོད་མི་འདི་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="settings_delegator_automatic">རང་བཞིན།</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་འཛིན་པང་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། opencode pair གིས་སྟོན་པའི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ ལོག་ཚོད་ལྟ་འབད།</string>
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
-    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
+    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ FlashCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">བརྒྱུད་ཡིག་</string>
     <string name="settings_sessions_thoughts_title">བསམ་བློ་</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

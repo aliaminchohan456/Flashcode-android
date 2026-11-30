@@ -39,7 +39,7 @@
     <string name="session_folder_title">Aplankas</string>
     <string name="session_folder_select">Pasirinkti</string>
     <string name="session_folder_new_workspace">Nauja privati darbo sritis</string>
-    <string name="session_folder_new_workspace_description">Sukurkite privačią darbo sritį OpenCode programėlės saugykloje.</string>
+    <string name="session_folder_new_workspace_description">Sukurkite privačią darbo sritį FlashCode programėlės saugykloje.</string>
     <string name="session_folder_workspace_name">Darbo srities pavadinimas</string>
     <string name="session_folder_workspace_name_invalid">Įveskite pavadinimą be įstrižų.</string>
     <string name="session_folder_workspace_create_failed">Nepavyko sukurti darbo srities.</string>
@@ -266,9 +266,9 @@
     <string name="session_goal_status_paused">Pristabdytas</string>
     <string name="session_goal_status_complete">Įgyvendintas</string>
     <string name="session_goal_empty_title">Dirbkite link tikslo</string>
-    <string name="session_goal_empty_message">OpenCode dirba, kol užduotis įgyvendinama, pristabdo darbą, kai reikia jūsų pagalbos, arba pasiekia ciklų limitą.</string>
+    <string name="session_goal_empty_message">FlashCode dirba, kol užduotis įgyvendinama, pristabdo darbą, kai reikia jūsų pagalbos, arba pasiekia ciklų limitą.</string>
     <string name="session_goal_objective_label">Užduotis</string>
-    <string name="session_goal_objective_placeholder">Ką OpenCode turėtų padaryti?</string>
+    <string name="session_goal_objective_placeholder">Ką FlashCode turėtų padaryti?</string>
     <string name="session_goal_start">Pradėti tikslą</string>
     <string name="session_goal_pause">Pristabdyti</string>
     <string name="session_goal_resume">Tęsti</string>

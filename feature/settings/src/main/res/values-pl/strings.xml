@@ -58,14 +58,14 @@
     <string name="settings_notifications_open_android_settings">Otwórz ustawienia Androida</string>
     <string name="settings_notifications_turn_on">Włącz powiadomienia</string>
     <string name="settings_notifications_server_header">Serwer</string>
-    <string name="settings_notifications_set_up_footer">Otwiera sesję z prośbą do OpenCode o instalację wtyczki. Wyślij wiadomość, a potem sprawdź ponownie.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serwer wymaga wtyczki notify do OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Otwiera sesję z prośbą do FlashCode o instalację wtyczki. Wyślij wiadomość, a potem sprawdź ponownie.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serwer wymaga wtyczki notify do FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Wtyczka notify</string>
     <string name="settings_notifications_plugin_installed">Zainstalowana</string>
     <string name="settings_notifications_plugin_not_running">Nie działa</string>
     <string name="settings_notifications_plugin_not_installed">Niezainstalowana</string>
     <string name="settings_notifications_plugin_check_failed">Nie udało się sprawdzić statusu</string>
-    <string name="settings_notifications_set_up">Skonfiguruj z OpenCode</string>
+    <string name="settings_notifications_set_up">Skonfiguruj z FlashCode</string>
     <string name="settings_notifications_check_again">Sprawdź ponownie</string>
 
     <!-- Sessions -->
@@ -88,9 +88,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s” jest na innym serwerze. Wybierz sesję na tym serwerze lub zmień serwer.</string>
-    <string name="settings_delegator_mode_footer">Tryb wbudowany korzysta z OpenAI, bez sesji. Tryb sesji OpenCode działa w sesji na twoim serwerze.</string>
+    <string name="settings_delegator_mode_footer">Tryb wbudowany korzysta z OpenAI, bez sesji. Tryb sesji FlashCode działa w sesji na twoim serwerze.</string>
     <string name="settings_delegator_built_in">Wbudowany</string>
-    <string name="settings_delegator_opencode_session">Sesja OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesja FlashCode</string>
     <string name="settings_delegator_target_header">Sesja docelowa</string>
     <string name="settings_delegator_target_footer">Tryb automatyczny używa sesji „Voice” na tym serwerze. Wyświetlana sesja to ta widoczna na ekranie.</string>
     <string name="settings_delegator_automatic">Automatycznie</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">W schowku nie ma linku parowania. Skopiuj link wyświetlony przez opencode pair i spróbuj ponownie.</string>
     <string name="settings_pairing_point_camera">Skieruj aparat na kod QR</string>
     <string name="settings_pairing_paste_link">Wklej link parowania</string>
-    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w OpenCode lub uruchom %1$s w terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w FlashCode lub uruchom %1$s w terminalu.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkrypcja</string>
     <string name="settings_sessions_thoughts_title">Myśli</string>
@@ -311,5 +311,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

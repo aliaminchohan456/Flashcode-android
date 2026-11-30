@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · retrying in %2$d s</string>
     <string name="server_run_retry_now">%1$s · retrying</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Couldn’t reach the OpenCode server</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Couldn’t reach the FlashCode server</string>
     <string name="server_error_folder_gone">The folder is gone</string>
-    <string name="server_error_uploads_unsupported">This server doesn’t support file attachments. Update OpenCode on your computer.</string>
-    <string name="server_error_archiving_unsupported">This server doesn’t support archiving. Update OpenCode on your computer.</string>
+    <string name="server_error_uploads_unsupported">This server doesn’t support file attachments. Update FlashCode on your computer.</string>
+    <string name="server_error_archiving_unsupported">This server doesn’t support archiving. Update FlashCode on your computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode isn’t allowed to reach devices on your local network. Turn on Nearby devices for OpenCode in Settings, then try again.</string>
+    <string name="server_local_network_denied">FlashCode isn’t allowed to reach devices on your local network. Turn on Nearby devices for FlashCode in Settings, then try again.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Untitled session</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell was killed</string>
     <string name="server_tool_shell_exit_code">Command exited with code %1$d</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">Resolved address (lookup after failure): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">This tailnet name resolved to an address outside Tailscale’s range, so Tailscale DNS may not be in use. In the Tailscale app, turn on Use Tailscale DNS settings, and turn off Private DNS or any DNS-changing VPN profile.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Local Network</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">isn’t a web address</string>
     <string name="server_pairing_origin_bad_scheme">doesn’t start with http:// or https://</string>
     <string name="server_pairing_origin_no_host">has no host name</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">has a port outside 1–65535</string>
     <string name="server_pairing_origin_path">has a path, and the server must be at the root of its address</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">The connection dropped after the message was sent, so it may have arrived.</string>
 
     <!-- LiveCatalog.kt -->
@@ -109,7 +109,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">This pairing code expired or was already used. Run `opencode pair --remote` again.</string>
-    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update OpenCode on your computer, or enter the server manually.</string>
+    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update FlashCode on your computer, or enter the server manually.</string>
     <string name="server_error_notification_previews_need_https">Encrypted notification previews need an HTTPS server connection.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -123,7 +123,7 @@
     <string name="server_tool_failed">Tool failed</string>
     <string name="server_error_list_folder">The server couldn’t list this folder</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Couldn’t load projects and sessions</string>
     <string name="server_error_load_session_family">Couldn’t load the session family</string>
     <string name="server_error_update_session">Couldn’t update the session</string>

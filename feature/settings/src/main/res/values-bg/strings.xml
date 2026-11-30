@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Отворете настройките на Android</string>
     <string name="settings_notifications_turn_on">Включване на известия</string>
     <string name="settings_notifications_server_header">Сървър</string>
-    <string name="settings_notifications_set_up_footer">Отваря сесия със заявка към OpenCode да инсталира плъгина. Изпратете я, после проверете отново.</string>
-    <string name="settings_notifications_plugin_needed_footer">Сървърът се нуждае от плъгина notify за OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Отваря сесия със заявка към FlashCode да инсталира плъгина. Изпратете я, после проверете отново.</string>
+    <string name="settings_notifications_plugin_needed_footer">Сървърът се нуждае от плъгина notify за FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Плъгин за известия</string>
     <string name="settings_notifications_plugin_installed">Инсталиран</string>
     <string name="settings_notifications_plugin_not_running">Не работи</string>
     <string name="settings_notifications_plugin_not_installed">Не е инсталиран</string>
     <string name="settings_notifications_plugin_check_failed">Неуспешна проверка на състоянието</string>
-    <string name="settings_notifications_set_up">Настройване с OpenCode</string>
+    <string name="settings_notifications_set_up">Настройване с FlashCode</string>
     <string name="settings_notifications_check_again">Проверете отново</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">„%1$s“ е на друг сървър. Изберете агент на този сървър или сменете сървъра.</string>
-    <string name="settings_delegator_mode_footer">Вграденият режим използва OpenAI без сесия. Режимът „Сесия в OpenCode“ работи в сесия на вашия сървър.</string>
+    <string name="settings_delegator_mode_footer">Вграденият режим използва OpenAI без сесия. Режимът „Сесия в FlashCode“ работи в сесия на вашия сървър.</string>
     <string name="settings_delegator_built_in">Вграден</string>
-    <string name="settings_delegator_opencode_session">Сесия в OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сесия в FlashCode</string>
     <string name="settings_delegator_target_header">Целева сесия</string>
     <string name="settings_delegator_target_footer">„Автоматично“ използва сесия „Voice“ на този сървър. „Текуща сесия“ използва тази на екрана.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">В клипборда няма връзка за сдвояване. Копирайте връзката, която opencode pair показва, и опитайте отново.</string>
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
-    <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в OpenCode или изпълнете %1$s в терминал.</string>
+    <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в FlashCode или изпълнете %1$s в терминал.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Транскрипция</string>
     <string name="settings_sessions_thoughts_title">Разсъждения</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

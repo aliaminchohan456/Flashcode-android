@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">เปิดการตั้งค่า Android</string>
     <string name="settings_notifications_turn_on">เปิดการแจ้งเตือน</string>
     <string name="settings_notifications_server_header">เซิร์ฟเวอร์</string>
-    <string name="settings_notifications_set_up_footer">เปิดเซสชันเพื่อขอให้ OpenCode ติดตั้งปลั๊กอิน ส่งข้อความแล้วตรวจสอบอีกครั้ง</string>
-    <string name="settings_notifications_plugin_needed_footer">เซิร์ฟเวอร์ต้องมีปลั๊กอินแจ้งเตือนของ OpenCode</string>
+    <string name="settings_notifications_set_up_footer">เปิดเซสชันเพื่อขอให้ FlashCode ติดตั้งปลั๊กอิน ส่งข้อความแล้วตรวจสอบอีกครั้ง</string>
+    <string name="settings_notifications_plugin_needed_footer">เซิร์ฟเวอร์ต้องมีปลั๊กอินแจ้งเตือนของ FlashCode</string>
     <string name="settings_notifications_notify_plugin">ปลั๊กอินแจ้งเตือน</string>
     <string name="settings_notifications_plugin_installed">ติดตั้งแล้ว</string>
     <string name="settings_notifications_plugin_not_running">ไม่ได้ทำงานอยู่</string>
     <string name="settings_notifications_plugin_not_installed">ยังไม่ได้ติดตั้ง</string>
     <string name="settings_notifications_plugin_check_failed">ตรวจสอบสถานะไม่ได้</string>
-    <string name="settings_notifications_set_up">ตั้งค่าด้วย OpenCode</string>
+    <string name="settings_notifications_set_up">ตั้งค่าด้วย FlashCode</string>
     <string name="settings_notifications_check_again">ตรวจสอบอีกครั้ง</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ผู้มอบหมายงาน</string>
     <string name="settings_delegator_other_server_note">“%1$s” อยู่บนเซิร์ฟเวอร์อื่น เลือกจากเซิร์ฟเวอร์นี้หรือเปลี่ยนเซิร์ฟเวอร์</string>
-    <string name="settings_delegator_mode_footer">แบบในตัวทำงานผ่าน OpenAI โดยไม่ใช้เซสชัน ส่วนเซสชัน OpenCode ทำงานในเซสชันบนเซิร์ฟเวอร์ของคุณ</string>
+    <string name="settings_delegator_mode_footer">แบบในตัวทำงานผ่าน OpenAI โดยไม่ใช้เซสชัน ส่วนเซสชัน FlashCode ทำงานในเซสชันบนเซิร์ฟเวอร์ของคุณ</string>
     <string name="settings_delegator_built_in">ในตัว</string>
-    <string name="settings_delegator_opencode_session">เซสชัน OpenCode</string>
+    <string name="settings_delegator_opencode_session">เซสชัน FlashCode</string>
     <string name="settings_delegator_target_header">เซสชันเป้าหมาย</string>
     <string name="settings_delegator_target_footer">อัตโนมัติใช้เซสชัน “Voice” บนเซิร์ฟเวอร์นี้ ส่วนเซสชันที่กำลังดูใช้เซสชันบนหน้าจอ</string>
     <string name="settings_delegator_automatic">อัตโนมัติ</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ไม่มีลิงก์จับคู่ในคลิปบอร์ด คัดลอกลิงก์ที่ opencode pair แสดง แล้วลองอีกครั้ง</string>
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
-    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน OpenCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
+    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน FlashCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">บทสนทนา</string>
     <string name="settings_sessions_thoughts_title">ความคิด</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -367,7 +367,7 @@ class NewSessionDraftTests {
     }
 
     @Test fun aCreatedPrivateWorkspaceIsSelected() = draftTest { h ->
-        val path = "/data/user/0/ai.opencode.mobilecode.debug/files/runtime/home/workspaces/notes"
+        val path = "/data/user/0/ai.flashcode.android.debug/files/runtime/home/workspaces/notes"
         val state = FolderBrowserFeature.State(server = server, canCreateWorkspaces = true, isNewWorkspaceOpen = true, newWorkspaceName = "Notes")
         val store = h.store(state, { FolderBrowserFeature() })
         store.send(FolderBrowserFeature.Action.WorkspaceCreated(Result.success(path))) {

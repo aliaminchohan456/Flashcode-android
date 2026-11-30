@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · ከ%2$d ሰከንድ በኋላ እንደገና ይሞክራል</string>
     <string name="server_run_retry_now">%1$s · እንደገና በመሞከር ላይ</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">የOpenCode አገልጋይን ማግኘት አልተቻለም</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">የFlashCode አገልጋይን ማግኘት አልተቻለም</string>
     <string name="server_error_folder_gone">አቃፊው ከእንግዲህ የለም</string>
-    <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
-    <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
+    <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ FlashCodeን ያዘምኑ።</string>
+    <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ FlashCodeን ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለOpenCode በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="server_local_network_denied">FlashCode በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለFlashCode በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ርዕስ የሌለው ክፍለ ጊዜ</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">ሼል</string>
     <string name="server_tool_shell_killed">ሼሉ በግድ ተቋርጧል</string>
     <string name="server_tool_shell_exit_code">ትዕዛዙ በኮድ %1$d ተጠናቋል</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">የተገኘው አድራሻ (ከብልሽቱ በኋላ የተፈለገ)፦ %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">ይህ የtailnet ስም ከTailscale ክልል ውጭ ያለ አድራሻ ሰጥቷል፣ ስለዚህ Tailscale DNS በጥቅም ላይ ላይሆን ይችላል። በTailscale መተግበሪያ ውስጥ የTailscale DNS ቅንብሮችን መጠቀም ያብሩ፣ የግል DNSን ወይም DNSን የሚቀይር ማንኛውንም የVPN መገለጫ ያጥፉ።</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">አካባቢያዊ አውታረ መረብ</string>
     <string name="server_connection_route_loopback">ወደ ራስ ግንኙነት</string>
     <string name="server_connection_route_internet">በይነመረብ</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">የድር አድራሻ አይደለም</string>
     <string name="server_pairing_origin_bad_scheme">በhttp:// ወይም https:// አይጀምርም</string>
     <string name="server_pairing_origin_no_host">የአስተናጋጅ ስም የለውም</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">ከ1–65535 ክልል ውጭ የሆነ ወደብ አለው</string>
     <string name="server_pairing_origin_path">ዱካ ይዟል፣ አገልጋዩ ግን በአድራሻው ሥር መሆን አለበት</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">አገልጋይ</string>
     <string name="server_friendly_name_numbered">አገልጋይ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">መልእክቱ ከተላከ በኋላ ግንኙነቱ ተቋርጧል፣ ስለዚህ መልእክቱ ደርሶ ሊሆን ይችላል።</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። `opencode pair --remote` እንደገና አሂድ።</string>
-    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ OpenCodeን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
+    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ FlashCodeን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
     <string name="server_error_notification_previews_need_https">የተመሰጠሩ የማሳወቂያ ቅድመ እይታዎች የHTTPS አገልጋይ ግንኙነት ይፈልጋሉ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -120,7 +120,7 @@
     <string name="server_tool_failed">መሳሪያው አልተሳካም</string>
     <string name="server_error_list_folder">አገልጋዩ የዚህን አቃፊ ይዘት መዘርዘር አልቻለም</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ፕሮጀክቶችንና ክፍለ ጊዜዎችን መጫን አልተቻለም</string>
     <string name="server_error_load_session_family">ተዛማጅ ክፍለ ጊዜዎችን መጫን አልተቻለም</string>
     <string name="server_error_update_session">ክፍለ ጊዜውን ማዘመን አልተቻለም</string>

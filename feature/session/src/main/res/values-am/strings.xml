@@ -39,7 +39,7 @@
     <string name="session_folder_title">አቃፊ</string>
     <string name="session_folder_select">ምረጥ</string>
     <string name="session_folder_new_workspace">አዲስ የግል workspace</string>
-    <string name="session_folder_new_workspace_description">በOpenCode መተግበሪያ ማከማቻ ውስጥ የግል workspace ፍጠር።</string>
+    <string name="session_folder_new_workspace_description">በFlashCode መተግበሪያ ማከማቻ ውስጥ የግል workspace ፍጠር።</string>
     <string name="session_folder_workspace_name">የworkspace ስም</string>
     <string name="session_folder_workspace_name_invalid">ሰያፍ መስመር የሌለበት ስም አስገባ።</string>
     <string name="session_folder_workspace_create_failed">workspaceን መፍጠር አልተቻለም።</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">ቆሟል</string>
     <string name="session_goal_status_complete">ተጠናቋል</string>
     <string name="session_goal_empty_title">ለዓላማ ማሳካት ይቀጥሉ</string>
-    <string name="session_goal_empty_message">OpenCode ዓላማው እስኪሳካ ድረስ ይሠራል፤ እርስዎን ሲያስፈልገው ያቆማል፤ ወይም የዙሮች ገደቡን ሲያርፍ ያቆማል።</string>
+    <string name="session_goal_empty_message">FlashCode ዓላማው እስኪሳካ ድረስ ይሠራል፤ እርስዎን ሲያስፈልገው ያቆማል፤ ወይም የዙሮች ገደቡን ሲያርፍ ያቆማል።</string>
     <string name="session_goal_objective_label">ዓላማ</string>
-    <string name="session_goal_objective_placeholder">OpenCode ምን ማሳካት ነው የሚገባው؟</string>
+    <string name="session_goal_objective_placeholder">FlashCode ምን ማሳካት ነው የሚገባው؟</string>
     <string name="session_goal_start">ግብ ጀምር</string>
     <string name="session_goal_pause">አቁም</string>
     <string name="session_goal_resume">ቀጥል</string>

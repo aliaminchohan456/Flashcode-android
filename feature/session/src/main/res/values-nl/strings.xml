@@ -39,7 +39,7 @@
     <string name="session_folder_title">Map</string>
     <string name="session_folder_select">Selecteren</string>
     <string name="session_folder_new_workspace">Nieuwe privéwerkruimte</string>
-    <string name="session_folder_new_workspace_description">Maak een privéwerkruimte in de appopslag van OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Maak een privéwerkruimte in de appopslag van FlashCode.</string>
     <string name="session_folder_workspace_name">Naam van werkruimte</string>
     <string name="session_folder_workspace_name_invalid">Voer een naam zonder schuine strepen in.</string>
     <string name="session_folder_workspace_create_failed">De werkruimte kon niet worden aangemaakt.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Gepauzeerd</string>
     <string name="session_goal_status_complete">Voltooid</string>
     <string name="session_goal_empty_title">Blijf werken aan een doel</string>
-    <string name="session_goal_empty_message">OpenCode blijft werken totdat het doel is bereikt, pauzeert wanneer het jou nodig heeft, of stopt bij de rondelimiet.</string>
+    <string name="session_goal_empty_message">FlashCode blijft werken totdat het doel is bereikt, pauzeert wanneer het jou nodig heeft, of stopt bij de rondelimiet.</string>
     <string name="session_goal_objective_label">Doel</string>
-    <string name="session_goal_objective_placeholder">Wat moet OpenCode doen?</string>
+    <string name="session_goal_objective_placeholder">Wat moet FlashCode doen?</string>
     <string name="session_goal_start">Doel starten</string>
     <string name="session_goal_pause">Pauzeren</string>
     <string name="session_goal_resume">Hervatten</string>

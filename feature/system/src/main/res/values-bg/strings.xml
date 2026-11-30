@@ -5,7 +5,7 @@
     <string name="system_open_session">Отворете сесията</string>
     <string name="widget_start_call_description">Започва гласово обаждане в избрана сесия или в последната прегледана.</string>
     <string name="widget_open_session_description">Отваря избрана сесия.</string>
-    <string name="widget_new_session_description">Отваря нова сесия в OpenCode.</string>
+    <string name="widget_new_session_description">Отваря нова сесия в FlashCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Избрана</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Сесия</string>
     <string name="system_project_type_name">Проект</string>
-    <string name="system_intent_open_session_description">Отваря сесия в OpenCode.</string>
-    <string name="system_intent_new_session_description">Започва нова сесия в OpenCode.</string>
+    <string name="system_intent_open_session_description">Отваря сесия в FlashCode.</string>
+    <string name="system_intent_new_session_description">Започва нова сесия в FlashCode.</string>
     <string name="system_intent_start_voice_call_title">Започване на гласово обаждане</string>
-    <string name="system_intent_start_voice_call_description">Започва гласово обаждане с OpenCode в сесия. Ако няма избрана сесия, използва последната прегледана.</string>
+    <string name="system_intent_start_voice_call_description">Започва гласово обаждане с FlashCode в сесия. Ако няма избрана сесия, използва последната прегледана.</string>
     <string name="system_intent_background_call_title">Започване на гласово обаждане на заден план</string>
-    <string name="system_intent_background_call_description">Започва гласово обаждане с OpenCode, без да отваря приложението. Обаждането се показва в лентата на състоянието и на заключения екран.</string>
+    <string name="system_intent_background_call_description">Започва гласово обаждане с FlashCode, без да отваря приложението. Обаждането се показва в лентата на състоянието и на заключения екран.</string>
     <string name="system_delivery_type_name">Изпращане</string>
     <string name="system_delivery_steer">Насочи</string>
     <string name="system_delivery_queue">Постави на опашка</string>
-    <string name="system_ask_title">Попитайте OpenCode</string>
-    <string name="system_ask_description">Изпраща съобщение до сесия в OpenCode, без да отваря приложението.</string>
+    <string name="system_ask_title">Попитайте FlashCode</string>
+    <string name="system_ask_description">Изпраща съобщение до сесия в FlashCode, без да отваря приложението.</string>
     <string name="system_ask_message_title">Съобщение</string>
-    <string name="system_ask_message_placeholder">Какво да направи OpenCode?</string>
+    <string name="system_ask_message_placeholder">Какво да направи FlashCode?</string>
     <string name="system_ask_session_title">Сесия</string>
     <string name="system_ask_started_new_session">Започната е нова сесия в %1$s</string>
     <string name="system_ask_queued_for">На опашка за „%1$s“</string>
     <string name="system_ask_sent_to">Изпратено до „%1$s“</string>
     <string name="system_ask_your_session">вашата сесия</string>
-    <string name="system_ask_no_server">Първо отворете OpenCode и се свържете със сървър.</string>
-    <string name="system_ask_no_project">Първо отворете OpenCode и започнете сесия.</string>
+    <string name="system_ask_no_server">Първо отворете FlashCode и се свържете със сървър.</string>
+    <string name="system_ask_no_project">Първо отворете FlashCode и започнете сесия.</string>
     <string name="system_ask_empty_message">Няма нищо за изпращане.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Неуспешно изпращане до OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Неуспешно изпращане до FlashCode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Заглушено</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Споделени елементи</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Докоснете, за да продължите в OpenCode</string>
+    <string name="system_share_continue_notification_body">Докоснете, за да продължите в FlashCode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">вашият сървър</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Неуспешно качване на файлове в %1$s</string>
     <string name="system_share_problem_sign_in">Неуспешно влизане в %1$s</string>
     <string name="system_share_problem_send">Неуспешно изпращане до %1$s</string>
-    <string name="system_share_problem_no_credentials">Отворете OpenCode веднъж, за да изпращате оттук</string>
+    <string name="system_share_problem_no_credentials">Отворете FlashCode веднъж, за да изпращате оттук</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d изображение</item>
         <item quantity="other">%d изображения</item>
@@ -114,12 +114,12 @@
         <item quantity="one">%d файл не беше добавен</item>
         <item quantity="other">%d файла не бяха добавени</item>
     </plurals>
-    <string name="system_share_save_failed_title">Неуспешно запазване за OpenCode</string>
-    <string name="system_share_continue_description">Продължи в OpenCode</string>
+    <string name="system_share_save_failed_title">Неуспешно запазване за FlashCode</string>
+    <string name="system_share_continue_description">Продължи в FlashCode</string>
     <string name="system_share_no_server_title">Първо се свържете със сървър</string>
-    <string name="system_share_no_server_message">Отворете OpenCode и се свържете с компютъра си, след което споделете отново.</string>
+    <string name="system_share_no_server_message">Отворете FlashCode и се свържете с компютъра си, след което споделете отново.</string>
     <string name="system_share_send_later">Изпрати по-късно</string>
-    <string name="system_share_saved_continue">Запазено. Отворете OpenCode, за да продължите</string>
+    <string name="system_share_saved_continue">Запазено. Отворете FlashCode, за да продължите</string>
     <string name="system_share_loading_description">Зареждане на споделените елементи</string>
     <string name="system_share_image_description">Изображение</string>
     <string name="system_share_image_position_description">Изображение %1$d от %2$d</string>

@@ -39,7 +39,7 @@
     <string name="session_folder_title">Ordner</string>
     <string name="session_folder_select">Auswählen</string>
     <string name="session_folder_new_workspace">Neuer privater Arbeitsbereich</string>
-    <string name="session_folder_new_workspace_description">Erstelle einen privaten Arbeitsbereich im App-Speicher von OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Erstelle einen privaten Arbeitsbereich im App-Speicher von FlashCode.</string>
     <string name="session_folder_workspace_name">Name des Arbeitsbereichs</string>
     <string name="session_folder_workspace_name_invalid">Gib einen Namen ohne Schrägstriche ein.</string>
     <string name="session_folder_workspace_create_failed">Der Arbeitsbereich konnte nicht erstellt werden.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Pausiert</string>
     <string name="session_goal_status_complete">Abgeschlossen</string>
     <string name="session_goal_empty_title">Weiter auf ein Ziel hinarbeiten</string>
-    <string name="session_goal_empty_message">OpenCode macht weiter, bis das Ziel erreicht ist, pausiert, wenn es dich braucht, oder das Rundenlimit erreicht ist.</string>
+    <string name="session_goal_empty_message">FlashCode macht weiter, bis das Ziel erreicht ist, pausiert, wenn es dich braucht, oder das Rundenlimit erreicht ist.</string>
     <string name="session_goal_objective_label">Ziel</string>
-    <string name="session_goal_objective_placeholder">Was soll OpenCode erreichen?</string>
+    <string name="session_goal_objective_placeholder">Was soll FlashCode erreichen?</string>
     <string name="session_goal_start">Ziel starten</string>
     <string name="session_goal_pause">Pausieren</string>
     <string name="session_goal_resume">Fortsetzen</string>

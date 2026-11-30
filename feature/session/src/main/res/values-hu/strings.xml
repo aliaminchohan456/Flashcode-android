@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mappa</string>
     <string name="session_folder_select">Kijelölés</string>
     <string name="session_folder_new_workspace">Új privát munkaterület</string>
-    <string name="session_folder_new_workspace_description">Hozzon létre egy privát munkaterületet az OpenCode alkalmazás tárhelyén.</string>
+    <string name="session_folder_new_workspace_description">Hozzon létre egy privát munkaterületet az FlashCode alkalmazás tárhelyén.</string>
     <string name="session_folder_workspace_name">Munkaterület neve</string>
     <string name="session_folder_workspace_name_invalid">Adjon meg egy nevet perjelek nélkül.</string>
     <string name="session_folder_workspace_create_failed">Nem sikerült létrehozni a munkaterületet.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Szüneteltetve</string>
     <string name="session_goal_status_complete">Teljesítve</string>
     <string name="session_goal_empty_title">Cél felé dolgozva</string>
-    <string name="session_goal_empty_message">Az OpenCode folytatja a munkát, amíg a cél teljesül, szünetel, ha rád szorul, vagy eléri a körök maximális számát.</string>
+    <string name="session_goal_empty_message">Az FlashCode folytatja a munkát, amíg a cél teljesül, szünetel, ha rád szorul, vagy eléri a körök maximális számát.</string>
     <string name="session_goal_objective_label">Célkitűzés</string>
-    <string name="session_goal_objective_placeholder">Mit végezzen az OpenCode?</string>
+    <string name="session_goal_objective_placeholder">Mit végezzen az FlashCode?</string>
     <string name="session_goal_start">Cél indítása</string>
     <string name="session_goal_pause">Szünet</string>
     <string name="session_goal_resume">Folytatás</string>

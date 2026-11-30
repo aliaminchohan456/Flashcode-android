@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Otvori Android postavke</string>
     <string name="settings_notifications_turn_on">Uključi obavještenja</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">Otvara sesiju s upitom da OpenCode instalira plugin. Pošalji upit, pa provjeri ponovo.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serveru je potreban OpenCode plugin za obavještenja.</string>
+    <string name="settings_notifications_set_up_footer">Otvara sesiju s upitom da FlashCode instalira plugin. Pošalji upit, pa provjeri ponovo.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serveru je potreban FlashCode plugin za obavještenja.</string>
     <string name="settings_notifications_notify_plugin">Plugin za obavještenja</string>
     <string name="settings_notifications_plugin_installed">Instaliran</string>
     <string name="settings_notifications_plugin_not_running">Nije pokrenut</string>
     <string name="settings_notifications_plugin_not_installed">Nije instaliran</string>
     <string name="settings_notifications_plugin_check_failed">Provjera statusa nije uspjela</string>
-    <string name="settings_notifications_set_up">Podesi uz OpenCode</string>
+    <string name="settings_notifications_set_up">Podesi uz FlashCode</string>
     <string name="settings_notifications_check_again">Provjeri ponovo</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s“ je na drugom serveru. Odaberi jednu na ovom serveru ili promijeni server.</string>
-    <string name="settings_delegator_mode_footer">Ugrađeni radi putem OpenAI, bez sesije. OpenCode sesija radi u sesiji na tvom serveru.</string>
+    <string name="settings_delegator_mode_footer">Ugrađeni radi putem OpenAI, bez sesije. FlashCode sesija radi u sesiji na tvom serveru.</string>
     <string name="settings_delegator_built_in">Ugrađeni</string>
-    <string name="settings_delegator_opencode_session">OpenCode sesija</string>
+    <string name="settings_delegator_opencode_session">FlashCode sesija</string>
     <string name="settings_delegator_target_header">Ciljna sesija</string>
     <string name="settings_delegator_target_footer">Opcija „Automatski“ koristi sesiju „Glas“ na ovom serveru. Opcija „Prikazana sesija“ koristi onu na ekranu.</string>
     <string name="settings_delegator_automatic">Automatski</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">U međuspremniku nema linka za uparivanje. Kopiraj link koji opencode pair ispiše, pa pokušaj ponovo.</string>
     <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
-    <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji OpenCode ili pokreni %1$s u terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji FlashCode ili pokreni %1$s u terminalu.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Razmišljanja</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

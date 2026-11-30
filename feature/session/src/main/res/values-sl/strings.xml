@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mapa</string>
     <string name="session_folder_select">Izberi</string>
     <string name="session_folder_new_workspace">Novo zasebno delovno okolje</string>
-    <string name="session_folder_new_workspace_description">Ustvarite zasebno delovno okolje v shrambi aplikacije OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Ustvarite zasebno delovno okolje v shrambi aplikacije FlashCode.</string>
     <string name="session_folder_workspace_name">Ime delovnega okolja</string>
     <string name="session_folder_workspace_name_invalid">Vnesite ime brez poševnic.</string>
     <string name="session_folder_workspace_create_failed">Delovnega okolja ni bilo mogoče ustvariti.</string>
@@ -266,9 +266,9 @@
     <string name="session_goal_status_paused">V premoru</string>
     <string name="session_goal_status_complete">Dosežen</string>
     <string name="session_goal_empty_title">Nadaljuj do dosega cilja</string>
-    <string name="session_goal_empty_message">OpenCode nadaljuje, dokler cilj ni dosežen, se ustavi, ko vas potrebuje, ali ko doseže omejitev števila krogov.</string>
+    <string name="session_goal_empty_message">FlashCode nadaljuje, dokler cilj ni dosežen, se ustavi, ko vas potrebuje, ali ko doseže omejitev števila krogov.</string>
     <string name="session_goal_objective_label">Cilj</string>
-    <string name="session_goal_objective_placeholder">Kaj naj OpenCode opravi?</string>
+    <string name="session_goal_objective_placeholder">Kaj naj FlashCode opravi?</string>
     <string name="session_goal_start">Začni cilj</string>
     <string name="session_goal_pause">Ustavi</string>
     <string name="session_goal_resume">Nadaljuj</string>

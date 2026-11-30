@@ -39,7 +39,7 @@
     <string name="session_folder_title">Kansio</string>
     <string name="session_folder_select">Valitse</string>
     <string name="session_folder_new_workspace">Uusi yksityinen työtila</string>
-    <string name="session_folder_new_workspace_description">Luo yksityinen työtila OpenCoden sovelluksen tallennustilaan.</string>
+    <string name="session_folder_new_workspace_description">Luo yksityinen työtila FlashCoden sovelluksen tallennustilaan.</string>
     <string name="session_folder_workspace_name">Työtilan nimi</string>
     <string name="session_folder_workspace_name_invalid">Anna nimi ilman vinoviivoja.</string>
     <string name="session_folder_workspace_create_failed">Työtilan luominen epäonnistui.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Tauolla</string>
     <string name="session_goal_status_complete">Valmis</string>
     <string name="session_goal_empty_title">Työskentele tavoitteen eteen</string>
-    <string name="session_goal_empty_message">OpenCode jatkaa, kunnes tavoite saavutetaan, pysähtyy, kun se tarvitsee apuasi, tai saavuttaa kierrosrajansa.</string>
+    <string name="session_goal_empty_message">FlashCode jatkaa, kunnes tavoite saavutetaan, pysähtyy, kun se tarvitsee apuasi, tai saavuttaa kierrosrajansa.</string>
     <string name="session_goal_objective_label">Tavoite</string>
-    <string name="session_goal_objective_placeholder">Mitä OpenCoden pitäisi tehdä?</string>
+    <string name="session_goal_objective_placeholder">Mitä FlashCoden pitäisi tehdä?</string>
     <string name="session_goal_start">Aloita tavoite</string>
     <string name="session_goal_pause">Keskeytä</string>
     <string name="session_goal_resume">Jatka</string>

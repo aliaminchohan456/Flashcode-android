@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android-beállítások megnyitása</string>
     <string name="settings_notifications_turn_on">Értesítések bekapcsolása</string>
     <string name="settings_notifications_server_header">Kiszolgáló</string>
-    <string name="settings_notifications_set_up_footer">Megnyit egy munkamenetet, amelyben megkéri az OpenCode-ot a beépülő modul telepítésére. Küldje el az utasítást, majd ellenőrizze újra.</string>
-    <string name="settings_notifications_plugin_needed_footer">A kiszolgálóhoz szükséges az OpenCode notify beépülő modul.</string>
+    <string name="settings_notifications_set_up_footer">Megnyit egy munkamenetet, amelyben megkéri az FlashCode-ot a beépülő modul telepítésére. Küldje el az utasítást, majd ellenőrizze újra.</string>
+    <string name="settings_notifications_plugin_needed_footer">A kiszolgálóhoz szükséges az FlashCode notify beépülő modul.</string>
     <string name="settings_notifications_notify_plugin">Notify beépülő modul</string>
     <string name="settings_notifications_plugin_installed">Telepítve</string>
     <string name="settings_notifications_plugin_not_running">Nem fut</string>
     <string name="settings_notifications_plugin_not_installed">Nincs telepítve</string>
     <string name="settings_notifications_plugin_check_failed">Nem sikerült ellenőrizni az állapotot</string>
-    <string name="settings_notifications_set_up">Beállítás az OpenCode-dal</string>
+    <string name="settings_notifications_set_up">Beállítás az FlashCode-dal</string>
     <string name="settings_notifications_check_again">Újraellenőrzés</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegáló</string>
     <string name="settings_delegator_other_server_note">„%1$s” egy másik kiszolgálón van. Válasszon egyet ezen a kiszolgálón, vagy váltson kiszolgálót.</string>
-    <string name="settings_delegator_mode_footer">A beépített mód az OpenAI-t használja, munkamenet nélkül. Az OpenCode-munkamenet a saját kiszolgálóján, egy munkamenetben működik.</string>
+    <string name="settings_delegator_mode_footer">A beépített mód az OpenAI-t használja, munkamenet nélkül. Az FlashCode-munkamenet a saját kiszolgálóján, egy munkamenetben működik.</string>
     <string name="settings_delegator_built_in">Beépített</string>
-    <string name="settings_delegator_opencode_session">OpenCode-munkamenet</string>
+    <string name="settings_delegator_opencode_session">FlashCode-munkamenet</string>
     <string name="settings_delegator_target_header">Célmunkamenet</string>
     <string name="settings_delegator_target_footer">Az Automatikus a kiszolgáló „Voice” nevű munkamenetét használja. A Megnyitott munkamenet a képernyőn láthatót.</string>
     <string name="settings_delegator_automatic">Automatikus</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki az opencode pair által kiírt linket, majd próbálja újra.</string>
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
-    <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az OpenCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
+    <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az FlashCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Átirat</string>
     <string name="settings_sessions_thoughts_title">Gondolatok</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

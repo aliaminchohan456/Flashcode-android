@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android-instellingen openen</string>
     <string name="settings_notifications_turn_on">Meldingen inschakelen</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">Opent een sessie met het verzoek aan OpenCode om de plug-in te installeren. Verzend het bericht en controleer opnieuw.</string>
-    <string name="settings_notifications_plugin_needed_footer">De server heeft de OpenCode notify-plug-in nodig.</string>
+    <string name="settings_notifications_set_up_footer">Opent een sessie met het verzoek aan FlashCode om de plug-in te installeren. Verzend het bericht en controleer opnieuw.</string>
+    <string name="settings_notifications_plugin_needed_footer">De server heeft de FlashCode notify-plug-in nodig.</string>
     <string name="settings_notifications_notify_plugin">Notify-plug-in</string>
     <string name="settings_notifications_plugin_installed">Geïnstalleerd</string>
     <string name="settings_notifications_plugin_not_running">Niet actief</string>
     <string name="settings_notifications_plugin_not_installed">Niet geïnstalleerd</string>
     <string name="settings_notifications_plugin_check_failed">Status controleren mislukt</string>
-    <string name="settings_notifications_set_up">Instellen met OpenCode</string>
+    <string name="settings_notifications_set_up">Instellen met FlashCode</string>
     <string name="settings_notifications_check_again">Opnieuw controleren</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” staat op een andere server. Kies er een op deze server of wissel van server.</string>
-    <string name="settings_delegator_mode_footer">Ingebouwd werkt via OpenAI, zonder sessie. OpenCode-sessie werkt in een sessie op je server.</string>
+    <string name="settings_delegator_mode_footer">Ingebouwd werkt via OpenAI, zonder sessie. FlashCode-sessie werkt in een sessie op je server.</string>
     <string name="settings_delegator_built_in">Ingebouwd</string>
-    <string name="settings_delegator_opencode_session">OpenCode-sessie</string>
+    <string name="settings_delegator_opencode_session">FlashCode-sessie</string>
     <string name="settings_delegator_target_header">Doelsessie</string>
     <string name="settings_delegator_target_footer">Automatisch gebruikt een sessie met de naam “Voice” op deze server. Huidige sessie gebruikt de sessie op het scherm.</string>
     <string name="settings_delegator_automatic">Automatisch</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Er staat geen koppellink op je klembord. Kopieer de link die opencode pair toont en probeer het opnieuw.</string>
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
-    <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in OpenCode, of voer %1$s uit in een terminal.</string>
+    <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in FlashCode, of voer %1$s uit in een terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcript</string>
     <string name="settings_sessions_thoughts_title">Gedachten</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

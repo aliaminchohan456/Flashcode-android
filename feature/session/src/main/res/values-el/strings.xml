@@ -39,7 +39,7 @@
     <string name="session_folder_title">Φάκελος</string>
     <string name="session_folder_select">Επιλογή</string>
     <string name="session_folder_new_workspace">Νέος ιδιωτικός χώρος εργασίας</string>
-    <string name="session_folder_new_workspace_description">Δημιουργήστε έναν ιδιωτικό χώρο εργασίας στον αποθηκευτικό χώρο της εφαρμογής OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Δημιουργήστε έναν ιδιωτικό χώρο εργασίας στον αποθηκευτικό χώρο της εφαρμογής FlashCode.</string>
     <string name="session_folder_workspace_name">Όνομα χώρου εργασίας</string>
     <string name="session_folder_workspace_name_invalid">Εισαγάγετε ένα όνομα χωρίς πλάγιες καθέτους.</string>
     <string name="session_folder_workspace_create_failed">Αδυναμία δημιουργίας χώρου εργασίας.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Σε παύση</string>
     <string name="session_goal_status_complete">Ολοκληρώθηκε</string>
     <string name="session_goal_empty_title">Συνέχισε να δουλεύεις για έναν στόχο</string>
-    <string name="session_goal_empty_message">Το OpenCode συνεχίζει μέχρι να επιτευχθεί ο στόχος, κάνει παύση όταν χρειάζεται εσένα ή φτάσει στο όριο γύρων.</string>
+    <string name="session_goal_empty_message">Το FlashCode συνεχίζει μέχρι να επιτευχθεί ο στόχος, κάνει παύση όταν χρειάζεται εσένα ή φτάσει στο όριο γύρων.</string>
     <string name="session_goal_objective_label">Στόχος</string>
-    <string name="session_goal_objective_placeholder">Τι πρέπει να πετύχει το OpenCode;</string>
+    <string name="session_goal_objective_placeholder">Τι πρέπει να πετύχει το FlashCode;</string>
     <string name="session_goal_start">Έναρξη στόχου</string>
     <string name="session_goal_pause">Παύση</string>
     <string name="session_goal_resume">Συνέχεια</string>

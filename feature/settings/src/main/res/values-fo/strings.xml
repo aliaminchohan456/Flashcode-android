@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Opna Android-innstillingar</string>
     <string name="settings_notifications_turn_on">Tendra fráboðanir</string>
     <string name="settings_notifications_server_header">Ambætari</string>
-    <string name="settings_notifications_set_up_footer">Opnar eina setu, sum biður OpenCode leggja tilskotið inn. Send boðini og kanna so aftur.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ambætarin krevur OpenCode-tilskotið til fráboðanir.</string>
+    <string name="settings_notifications_set_up_footer">Opnar eina setu, sum biður FlashCode leggja tilskotið inn. Send boðini og kanna so aftur.</string>
+    <string name="settings_notifications_plugin_needed_footer">Ambætarin krevur FlashCode-tilskotið til fráboðanir.</string>
     <string name="settings_notifications_notify_plugin">Fráboðanartilskot</string>
     <string name="settings_notifications_plugin_installed">Lagt inn</string>
     <string name="settings_notifications_plugin_not_running">Koyrir ikki</string>
     <string name="settings_notifications_plugin_not_installed">Ikki lagt inn</string>
     <string name="settings_notifications_plugin_check_failed">Kundi ikki kanna støðuna</string>
-    <string name="settings_notifications_set_up">Set upp við OpenCode</string>
+    <string name="settings_notifications_set_up">Set upp við FlashCode</string>
     <string name="settings_notifications_check_again">Kanna aftur</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Arbeiðsbýtari</string>
     <string name="settings_delegator_other_server_note">“%1$s” er á einum øðrum ambætara. Vel eina á hesum ambætaranum, ella skift ambætara.</string>
-    <string name="settings_delegator_mode_footer">Innbygt koyrir á OpenAI uttan setu. OpenCode-seta virkar í einari setu á tínum ambætara.</string>
+    <string name="settings_delegator_mode_footer">Innbygt koyrir á OpenAI uttan setu. FlashCode-seta virkar í einari setu á tínum ambætara.</string>
     <string name="settings_delegator_built_in">Innbygt</string>
-    <string name="settings_delegator_opencode_session">OpenCode-seta</string>
+    <string name="settings_delegator_opencode_session">FlashCode-seta</string>
     <string name="settings_delegator_target_header">Seta at brúka</string>
     <string name="settings_delegator_target_footer">Sjálvvirkandi brúkar eina „Rødd“-setu á hesum ambætara. Víst seta brúkar setuna á skíggjanum.</string>
     <string name="settings_delegator_automatic">Sjálvvirkandi</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Eingin paringarleinkja er á klippiborðinum. Avrita leinkjuna, sum opencode pair vísir, og royn aftur.</string>
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
-    <string name="settings_pairing_computer_hint">Opna innstillingarnar í OpenCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
+    <string name="settings_pairing_computer_hint">Opna innstillingarnar í FlashCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Samrit</string>
     <string name="settings_sessions_thoughts_title">Hugskot</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

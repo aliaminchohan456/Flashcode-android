@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Nuk u kërkua dot leja. Provo sërish.</string>
-    <string name="drawer_notifications_open_settings_error">Nuk u hapën dot cilësimet. Hap cilësimet e Android dhe zgjidh Njoftimet → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nuk u hapën dot cilësimet. Hap cilësimet e Android dhe zgjidh Njoftimet → FlashCode.</string>
     <string name="drawer_delete_session_error">Nuk u fshi dot “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nuk u fshi dot %1$d sesion</item>

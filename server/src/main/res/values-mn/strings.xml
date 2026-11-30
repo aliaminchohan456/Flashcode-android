@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d сек дараа дахин оролдоно</string>
     <string name="server_run_retry_now">%1$s · дахин оролдож байна</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode сервертэй холбогдож чадсангүй</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">FlashCode сервертэй холбогдож чадсангүй</string>
     <string name="server_error_folder_gone">Хавтас байхгүй болсон</string>
-    <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Компьютер дээрх OpenCode-оо шинэчилнэ үү.</string>
-    <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Компьютер дээрх OpenCode-ийг шинэчилнэ үү.</string>
+    <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Компьютер дээрх FlashCode-оо шинэчилнэ үү.</string>
+    <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Компьютер дээрх FlashCode-ийг шинэчилнэ үү.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-д дотоод сүлжээний төхөөрөмжүүдтэй холбогдох зөвшөөрөл алга. Тохиргооноос OpenCode-ийн «Ойролцоох төхөөрөмжүүд» зөвшөөрлийг идэвхжүүлээд дахин оролдоно уу.</string>
+    <string name="server_local_network_denied">FlashCode-д дотоод сүлжээний төхөөрөмжүүдтэй холбогдох зөвшөөрөл алга. Тохиргооноос FlashCode-ийн «Ойролцоох төхөөрөмжүүд» зөвшөөрлийг идэвхжүүлээд дахин оролдоно уу.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Гарчиггүй сесс</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell-ийг албадан зогсоолоо</string>
     <string name="server_tool_shell_exit_code">Тушаал %1$d кодтой дууслаа</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">Тодорхойлсон хаяг (алдааны дараа хайсан): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Энэ tailnet нэр Tailscale-ийн хүрээнээс гадуурх хаягаар тодорхойлогдлоо. Tailscale DNS ашиглагдахгүй байж магадгүй. Tailscale апп дотор «Tailscale DNS тохиргоог ашиглах»-ыг асааж, хувийн DNS эсвэл DNS өөрчилдөг VPN профайлыг унтраана уу.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Дотоод сүлжээ</string>
     <string name="server_connection_route_loopback">Буцах холболт</string>
     <string name="server_connection_route_internet">Интернэт</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">вэб хаяг биш</string>
     <string name="server_pairing_origin_bad_scheme">http:// эсвэл https:// гэж эхлээгүй</string>
     <string name="server_pairing_origin_no_host">хостын нэргүй</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">порт нь 1–65535 хүрээнээс гадуур байна</string>
     <string name="server_pairing_origin_path">зам агуулсан байна. Сервер хаягийнхаа үндсэн түвшинд байх ёстой</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Зурвас илгээсний дараа холболт тасарсан тул зурвас очсон байж магадгүй.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Энэ холбох кодын хугацаа дууссан эсвэл ашиглагдсан байна. `opencode pair --remote` командыг дахин ажиллуулна уу.</string>
-    <string name="server_error_pairing_unsupported">Энэ сервер холбох холбоос дэмждэггүй. Компьютер дээрх OpenCode-оо шинэчлэх эсвэл серверийг гараар оруулна уу.</string>
+    <string name="server_error_pairing_unsupported">Энэ сервер холбох холбоос дэмждэггүй. Компьютер дээрх FlashCode-оо шинэчлэх эсвэл серверийг гараар оруулна уу.</string>
     <string name="server_error_notification_previews_need_https">Шифрлэсэн мэдэгдлийг урьдчилан харахад HTTPS серверийн холболт хэрэгтэй.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -120,7 +120,7 @@
     <string name="server_tool_failed">Хэрэгсэл амжилтгүй боллоо</string>
     <string name="server_error_list_folder">Сервер энэ хавтасны агуулгыг жагсааж чадсангүй</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Төсөл болон сессүүдийг ачаалж чадсангүй</string>
     <string name="server_error_load_session_family">Холбоотой сессүүдийг ачаалж чадсангүй</string>
     <string name="server_error_update_session">Сессийг шинэчилж чадсангүй</string>

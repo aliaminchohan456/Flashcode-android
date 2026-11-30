@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">ຂໍການອະນຸຍາດບໍ່ໄດ້. ລອງໃໝ່.</string>
-    <string name="drawer_notifications_open_settings_error">ເປີດການຕັ້ງຄ່າບໍ່ໄດ້. ເປີດການຕັ້ງຄ່າ Android ແລ້ວເລືອກ ການແຈ້ງເຕືອນ → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">ເປີດການຕັ້ງຄ່າບໍ່ໄດ້. ເປີດການຕັ້ງຄ່າ Android ແລ້ວເລືອກ ການແຈ້ງເຕືອນ → FlashCode.</string>
     <string name="drawer_delete_session_error">ລຶບ “%1$s” ບໍ່ໄດ້</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">ລຶບ %1$d ເຊດຊັນບໍ່ໄດ້</item>

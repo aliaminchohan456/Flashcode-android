@@ -39,7 +39,7 @@
     <string name="session_folder_title">ថត</string>
     <string name="session_folder_select">ជ្រើសរើស</string>
     <string name="session_folder_new_workspace">តំបន់ធ្វើការឯកជនថ្មី</string>
-    <string name="session_folder_new_workspace_description">បង្កើតតំបន់ធ្វើការឯកជនក្នុងឃ្លាំងផ្ទុករបស់កម្មវិធី OpenCode។</string>
+    <string name="session_folder_new_workspace_description">បង្កើតតំបន់ធ្វើការឯកជនក្នុងឃ្លាំងផ្ទុករបស់កម្មវិធី FlashCode។</string>
     <string name="session_folder_workspace_name">ឈ្មោះតំបន់ធ្វើការ</string>
     <string name="session_folder_workspace_name_invalid">បញ្ចូលឈ្មោះដោយមិនប្រើសញ្ញា / ទេ។</string>
     <string name="session_folder_workspace_create_failed">មិនអាចបង្កើតតំបន់ធ្វើការបានទេ។</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">បានផ្អាក</string>
     <string name="session_goal_status_complete">បានបញ្ចប់</string>
     <string name="session_goal_empty_title">បន្តធ្វើរហូតសម្រេចគោលដៅ</string>
-    <string name="session_goal_empty_message">OpenCode បន្តធ្វើរហូតដល់សម្រេចគោលដៅ ផ្អាកនៅពេលត្រូវការអ្នក ឬពេលដល់ចំនួនវគ្គអតិបរមា។</string>
+    <string name="session_goal_empty_message">FlashCode បន្តធ្វើរហូតដល់សម្រេចគោលដៅ ផ្អាកនៅពេលត្រូវការអ្នក ឬពេលដល់ចំនួនវគ្គអតិបរមា។</string>
     <string name="session_goal_objective_label">គោលដៅ</string>
-    <string name="session_goal_objective_placeholder">តើ OpenCode គួរសម្រេចបានអ្វី?</string>
+    <string name="session_goal_objective_placeholder">តើ FlashCode គួរសម្រេចបានអ្វី?</string>
     <string name="session_goal_start">ចាប់ផ្តើមគោលដៅ</string>
     <string name="session_goal_pause">ផ្អាក</string>
     <string name="session_goal_resume">បន្តឡើងវិញ</string>

@@ -138,7 +138,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Nepodařilo se požádat o oprávnění. Zkuste to znovu.</string>
-    <string name="drawer_notifications_open_settings_error">Nepodařilo se otevřít nastavení. Otevřete nastavení Androidu a vyberte Oznámení → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nepodařilo se otevřít nastavení. Otevřete nastavení Androidu a vyberte Oznámení → FlashCode.</string>
     <string name="drawer_delete_session_error">Nepodařilo se odstranit „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepodařilo se odstranit %1$d relaci</item>

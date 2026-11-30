@@ -6,6 +6,7 @@ import ai.opencode.feature.settings.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
@@ -78,7 +80,7 @@ internal fun WelcomeSitePage(modifier: Modifier = Modifier, grow: Double = 1.0, 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             // The nav bar.
             Row(Modifier.width(WelcomeSitePage.COLUMN_WIDTH.dp).height(30.dp), verticalAlignment = Alignment.CenterVertically) {
-                WelcomeWordmark(Modifier.size(72.dp, 13.dp))
+                Image(painterResource(ai.opencode.core.R.drawable.flashcode_logo), contentDescription = null, modifier = Modifier.size(72.dp, 13.dp))
                 Spacer(Modifier.weight(1f))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     for (link in listOf(stringResource(R.string.settings_onboarding_site_docs), "Zen", "GitHub")) Text(link, style = mono(8.5f), color = WelcomeSitePage.muted)

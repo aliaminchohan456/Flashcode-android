@@ -39,7 +39,7 @@
     <string name="session_folder_title">ໂຟນເດີ</string>
     <string name="session_folder_select">ເລືອກ</string>
     <string name="session_folder_new_workspace">ພື້ນທີ່ເຮັດວຽກສ່ວນຕົວໃຫມ່</string>
-    <string name="session_folder_new_workspace_description">ສ້າງພື້ນທີ່ເຮັດວຽກສ່ວນຕົວໃນບ່ອນຈັດເກັບຂອງແອັບ OpenCode.</string>
+    <string name="session_folder_new_workspace_description">ສ້າງພື້ນທີ່ເຮັດວຽກສ່ວນຕົວໃນບ່ອນຈັດເກັບຂອງແອັບ FlashCode.</string>
     <string name="session_folder_workspace_name">ຊື່ພື້ນທີ່ເຮັດວຽກ</string>
     <string name="session_folder_workspace_name_invalid">ໃສ່ຊື່ໂດຍບໍ່ໃສ່ເຄື່ອງໝາຍ / ເລັກ.</string>
     <string name="session_folder_workspace_create_failed">ບໍ່ສາມາດສ້າງພື້ນທີ່ເຮັດວຽກໄດ້.</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">ຢຸດຊົ່ວຄາວ</string>
     <string name="session_goal_status_complete">ສຳເລັດ</string>
     <string name="session_goal_empty_title">ສືບຕໍ່ເຮັດວຽກເພື່ອບັນລູກຈຸດປະສົງ</string>
-    <string name="session_goal_empty_message">OpenCode ຈະສືບຕໍ່ເຮັດວຽກຈົນກວ່າຈະບັນລູກຈຸດປະສົງ, ຢຸດຊົ່ວຄາວເມື່ອຕ້ອງການໃຫ້ທ່ານຊ່ວຍ, ຫຼື ເຖິງຈຳນວນຮອບສູງສຸດ.</string>
+    <string name="session_goal_empty_message">FlashCode ຈະສືບຕໍ່ເຮັດວຽກຈົນກວ່າຈະບັນລູກຈຸດປະສົງ, ຢຸດຊົ່ວຄາວເມື່ອຕ້ອງການໃຫ້ທ່ານຊ່ວຍ, ຫຼື ເຖິງຈຳນວນຮອບສູງສຸດ.</string>
     <string name="session_goal_objective_label">ຈຸດປະສົງ</string>
-    <string name="session_goal_objective_placeholder">OpenCode ຄວນເຮັດຫຍັງໃຫ້ສໍາເລັດ?</string>
+    <string name="session_goal_objective_placeholder">FlashCode ຄວນເຮັດຫຍັງໃຫ້ສໍາເລັດ?</string>
     <string name="session_goal_start">ເລີ່ມເປົ້າຫມາຍ</string>
     <string name="session_goal_pause">ຢຸດຊົ່ວຄາວ</string>
     <string name="session_goal_resume">ສືບຕໍ່</string>

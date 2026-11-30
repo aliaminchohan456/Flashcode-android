@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Tidak dapat meminta kebenaran. Cuba lagi.</string>
-    <string name="drawer_notifications_open_settings_error">Tidak dapat membuka tetapan. Buka tetapan Android dan pilih Notifikasi → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Tidak dapat membuka tetapan. Buka tetapan Android dan pilih Notifikasi → FlashCode.</string>
     <string name="drawer_delete_session_error">Tidak dapat memadam “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">Tidak dapat memadam %1$d sesi</item>

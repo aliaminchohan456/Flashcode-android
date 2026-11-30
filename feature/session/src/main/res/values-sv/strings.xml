@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mapp</string>
     <string name="session_folder_select">Välj</string>
     <string name="session_folder_new_workspace">Ny privat arbetsyta</string>
-    <string name="session_folder_new_workspace_description">Skapa en privat arbetsyta i OpenCodes applagring.</string>
+    <string name="session_folder_new_workspace_description">Skapa en privat arbetsyta i FlashCodes applagring.</string>
     <string name="session_folder_workspace_name">Arbetsytans namn</string>
     <string name="session_folder_workspace_name_invalid">Ange ett namn utan snedstreck.</string>
     <string name="session_folder_workspace_create_failed">Det gick inte att skapa arbetsytan.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Pausat</string>
     <string name="session_goal_status_complete">Slutfört</string>
     <string name="session_goal_empty_title">Fortsätt arbeta mot ett mål</string>
-    <string name="session_goal_empty_message">OpenCode fortsätter tills målet är uppnått, pausar när det behöver dig eller når sin gräns för omgångar.</string>
+    <string name="session_goal_empty_message">FlashCode fortsätter tills målet är uppnått, pausar när det behöver dig eller når sin gräns för omgångar.</string>
     <string name="session_goal_objective_label">Mål</string>
-    <string name="session_goal_objective_placeholder">Vad ska OpenCode göra?</string>
+    <string name="session_goal_objective_placeholder">Vad ska FlashCode göra?</string>
     <string name="session_goal_start">Starta mål</string>
     <string name="session_goal_pause">Pausa</string>
     <string name="session_goal_resume">Fortsätt</string>

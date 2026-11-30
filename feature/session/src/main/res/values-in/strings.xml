@@ -39,7 +39,7 @@
     <string name="session_folder_title">Folder</string>
     <string name="session_folder_select">Pilih</string>
     <string name="session_folder_new_workspace">Ruang Kerja Privat Baru</string>
-    <string name="session_folder_new_workspace_description">Buat ruang kerja privat di penyimpanan aplikasi OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Buat ruang kerja privat di penyimpanan aplikasi FlashCode.</string>
     <string name="session_folder_workspace_name">Nama Ruang Kerja</string>
     <string name="session_folder_workspace_name_invalid">Masukkan nama tanpa garis miring.</string>
     <string name="session_folder_workspace_create_failed">Tidak dapat membuat ruang kerja.</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">Dijeda</string>
     <string name="session_goal_status_complete">Selesai</string>
     <string name="session_goal_empty_title">Terus berjalan menuju target</string>
-    <string name="session_goal_empty_message">OpenCode terus berjalan hingga target tercapai, berjeda saat membutuhkan Anda, atau mencapai batas putaran.</string>
+    <string name="session_goal_empty_message">FlashCode terus berjalan hingga target tercapai, berjeda saat membutuhkan Anda, atau mencapai batas putaran.</string>
     <string name="session_goal_objective_label">Target</string>
-    <string name="session_goal_objective_placeholder">Apa yang harus OpenCode kerjakan?</string>
+    <string name="session_goal_objective_placeholder">Apa yang harus FlashCode kerjakan?</string>
     <string name="session_goal_start">Mulai Tujuan</string>
     <string name="session_goal_pause">Jeda</string>
     <string name="session_goal_resume">Lanjutkan</string>

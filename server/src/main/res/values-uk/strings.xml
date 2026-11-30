@@ -66,19 +66,19 @@
     <string name="server_run_retry_in_seconds">%1$s · повторна спроба через %2$d с</string>
     <string name="server_run_retry_now">%1$s · повторна спроба</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Не вдалося з’єднатися із сервером OpenCode</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Не вдалося з’єднатися із сервером FlashCode</string>
     <string name="server_error_folder_gone">Папки більше немає</string>
-    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть OpenCode на комп’ютері.</string>
-    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть OpenCode на комп’ютері.</string>
+    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть FlashCode на комп’ютері.</string>
+    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть FlashCode на комп’ютері.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для OpenCode дозвіл «Пристрої поблизу» й повторіть спробу.</string>
+    <string name="server_local_network_denied">FlashCode не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для FlashCode дозвіл «Пристрої поблизу» й повторіть спробу.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесія без назви</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Команда</string>
     <string name="server_tool_shell_killed">Команду примусово зупинено</string>
     <string name="server_tool_shell_exit_code">Команда завершилася з кодом %1$d</string>
@@ -90,12 +90,12 @@
     <string name="server_connection_resolved_address">Визначена адреса (пошук після збою): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Це ім’я в мережі Tailscale вказує на адресу поза діапазоном Tailscale, тож DNS Tailscale, можливо, не використовується. У застосунку Tailscale увімкніть «Використовувати налаштування DNS Tailscale» та вимкніть приватний DNS або профілі VPN, що змінюють DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локальна мережа</string>
     <string name="server_connection_route_loopback">Петльове з’єднання</string>
     <string name="server_connection_route_internet">Інтернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">не є вебадресою</string>
     <string name="server_pairing_origin_bad_scheme">не починається з http:// або https://</string>
     <string name="server_pairing_origin_no_host">не містить імені хоста</string>
@@ -104,11 +104,11 @@
     <string name="server_pairing_origin_port">містить порт поза діапазоном 1–65535</string>
     <string name="server_pairing_origin_path">містить шлях, а сервер має бути в корені адреси</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">З’єднання обірвалося після надсилання повідомлення, тож воно могло надійти.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Цей код сполучення прострочений або вже використаний. Запустіть `opencode pair --remote` ще раз.</string>
-    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть OpenCode на комп’ютері або додайте сервер вручну.</string>
+    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть FlashCode на комп’ютері або додайте сервер вручну.</string>
     <string name="server_error_notification_previews_need_https">Для зашифрованого попереднього перегляду сповіщень потрібне підключення до сервера через HTTPS.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -132,7 +132,7 @@
     <string name="server_tool_failed">Помилка інструмента</string>
     <string name="server_error_list_folder">Серверу не вдалося отримати вміст цієї папки</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Не вдалося завантажити проєкти та сесії</string>
     <string name="server_error_load_session_family">Не вдалося завантажити групу пов’язаних сесій</string>
     <string name="server_error_update_session">Не вдалося оновити сесію</string>

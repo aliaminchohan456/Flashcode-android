@@ -138,7 +138,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Nepavyko paprašyti leidimo. Bandykite dar kartą.</string>
-    <string name="drawer_notifications_open_settings_error">Nepavyko atidaryti nustatymų. Atidarykite Android nustatymus ir pasirinkite Pranešimai → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nepavyko atidaryti nustatymų. Atidarykite Android nustatymus ir pasirinkite Pranešimai → FlashCode.</string>
     <string name="drawer_delete_session_error">Nepavyko ištrinti „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepavyko ištrinti %1$d seanso</item>

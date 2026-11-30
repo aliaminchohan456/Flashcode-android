@@ -39,7 +39,7 @@
     <string name="session_folder_title">ফোল্ডার</string>
     <string name="session_folder_select">নির্বাচন করুন</string>
     <string name="session_folder_new_workspace">নতুন ব্যক্তিগত ওয়ার্কস্পেস</string>
-    <string name="session_folder_new_workspace_description">OpenCode-এর অ্যাপ স্টোরেজে একটি ব্যক্তিগত ওয়ার্কস্পেস তৈরি করুন।</string>
+    <string name="session_folder_new_workspace_description">FlashCode-এর অ্যাপ স্টোরেজে একটি ব্যক্তিগত ওয়ার্কস্পেস তৈরি করুন।</string>
     <string name="session_folder_workspace_name">ওয়ার্কস্পেসের নাম</string>
     <string name="session_folder_workspace_name_invalid">স্ল্যাশ ছাড়া একটি নাম লিখুন।</string>
     <string name="session_folder_workspace_create_failed">ওয়ার্কস্পেসটি তৈরি করা যায়নি।</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">থামানো</string>
     <string name="session_goal_status_complete">সম্পন্ন</string>
     <string name="session_goal_empty_title">লক্ষ্য অর্জনে কাজ চালিয়ে যান</string>
-    <string name="session_goal_empty_message">OpenCode লক্ষ্য পূরণ না হওয়া পর্যন্ত কাজ চালিয়ে যাবে; আপনার সাহায্য দরকার হলে বা চক্রের সীমা শেষ হলে থামবে।</string>
+    <string name="session_goal_empty_message">FlashCode লক্ষ্য পূরণ না হওয়া পর্যন্ত কাজ চালিয়ে যাবে; আপনার সাহায্য দরকার হলে বা চক্রের সীমা শেষ হলে থামবে।</string>
     <string name="session_goal_objective_label">উদ্দেশ্য</string>
-    <string name="session_goal_objective_placeholder">OpenCode কী করবে?</string>
+    <string name="session_goal_objective_placeholder">FlashCode কী করবে?</string>
     <string name="session_goal_start">লক্ষ্য শুরু করুন</string>
     <string name="session_goal_pause">থামান</string>
     <string name="session_goal_resume">আবার শুরু করুন</string>

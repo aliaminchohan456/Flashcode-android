@@ -138,7 +138,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Не вдалося запитати дозвіл. Спробуйте ще раз.</string>
-    <string name="drawer_notifications_open_settings_error">Не вдалося відкрити налаштування. Відкрийте налаштування Android і виберіть Сповіщення → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Не вдалося відкрити налаштування. Відкрийте налаштування Android і виберіть Сповіщення → FlashCode.</string>
     <string name="drawer_delete_session_error">Не вдалося видалити «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Не вдалося видалити %1$d сесію</item>

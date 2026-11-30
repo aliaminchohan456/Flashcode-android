@@ -39,7 +39,7 @@
     <string name="session_folder_title">Папка</string>
     <string name="session_folder_select">Вибрати</string>
     <string name="session_folder_new_workspace">Новий приватний робочий простір</string>
-    <string name="session_folder_new_workspace_description">Створіть приватний робочий простір у сховищі застосунку OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Створіть приватний робочий простір у сховищі застосунку FlashCode.</string>
     <string name="session_folder_workspace_name">Назва робочого простору</string>
     <string name="session_folder_workspace_name_invalid">Введіть назву без символів «/».</string>
     <string name="session_folder_workspace_create_failed">Не вдалося створити робочий простір.</string>
@@ -266,9 +266,9 @@
     <string name="session_goal_status_paused">На паузі</string>
     <string name="session_goal_status_complete">Виконана</string>
     <string name="session_goal_empty_title">Продовжуйте працювати над метою</string>
-    <string name="session_goal_empty_message">OpenCode працює, доки не досягне мети, робить паузу, коли йому потрібна ваша допомога, або зупиняється після досягнення ліміту циклів.</string>
+    <string name="session_goal_empty_message">FlashCode працює, доки не досягне мети, робить паузу, коли йому потрібна ваша допомога, або зупиняється після досягнення ліміту циклів.</string>
     <string name="session_goal_objective_label">Мета</string>
-    <string name="session_goal_objective_placeholder">Що має зробити OpenCode?</string>
+    <string name="session_goal_objective_placeholder">Що має зробити FlashCode?</string>
     <string name="session_goal_start">Запустити ціль</string>
     <string name="session_goal_pause">Пауза</string>
     <string name="session_goal_resume">Продовжити</string>

@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Ouvrir les paramètres Android</string>
     <string name="settings_notifications_turn_on">Activer les notifications</string>
     <string name="settings_notifications_server_header">Serveur</string>
-    <string name="settings_notifications_set_up_footer">Ouvre une session pour demander à OpenCode d’installer le plugin. Envoyez la demande, puis vérifiez à nouveau.</string>
-    <string name="settings_notifications_plugin_needed_footer">Le serveur a besoin du plugin de notification OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Ouvre une session pour demander à FlashCode d’installer le plugin. Envoyez la demande, puis vérifiez à nouveau.</string>
+    <string name="settings_notifications_plugin_needed_footer">Le serveur a besoin du plugin de notification FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin de notification</string>
     <string name="settings_notifications_plugin_installed">Installé</string>
     <string name="settings_notifications_plugin_not_running">À l’arrêt</string>
     <string name="settings_notifications_plugin_not_installed">Non installé</string>
     <string name="settings_notifications_plugin_check_failed">Impossible de vérifier l’état</string>
-    <string name="settings_notifications_set_up">Configurer avec OpenCode</string>
+    <string name="settings_notifications_set_up">Configurer avec FlashCode</string>
     <string name="settings_notifications_check_again">Vérifier à nouveau</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Délégateur</string>
     <string name="settings_delegator_other_server_note">« %1$s » est sur un autre serveur. Choisissez un agent sur ce serveur ou changez de serveur.</string>
-    <string name="settings_delegator_mode_footer">Le mode intégré utilise OpenAI, sans session. Le mode Session OpenCode utilise une session sur votre serveur.</string>
+    <string name="settings_delegator_mode_footer">Le mode intégré utilise OpenAI, sans session. Le mode Session FlashCode utilise une session sur votre serveur.</string>
     <string name="settings_delegator_built_in">Intégré</string>
-    <string name="settings_delegator_opencode_session">Session OpenCode</string>
+    <string name="settings_delegator_opencode_session">Session FlashCode</string>
     <string name="settings_delegator_target_header">Session cible</string>
     <string name="settings_delegator_target_footer">Automatique utilise une session « Voix » sur ce serveur. Session affichée utilise celle à l’écran.</string>
     <string name="settings_delegator_automatic">Automatique</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Le presse-papiers ne contient pas de lien de couplage. Copiez le lien affiché par opencode pair, puis réessayez.</string>
     <string name="settings_pairing_point_camera">Pointez la caméra vers le code QR</string>
     <string name="settings_pairing_paste_link">Coller le lien de couplage</string>
-    <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’OpenCode → Couplage, ou exécutez %1$s dans un terminal.</string>
+    <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’FlashCode → Couplage, ou exécutez %1$s dans un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcription</string>
     <string name="settings_sessions_thoughts_title">Réflexions</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -42,7 +42,7 @@ Report the tag, the workflow run and the Play version code.
 
 ## What a push to dev does
 
-Runs `scripts/check.sh` and publishes the debug APK (`ai.opencode.mobilecode.debug`, installs
+Runs `scripts/check.sh` and publishes the debug APK (`ai.flashcode.android.debug`, installs
 beside the Play build) as the rolling `dev-latest` GitHub pre-release for sideloading. Nothing
 goes to Play.
 
@@ -68,7 +68,7 @@ It reads `opencode-android/release/*` from AWS Secrets Manager, step by step
 ## Google Play
 
 - Account Anomaly Innovations, Inc. (`5599481792709483137`), app **OpenCode**
-  `ai.opencode.mobilecode` (same ID as iOS), Play Console app id `4973267939382667246`.
+  `ai.flashcode.android` (same ID as iOS), Play Console app id `4973267939382667246`.
 - Play App Signing holds the app signing key. CI signs uploads with the **upload key** (see
   Credentials). If it's lost or leaks, request an upload key reset in Play Console
   (App integrity → App signing) with a new key's certificate; nothing else changes.
@@ -88,7 +88,7 @@ It reads `opencode-android/release/*` from AWS Secrets Manager, step by step
   testers page, finish the items above, then `gh variable set PLAY_OPEN_TESTING -e release --body true`.
   Unset it (`gh variable delete PLAY_OPEN_TESTING -e release`) to stop. Google reviews open testing
   releases, so a build can take a while to reach testers; a newer release replaces one still in
-  review. Anyone opts in at https://play.google.com/apps/testing/ai.opencode.mobilecode.
+  review. Anyone opts in at https://play.google.com/apps/testing/ai.flashcode.android.
 - Until Google has reviewed the app once, Play only accepts draft releases outside internal
   testing ("Only releases with status draft may be created on draft app"). `play-promote.sh`
   then leaves the build as the open testing track's draft and the job warns: send it for review

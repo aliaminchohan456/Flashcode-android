@@ -39,7 +39,7 @@
     <string name="session_folder_title">फ़ोल्डर</string>
     <string name="session_folder_select">चुनें</string>
     <string name="session_folder_new_workspace">नया निजी वर्कस्पेस</string>
-    <string name="session_folder_new_workspace_description">OpenCode के ऐप स्टोरेज में एक निजी वर्कस्पेस बनाएँ।</string>
+    <string name="session_folder_new_workspace_description">FlashCode के ऐप स्टोरेज में एक निजी वर्कस्पेस बनाएँ।</string>
     <string name="session_folder_workspace_name">वर्कस्पेस का नाम</string>
     <string name="session_folder_workspace_name_invalid">बिना स्लैश वाला नाम दर्ज करें।</string>
     <string name="session_folder_workspace_create_failed">वर्कस्पेस नहीं बन सका।</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">रुका हुआ</string>
     <string name="session_goal_status_complete">पूरा हुआ</string>
     <string name="session_goal_empty_title">लक्ष्य की ओर काम करते रहें</string>
-    <string name="session_goal_empty_message">OpenCode लक्ष्य पूरा होने तक, आपकी ज़रूरत पड़ने पर, या चक्रों की सीमा आने तक काम करता रहता है।</string>
+    <string name="session_goal_empty_message">FlashCode लक्ष्य पूरा होने तक, आपकी ज़रूरत पड़ने पर, या चक्रों की सीमा आने तक काम करता रहता है।</string>
     <string name="session_goal_objective_label">उद्देश्य</string>
-    <string name="session_goal_objective_placeholder">OpenCode को क्या करना है?</string>
+    <string name="session_goal_objective_placeholder">FlashCode को क्या करना है?</string>
     <string name="session_goal_start">लक्ष्य शुरू करें</string>
     <string name="session_goal_pause">रोकें</string>
     <string name="session_goal_resume">जारी रखें</string>

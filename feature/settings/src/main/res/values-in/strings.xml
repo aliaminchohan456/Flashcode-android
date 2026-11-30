@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
     <string name="settings_notifications_turn_on">Aktifkan notifikasi</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">Membuka sesi untuk meminta OpenCode memasang plugin. Kirim pesannya, lalu periksa lagi.</string>
-    <string name="settings_notifications_plugin_needed_footer">Server memerlukan plugin OpenCode notify.</string>
+    <string name="settings_notifications_set_up_footer">Membuka sesi untuk meminta FlashCode memasang plugin. Kirim pesannya, lalu periksa lagi.</string>
+    <string name="settings_notifications_plugin_needed_footer">Server memerlukan plugin FlashCode notify.</string>
     <string name="settings_notifications_notify_plugin">Plugin notify</string>
     <string name="settings_notifications_plugin_installed">Terpasang</string>
     <string name="settings_notifications_plugin_not_running">Tidak berjalan</string>
     <string name="settings_notifications_plugin_not_installed">Belum terpasang</string>
     <string name="settings_notifications_plugin_check_failed">Gagal memeriksa status</string>
-    <string name="settings_notifications_set_up">Siapkan dengan OpenCode</string>
+    <string name="settings_notifications_set_up">Siapkan dengan FlashCode</string>
     <string name="settings_notifications_check_again">Periksa lagi</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Pendelegasi</string>
     <string name="settings_delegator_other_server_note">“%1$s” ada di server lain. Pilih yang ada di server ini, atau ganti server.</string>
-    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa sesi. Sesi OpenCode berjalan dalam sesi di server Anda.</string>
+    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa sesi. Sesi FlashCode berjalan dalam sesi di server Anda.</string>
     <string name="settings_delegator_built_in">Bawaan</string>
-    <string name="settings_delegator_opencode_session">Sesi OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesi FlashCode</string>
     <string name="settings_delegator_target_header">Sesi tujuan</string>
     <string name="settings_delegator_target_footer">Otomatis memakai sesi “Voice” di server ini. Sesi yang dilihat memakai sesi di layar.</string>
     <string name="settings_delegator_automatic">Otomatis</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin tautan yang ditampilkan opencode pair, lalu coba lagi.</string>
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenCode, atau jalankan %1$s di terminal.</string>
+    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di FlashCode, atau jalankan %1$s di terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkrip</string>
     <string name="settings_sessions_thoughts_title">Pemikiran</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

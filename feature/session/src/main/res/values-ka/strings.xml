@@ -39,7 +39,7 @@
     <string name="session_folder_title">საქაღალდე</string>
     <string name="session_folder_select">არჩევა</string>
     <string name="session_folder_new_workspace">ახალი პირადი სამუშაო სივრცე</string>
-    <string name="session_folder_new_workspace_description">შექმენით პირადი სამუშაო სივრცე OpenCode-ის აპლიკაციის მეხსიერებაში.</string>
+    <string name="session_folder_new_workspace_description">შექმენით პირადი სამუშაო სივრცე FlashCode-ის აპლიკაციის მეხსიერებაში.</string>
     <string name="session_folder_workspace_name">სამუშაო სივრცის სახელი</string>
     <string name="session_folder_workspace_name_invalid">შეიყვანეთ სახელი დახრილი ხაზების გარეშე.</string>
     <string name="session_folder_workspace_create_failed">სამუშაო სივრცის შექმნა ვერ მოხერხდა.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">შეჩერდებული</string>
     <string name="session_goal_status_complete">შესრულებული</string>
     <string name="session_goal_empty_title">გააგრძელეთ მიზნისკენ მუშაობა</string>
-    <string name="session_goal_empty_message">OpenCode გააგრძელებს მუშაობას, სანამ მიზანი მიღწეული იქნება; თქვენი საჭიროებისას შეჩერდება ან ციკლების ზღვარზე გავა.</string>
+    <string name="session_goal_empty_message">FlashCode გააგრძელებს მუშაობას, სანამ მიზანი მიღწეული იქნება; თქვენი საჭიროებისას შეჩერდება ან ციკლების ზღვარზე გავა.</string>
     <string name="session_goal_objective_label">მიზანი</string>
-    <string name="session_goal_objective_placeholder">რა უნდა შეასრულოს OpenCode-მ?</string>
+    <string name="session_goal_objective_placeholder">რა უნდა შეასრულოს FlashCode-მ?</string>
     <string name="session_goal_start">მიზნის დაწყება</string>
     <string name="session_goal_pause">შეჩერება</string>
     <string name="session_goal_resume">გაგრძელება</string>

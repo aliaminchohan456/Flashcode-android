@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">ခွင့်ပြုချက် မတောင်းနိုင်ပါ။ ပြန်ကြိုးစားပါ။</string>
-    <string name="drawer_notifications_open_settings_error">ဆက်တင်များကို မဖွင့်နိုင်ပါ။ Android ဆက်တင်များကို ဖွင့်ပြီး အကြောင်းကြားချက်များ → OpenCode ကို ရွေးပါ။</string>
+    <string name="drawer_notifications_open_settings_error">ဆက်တင်များကို မဖွင့်နိုင်ပါ။ Android ဆက်တင်များကို ဖွင့်ပြီး အကြောင်းကြားချက်များ → FlashCode ကို ရွေးပါ။</string>
     <string name="drawer_delete_session_error">“%1$s” ကို မဖျက်နိုင်ပါ</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">စက်ရှင် %1$d ခုကို မဖျက်နိုင်ပါ</item>

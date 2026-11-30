@@ -39,7 +39,7 @@
     <string name="session_folder_title">資料夾</string>
     <string name="session_folder_select">選取</string>
     <string name="session_folder_new_workspace">新增私人工作區</string>
-    <string name="session_folder_new_workspace_description">在 OpenCode 的應用程式儲存空間中建立私人工作區。</string>
+    <string name="session_folder_new_workspace_description">在 FlashCode 的應用程式儲存空間中建立私人工作區。</string>
     <string name="session_folder_workspace_name">工作區名稱</string>
     <string name="session_folder_workspace_name_invalid">請輸入不含斜線的名稱。</string>
     <string name="session_folder_workspace_create_failed">無法建立工作區。</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">已暫停</string>
     <string name="session_goal_status_complete">已完成</string>
     <string name="session_goal_empty_title">持續朝目標前進</string>
-    <string name="session_goal_empty_message">OpenCode 會持續運作，直到達成目標、需要你協助，或達到輪次上限。</string>
+    <string name="session_goal_empty_message">FlashCode 會持續運作，直到達成目標、需要你協助，或達到輪次上限。</string>
     <string name="session_goal_objective_label">目標內容</string>
-    <string name="session_goal_objective_placeholder">要讓 OpenCode 完成什麼？</string>
+    <string name="session_goal_objective_placeholder">要讓 FlashCode 完成什麼？</string>
     <string name="session_goal_start">開始目標</string>
     <string name="session_goal_pause">暫停</string>
     <string name="session_goal_resume">繼續</string>

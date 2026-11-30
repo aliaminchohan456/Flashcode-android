@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Kunne ikke anmode om tilladelse. Prøv igen.</string>
-    <string name="drawer_notifications_open_settings_error">Kunne ikke åbne indstillinger. Åbn Android-indstillinger, og vælg Meddelelser → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Kunne ikke åbne indstillinger. Åbn Android-indstillinger, og vælg Meddelelser → FlashCode.</string>
     <string name="drawer_delete_session_error">Kunne ikke slette “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Kunne ikke slette %1$d session</item>

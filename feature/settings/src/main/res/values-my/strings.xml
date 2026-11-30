@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">Android ဆက်တင်များကို ဖွင့်ပါ</string>
     <string name="settings_notifications_turn_on">အကြောင်းကြားချက်များကို ဖွင့်ပါ</string>
     <string name="settings_notifications_server_header">ဆာဗာ</string>
-    <string name="settings_notifications_set_up_footer">ပလပ်အင်ထည့်သွင်းဖို့ OpenCode ကို တောင်းဆိုမယ့် စက်ရှင်တစ်ခု ဖွင့်ပေးမည်။ မက်ဆေ့ဂျ်ကို ပို့ပြီး ပြန်စစ်ပါ။</string>
-    <string name="settings_notifications_plugin_needed_footer">ဆာဗာမှာ OpenCode အကြောင်းကြားပလပ်အင် လိုအပ်ပါတယ်။</string>
+    <string name="settings_notifications_set_up_footer">ပလပ်အင်ထည့်သွင်းဖို့ FlashCode ကို တောင်းဆိုမယ့် စက်ရှင်တစ်ခု ဖွင့်ပေးမည်။ မက်ဆေ့ဂျ်ကို ပို့ပြီး ပြန်စစ်ပါ။</string>
+    <string name="settings_notifications_plugin_needed_footer">ဆာဗာမှာ FlashCode အကြောင်းကြားပလပ်အင် လိုအပ်ပါတယ်။</string>
     <string name="settings_notifications_notify_plugin">အကြောင်းကြားပလပ်အင်</string>
     <string name="settings_notifications_plugin_installed">ထည့်သွင်းထားသည်</string>
     <string name="settings_notifications_plugin_not_running">အလုပ်မလုပ်နေပါ</string>
     <string name="settings_notifications_plugin_not_installed">မထည့်သွင်းရသေးပါ</string>
     <string name="settings_notifications_plugin_check_failed">အခြေအနေကို မစစ်နိုင်ပါ</string>
-    <string name="settings_notifications_set_up">OpenCode ဖြင့် စီစဉ်ပါ</string>
+    <string name="settings_notifications_set_up">FlashCode ဖြင့် စီစဉ်ပါ</string>
     <string name="settings_notifications_check_again">ပြန်စစ်ပါ</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">အလုပ်လွှဲအပ်သူ</string>
     <string name="settings_delegator_other_server_note">“%1$s” က အခြားဆာဗာမှာ ရှိနေပါတယ်။ ဒီဆာဗာပေါ်က တစ်ခုကို ရွေးပါ၊ ဒါမှမဟုတ် ဆာဗာပြောင်းပါ။</string>
-    <string name="settings_delegator_mode_footer">အသင့်ပါစနစ်က စက်ရှင်မလိုဘဲ OpenAI ပေါ်မှာ အလုပ်လုပ်ပါတယ်။ OpenCode စက်ရှင်က သင့်ဆာဗာပေါ်ရှိ စက်ရှင်တစ်ခုမှာ အလုပ်လုပ်ပါတယ်။</string>
+    <string name="settings_delegator_mode_footer">အသင့်ပါစနစ်က စက်ရှင်မလိုဘဲ OpenAI ပေါ်မှာ အလုပ်လုပ်ပါတယ်။ FlashCode စက်ရှင်က သင့်ဆာဗာပေါ်ရှိ စက်ရှင်တစ်ခုမှာ အလုပ်လုပ်ပါတယ်။</string>
     <string name="settings_delegator_built_in">အသင့်ပါ</string>
-    <string name="settings_delegator_opencode_session">OpenCode စက်ရှင်</string>
+    <string name="settings_delegator_opencode_session">FlashCode စက်ရှင်</string>
     <string name="settings_delegator_target_header">အသုံးပြုမည့် စက်ရှင်</string>
     <string name="settings_delegator_target_footer">အလိုအလျောက်ဆိုလျှင် ဤဆာဗာရှိ “Voice” စက်ရှင်ကို သုံးသည်။ ကြည့်နေသော စက်ရှင်ဆိုလျှင် မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်ကို သုံးသည်။</string>
     <string name="settings_delegator_automatic">အလိုအလျောက်</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ကလစ်ဘုတ်တွင် တွဲချိတ်လင့်ခ် မရှိပါ။ opencode pair က ပြသသော လင့်ခ်ကို ကူးယူပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
-    <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
+    <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် FlashCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">စာတမ်း</string>
     <string name="settings_sessions_thoughts_title">အတွေးအခေါ်</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

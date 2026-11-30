@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d sn sonra yeniden denenecek</string>
     <string name="server_run_retry_now">%1$s · yeniden deneniyor</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode sunucusuna ulaşılamadı</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">FlashCode sunucusuna ulaşılamadı</string>
     <string name="server_error_folder_gone">Klasör artık mevcut değil</string>
-    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
-    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
+    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki FlashCode\'u güncelleyin.</string>
+    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki FlashCode\'u güncelleyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenCode için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
+    <string name="server_local_network_denied">FlashCode\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da FlashCode için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız oturum</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Kabuk</string>
     <string name="server_tool_shell_killed">Kabuk zorla sonlandırıldı</string>
     <string name="server_tool_shell_exit_code">Komut %1$d koduyla sonlandı</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">Çözümlenen adres (hata sonrası sorgulama): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Bu tailnet adı Tailscale aralığı dışındaki bir adrese çözümlendi. Tailscale DNS kullanılmıyor olabilir. Tailscale uygulamasında Tailscale DNS ayarlarını kullan seçeneğini açın; Özel DNS\'i veya DNS\'i değiştiren VPN profillerini kapatın.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Yerel ağ</string>
     <string name="server_connection_route_loopback">Geri döngü</string>
     <string name="server_connection_route_internet">İnternet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">bir web adresi değil</string>
     <string name="server_pairing_origin_bad_scheme">http:// veya https:// ile başlamıyor</string>
     <string name="server_pairing_origin_no_host">sunucu adı yok</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">bağlantı noktası 1–65535 aralığında değil</string>
     <string name="server_pairing_origin_path">bir yol içeriyor; sunucu, adresin kökünde olmalı</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Sunucu</string>
     <string name="server_friendly_name_numbered">Sunucu %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Mesaj gönderildikten sonra bağlantı koptu. Mesaj ulaşmış olabilir.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. `opencode pair --remote` komutunu yeniden çalıştırın.</string>
-    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin veya sunucuyu elle girin.</string>
+    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki FlashCode\'u güncelleyin veya sunucuyu elle girin.</string>
     <string name="server_error_notification_previews_need_https">Şifreli bildirim önizlemeleri için HTTPS sunucu bağlantısı gerekir.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -120,7 +120,7 @@
     <string name="server_tool_failed">Araç başarısız oldu</string>
     <string name="server_error_list_folder">Sunucu bu klasörün içeriğini listeleyemedi</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projeler ve oturumlar yüklenemedi</string>
     <string name="server_error_load_session_family">Oturum ailesi yüklenemedi</string>
     <string name="server_error_update_session">Oturum güncellenemedi</string>

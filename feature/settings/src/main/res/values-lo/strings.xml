@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">ເປີດການຕັ້ງຄ່າ Android</string>
     <string name="settings_notifications_turn_on">ເປີດການແຈ້ງເຕືອນ</string>
     <string name="settings_notifications_server_header">ເຊີບເວີ</string>
-    <string name="settings_notifications_set_up_footer">ເປີດເຊດຊັນເພື່ອຂໍໃຫ້ OpenCode ຕິດຕັ້ງປລັກອິນ. ສົ່ງຂໍ້ຄວາມແລ້ວກວດອີກຄັ້ງ.</string>
-    <string name="settings_notifications_plugin_needed_footer">ເຊີບເວີຕ້ອງມີປລັກອິນແຈ້ງເຕືອນຂອງ OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">ເປີດເຊດຊັນເພື່ອຂໍໃຫ້ FlashCode ຕິດຕັ້ງປລັກອິນ. ສົ່ງຂໍ້ຄວາມແລ້ວກວດອີກຄັ້ງ.</string>
+    <string name="settings_notifications_plugin_needed_footer">ເຊີບເວີຕ້ອງມີປລັກອິນແຈ້ງເຕືອນຂອງ FlashCode.</string>
     <string name="settings_notifications_notify_plugin">ປລັກອິນແຈ້ງເຕືອນ</string>
     <string name="settings_notifications_plugin_installed">ຕິດຕັ້ງແລ້ວ</string>
     <string name="settings_notifications_plugin_not_running">ບໍ່ໄດ້ເຮັດວຽກ</string>
     <string name="settings_notifications_plugin_not_installed">ຍັງບໍ່ຕິດຕັ້ງ</string>
     <string name="settings_notifications_plugin_check_failed">ກວດສະຖານະບໍ່ໄດ້</string>
-    <string name="settings_notifications_set_up">ຕັ້ງຄ່າດ້ວຍ OpenCode</string>
+    <string name="settings_notifications_set_up">ຕັ້ງຄ່າດ້ວຍ FlashCode</string>
     <string name="settings_notifications_check_again">ກວດອີກຄັ້ງ</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ຕົວມອບໝາຍວຽກ</string>
     <string name="settings_delegator_other_server_note">“%1$s” ຢູ່ເຊີບເວີອື່ນ. ເລືອກອັນທີ່ຢູ່ເຊີບເວີນີ້ ຫຼື ປ່ຽນເຊີບເວີ.</string>
-    <string name="settings_delegator_mode_footer">ແບບໃນຕົວໃຊ້ OpenAI ໂດຍບໍ່ມີເຊດຊັນ. ເຊດຊັນ OpenCode ເຮັດວຽກໃນເຊດຊັນເທິງເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="settings_delegator_mode_footer">ແບບໃນຕົວໃຊ້ OpenAI ໂດຍບໍ່ມີເຊດຊັນ. ເຊດຊັນ FlashCode ເຮັດວຽກໃນເຊດຊັນເທິງເຊີບເວີຂອງເຈົ້າ.</string>
     <string name="settings_delegator_built_in">ໃນຕົວ</string>
-    <string name="settings_delegator_opencode_session">ເຊດຊັນ OpenCode</string>
+    <string name="settings_delegator_opencode_session">ເຊດຊັນ FlashCode</string>
     <string name="settings_delegator_target_header">ເຊດຊັນເປົ້າໝາຍ</string>
     <string name="settings_delegator_target_footer">ອັດຕະໂນມັດໃຊ້ເຊດຊັນ “Voice” ໃນເຊີບເວີນີ້. ເຊດຊັນທີ່ກຳລັງເບິ່ງໃຊ້ເຊດຊັນທີ່ຢູ່ໜ້າຈໍ.</string>
     <string name="settings_delegator_automatic">ອັດຕະໂນມັດ</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງທີ່ opencode pair ສະແດງ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
-    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ FlashCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">ການສົນທະນາ</string>
     <string name="settings_sessions_thoughts_title">ຄວາມຄິດ</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

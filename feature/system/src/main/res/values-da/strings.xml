@@ -5,7 +5,7 @@
     <string name="system_open_session">Åbn session</string>
     <string name="widget_start_call_description">Starter et stemmeopkald i en session, du vælger, eller den, du sidst har set.</string>
     <string name="widget_open_session_description">Åbner en session, du vælger.</string>
-    <string name="widget_new_session_description">Åbner en ny OpenCode-session.</string>
+    <string name="widget_new_session_description">Åbner en ny FlashCode-session.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valgt</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Session</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Åbner en session i OpenCode.</string>
-    <string name="system_intent_new_session_description">Starter en ny session i OpenCode.</string>
+    <string name="system_intent_open_session_description">Åbner en session i FlashCode.</string>
+    <string name="system_intent_new_session_description">Starter en ny session i FlashCode.</string>
     <string name="system_intent_start_voice_call_title">Start stemmeopkald</string>
-    <string name="system_intent_start_voice_call_description">Starter et stemmeopkald med OpenCode i en session. Hvis du ikke vælger en session, bruges den, du sidst har set.</string>
+    <string name="system_intent_start_voice_call_description">Starter et stemmeopkald med FlashCode i en session. Hvis du ikke vælger en session, bruges den, du sidst har set.</string>
     <string name="system_intent_background_call_title">Start stemmeopkald i baggrunden</string>
-    <string name="system_intent_background_call_description">Starter et stemmeopkald med OpenCode uden at åbne appen. Opkaldet vises i statuslinjen og på låseskærmen.</string>
+    <string name="system_intent_background_call_description">Starter et stemmeopkald med FlashCode uden at åbne appen. Opkaldet vises i statuslinjen og på låseskærmen.</string>
     <string name="system_delivery_type_name">Levering</string>
     <string name="system_delivery_steer">Styr</string>
     <string name="system_delivery_queue">Sæt i kø</string>
-    <string name="system_ask_title">Spørg OpenCode</string>
-    <string name="system_ask_description">Sender en besked til en OpenCode-session uden at åbne appen.</string>
+    <string name="system_ask_title">Spørg FlashCode</string>
+    <string name="system_ask_description">Sender en besked til en FlashCode-session uden at åbne appen.</string>
     <string name="system_ask_message_title">Besked</string>
-    <string name="system_ask_message_placeholder">Hvad skal OpenCode gøre?</string>
+    <string name="system_ask_message_placeholder">Hvad skal FlashCode gøre?</string>
     <string name="system_ask_session_title">Session</string>
     <string name="system_ask_started_new_session">Startede en ny session i %1$s</string>
     <string name="system_ask_queued_for">Sat i kø til »%1$s«</string>
     <string name="system_ask_sent_to">Sendt til »%1$s«</string>
     <string name="system_ask_your_session">din session</string>
-    <string name="system_ask_no_server">Åbn OpenCode, og forbind først til en server.</string>
-    <string name="system_ask_no_project">Åbn OpenCode, og start først en session.</string>
+    <string name="system_ask_no_server">Åbn FlashCode, og forbind først til en server.</string>
+    <string name="system_ask_no_project">Åbn FlashCode, og start først en session.</string>
     <string name="system_ask_empty_message">Der er intet at sende.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Kunne ikke sende til OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Kunne ikke sende til FlashCode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Lydløs</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Delte elementer</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tryk for at fortsætte i OpenCode</string>
+    <string name="system_share_continue_notification_body">Tryk for at fortsætte i FlashCode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">din server</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Kunne ikke uploade filer til %1$s</string>
     <string name="system_share_problem_sign_in">Kunne ikke logge ind på %1$s</string>
     <string name="system_share_problem_send">Kunne ikke sende til %1$s</string>
-    <string name="system_share_problem_no_credentials">Åbn OpenCode én gang for at sende herfra</string>
+    <string name="system_share_problem_no_credentials">Åbn FlashCode én gang for at sende herfra</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d billede</item>
         <item quantity="other">%d billeder</item>
@@ -114,12 +114,12 @@
         <item quantity="one">%d fil kunne ikke tilføjes</item>
         <item quantity="other">%d filer kunne ikke tilføjes</item>
     </plurals>
-    <string name="system_share_save_failed_title">Kunne ikke gemme til OpenCode</string>
-    <string name="system_share_continue_description">Fortsæt i OpenCode</string>
+    <string name="system_share_save_failed_title">Kunne ikke gemme til FlashCode</string>
+    <string name="system_share_continue_description">Fortsæt i FlashCode</string>
     <string name="system_share_no_server_title">Forbind til en server først</string>
-    <string name="system_share_no_server_message">Åbn OpenCode, og forbind til din computer. Prøv så at dele igen.</string>
+    <string name="system_share_no_server_message">Åbn FlashCode, og forbind til din computer. Prøv så at dele igen.</string>
     <string name="system_share_send_later">Send senere</string>
-    <string name="system_share_saved_continue">Gemt. Åbn OpenCode for at fortsætte</string>
+    <string name="system_share_saved_continue">Gemt. Åbn FlashCode for at fortsætte</string>
     <string name="system_share_loading_description">Indlæser delte elementer</string>
     <string name="system_share_image_description">Billede</string>
     <string name="system_share_image_position_description">Billede %1$d af %2$d</string>

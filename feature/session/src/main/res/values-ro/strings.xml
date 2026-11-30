@@ -39,7 +39,7 @@
     <string name="session_folder_title">Folder</string>
     <string name="session_folder_select">Selectează</string>
     <string name="session_folder_new_workspace">Spațiu de lucru privat nou</string>
-    <string name="session_folder_new_workspace_description">Creează un spațiu de lucru privat în spațiul de stocare al aplicației OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Creează un spațiu de lucru privat în spațiul de stocare al aplicației FlashCode.</string>
     <string name="session_folder_workspace_name">Numele spațiului de lucru</string>
     <string name="session_folder_workspace_name_invalid">Introdu un nume fără bare oblice.</string>
     <string name="session_folder_workspace_create_failed">Spațiul de lucru nu a putut fi creat.</string>
@@ -258,9 +258,9 @@
     <string name="session_goal_status_paused">În pauză</string>
     <string name="session_goal_status_complete">Finalizat</string>
     <string name="session_goal_empty_title">Continuă să lucrezi spre un obiectiv</string>
-    <string name="session_goal_empty_message">OpenCode continuă până când obiectivul este îndeplinit, face o pauză când are nevoie de tine sau ajunge la limita de runde.</string>
+    <string name="session_goal_empty_message">FlashCode continuă până când obiectivul este îndeplinit, face o pauză când are nevoie de tine sau ajunge la limita de runde.</string>
     <string name="session_goal_objective_label">Obiectiv</string>
-    <string name="session_goal_objective_placeholder">Ce ar trebui să realizeze OpenCode?</string>
+    <string name="session_goal_objective_placeholder">Ce ar trebui să realizeze FlashCode?</string>
     <string name="session_goal_start">Pornește obiectivul</string>
     <string name="session_goal_pause">Pauză</string>
     <string name="session_goal_resume">Reia</string>

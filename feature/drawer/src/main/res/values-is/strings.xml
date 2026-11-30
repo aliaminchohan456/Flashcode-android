@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Ekki tókst að biðja um leyfi. Reyndu aftur.</string>
-    <string name="drawer_notifications_open_settings_error">Ekki tókst að opna stillingar. Opnaðu stillingar Android og veldu Tilkynningar → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Ekki tókst að opna stillingar. Opnaðu stillingar Android og veldu Tilkynningar → FlashCode.</string>
     <string name="drawer_delete_session_error">Ekki tókst að eyða „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Ekki tókst að eyða %1$d setu</item>

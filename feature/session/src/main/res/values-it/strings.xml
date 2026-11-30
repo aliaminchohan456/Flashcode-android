@@ -39,7 +39,7 @@
     <string name="session_folder_title">Cartella</string>
     <string name="session_folder_select">Seleziona</string>
     <string name="session_folder_new_workspace">Nuova area di lavoro privata</string>
-    <string name="session_folder_new_workspace_description">Crea un\'area di lavoro privata nello spazio di archiviazione dell\'app OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Crea un\'area di lavoro privata nello spazio di archiviazione dell\'app FlashCode.</string>
     <string name="session_folder_workspace_name">Nome area di lavoro</string>
     <string name="session_folder_workspace_name_invalid">Inserisci un nome senza barre.</string>
     <string name="session_folder_workspace_create_failed">Impossibile creare l\'area di lavoro.</string>
@@ -258,9 +258,9 @@
     <string name="session_goal_status_paused">In pausa</string>
     <string name="session_goal_status_complete">Completato</string>
     <string name="session_goal_empty_title">Continua verso un obiettivo</string>
-    <string name="session_goal_empty_message">OpenCode continua a lavorare all’obiettivo finché non lo raggiunge, si ferma quando ha bisogno di te o arriva al limite dei cicli.</string>
+    <string name="session_goal_empty_message">FlashCode continua a lavorare all’obiettivo finché non lo raggiunge, si ferma quando ha bisogno di te o arriva al limite dei cicli.</string>
     <string name="session_goal_objective_label">Obiettivo</string>
-    <string name="session_goal_objective_placeholder">Cosa deve fare OpenCode?</string>
+    <string name="session_goal_objective_placeholder">Cosa deve fare FlashCode?</string>
     <string name="session_goal_start">Avvia obiettivo</string>
     <string name="session_goal_pause">Pausa</string>
     <string name="session_goal_resume">Riprendi</string>

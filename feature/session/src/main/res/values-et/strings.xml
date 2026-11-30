@@ -39,7 +39,7 @@
     <string name="session_folder_title">Kaust</string>
     <string name="session_folder_select">Vali</string>
     <string name="session_folder_new_workspace">Uus privaatne tööruum</string>
-    <string name="session_folder_new_workspace_description">Loo privaatne tööruum OpenCode\'i rakenduse salvestusruumi.</string>
+    <string name="session_folder_new_workspace_description">Loo privaatne tööruum FlashCode\'i rakenduse salvestusruumi.</string>
     <string name="session_folder_workspace_name">Tööruumi nimi</string>
     <string name="session_folder_workspace_name_invalid">Sisesta nimi ilma kaldkriipsudeta.</string>
     <string name="session_folder_workspace_create_failed">Tööruumi loomine ebaõnnestus.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Peatatud</string>
     <string name="session_goal_status_complete">Valmis</string>
     <string name="session_goal_empty_title">Jätka eesmärgi nimel</string>
-    <string name="session_goal_empty_message">OpenCode jätkab, kuni eesmärk on saavutatud, peatub, kui vajab sind, või kui kordade piir on käes.</string>
+    <string name="session_goal_empty_message">FlashCode jätkab, kuni eesmärk on saavutatud, peatub, kui vajab sind, või kui kordade piir on käes.</string>
     <string name="session_goal_objective_label">Eesmärk</string>
-    <string name="session_goal_objective_placeholder">Mida peaks OpenCode saavutama?</string>
+    <string name="session_goal_objective_placeholder">Mida peaks FlashCode saavutama?</string>
     <string name="session_goal_start">Alusta eesmärki</string>
     <string name="session_goal_pause">Peata</string>
     <string name="session_goal_resume">Jätka</string>

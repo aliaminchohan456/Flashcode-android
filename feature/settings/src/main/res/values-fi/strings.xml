@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Avaa Android-asetukset</string>
     <string name="settings_notifications_turn_on">Ota ilmoitukset käyttöön</string>
     <string name="settings_notifications_server_header">Palvelin</string>
-    <string name="settings_notifications_set_up_footer">Avaa istunnon, jossa OpenCodea pyydetään asentamaan laajennus. Lähetä pyyntö ja tarkista uudelleen.</string>
-    <string name="settings_notifications_plugin_needed_footer">Palvelin tarvitsee OpenCode-ilmoituslaajennuksen.</string>
+    <string name="settings_notifications_set_up_footer">Avaa istunnon, jossa FlashCodea pyydetään asentamaan laajennus. Lähetä pyyntö ja tarkista uudelleen.</string>
+    <string name="settings_notifications_plugin_needed_footer">Palvelin tarvitsee FlashCode-ilmoituslaajennuksen.</string>
     <string name="settings_notifications_notify_plugin">Ilmoituslaajennus</string>
     <string name="settings_notifications_plugin_installed">Asennettu</string>
     <string name="settings_notifications_plugin_not_running">Ei käynnissä</string>
     <string name="settings_notifications_plugin_not_installed">Ei asennettu</string>
     <string name="settings_notifications_plugin_check_failed">Tilan tarkistus epäonnistui</string>
-    <string name="settings_notifications_set_up">Ota käyttöön OpenCodella</string>
+    <string name="settings_notifications_set_up">Ota käyttöön FlashCodella</string>
     <string name="settings_notifications_check_again">Tarkista uudelleen</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegoija</string>
     <string name="settings_delegator_other_server_note">”%1$s” on toisella palvelimella. Valitse tältä palvelimelta tai vaihda palvelinta.</string>
-    <string name="settings_delegator_mode_footer">Sisäinen käyttää OpenAI-palvelua ilman istuntoa. OpenCode-istunto toimii palvelimellasi olevassa istunnossa.</string>
+    <string name="settings_delegator_mode_footer">Sisäinen käyttää OpenAI-palvelua ilman istuntoa. FlashCode-istunto toimii palvelimellasi olevassa istunnossa.</string>
     <string name="settings_delegator_built_in">Sisäinen</string>
-    <string name="settings_delegator_opencode_session">OpenCode-istunto</string>
+    <string name="settings_delegator_opencode_session">FlashCode-istunto</string>
     <string name="settings_delegator_target_header">Kohdeistunto</string>
     <string name="settings_delegator_target_footer">Automaattinen käyttää tämän palvelimen ”Ääni”-istuntoa. Näkyvä istunto käyttää näytöllä olevaa istuntoa.</string>
     <string name="settings_delegator_automatic">Automaattinen</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Leikepöydällä ei ole pariliitoslinkkiä. Kopioi komennon opencode pair tulostama linkki ja yritä uudelleen.</string>
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
-    <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+    <string name="settings_pairing_computer_hint">Avaa tietokoneella FlashCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Keskustelu</string>
     <string name="settings_sessions_thoughts_title">Ajatukset</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

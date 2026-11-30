@@ -134,7 +134,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Nu s-a putut solicita permisiunea. Încearcă din nou.</string>
-    <string name="drawer_notifications_open_settings_error">Nu s-au putut deschide setările. Deschide setările Android și alege Notificări → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">Nu s-au putut deschide setările. Deschide setările Android și alege Notificări → FlashCode.</string>
     <string name="drawer_delete_session_error">Nu s-a putut șterge „%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nu s-a putut șterge %1$d sesiune</item>

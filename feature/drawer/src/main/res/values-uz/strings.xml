@@ -130,7 +130,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">Ruxsat so‘rab bo‘lmadi. Qayta urinib ko‘ring.</string>
-    <string name="drawer_notifications_open_settings_error">Sozlamalarni ochib bo‘lmadi. Android sozlamalarini ochib, Bildirishnomalar → OpenCode bandini tanlang.</string>
+    <string name="drawer_notifications_open_settings_error">Sozlamalarni ochib bo‘lmadi. Android sozlamalarini ochib, Bildirishnomalar → FlashCode bandini tanlang.</string>
     <string name="drawer_delete_session_error">“%1$s”ni o‘chirib bo‘lmadi</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d ta sessiyani o‘chirib bo‘lmadi</item>

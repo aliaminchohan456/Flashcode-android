@@ -39,7 +39,7 @@
     <string name="session_folder_title">Фасцикла</string>
     <string name="session_folder_select">Изабери</string>
     <string name="session_folder_new_workspace">Нови приватни радни простор</string>
-    <string name="session_folder_new_workspace_description">Направите приватни радни простор у складишту апликације OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Направите приватни радни простор у складишту апликације FlashCode.</string>
     <string name="session_folder_workspace_name">Назив радног простора</string>
     <string name="session_folder_workspace_name_invalid">Унесите назив без косих црта.</string>
     <string name="session_folder_workspace_create_failed">Није могуће креирати радни простор.</string>
@@ -258,9 +258,9 @@
     <string name="session_goal_status_paused">Паузиран</string>
     <string name="session_goal_status_complete">Завршен</string>
     <string name="session_goal_empty_title">Настави ка циљу</string>
-    <string name="session_goal_empty_message">OpenCode наставља да ради док не постигне циљ, паузира када му требаш или када достигне лимит рунди.</string>
+    <string name="session_goal_empty_message">FlashCode наставља да ради док не постигне циљ, паузира када му требаш или када достигне лимит рунди.</string>
     <string name="session_goal_objective_label">Циљ</string>
-    <string name="session_goal_objective_placeholder">Шта OpenCode треба да уради?</string>
+    <string name="session_goal_objective_placeholder">Шта FlashCode треба да уради?</string>
     <string name="session_goal_start">Покрени циљ</string>
     <string name="session_goal_pause">Паузирај</string>
     <string name="session_goal_resume">Настави</string>

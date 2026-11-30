@@ -134,7 +134,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">No s\'ha pogut demanar permís. Torna-ho a provar.</string>
-    <string name="drawer_notifications_open_settings_error">No s\'ha pogut obrir la configuració. Obre la configuració d\'Android i tria Notificacions → OpenCode.</string>
+    <string name="drawer_notifications_open_settings_error">No s\'ha pogut obrir la configuració. Obre la configuració d\'Android i tria Notificacions → FlashCode.</string>
     <string name="drawer_delete_session_error">No s\'ha pogut suprimir «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">No s\'ha pogut suprimir %1$d sessió</item>

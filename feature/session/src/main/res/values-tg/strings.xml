@@ -39,7 +39,7 @@
     <string name="session_folder_title">Папка</string>
     <string name="session_folder_select">Интихоб кунед</string>
     <string name="session_folder_new_workspace">Фазои кори хусусии нав</string>
-    <string name="session_folder_new_workspace_description">Фазои кори хусусиро дар захирагоҳи барномаи OpenCode эҷод кунед.</string>
+    <string name="session_folder_new_workspace_description">Фазои кори хусусиро дар захирагоҳи барномаи FlashCode эҷод кунед.</string>
     <string name="session_folder_workspace_name">Номи фазои корӣ</string>
     <string name="session_folder_workspace_name_invalid">Номро бе аломати «/» ворид кунед.</string>
     <string name="session_folder_workspace_create_failed">Фазои корӣ сохта нашуд.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Таваққуфшуда</string>
     <string name="session_goal_status_complete">Анҷомёфта</string>
     <string name="session_goal_empty_title">Барои ҳадаф кор мекунед</string>
-    <string name="session_goal_empty_message">OpenCode то иҷро шудани ҳадаф кор мекунад, вақте ба шумо ниёз дошта бошад, таваққуф мекунад ё ба маҳдудияти давраҳо мерасад.</string>
+    <string name="session_goal_empty_message">FlashCode то иҷро шудани ҳадаф кор мекунад, вақте ба шумо ниёз дошта бошад, таваққуф мекунад ё ба маҳдудияти давраҳо мерасад.</string>
     <string name="session_goal_objective_label">Ҳадаф</string>
-    <string name="session_goal_objective_placeholder">OpenCode бояд чӣ анҷом диҳад?</string>
+    <string name="session_goal_objective_placeholder">FlashCode бояд чӣ анҷом диҳад?</string>
     <string name="session_goal_start">Оғози мақсад</string>
     <string name="session_goal_pause">Таваққуф</string>
     <string name="session_goal_resume">Идома</string>

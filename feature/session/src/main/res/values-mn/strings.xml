@@ -39,7 +39,7 @@
     <string name="session_folder_title">Фолдер</string>
     <string name="session_folder_select">Сонгох</string>
     <string name="session_folder_new_workspace">Шинэ хувийн ажлын талбар</string>
-    <string name="session_folder_new_workspace_description">OpenCode аппын хувийн хадгалах санд хувийн ажлын талбар үүсгэх.</string>
+    <string name="session_folder_new_workspace_description">FlashCode аппын хувийн хадгалах санд хувийн ажлын талбар үүсгэх.</string>
     <string name="session_folder_workspace_name">Ажлын талбарын нэр</string>
     <string name="session_folder_workspace_name_invalid">Налуу зураасгүйгээр нэр оруулна уу.</string>
     <string name="session_folder_workspace_create_failed">Ажлын талбарыг үүсгэж чадсангүй.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Түр зогссон</string>
     <string name="session_goal_status_complete">Дууссан</string>
     <string name="session_goal_empty_title">Зорилт хүрэх хүртэл ажиллах</string>
-    <string name="session_goal_empty_message">OpenCode зорилт хүрэгдэх хүртэл ажиллана. Танд хэрэгтэй үед түр зогсоно, эсвэл раундын хязгаарт хүрэхэд зогсоно.</string>
+    <string name="session_goal_empty_message">FlashCode зорилт хүрэгдэх хүртэл ажиллана. Танд хэрэгтэй үед түр зогсоно, эсвэл раундын хязгаарт хүрэхэд зогсоно.</string>
     <string name="session_goal_objective_label">Хүрэх зорилт</string>
-    <string name="session_goal_objective_placeholder">OpenCode-д юу хийлгэхийг хүсэж байна?</string>
+    <string name="session_goal_objective_placeholder">FlashCode-д юу хийлгэхийг хүсэж байна?</string>
     <string name="session_goal_start">Зорилт эхлүүлэх</string>
     <string name="session_goal_pause">Түр зогсоох</string>
     <string name="session_goal_resume">Үргэлжлүүлэх</string>

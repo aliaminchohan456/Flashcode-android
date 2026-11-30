@@ -39,7 +39,7 @@
     <string name="session_folder_title">Jild</string>
     <string name="session_folder_select">Tanlash</string>
     <string name="session_folder_new_workspace">Yangi maxfiy ish maydoni</string>
-    <string name="session_folder_new_workspace_description">OpenCode ilova xotirasida maxfiy ish maydoni yarating.</string>
+    <string name="session_folder_new_workspace_description">FlashCode ilova xotirasida maxfiy ish maydoni yarating.</string>
     <string name="session_folder_workspace_name">Ish maydoni nomi</string>
     <string name="session_folder_workspace_name_invalid">Nomni «/» belgilarisiz kiriting.</string>
     <string name="session_folder_workspace_create_failed">Ish maydonini yaratib bo‘lmadi.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">To‘xtatilgan</string>
     <string name="session_goal_status_complete">Tugallandi</string>
     <string name="session_goal_empty_title">Maqsad sari davom eting</string>
-    <string name="session_goal_empty_message">OpenCode maqsad bajarilmagunicha davom etadi, sizga muhtoj bo‘lganda to‘xtaydi yoki aylanishlar chegarasiga yetganda to‘xtaydi.</string>
+    <string name="session_goal_empty_message">FlashCode maqsad bajarilmagunicha davom etadi, sizga muhtoj bo‘lganda to‘xtaydi yoki aylanishlar chegarasiga yetganda to‘xtaydi.</string>
     <string name="session_goal_objective_label">Maqsad</string>
-    <string name="session_goal_objective_placeholder">OpenCode nima qilishi kerak?</string>
+    <string name="session_goal_objective_placeholder">FlashCode nima qilishi kerak?</string>
     <string name="session_goal_start">Maqsadni boshlash</string>
     <string name="session_goal_pause">To‘xtatish</string>
     <string name="session_goal_resume">Davom etish</string>

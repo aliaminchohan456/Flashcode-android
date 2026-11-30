@@ -39,7 +39,7 @@
     <string name="session_folder_title">ဖိုင်တွဲ</string>
     <string name="session_folder_select">ရွေးပါ</string>
     <string name="session_folder_new_workspace">သီးသန့်လုပ်ငန်းနေရာအသစ်</string>
-    <string name="session_folder_new_workspace_description">OpenCode အက်ပ်သိမ်းဆည်းရာတွင် သီးသန့်လုပ်ငန်းနေရာတစ်ခုဖန်တီးပါ။</string>
+    <string name="session_folder_new_workspace_description">FlashCode အက်ပ်သိမ်းဆည်းရာတွင် သီးသန့်လုပ်ငန်းနေရာတစ်ခုဖန်တီးပါ။</string>
     <string name="session_folder_workspace_name">လုပ်ငန်းနေရာအမည်</string>
     <string name="session_folder_workspace_name_invalid">အလျားများမပါသော အမည်တစ်ခုထည့်သွင်းပါ။</string>
     <string name="session_folder_workspace_create_failed">လုပ်ငန်းနေရာကို ဖန်တီး၍မရပါ။</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">ခေတ္တရပ်နား</string>
     <string name="session_goal_status_complete">ပြီးဆုံး</string>
     <string name="session_goal_empty_title">ရည်မှန်းချက်ဆီ ဆက်လုပ်ဆောင်ပါ</string>
-    <string name="session_goal_empty_message">OpenCode က ရည်မှန်းချက်ပြည့်မီ ဆက်လုပ်ဆောင်ပြီး၊ သင့်အကူအညီလိုတဲ့အခါ ခေတ္တရပ်နားပြီး၊ လှည့်ပတ်မှုကန့်သတ်ချက်ရောက်တဲ့အခါ ရပ်တန့်ပါတယ်။</string>
+    <string name="session_goal_empty_message">FlashCode က ရည်မှန်းချက်ပြည့်မီ ဆက်လုပ်ဆောင်ပြီး၊ သင့်အကူအညီလိုတဲ့အခါ ခေတ္တရပ်နားပြီး၊ လှည့်ပတ်မှုကန့်သတ်ချက်ရောက်တဲ့အခါ ရပ်တန့်ပါတယ်။</string>
     <string name="session_goal_objective_label">လုပ်ဆောင်ရမည့်ရည်မှန်းချက်</string>
-    <string name="session_goal_objective_placeholder">OpenCode က ဘာလုပ်ဆောင်သင့်သလဲ?</string>
+    <string name="session_goal_objective_placeholder">FlashCode က ဘာလုပ်ဆောင်သင့်သလဲ?</string>
     <string name="session_goal_start">ရည်မှန်းချက်စတင်ရန်</string>
     <string name="session_goal_pause">ခေတ္တရပ်နားရန်</string>
     <string name="session_goal_resume">ပြန်လည်ဆက်လုပ်ရန်</string>

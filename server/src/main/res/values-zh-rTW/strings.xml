@@ -48,19 +48,19 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒後重試</string>
     <string name="server_run_retry_now">%1$s · 重試中</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">無法連線至 OpenCode 伺服器</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">無法連線至 FlashCode 伺服器</string>
     <string name="server_error_folder_gone">資料夾已不存在</string>
-    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 OpenCode。</string>
-    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 OpenCode。</string>
+    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 FlashCode。</string>
+    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 FlashCode。</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode 未獲准存取區域網路上的裝置。請在設定中開啟 OpenCode 的「附近的裝置」權限，然後再試一次。</string>
+    <string name="server_local_network_denied">FlashCode 未獲准存取區域網路上的裝置。請在設定中開啟 FlashCode 的「附近的裝置」權限，然後再試一次。</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">未命名工作階段</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell 已被強制終止</string>
     <string name="server_tool_shell_exit_code">命令已結束，結束代碼為 %1$d</string>
@@ -72,12 +72,12 @@
     <string name="server_connection_resolved_address">解析位址（失敗後查詢）：%1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">此 tailnet 名稱解析出的位址不在 Tailscale 範圍內，可能未使用 Tailscale DNS。請在 Tailscale 應用程式中開啟「使用 Tailscale DNS 設定」，並關閉「私人 DNS」或任何會變更 DNS 的 VPN 設定檔。</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">區域網路</string>
     <string name="server_connection_route_loopback">迴路</string>
     <string name="server_connection_route_internet">網際網路</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">不是網址</string>
     <string name="server_pairing_origin_bad_scheme">不是以 http:// 或 https:// 開頭</string>
     <string name="server_pairing_origin_no_host">缺少主機名稱</string>
@@ -86,11 +86,11 @@
     <string name="server_pairing_origin_port">連接埠不在 1–65535 範圍內</string>
     <string name="server_pairing_origin_path">包含路徑，但伺服器必須位於網址的根目錄</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">伺服器</string>
     <string name="server_friendly_name_numbered">伺服器 %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">訊息送出後連線中斷，訊息可能已送達。</string>
 
     <!-- LiveCatalog.kt -->
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 OpenCode，或手動輸入伺服器資訊。</string>
+    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 FlashCode，或手動輸入伺服器資訊。</string>
     <string name="server_error_notification_previews_need_https">加密通知預覽需要 HTTPS 伺服器連線。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -114,7 +114,7 @@
     <string name="server_tool_failed">工具執行失敗</string>
     <string name="server_error_list_folder">伺服器無法列出此資料夾的內容</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">無法載入專案與工作階段</string>
     <string name="server_error_load_session_family">無法載入工作階段家族</string>
     <string name="server_error_update_session">無法更新工作階段</string>

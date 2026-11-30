@@ -5,7 +5,7 @@
     <string name="system_open_session">Buka sesi</string>
     <string name="widget_start_call_description">Memulakan panggilan suara dalam sesi pilihan anda atau sesi terakhir yang anda lihat.</string>
     <string name="widget_open_session_description">Membuka sesi pilihan anda.</string>
-    <string name="widget_new_session_description">Membuka sesi OpenCode baharu.</string>
+    <string name="widget_new_session_description">Membuka sesi FlashCode baharu.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Dipilih</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Sesi</string>
     <string name="system_project_type_name">Projek</string>
-    <string name="system_intent_open_session_description">Membuka sesi dalam OpenCode.</string>
-    <string name="system_intent_new_session_description">Memulakan sesi baharu dalam OpenCode.</string>
+    <string name="system_intent_open_session_description">Membuka sesi dalam FlashCode.</string>
+    <string name="system_intent_new_session_description">Memulakan sesi baharu dalam FlashCode.</string>
     <string name="system_intent_start_voice_call_title">Mulakan panggilan suara</string>
-    <string name="system_intent_start_voice_call_description">Memulakan panggilan suara dengan OpenCode dalam sesi. Jika tiada sesi dipilih, panggilan bermula dalam sesi terakhir yang anda lihat.</string>
+    <string name="system_intent_start_voice_call_description">Memulakan panggilan suara dengan FlashCode dalam sesi. Jika tiada sesi dipilih, panggilan bermula dalam sesi terakhir yang anda lihat.</string>
     <string name="system_intent_background_call_title">Mulakan panggilan suara di latar belakang</string>
-    <string name="system_intent_background_call_description">Memulakan panggilan suara dengan OpenCode tanpa membuka aplikasi. Panggilan dipaparkan pada bar status dan skrin kunci.</string>
+    <string name="system_intent_background_call_description">Memulakan panggilan suara dengan FlashCode tanpa membuka aplikasi. Panggilan dipaparkan pada bar status dan skrin kunci.</string>
     <string name="system_delivery_type_name">Penghantaran</string>
     <string name="system_delivery_steer">Halakan</string>
     <string name="system_delivery_queue">Baris gilir</string>
-    <string name="system_ask_title">Tanya OpenCode</string>
-    <string name="system_ask_description">Menghantar mesej ke sesi OpenCode tanpa membuka aplikasi.</string>
+    <string name="system_ask_title">Tanya FlashCode</string>
+    <string name="system_ask_description">Menghantar mesej ke sesi FlashCode tanpa membuka aplikasi.</string>
     <string name="system_ask_message_title">Mesej</string>
-    <string name="system_ask_message_placeholder">Apa yang patut OpenCode lakukan?</string>
+    <string name="system_ask_message_placeholder">Apa yang patut FlashCode lakukan?</string>
     <string name="system_ask_session_title">Sesi</string>
     <string name="system_ask_started_new_session">Sesi baharu dimulakan dalam %1$s</string>
     <string name="system_ask_queued_for">Dalam giliran untuk “%1$s”</string>
     <string name="system_ask_sent_to">Dihantar ke “%1$s”</string>
     <string name="system_ask_your_session">sesi anda</string>
-    <string name="system_ask_no_server">Buka OpenCode dan sambung ke pelayan dahulu.</string>
-    <string name="system_ask_no_project">Buka OpenCode dan mulakan sesi dahulu.</string>
+    <string name="system_ask_no_server">Buka FlashCode dan sambung ke pelayan dahulu.</string>
+    <string name="system_ask_no_project">Buka FlashCode dan mulakan sesi dahulu.</string>
     <string name="system_ask_empty_message">Tiada apa-apa untuk dihantar.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Tidak dapat menghantar ke OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Tidak dapat menghantar ke FlashCode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Disenyapkan</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Item dikongsi</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Ketik untuk teruskan dalam OpenCode</string>
+    <string name="system_share_continue_notification_body">Ketik untuk teruskan dalam FlashCode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">pelayan anda</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Tidak dapat memuat naik fail ke %1$s</string>
     <string name="system_share_problem_sign_in">Tidak dapat log masuk ke %1$s</string>
     <string name="system_share_problem_send">Tidak dapat menghantar ke %1$s</string>
-    <string name="system_share_problem_no_credentials">Buka OpenCode sekali untuk menghantar dari sini</string>
+    <string name="system_share_problem_no_credentials">Buka FlashCode sekali untuk menghantar dari sini</string>
     <plurals name="system_share_image_count">
         <item quantity="other">%d imej</item>
     </plurals>
@@ -110,12 +110,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">%d fail tidak dapat ditambah</item>
     </plurals>
-    <string name="system_share_save_failed_title">Tidak dapat menyimpan untuk OpenCode</string>
-    <string name="system_share_continue_description">Teruskan dalam OpenCode</string>
+    <string name="system_share_save_failed_title">Tidak dapat menyimpan untuk FlashCode</string>
+    <string name="system_share_continue_description">Teruskan dalam FlashCode</string>
     <string name="system_share_no_server_title">Sambung ke pelayan dahulu</string>
-    <string name="system_share_no_server_message">Buka OpenCode dan sambung ke komputer anda, kemudian kongsi semula.</string>
+    <string name="system_share_no_server_message">Buka FlashCode dan sambung ke komputer anda, kemudian kongsi semula.</string>
     <string name="system_share_send_later">Hantar kemudian</string>
-    <string name="system_share_saved_continue">Disimpan. Buka OpenCode untuk teruskan</string>
+    <string name="system_share_saved_continue">Disimpan. Buka FlashCode untuk teruskan</string>
     <string name="system_share_loading_description">Memuatkan item dikongsi</string>
     <string name="system_share_image_description">Imej</string>
     <string name="system_share_image_position_description">Imej %1$d daripada %2$d</string>

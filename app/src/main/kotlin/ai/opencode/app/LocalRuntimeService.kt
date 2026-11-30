@@ -131,7 +131,7 @@ class LocalRuntimeService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification: Notification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.opencode_app_mark)
+            .setSmallIcon(R.drawable.flashcode_notify)
             .setContentTitle(getString(R.string.local_runtime_notification_title))
             .setContentText(getString(R.string.local_runtime_notification_text))
             .setContentIntent(content)

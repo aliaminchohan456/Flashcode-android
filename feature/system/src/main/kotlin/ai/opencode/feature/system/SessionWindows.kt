@@ -14,7 +14,7 @@ data class SessionWindowTarget(
 ) {
     companion object {
         /** The action of the intent that opens a session window. */
-        const val ACTION = "ai.opencode.mobilecode.session-window"
+        const val ACTION = "ai.flashcode.android.session-window"
         /** The intent's (and the window's saved state's) extras. */
         const val EXTRA_SERVER_ID = "serverID"
         const val EXTRA_SESSION_ID = "sessionID"

@@ -39,7 +39,7 @@
     <string name="session_folder_title">Thư mục</string>
     <string name="session_folder_select">Chọn</string>
     <string name="session_folder_new_workspace">Không gian làm việc riêng tư mới</string>
-    <string name="session_folder_new_workspace_description">Tạo không gian làm việc riêng tư trong bộ nhớ ứng dụng OpenCode.</string>
+    <string name="session_folder_new_workspace_description">Tạo không gian làm việc riêng tư trong bộ nhớ ứng dụng FlashCode.</string>
     <string name="session_folder_workspace_name">Tên không gian làm việc</string>
     <string name="session_folder_workspace_name_invalid">Nhập tên không chứa dấu gạch chéo.</string>
     <string name="session_folder_workspace_create_failed">Không thể tạo không gian làm việc.</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">Tạm dừng</string>
     <string name="session_goal_status_complete">Hoàn thành</string>
     <string name="session_goal_empty_title">Tiếp tục hướng tới mục tiêu</string>
-    <string name="session_goal_empty_message">OpenCode tiếp tục làm việc đến khi hoàn thành mục tiêu, tạm dừng khi cần bạn hoặc đạt giới hạn số vòng.</string>
+    <string name="session_goal_empty_message">FlashCode tiếp tục làm việc đến khi hoàn thành mục tiêu, tạm dừng khi cần bạn hoặc đạt giới hạn số vòng.</string>
     <string name="session_goal_objective_label">Mục tiêu</string>
-    <string name="session_goal_objective_placeholder">OpenCode cần làm gì?</string>
+    <string name="session_goal_objective_placeholder">FlashCode cần làm gì?</string>
     <string name="session_goal_start">Bắt đầu</string>
     <string name="session_goal_pause">Tạm dừng</string>
     <string name="session_goal_resume">Tiếp tục</string>

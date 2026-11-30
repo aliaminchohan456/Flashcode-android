@@ -39,7 +39,7 @@
     <string name="session_folder_title">फोल्डर</string>
     <string name="session_folder_select">चयन गर्नुहोस्</string>
     <string name="session_folder_new_workspace">नयाँ निजी कार्यक्षेत्र</string>
-    <string name="session_folder_new_workspace_description">OpenCode को एप स्टोरेजमा निजी कार्यक्षेत्र बनाउनुहोस्।</string>
+    <string name="session_folder_new_workspace_description">FlashCode को एप स्टोरेजमा निजी कार्यक्षेत्र बनाउनुहोस्।</string>
     <string name="session_folder_workspace_name">कार्यक्षेत्रको नाम</string>
     <string name="session_folder_workspace_name_invalid">स्ल्यास नराखेर नाम लेख्नुहोस्।</string>
     <string name="session_folder_workspace_create_failed">कार्यक्षेत्र बनाउन सकिएन।</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">रोकिएको</string>
     <string name="session_goal_status_complete">पूरा भएको</string>
     <string name="session_goal_empty_title">उद्देश्यतर्फ काम जारी राख्नुहोस्</string>
-    <string name="session_goal_empty_message">OpenCode ले उद्देश्य पूरा नभएसम्म काम जारी राख्छ, तपाईंलाई आवश्यक पर्दा वा चक्रको सीमा पुग्दा रोक्छ।</string>
+    <string name="session_goal_empty_message">FlashCode ले उद्देश्य पूरा नभएसम्म काम जारी राख्छ, तपाईंलाई आवश्यक पर्दा वा चक्रको सीमा पुग्दा रोक्छ।</string>
     <string name="session_goal_objective_label">उद्देश्य</string>
-    <string name="session_goal_objective_placeholder">OpenCode ले के पूरा गर्नुपर्छ?</string>
+    <string name="session_goal_objective_placeholder">FlashCode ले के पूरा गर्नुपर्छ?</string>
     <string name="session_goal_start">लक्ष्य सुरु गर्नुहोस्</string>
     <string name="session_goal_pause">रोक्नुहोस्</string>
     <string name="session_goal_resume">फेरि सुरु गर्नुहोस्</string>

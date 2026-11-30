@@ -13,9 +13,9 @@ import ai.opencode.feature.system.SessionDirectory
  * reads the directory: the app's router resolves it.
  */
 object OpenCodeControlKind {
-    const val START_CALL = "ai.opencode.mobilecode.control.start-call"
-    const val OPEN_SESSION = "ai.opencode.mobilecode.control.open-session"
-    const val NEW_SESSION = "ai.opencode.mobilecode.control.new-session"
+    const val START_CALL = "ai.flashcode.android.control.start-call"
+    const val OPEN_SESSION = "ai.flashcode.android.control.open-session"
+    const val NEW_SESSION = "ai.flashcode.android.control.new-session"
     /** The ones that name a session. */
     val sessionControls = listOf(START_CALL, OPEN_SESSION)
 }

@@ -5,7 +5,7 @@
     <string name="system_open_session">Apri sessione</string>
     <string name="widget_start_call_description">Avvia una chiamata vocale nella sessione che scegli o nell\'ultima visualizzata.</string>
     <string name="widget_open_session_description">Apre la sessione che scegli.</string>
-    <string name="widget_new_session_description">Apre una nuova sessione OpenCode.</string>
+    <string name="widget_new_session_description">Apre una nuova sessione FlashCode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Selezionata</string>
@@ -16,32 +16,32 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask FlashCode -->
     <string name="system_session_type_name">Sessione</string>
     <string name="system_project_type_name">Progetto</string>
-    <string name="system_intent_open_session_description">Apre una sessione in OpenCode.</string>
-    <string name="system_intent_new_session_description">Avvia una nuova sessione in OpenCode.</string>
+    <string name="system_intent_open_session_description">Apre una sessione in FlashCode.</string>
+    <string name="system_intent_new_session_description">Avvia una nuova sessione in FlashCode.</string>
     <string name="system_intent_start_voice_call_title">Avvia chiamata vocale</string>
-    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con OpenCode in una sessione. Se non scegli una sessione, usa l\'ultima visualizzata.</string>
+    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con FlashCode in una sessione. Se non scegli una sessione, usa l\'ultima visualizzata.</string>
     <string name="system_intent_background_call_title">Avvia chiamata vocale in background</string>
-    <string name="system_intent_background_call_description">Avvia una chiamata vocale con OpenCode senza aprire l\'app. La chiamata appare nella barra di stato e nella schermata di blocco.</string>
+    <string name="system_intent_background_call_description">Avvia una chiamata vocale con FlashCode senza aprire l\'app. La chiamata appare nella barra di stato e nella schermata di blocco.</string>
     <string name="system_delivery_type_name">Invio</string>
     <string name="system_delivery_steer">Guida</string>
     <string name="system_delivery_queue">Metti in coda</string>
-    <string name="system_ask_title">Chiedi a OpenCode</string>
-    <string name="system_ask_description">Invia un messaggio a una sessione OpenCode senza aprire l\'app.</string>
+    <string name="system_ask_title">Chiedi a FlashCode</string>
+    <string name="system_ask_description">Invia un messaggio a una sessione FlashCode senza aprire l\'app.</string>
     <string name="system_ask_message_title">Messaggio</string>
-    <string name="system_ask_message_placeholder">Cosa deve fare OpenCode?</string>
+    <string name="system_ask_message_placeholder">Cosa deve fare FlashCode?</string>
     <string name="system_ask_session_title">Sessione</string>
     <string name="system_ask_started_new_session">Nuova sessione avviata in %1$s</string>
     <string name="system_ask_queued_for">In coda per “%1$s”</string>
     <string name="system_ask_sent_to">Inviato a “%1$s”</string>
     <string name="system_ask_your_session">la tua sessione</string>
-    <string name="system_ask_no_server">Prima apri OpenCode e connettiti a un server.</string>
-    <string name="system_ask_no_project">Prima apri OpenCode e avvia una sessione.</string>
+    <string name="system_ask_no_server">Prima apri FlashCode e connettiti a un server.</string>
+    <string name="system_ask_no_project">Prima apri FlashCode e avvia una sessione.</string>
     <string name="system_ask_empty_message">Non c\'è nulla da inviare.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Invio a OpenCode non riuscito. %1$s</string>
+    <string name="system_ask_send_failed">Invio a FlashCode non riuscito. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Silenziata</string>
@@ -84,7 +84,7 @@
     <string name="system_channel_shared_items">Elementi condivisi</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tocca per continuare in OpenCode</string>
+    <string name="system_share_continue_notification_body">Tocca per continuare in FlashCode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">il tuo server</string>
@@ -97,7 +97,7 @@
     <string name="system_share_problem_uploads_unsupported">Impossibile caricare file su %1$s</string>
     <string name="system_share_problem_sign_in">Impossibile accedere a %1$s</string>
     <string name="system_share_problem_send">Impossibile inviare a %1$s</string>
-    <string name="system_share_problem_no_credentials">Apri OpenCode una volta per inviare da qui</string>
+    <string name="system_share_problem_no_credentials">Apri FlashCode una volta per inviare da qui</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d immagine</item>
         <item quantity="many">%d immagini</item>
@@ -118,12 +118,12 @@
         <item quantity="many">Impossibile aggiungere %d file</item>
         <item quantity="other">Impossibile aggiungere %d file</item>
     </plurals>
-    <string name="system_share_save_failed_title">Impossibile salvare per OpenCode</string>
-    <string name="system_share_continue_description">Continua in OpenCode</string>
+    <string name="system_share_save_failed_title">Impossibile salvare per FlashCode</string>
+    <string name="system_share_continue_description">Continua in FlashCode</string>
     <string name="system_share_no_server_title">Prima connettiti a un server</string>
-    <string name="system_share_no_server_message">Apri OpenCode e connettiti al tuo computer, poi condividi di nuovo.</string>
+    <string name="system_share_no_server_message">Apri FlashCode e connettiti al tuo computer, poi condividi di nuovo.</string>
     <string name="system_share_send_later">Invia più tardi</string>
-    <string name="system_share_saved_continue">Salvato. Apri OpenCode per continuare</string>
+    <string name="system_share_saved_continue">Salvato. Apri FlashCode per continuare</string>
     <string name="system_share_loading_description">Caricamento degli elementi condivisi</string>
     <string name="system_share_image_description">Immagine</string>
     <string name="system_share_image_position_description">Immagine %1$d di %2$d</string>

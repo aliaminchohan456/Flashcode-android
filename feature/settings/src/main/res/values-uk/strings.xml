@@ -58,14 +58,14 @@
     <string name="settings_notifications_open_android_settings">Відкрити налаштування Android</string>
     <string name="settings_notifications_turn_on">Увімкнути сповіщення</string>
     <string name="settings_notifications_server_header">Сервер</string>
-    <string name="settings_notifications_set_up_footer">Відкриє сесію із запитом до OpenCode встановити плагін. Надішліть запит і перевірте ще раз.</string>
-    <string name="settings_notifications_plugin_needed_footer">Серверу потрібен плагін сповіщень OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Відкриє сесію із запитом до FlashCode встановити плагін. Надішліть запит і перевірте ще раз.</string>
+    <string name="settings_notifications_plugin_needed_footer">Серверу потрібен плагін сповіщень FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Плагін сповіщень</string>
     <string name="settings_notifications_plugin_installed">Встановлено</string>
     <string name="settings_notifications_plugin_not_running">Не працює</string>
     <string name="settings_notifications_plugin_not_installed">Не встановлено</string>
     <string name="settings_notifications_plugin_check_failed">Не вдалося перевірити стан</string>
-    <string name="settings_notifications_set_up">Налаштувати з OpenCode</string>
+    <string name="settings_notifications_set_up">Налаштувати з FlashCode</string>
     <string name="settings_notifications_check_again">Перевірити ще раз</string>
 
     <!-- Sessions -->
@@ -88,9 +88,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">«%1$s» на іншому сервері. Виберіть сесію на цьому сервері або змініть сервер.</string>
-    <string name="settings_delegator_mode_footer">Вбудований режим працює через OpenAI без сесії. Режим сесії OpenCode працює в сесії на вашому сервері.</string>
+    <string name="settings_delegator_mode_footer">Вбудований режим працює через OpenAI без сесії. Режим сесії FlashCode працює в сесії на вашому сервері.</string>
     <string name="settings_delegator_built_in">Вбудований</string>
-    <string name="settings_delegator_opencode_session">Сесія OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сесія FlashCode</string>
     <string name="settings_delegator_target_header">Цільова сесія</string>
     <string name="settings_delegator_target_footer">Автоматичний вибір використовує сесію «Voice» на цьому сервері. Поточна сесія — ту, що на екрані.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">У буфері обміну немає посилання для сполучення. Скопіюйте посилання, яке виводить opencode pair, і спробуйте ще раз.</string>
     <string name="settings_pairing_point_camera">Наведіть камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставити посилання для сполучення</string>
-    <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в OpenCode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
+    <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в FlashCode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Транскрипція</string>
     <string name="settings_sessions_thoughts_title">Міркування</string>
@@ -311,5 +311,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Opna Android-stillingar</string>
     <string name="settings_notifications_turn_on">Kveikja á tilkynningum</string>
     <string name="settings_notifications_server_header">Netþjónn</string>
-    <string name="settings_notifications_set_up_footer">Opnar setu með beiðni til OpenCode um að setja upp viðbótina. Sendu beiðnina og athugaðu svo aftur.</string>
-    <string name="settings_notifications_plugin_needed_footer">Netþjónninn þarf notify-viðbótina fyrir OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Opnar setu með beiðni til FlashCode um að setja upp viðbótina. Sendu beiðnina og athugaðu svo aftur.</string>
+    <string name="settings_notifications_plugin_needed_footer">Netþjónninn þarf notify-viðbótina fyrir FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Tilkynningaviðbót</string>
     <string name="settings_notifications_plugin_installed">Uppsett</string>
     <string name="settings_notifications_plugin_not_running">Ekki í gangi</string>
     <string name="settings_notifications_plugin_not_installed">Ekki uppsett</string>
     <string name="settings_notifications_plugin_check_failed">Ekki tókst að athuga stöðu</string>
-    <string name="settings_notifications_set_up">Setja upp með OpenCode</string>
+    <string name="settings_notifications_set_up">Setja upp með FlashCode</string>
     <string name="settings_notifications_check_again">Athuga aftur</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Verkúthlutari</string>
     <string name="settings_delegator_other_server_note">„%1$s“ er á öðrum netþjóni. Veldu úr þessum netþjóni eða skiptu um netþjón.</string>
-    <string name="settings_delegator_mode_footer">Innbyggði valkosturinn notar OpenAI án setu. OpenCode-seta vinnur í setu á netþjóninum þínum.</string>
+    <string name="settings_delegator_mode_footer">Innbyggði valkosturinn notar OpenAI án setu. FlashCode-seta vinnur í setu á netþjóninum þínum.</string>
     <string name="settings_delegator_built_in">Innbyggt</string>
-    <string name="settings_delegator_opencode_session">OpenCode-seta</string>
+    <string name="settings_delegator_opencode_session">FlashCode-seta</string>
     <string name="settings_delegator_target_header">Markseta</string>
     <string name="settings_delegator_target_footer">Sjálfvirkt notar „Voice“-setu á þessum netþjóni. Seta á skjánum notar setuna sem þú ert að skoða.</string>
     <string name="settings_delegator_automatic">Sjálfvirkt</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Enginn pörunartengill er á klemmuspjaldinu. Afritaðu tengilinn sem opencode pair birtir og reyndu aftur.</string>
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
-    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
+    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í FlashCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Samrit</string>
     <string name="settings_sessions_thoughts_title">Hugsanir</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

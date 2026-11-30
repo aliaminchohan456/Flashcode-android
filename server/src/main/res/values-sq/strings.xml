@@ -54,19 +54,19 @@
     <string name="server_run_retry_in_seconds">%1$s · duke u përpjekur përsëri pas %2$d s</string>
     <string name="server_run_retry_now">%1$s · duke u përpjekur përsëri</string>
 
-    <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nuk u arrit dot serveri OpenCode</string>
+    <!-- FlashCodeClientError.kt -->
+    <string name="server_error_unreachable">Nuk u arrit dot serveri FlashCode</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
-    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso OpenCode në kompjuter.</string>
-    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenCode në kompjuterin tënd.</string>
+    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso FlashCode në kompjuter.</string>
+    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso FlashCode në kompjuterin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenCode te Cilësimet, pastaj provo sërish.</string>
+    <string name="server_local_network_denied">FlashCode nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për FlashCode te Cilësimet, pastaj provo sërish.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesion pa titull</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Guaska</string>
     <string name="server_tool_shell_killed">Guaska u ndal me forcë</string>
     <string name="server_tool_shell_exit_code">Komanda përfundoi me kodin %1$d</string>
@@ -78,12 +78,12 @@
     <string name="server_connection_resolved_address">Adresa e gjetur (kërkim pas dështimit): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ky emër tailnet u zgjidh në një adresë jashtë intervalit të Tailscale, ndaj DNS i Tailscale mund të mos jetë në përdorim. Në aplikacionin Tailscale, aktivizo Përdor cilësimet DNS të Tailscale dhe çaktivizo DNS privat ose çdo profil VPN që ndryshon DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- FlashCodeServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Rrjet lokal</string>
     <string name="server_connection_route_loopback">Lidhje me vetveten</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- FlashCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nuk është adresë uebi</string>
     <string name="server_pairing_origin_bad_scheme">nuk fillon me http:// ose https://</string>
     <string name="server_pairing_origin_no_host">nuk ka emër pritësi</string>
@@ -92,11 +92,11 @@
     <string name="server_pairing_origin_port">ka një port jashtë intervalit 1–65535</string>
     <string name="server_pairing_origin_path">përmban një shteg, por serveri duhet të jetë në rrënjën e adresës së tij</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- FlashCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveri</string>
     <string name="server_friendly_name_numbered">Serveri %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- FlashCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Lidhja u ndërpre pasi u dërgua mesazhi, ndaj ai mund të ketë mbërritur.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Ekzekuto sërish `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenCode në kompjuter ose shto serverin manualisht.</string>
+    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso FlashCode në kompjuter ose shto serverin manualisht.</string>
     <string name="server_error_notification_previews_need_https">Pamjet paraprake të enkriptuara të njoftimeve kërkojnë lidhje HTTPS me serverin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
@@ -120,7 +120,7 @@
     <string name="server_tool_failed">Mjeti dështoi</string>
     <string name="server_error_list_folder">Serveri nuk e listoi dot përmbajtjen e kësaj dosjeje</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nuk u ngarkuan dot projektet dhe sesionet</string>
     <string name="server_error_load_session_family">Nuk u ngarkua dot familja e sesionit</string>
     <string name="server_error_update_session">Nuk u përditësua dot sesioni</string>

@@ -12,10 +12,10 @@
         android:shortcutLongLabel="@string/system_new_session"
         android:shortcutShortLabel="@string/system_new_session">
         <intent
-            android:action="ai.opencode.mobilecode.SYSTEM_ACTION"
+            android:action="ai.flashcode.android.SYSTEM_ACTION"
             android:targetClass="ai.opencode.feature.system.intents.SystemActionActivity"
-            android:targetPackage="ai.opencode.mobilecode.debug">
-            <extra android:name="quickAction" android:value="ai.opencode.mobilecode.new-session" />
+            android:targetPackage="ai.flashcode.android.debug">
+            <extra android:name="quickAction" android:value="ai.flashcode.android.new-session" />
         </intent>
     </shortcut>
 
@@ -23,7 +23,7 @@
     <capability android:name="actions.intent.CREATE_MESSAGE">
         <intent
             android:targetClass="ai.opencode.feature.system.intents.AskOpenCodeActivity"
-            android:targetPackage="ai.opencode.mobilecode.debug">
+            android:targetPackage="ai.flashcode.android.debug">
             <parameter android:name="message.text" android:key="android.intent.extra.TEXT" />
         </intent>
     </capability>
@@ -31,9 +31,9 @@
     <!-- Start Voice Call, Background Call, New Session, Open Session (by feature name). -->
     <capability android:name="actions.intent.OPEN_APP_FEATURE">
         <intent
-            android:action="ai.opencode.mobilecode.SYSTEM_ACTION"
+            android:action="ai.flashcode.android.SYSTEM_ACTION"
             android:targetClass="ai.opencode.feature.system.intents.AppActionActivity"
-            android:targetPackage="ai.opencode.mobilecode.debug">
+            android:targetPackage="ai.flashcode.android.debug">
             <parameter android:name="feature" android:key="appFeature" />
         </intent>
     </capability>
@@ -45,6 +45,6 @@
         <data android:mimeType="video/*" />
         <data android:mimeType="audio/*" />
         <data android:mimeType="application/*" />
-        <category android:name="ai.opencode.mobilecode.category.SHARE_SESSION" />
+        <category android:name="ai.flashcode.android.category.SHARE_SESSION" />
     </share-target>
 </shortcuts>

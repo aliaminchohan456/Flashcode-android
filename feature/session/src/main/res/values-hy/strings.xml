@@ -39,7 +39,7 @@
     <string name="session_folder_title">Թղթապանակ</string>
     <string name="session_folder_select">Ընտրել</string>
     <string name="session_folder_new_workspace">Նոր մասնավոր աշխատանքային տարածք</string>
-    <string name="session_folder_new_workspace_description">Ստեղծեք մասնավոր աշխատանքային տարածք OpenCode հավելվածի պահեստում։</string>
+    <string name="session_folder_new_workspace_description">Ստեղծեք մասնավոր աշխատանքային տարածք FlashCode հավելվածի պահեստում։</string>
     <string name="session_folder_workspace_name">Աշխատանքային տարածքի անուն</string>
     <string name="session_folder_workspace_name_invalid">Մուտքագրեք անուն առանց թեք գծերի։</string>
     <string name="session_folder_workspace_create_failed">Չհաջողվեց ստեղծել աշխատանքային տարածքը։</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">Կասեցված</string>
     <string name="session_goal_status_complete">Ավարտված</string>
     <string name="session_goal_empty_title">Շարունակիր ձգտել նպատակին</string>
-    <string name="session_goal_empty_message">OpenCode-ը շարունակում է աշխատել, մինչև նպատակը կատարվի, կասեցնում է, երբ սպասում է ձեզ, կամ հասնում է շրջանների սահմանին։</string>
+    <string name="session_goal_empty_message">FlashCode-ը շարունակում է աշխատել, մինչև նպատակը կատարվի, կասեցնում է, երբ սպասում է ձեզ, կամ հասնում է շրջանների սահմանին։</string>
     <string name="session_goal_objective_label">Խնդիր</string>
-    <string name="session_goal_objective_placeholder">Ինչպե՞ս պետք է OpenCode-ն իրականացնի դա։</string>
+    <string name="session_goal_objective_placeholder">Ինչպե՞ս պետք է FlashCode-ն իրականացնի դա։</string>
     <string name="session_goal_start">Սկսել նպատակը</string>
     <string name="session_goal_pause">Դադարեցնել</string>
     <string name="session_goal_resume">Շարունակել</string>

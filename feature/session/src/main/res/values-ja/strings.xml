@@ -39,7 +39,7 @@
     <string name="session_folder_title">フォルダ</string>
     <string name="session_folder_select">選択</string>
     <string name="session_folder_new_workspace">新しいプライベートワークスペース</string>
-    <string name="session_folder_new_workspace_description">OpenCodeのアプリ内ストレージにプライベートワークスペースを作成します。</string>
+    <string name="session_folder_new_workspace_description">FlashCodeのアプリ内ストレージにプライベートワークスペースを作成します。</string>
     <string name="session_folder_workspace_name">ワークスペース名</string>
     <string name="session_folder_workspace_name_invalid">スラッシュを含まない名前を入力してください。</string>
     <string name="session_folder_workspace_create_failed">ワークスペースを作成できませんでした。</string>
@@ -242,9 +242,9 @@
     <string name="session_goal_status_paused">一時停止</string>
     <string name="session_goal_status_complete">完了</string>
     <string name="session_goal_empty_title">目標に向けて取り組み続ける</string>
-    <string name="session_goal_empty_message">OpenCodeは目標を達成するまで作業を続け、確認が必要なときやラウンド上限に達したときは一時停止します。</string>
+    <string name="session_goal_empty_message">FlashCodeは目標を達成するまで作業を続け、確認が必要なときやラウンド上限に達したときは一時停止します。</string>
     <string name="session_goal_objective_label">目標</string>
-    <string name="session_goal_objective_placeholder">OpenCodeに何をさせますか？</string>
+    <string name="session_goal_objective_placeholder">FlashCodeに何をさせますか？</string>
     <string name="session_goal_start">ゴールを開始</string>
     <string name="session_goal_pause">一時停止</string>
     <string name="session_goal_resume">再開</string>

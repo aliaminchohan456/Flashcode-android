@@ -55,14 +55,14 @@
     <string name="settings_notifications_open_android_settings">Mở cài đặt Android</string>
     <string name="settings_notifications_turn_on">Bật thông báo</string>
     <string name="settings_notifications_server_header">Máy chủ</string>
-    <string name="settings_notifications_set_up_footer">Mở một phiên với yêu cầu OpenCode cài plugin. Hãy gửi yêu cầu rồi kiểm tra lại.</string>
-    <string name="settings_notifications_plugin_needed_footer">Máy chủ cần plugin thông báo của OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Mở một phiên với yêu cầu FlashCode cài plugin. Hãy gửi yêu cầu rồi kiểm tra lại.</string>
+    <string name="settings_notifications_plugin_needed_footer">Máy chủ cần plugin thông báo của FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin thông báo</string>
     <string name="settings_notifications_plugin_installed">Đã cài đặt</string>
     <string name="settings_notifications_plugin_not_running">Không chạy</string>
     <string name="settings_notifications_plugin_not_installed">Chưa cài đặt</string>
     <string name="settings_notifications_plugin_check_failed">Không thể kiểm tra trạng thái</string>
-    <string name="settings_notifications_set_up">Thiết lập bằng OpenCode</string>
+    <string name="settings_notifications_set_up">Thiết lập bằng FlashCode</string>
     <string name="settings_notifications_check_again">Kiểm tra lại</string>
 
     <!-- Sessions -->
@@ -85,9 +85,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Tác nhân điều phối</string>
     <string name="settings_delegator_other_server_note">“%1$s” ở máy chủ khác. Chọn một tác nhân trên máy chủ này hoặc đổi máy chủ.</string>
-    <string name="settings_delegator_mode_footer">Chế độ tích hợp sẵn chạy trên OpenAI, không cần phiên. Chế độ phiên OpenCode hoạt động trong một phiên trên máy chủ của bạn.</string>
+    <string name="settings_delegator_mode_footer">Chế độ tích hợp sẵn chạy trên OpenAI, không cần phiên. Chế độ phiên FlashCode hoạt động trong một phiên trên máy chủ của bạn.</string>
     <string name="settings_delegator_built_in">Tích hợp sẵn</string>
-    <string name="settings_delegator_opencode_session">Phiên OpenCode</string>
+    <string name="settings_delegator_opencode_session">Phiên FlashCode</string>
     <string name="settings_delegator_target_header">Phiên đích</string>
     <string name="settings_delegator_target_footer">Tự động dùng phiên “Voice” trên máy chủ này. Phiên đang xem dùng phiên trên màn hình.</string>
     <string name="settings_delegator_automatic">Tự động</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Bảng tạm không có liên kết ghép cặp. Sao chép liên kết mà opencode pair hiển thị, rồi thử lại.</string>
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
-    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
+    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong FlashCode, hoặc chạy %1$s trong terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Bản ghi</string>
     <string name="settings_sessions_thoughts_title">Suy luận</string>
@@ -302,5 +302,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -56,14 +56,14 @@
     <string name="settings_notifications_open_android_settings">Android-Einstellungen öffnen</string>
     <string name="settings_notifications_turn_on">Benachrichtigungen aktivieren</string>
     <string name="settings_notifications_server_header">Server</string>
-    <string name="settings_notifications_set_up_footer">Öffnet eine Sitzung mit einer Bitte an OpenCode, das Plugin zu installieren. Sende die Nachricht und prüfe dann erneut.</string>
-    <string name="settings_notifications_plugin_needed_footer">Der Server benötigt das notify-Plugin von OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Öffnet eine Sitzung mit einer Bitte an FlashCode, das Plugin zu installieren. Sende die Nachricht und prüfe dann erneut.</string>
+    <string name="settings_notifications_plugin_needed_footer">Der Server benötigt das notify-Plugin von FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Notify-Plugin</string>
     <string name="settings_notifications_plugin_installed">Installiert</string>
     <string name="settings_notifications_plugin_not_running">Läuft nicht</string>
     <string name="settings_notifications_plugin_not_installed">Nicht installiert</string>
     <string name="settings_notifications_plugin_check_failed">Status konnte nicht geprüft werden</string>
-    <string name="settings_notifications_set_up">Mit OpenCode einrichten</string>
+    <string name="settings_notifications_set_up">Mit FlashCode einrichten</string>
     <string name="settings_notifications_check_again">Erneut prüfen</string>
 
     <!-- Sessions -->
@@ -86,9 +86,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s“ ist auf einem anderen Server. Wähle eine auf diesem Server oder wechsle den Server.</string>
-    <string name="settings_delegator_mode_footer">Die integrierte Variante läuft über OpenAI, ohne Sitzung. OpenCode-Sitzung arbeitet in einer Sitzung auf deinem Server.</string>
+    <string name="settings_delegator_mode_footer">Die integrierte Variante läuft über OpenAI, ohne Sitzung. FlashCode-Sitzung arbeitet in einer Sitzung auf deinem Server.</string>
     <string name="settings_delegator_built_in">Integriert</string>
-    <string name="settings_delegator_opencode_session">OpenCode-Sitzung</string>
+    <string name="settings_delegator_opencode_session">FlashCode-Sitzung</string>
     <string name="settings_delegator_target_header">Zielsitzung</string>
     <string name="settings_delegator_target_footer">Automatisch nutzt eine „Voice“-Sitzung auf diesem Server. Angezeigte Sitzung nutzt die Sitzung auf dem Bildschirm.</string>
     <string name="settings_delegator_automatic">Automatisch</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Die Zwischenablage enthält keinen Kopplungslink. Kopiere den Link, den opencode pair ausgibt, und versuche es erneut.</string>
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
-    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
+    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in FlashCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Gedanken</string>
@@ -305,5 +305,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

@@ -39,7 +39,7 @@
     <string name="session_folder_title">Mappe</string>
     <string name="session_folder_select">Velg</string>
     <string name="session_folder_new_workspace">Nytt privat arbeidsområde</string>
-    <string name="session_folder_new_workspace_description">Opprett et privat arbeidsområde i OpenCodes app-lagring.</string>
+    <string name="session_folder_new_workspace_description">Opprett et privat arbeidsområde i FlashCodes app-lagring.</string>
     <string name="session_folder_workspace_name">Navn på arbeidsområde</string>
     <string name="session_folder_workspace_name_invalid">Skriv inn et navn uten skråstreker.</string>
     <string name="session_folder_workspace_create_failed">Kunne ikke opprette arbeidsområdet.</string>
@@ -250,9 +250,9 @@
     <string name="session_goal_status_paused">På pause</string>
     <string name="session_goal_status_complete">Fullført</string>
     <string name="session_goal_empty_title">Fortsett mot et mål</string>
-    <string name="session_goal_empty_message">OpenCode jobber til målet er nådd, tar pause når det trenger deg, eller når rundegrensen er nådd.</string>
+    <string name="session_goal_empty_message">FlashCode jobber til målet er nådd, tar pause når det trenger deg, eller når rundegrensen er nådd.</string>
     <string name="session_goal_objective_label">Målsetting</string>
-    <string name="session_goal_objective_placeholder">Hva skal OpenCode oppnå?</string>
+    <string name="session_goal_objective_placeholder">Hva skal FlashCode oppnå?</string>
     <string name="session_goal_start">Start mål</string>
     <string name="session_goal_pause">Sett på pause</string>
     <string name="session_goal_resume">Fortsett</string>

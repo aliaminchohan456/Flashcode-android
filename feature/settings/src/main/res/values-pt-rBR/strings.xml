@@ -57,14 +57,14 @@
     <string name="settings_notifications_open_android_settings">Abrir configurações do Android</string>
     <string name="settings_notifications_turn_on">Ativar notificações</string>
     <string name="settings_notifications_server_header">Servidor</string>
-    <string name="settings_notifications_set_up_footer">Abre uma sessão com um pedido para o OpenCode instalar o plugin. Envie o pedido e verifique novamente.</string>
-    <string name="settings_notifications_plugin_needed_footer">O servidor precisa do plugin notify do OpenCode.</string>
+    <string name="settings_notifications_set_up_footer">Abre uma sessão com um pedido para o FlashCode instalar o plugin. Envie o pedido e verifique novamente.</string>
+    <string name="settings_notifications_plugin_needed_footer">O servidor precisa do plugin notify do FlashCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin notify</string>
     <string name="settings_notifications_plugin_installed">Instalado</string>
     <string name="settings_notifications_plugin_not_running">Não está em execução</string>
     <string name="settings_notifications_plugin_not_installed">Não instalado</string>
     <string name="settings_notifications_plugin_check_failed">Não foi possível verificar o status</string>
-    <string name="settings_notifications_set_up">Configurar com o OpenCode</string>
+    <string name="settings_notifications_set_up">Configurar com o FlashCode</string>
     <string name="settings_notifications_check_again">Verificar novamente</string>
 
     <!-- Sessions -->
@@ -87,9 +87,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">“%1$s” está em outro servidor. Escolha uma opção neste servidor ou troque de servidor.</string>
-    <string name="settings_delegator_mode_footer">O modo integrado usa a OpenAI, sem uma sessão. O modo Sessão do OpenCode funciona em uma sessão no seu servidor.</string>
+    <string name="settings_delegator_mode_footer">O modo integrado usa a OpenAI, sem uma sessão. O modo Sessão do FlashCode funciona em uma sessão no seu servidor.</string>
     <string name="settings_delegator_built_in">Integrado</string>
-    <string name="settings_delegator_opencode_session">Sessão do OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sessão do FlashCode</string>
     <string name="settings_delegator_target_header">Sessão de destino</string>
     <string name="settings_delegator_target_footer">Automático usa uma sessão “Voz” neste servidor. Sessão em exibição usa a que está na tela.</string>
     <string name="settings_delegator_automatic">Automático</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Não há link de emparelhamento na área de transferência. Copie o link que opencode pair exibe e tente novamente.</string>
     <string name="settings_pairing_point_camera">Aponte a câmera para o código QR</string>
     <string name="settings_pairing_paste_link">Colar link de emparelhamento</string>
-    <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no OpenCode ou execute %1$s em um terminal.</string>
+    <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no FlashCode ou execute %1$s em um terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcrição</string>
     <string name="settings_sessions_thoughts_title">Raciocínio</string>
@@ -308,5 +308,5 @@
     <string name="settings_skill_create_name">Skill Name</string>
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
-    <string name="settings_skill_create_note">Saved to the global OpenCode skills folder, available in every project.</string>
+    <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
 </resources>

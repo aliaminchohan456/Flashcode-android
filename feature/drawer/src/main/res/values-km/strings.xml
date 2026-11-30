@@ -126,7 +126,7 @@
 
     <!-- Errors -->
     <string name="drawer_notifications_request_error">មិនអាចស្នើសុំការអនុញ្ញាតបាន។ សូមព្យាយាមម្តងទៀត។</string>
-    <string name="drawer_notifications_open_settings_error">មិនអាចបើកការកំណត់បាន។ សូមបើកការកំណត់ Android ហើយជ្រើសរើស ការជូនដំណឹង → OpenCode។</string>
+    <string name="drawer_notifications_open_settings_error">មិនអាចបើកការកំណត់បាន។ សូមបើកការកំណត់ Android ហើយជ្រើសរើស ការជូនដំណឹង → FlashCode។</string>
     <string name="drawer_delete_session_error">មិនអាចលុប “%1$s” បាន</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">មិនអាចលុបសម័យ %1$d បាន</item>
