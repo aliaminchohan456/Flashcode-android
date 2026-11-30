@@ -77,8 +77,16 @@ class ToolchainClient {
                     }
                 }
                 check(zip.length() == manifest.size) { "Toolchain has the wrong size" }
-                val hash = MessageDigest.getInstance("SHA-256").digest(zip.readBytes())
-                    .joinToString("") { "%02x".format(it) }
+                val digest = MessageDigest.getInstance("SHA-256")
+                val buffer = ByteArray(128 * 1024)
+                zip.inputStream().use { input ->
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        digest.update(buffer, 0, read)
+                    }
+                }
+                val hash = digest.digest().joinToString("") { "%02x".format(it) }
                 check(hash.equals(manifest.sha256, ignoreCase = true)) { "Toolchain failed its checksum" }
                 val target = root(context)
                 target.mkdirs()
