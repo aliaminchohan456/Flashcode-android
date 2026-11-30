@@ -22,6 +22,9 @@ jobs:
     timeout-minutes: 60
     env:
       OC_VERSION_CODE: ${{ github.run_number }}
+      # Rolling dev builds need a rising semantic version: the in-app updater compares
+      # the asset's version with the installed app's version.
+      OC_VERSION_NAME: 0.1.${{ github.run_number }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -53,13 +56,13 @@ jobs:
       - name: Check (translations, assemble, lint, unit tests)
         run: scripts/check.sh
 
-      - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk "opencode-android-${OC_VERSION_SUFFIX}.apk"
+      - name: Name the dev APK
+        run: cp app/build/outputs/apk/dev/debug/app-dev-debug.apk "flashcode-dev-${OC_VERSION_NAME}.apk"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: opencode-android-${{ env.OC_VERSION_SUFFIX }}
-          path: opencode-android-${{ env.OC_VERSION_SUFFIX }}.apk
+          name: flashcode-dev-${{ env.OC_VERSION_SUFFIX }}
+          path: flashcode-dev-${{ env.OC_VERSION_NAME }}.apk
           retention-days: 30
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -82,23 +85,25 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      OC_VERSION_NAME: 0.1.${{ github.run_number }}
     steps:
       - name: Short SHA
         run: echo "SHORT=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: opencode-android-${{ env.SHORT }}
+          name: flashcode-dev-${{ env.SHORT }}
 
       - name: Update the dev-latest pre-release
         run: |
-          cp "opencode-android-${SHORT}.apk" opencode-android.apk
+          asset="flashcode-dev-${OC_VERSION_NAME}.apk"
+          test -f "$asset"
           title="dev-latest · ${SHORT}"
-          notes="Debug build of dev at ${GITHUB_SHA} (version 0.1.0-${SHORT}, code ${GITHUB_RUN_NUMBER}). Install steps: see the README's \"Try it on Android\"."
+          notes="Debug build of dev at ${GITHUB_SHA} (version ${OC_VERSION_NAME}-dev, code ${GITHUB_RUN_NUMBER}). Install steps: see the README's \"Try it on Android\"."
           if gh release view dev-latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/dev-latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
             gh release edit dev-latest --title "$title" --notes "$notes" --prerelease
-            gh release upload dev-latest opencode-android.apk --clobber
+            gh release upload dev-latest "$asset" --clobber
           else
-            gh release create dev-latest opencode-android.apk --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
+            gh release create dev-latest "$asset" --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
           fi
