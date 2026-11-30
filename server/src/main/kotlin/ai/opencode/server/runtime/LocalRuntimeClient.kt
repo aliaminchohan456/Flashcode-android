@@ -48,6 +48,9 @@ interface LocalRuntimeClient {
 
     suspend fun ensureStarted(): OpenCodeServer
 
+    /** Stops the running engine and starts it again with the selected runtime. */
+    suspend fun restart(): OpenCodeServer
+
     fun stop()
 
     fun isLocal(server: OpenCodeServer): Boolean
@@ -62,6 +65,7 @@ interface LocalRuntimeClient {
             override fun folderBrowserRoot(server: OpenCodeServer): String? = null
             override suspend fun createWorkspace(name: String): Result<String> = Result.failure(IllegalStateException("Local runtime is unavailable in tests"))
             override suspend fun ensureStarted(): OpenCodeServer = error("Local runtime is unavailable in tests")
+            override suspend fun restart(): OpenCodeServer = ensureStarted()
             override fun stop() = Unit
             override fun isLocal(server: OpenCodeServer): Boolean = false
         }
@@ -70,6 +74,9 @@ interface LocalRuntimeClient {
 
 object LocalRuntimeKeys {
     val password = SharedKey.keychain<String?>("local-runtime-password", null)
+
+    /** The last loopback port this install used, reused when it is still free. */
+    val port = SharedKey.appStorage("local-runtime-port", 0)
 }
 
 private class AndroidLocalRuntimeClient(
@@ -152,6 +159,7 @@ private class AndroidLocalRuntimeClient(
             val current = process.get()
             if (current?.isAlive == true) {
                 mutableState.value.server?.let { return@withContext it }
+                stopProcess()
             }
             val currentAbi = android.os.Build.SUPPORTED_ABIS.firstOrNull { it == "arm64-v8a" || it == "x86_64" }
             val overrideVersion = shared(ServerSharedKeys.runtimeOverrideVersion).value
@@ -184,6 +192,7 @@ private class AndroidLocalRuntimeClient(
                 throw IOException(detail, error)
             }
             mutableState.value = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Starting)
+            val port = choosePort()
             lateinit var home: File
             lateinit var password: String
             lateinit var environment: Map<String, String>
@@ -219,7 +228,7 @@ private class AndroidLocalRuntimeClient(
                     "XDG_CACHE_HOME" to File(home, ".cache").path,
                     "XDG_STATE_HOME" to File(home, ".local/state").path,
                     "OPENCODE_CONFIG_DIR" to config.path,
-                    "OPENCODE_PORT" to PORT.toString(),
+                    "OPENCODE_PORT" to port.toString(),
                     "OPENCODE_PASSWORD" to password,
                     "OPENCODE_DISABLE_FFF" to "1",
                     "OPENCODE_DISABLE_FILEWATCHER" to "1",
@@ -236,7 +245,8 @@ private class AndroidLocalRuntimeClient(
             val log = File(context.filesDir, "runtime/opencode.log")
             log.parentFile?.mkdirs()
             if (log.length() > MAX_LOG_BYTES) log.delete()
-            val builder = ProcessBuilder(executable.path)
+            val command = if (stagedVersion != null) listOf(LINKER64, executable.path) else listOf(executable.path)
+            val builder = ProcessBuilder(command)
                 .directory(home)
                 .redirectErrorStream(true)
                 .redirectOutput(log)
@@ -251,7 +261,7 @@ private class AndroidLocalRuntimeClient(
                 throw IOException(error.message ?: "Couldn’t start the local engine.", error)
             }
             val server = OpenCodeServer(
-                url = "http://127.0.0.1:$PORT",
+                url = "http://127.0.0.1:" + port,
                 username = "opencode",
                 password = password,
                 name = "On this phone",
@@ -283,9 +293,30 @@ private class AndroidLocalRuntimeClient(
         }
     }
 
+    override suspend fun restart(): OpenCodeServer {
+        mutableState.value = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Starting)
+        stopProcess()
+        return ensureStarted()
+    }
+
     override fun stop() {
-        val current = process.getAndSet(null) ?: return
+        if (process.get() == null) return
         mutableState.value = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Stopped)
+        stopProcess()
+    }
+
+    override fun isLocal(server: OpenCodeServer): Boolean {
+        if (server.username != "opencode") return false
+        val uri = runCatching { java.net.URI(server.url) }.getOrNull() ?: return false
+        val host = uri.host?.lowercase() ?: return false
+        if (host !in setOf("127.0.0.1", "localhost", "::1")) return false
+        val current = mutableState.value.server?.url
+        val savedPort = shared(LocalRuntimeKeys.port).value
+        return current == server.url || server.name == "On this phone" || (savedPort > 0 && uri.port == savedPort)
+    }
+
+    private fun stopProcess() {
+        val current = process.getAndSet(null) ?: return
         current.destroy()
         try {
             if (!current.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)) current.destroyForcibly()
@@ -295,8 +326,18 @@ private class AndroidLocalRuntimeClient(
         }
     }
 
-    override fun isLocal(server: OpenCodeServer): Boolean =
-        server.url == "http://127.0.0.1:$PORT" && server.username == "opencode"
+    private fun choosePort(): Int {
+        val saved = shared(LocalRuntimeKeys.port).value
+        if (saved in 1..65535 && canBind(saved)) return saved
+        val port = java.net.ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress()).use { it.localPort }
+        shared(LocalRuntimeKeys.port).set(port)
+        return port
+    }
+
+    private fun canBind(port: Int): Boolean = runCatching {
+        java.net.ServerSocket(port, 1, java.net.InetAddress.getLoopbackAddress()).use { }
+        true
+    }.getOrDefault(false)
 
     private fun verifyBundledRuntime(executable: File): String {
         val manifest = context.assets.open(RUNTIME_MANIFEST).bufferedReader().use { it.readText() }
@@ -388,8 +429,8 @@ private class AndroidLocalRuntimeClient(
 
     private companion object {
         const val EXECUTABLE = "libopencode_server.so"
+        const val LINKER64 = "/system/bin/linker64"
         const val RUNTIME_MANIFEST = "opencode-runtime.json"
-        const val PORT = 4099
         const val START_TIMEOUT_MS = 60_000L
         const val MAX_LOG_BYTES = 2_000_000L
     }
