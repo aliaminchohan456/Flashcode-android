@@ -47,8 +47,11 @@ class RuntimeUpdater {
     data class Manifest(val version: String, val artifacts: Map<String, Artifact>)
 
     companion object {
-        const val MANIFEST_URL =
-            "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest.json"
+        fun manifestUrl(context: android.content.Context): String {
+            val id = context.resources.getIdentifier("runtime_manifest_url", "string", context.packageName)
+            return if (id != 0) context.getString(id)
+            else "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest.json"
+        }
         const val EXECUTABLE = "libopencode_server.so"
         private const val STAGE_ROOT = "runtime-updates"
 
@@ -88,9 +91,9 @@ class RuntimeUpdater {
         }
     }
 
-    suspend fun check(): Result<Manifest?> = withContext(Dispatchers.IO) {
+    suspend fun check(context: android.content.Context): Result<Manifest?> = withContext(Dispatchers.IO) {
         runCatching {
-            val request = Request.Builder().url(MANIFEST_URL).header("User-Agent", "flashcode-android").build()
+            val request = Request.Builder().url(manifestUrl(context)).header("User-Agent", "flashcode-android").build()
             OkHttpClient().newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return@runCatching null
                 val body = response.body?.string() ?: return@runCatching null

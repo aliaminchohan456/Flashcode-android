@@ -65,9 +65,10 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Check -> {
             if (state.checked) return Reduced(state)
+            val context = dependency(AppContext)
             Reduced(
                 state.copy(checked = true, status = State.Status.Checking),
-                Effect.run { send -> send(Action.Checked(withContext(Dispatchers.IO) { checkLatest() })) },
+                Effect.run { send -> send(Action.Checked(withContext(Dispatchers.IO) { checkLatest(context) })) },
             )
         }
         is Action.Checked -> {
@@ -113,11 +114,20 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         Action.Dismissed -> Reduced(state.copy(dismissedTag = state.release?.tag, status = State.Status.Idle))
     }
 
-    private fun checkLatest(): Result<Release?> = runCatching {
+    private fun checkLatest(context: android.content.Context): Result<Release?> = runCatching {
         val client = OkHttpClient()
+        fun resource(name: String, fallback: String): String {
+            val id = context.resources.getIdentifier(name, "string", context.packageName)
+            return if (id != 0) context.getString(id) else fallback
+        }
+        val releaseUrl = resource(
+            "update_release_url",
+            "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest",
+        )
+        val prefix = resource("update_asset_prefix", "flashcode-")
         val request = Request.Builder()
-            .url("https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest")
-            .header("User-Agent", "opencode-android")
+            .url(releaseUrl)
+            .header("User-Agent", "flashcode-android")
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return@runCatching null
@@ -126,7 +136,9 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             val tag = json.string("tag_name") ?: return@runCatching null
             val apk = (json["assets"]?.jsonArray ?: return@runCatching null)
                 .mapNotNull { it as? JsonObject }
-                .firstOrNull { it.string("name")?.endsWith(".apk") == true } ?: return@runCatching null
+                .firstOrNull { name ->
+                    name.string("name")?.let { it.startsWith(prefix) && it.endsWith(".apk") } == true
+                } ?: return@runCatching null
             val url = apk.string("browser_download_url") ?: return@runCatching null
             Release(
                 tag = tag,

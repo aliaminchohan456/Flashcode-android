@@ -328,7 +328,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val context = dependency(AppContext)
             Reduced(
                 state.copy(runtimeVersion = RuntimeUpdater.activeVersion(context), runtimeError = null),
-                Effect.run { send -> send(Action.RuntimeChecked(updater.check())) },
+                Effect.run { send -> send(Action.RuntimeChecked(updater.check(context))) },
             )
         }
         is Action.RuntimeChecked -> {
@@ -343,10 +343,11 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.RuntimeDownloadTapped -> {
             if (state.runtimeStatus == "downloading") return Reduced(state)
             val updater = dependency(RuntimeUpdater.Key)
+            val context = dependency(AppContext)
             Reduced(
                 state.copy(runtimeStatus = "downloading", runtimeProgress = 0f, runtimeError = null),
                 Effect.run<Action> { send ->
-                    val fresh = dependency(RuntimeUpdater.Key).check().getOrNull()
+                    val fresh = dependency(RuntimeUpdater.Key).check(context).getOrNull()
                     if (fresh == null) {
                         send(Action.RuntimeDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
                     } else {
