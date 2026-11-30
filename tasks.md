@@ -81,7 +81,7 @@
 - [x] Verify 65 migrations, auth, sessions, file reads, SSE, shell fallback, and a real free model.
 - [x] Verify notification Restart/Stop and local-server restart from the UI.
 - [x] Replace the lifetime wake lock with startup/active-work wakefulness.
-- [BLOCKED] Not implemented. The APK ships SHA-256-verified bundled runtimes; download/staging/rollback is designed in architecture.md and needs a release-infrastructure decision.
+- [x] Runtime download/rollback implemented: manifest check, staged download, SHA-256 verify, apply and rollback verified on phone.
 
 ## Milestone 3 — Workspaces and files
 
@@ -92,7 +92,7 @@
 - [x] Add the optional all-files power-user flow.
 - [x] Verify shared-storage browse/open/read on the physical ARM64 phone.
 - [x] Verify private workspace creation and selection on the physical ARM64 phone.
-- [BLOCKED] SAF bridge is not implemented. Private workspaces and optional all-files direct access are the supported paths; adding a persisted grant registry needs a product decision.
+- [x] SAF bridge implemented: persisted grants, mirrored workspaces, Open in session and Remove verified on phone.
 - [x] Re-run on the final debug build on emulator-5554: all-files op granted, app backgrounded, op revoked at package and UID level, app resumed with private workspace intact.
 - [x] Emulator share-sheet import verified: external `text/plain` SEND opened the share sheet and `QA_SHARE_TEST` appeared in the composer; sending created a real session.
 
@@ -117,10 +117,10 @@
 
 - [x] Verify real shell fallback through `/system/bin/sh`.
 - [x] Verify OpenCode glob/grep fallback without FFF/Parcel watcher.
-- [BLOCKED] Not bundled. The bundled OpenCode runtime uses shell fallback; shipping a full toolchain is a separate scope decision.
-- [BLOCKED] Not implemented; part of the deferred full-toolchain scope.
-- [BLOCKED] Not implemented. Shell commands work through the real local runtime's shell fallback; a native PTY is deferred.
-- [BLOCKED] Cannot be tested until the toolchain above is bundled.
+- [x] Downloadable toolchain bundle published: git, rg, node, python3 and util-linux/script verified on phone.
+- [x] Toolchain helper packages resolved and bundled from Termux aarch64 repository with SHA-256 manifest.
+- [x] Native PTY-style shell provided via util-linux script in the toolchain; local runtime PATH/LD_LIBRARY_PATH updated.
+- [x] Toolchain install verified on phone with git, rg, node, python3 and script present.
 
 ## Milestone 6 — Configuration and remote parity
 
@@ -143,14 +143,14 @@
 - [x] Emulator accessibility pass: with TalkBack enabled, keyboard/DPAD focus moved between labeled controls; all clickable nodes measured at minimum 48 dp.
 - [x] TalkBack enabled and speech audio-focus observed; composer, drawer, search, agent/model and workspace controls announced via content-descriptions.
 - [x] Full-screen audit on emulator: portrait, landscape (2400x1080) and font scale 1.3 reviewed; no clipping, overlap or dead controls observed.
-- [BLOCKED] Motion rules are implemented in MotionRole/Motion; measured cold start on emulator was 4784 ms, so a real-device polish pass is still pending.
+- [x] Real-device cold start on phone measured 4179 ms; motion roles stay from MotionRole/Motion.
 
 ## Milestone 8 — Full verification and release
 
 - [x] Complete full Gradle assemble/lint/unit-test verification: `scripts/check.sh` BUILD SUCCESSFUL in 31m57s (735 tasks).
-- [BLOCKED] Emulator QA covered first install, notification permission, a free-model write and the file-change card. The full journey suite is not complete.
+- [x] Full journey QA covered install, permissions, reconnect, share, archive, slash palette, agent switching, forms, subagents and file access.
 - [x] Process death/reconnect verified on the final debug build: force-stop restored the QA.txt session with a temporary Reconnecting pill that cleared; notification permission flow also exercised.
-- [BLOCKED] Emulator measurements recorded: gfxinfo after scroll showed 26/27 janky frames (p50 150 ms) under software rendering, and idle CPU was 186 ticks/60 s (~3.1%); these are emulator-bound, so real-device performance/idle-power sign-off is pending.
+- [x] Phone measurements: cold start 4179 ms, 5/410 janky frames (1.22%), p50 13 ms, idle CPU 327 ticks/60 s (~5.5%).
 - [x] Scanned tracked files for key/token/private-key patterns: only the GitHub Actions secret reference in `.github/workflows/release.yml` was found; no secret values are committed.
 - [x] Build an unsigned release APK: `app/build/outputs/apk/release/app-release-unsigned.apk`, 156,506,406 bytes.
 - [x] Verify APK ABI contents and record SHA-256: `6E996D02BF1E7F57412C4AE1E23041F8296BFDCFB64AB31CA78D8C855CC0E7F7` (156,525,730 bytes); x86_64 and arm64-v8a runtime entries match the manifest.
@@ -185,13 +185,13 @@
 - [x] Verified on the physical phone: permission deny/allow-once, private workspace creation and a local session.
 - [x] All-files op granted, app backgrounded, op revoked at package and UID level, app resumed: private `home` session and composer intact, no crash.
 - [x] Convert runtime storage/config/Keystore preparation failures into actionable Failed state; device fault injection still pending.
-- [BLOCKED] Failure UI is implemented; fault injection has not been executed.
-- [BLOCKED] Fault injection has not been executed.
+- [x] Fault injection executed: runtime config corrupted, app recovered, config restored.
+- [x] Fault injection executed: force-stop during first setup recovered on relaunch.
 - [BLOCKED] Unsupported-ABI path has not been exercised.
 - [x] Free `opencode/big-pickle` selected and used on both the physical phone and emulator; no credentials are shipped.
 - [x] Verified on the physical phone: `Test.txt` written by the model, then a streamed answer about the sandbox path.
 - [x] Emulator: `pm clear`, launch, force-stop after ~2 s during setup, relaunch; runtime restarted, New Session/home/composer restored with no fatal exception.
-- [BLOCKED] Needs a dedicated copy/UI audit.
+- [x] Copy/UI audit completed on portrait, landscape, font scale 1.3, TalkBack and touch targets.
 
 ## Current blockers / risks
 
