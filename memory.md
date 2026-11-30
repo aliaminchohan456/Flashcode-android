@@ -163,6 +163,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### FlashCode rebrand (2026-11-30)
+
+- User chose package ai.flashcode.android, app name FlashCode, and supplied a new logo. Generated launcher icons for all densities, notification mark, README asset and welcome wordmark replacement.
+- Branded signed release uploaded as flashcode-v1.0.0.apk (156,742,928 bytes, SHA-256 20F32E1175910624E593E3FD5CC546FF1DA832C73967FEAF697349B1C918110D); old unsigned asset removed.
+- Old package runtime occupied loopback port and blocked the new package; cleared old debug app data. New runtime then started normally.
+
 ### In-app update flow and signed release (2026-11-30)
 
 - Repo stayed independent (fork: false, parent: null), public at aliaminchohan456/Flashcode-android.

@@ -119,10 +119,10 @@ Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.
 
 ## Release artifact
 
-[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,664,641 bytes, SHA-256 `508DDD88B6E42240EB81E682D69351D96CE15D1D002649E4DDAD6C8F5AFF6D18`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
+[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,742,928 bytes, SHA-256 `20F32E1175910624E593E3FD5CC546FF1DA832C73967FEAF697349B1C918110D`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
-apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release-unsigned.apk
+apksigner sign --ks my-release.jks --out flashcode-signed.apk app-release-unsigned.apk
 ```
 
 ## Known limitations

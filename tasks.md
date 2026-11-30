@@ -10,6 +10,14 @@
 - [x] Phone QA: update bar shown with no status-bar collision; header no longer hidden or separated by a large gap; white Download button; no spinner during download.
 - [x] Republished v1.0.0 as a signed, directly installable APK (versionCode 100, versionName 1.0.0), replacing the unsigned artifact that produced "package appears to be invalid".
 
+## Milestone 11 — FlashCode rebrand and final QA (2026-11-30)
+
+- [x] App renamed to FlashCode: applicationId ai.flashcode.android, launcher label FlashCode / FlashCode Dev, new logo in all launcher densities, notification icon and welcome wordmark replaced.
+- [x] User-visible OpenCode mentions replaced with FlashCode across 513 string resources; upstream attribution remains in README/docs.
+- [x] Settings shows a single update bar; the shell bar is hidden while Settings is open.
+- [x] Real-device QA: cold start 4179 ms, 5/410 janky frames (1.22%), p50 13 ms, idle CPU 327 ticks/60 s (~5.5%). Runtime config corruption was injected and recovered; config restored.
+- [x] Signed v1.0.0 APK rebuilt after rebrand: flashcode-v1.0.0.apk, 156,742,928 bytes, SHA-256 20F32E1175910624E593E3FD5CC546FF1DA832C73967FEAF697349B1C918110D, installed successfully from GitHub.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.
