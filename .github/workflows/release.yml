@@ -2,12 +2,13 @@
 # true), at noon and 6 p.m. Central or when dispatched from dev with a bump (docs/releasing.md).
 #
 # - plan and build run repo code with read-only contents and no secrets, environment or OIDC
-#   token. build makes the unsigned bundle and reports its SHA256SUMS digest.
-# - publish holds the release secrets. It checks out only .github/release/, verifies the bundle
-#   against build's digest and treats it as data: it signs and uploads it, never runs it. AWS
-#   credentials are step outputs passed to the one step that reads a secret
-#   (.github/release/with-secrets.sh); nothing goes to $GITHUB_ENV.
-# - The tag and GitHub release are made last, after Play took the build.
+#   token. build makes the unsigned prod bundle and APK and reports their SHA256SUMS digest.
+# - publish holds the release secrets. It checks out only .github/release/, verifies the build
+#   artifacts against that digest and treats them as data: it signs them and uploads the bundle to
+#   Play, never runs either. AWS credentials are step outputs passed to the one step that reads a
+#   secret (.github/release/with-secrets.sh); nothing goes to $GITHUB_ENV.
+# - The tag and GitHub release are made last, after Play took the build. The release carries the
+#   signed APK the in-app updater downloads.
 #
 # This file and .github/release/ are the security boundary for releases. The release
 # environment only allows dev, and the AWS role trusts only this file at refs/heads/dev.
@@ -97,13 +98,14 @@ jobs:
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
-      - name: Build the unsigned release bundle
+      - name: Build the unsigned prod release bundle and APK
         run: |
-          ./gradlew :app:bundleRelease
+          ./gradlew :app:bundleProdRelease :app:assembleProdRelease
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/opencode-android.aab"
+          cp app/build/outputs/bundle/prodRelease/app-prod-release.aab "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}.aab"
+          cp app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}-unsigned.apk"
           # R8 renames classes in release; Play needs the mapping to show readable crash traces.
-          cp app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/out/mapping.txt"
+          cp app/build/outputs/mapping/prodRelease/mapping.txt "$RUNNER_TEMP/out/mapping.txt"
 
       - id: upload
         uses: ./.github/release/upload
@@ -141,18 +143,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+
+      - name: Install the SDK build tools
+        run: yes | sdkmanager "build-tools;37.0.0" > /dev/null
+
       - id: aws
         name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::604439173067:role/github/opencode-android-release
+          role-to-assume: ${{ vars.AWS_RELEASE_ROLE_ARN }}
           role-session-name: opencode-android-${{ github.run_id }}
           role-duration-seconds: 900
           aws-region: us-east-1
           output-env-credentials: false
           output-credentials: true
 
-      - name: Sign the bundle with the upload key
+      - name: Sign the bundle and APK with the upload key
         env:
           AWS_ACCESS_KEY_ID: ${{ steps.aws.outputs.aws-access-key-id }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.aws.outputs.aws-secret-access-key }}
@@ -162,8 +171,11 @@ jobs:
           bash .github/release/with-secrets.sh \
             ANDROID_UPLOAD_KEYSTORE_BASE64=opencode-android/release/ANDROID_UPLOAD_KEYSTORE_BASE64 \
             ANDROID_UPLOAD_KEYSTORE_PASSWORD=opencode-android/release/ANDROID_UPLOAD_KEYSTORE_PASSWORD \
-            -- bash .github/release/sign-bundle.sh \
-            "$RUNNER_TEMP/in/bundle/opencode-android.aab" "$RUNNER_TEMP/opencode-android-$OC_VERSION.aab"
+            -- bash .github/release/sign-release.sh \
+            "$RUNNER_TEMP/in/bundle/flashcode-$OC_VERSION.aab" \
+            "$RUNNER_TEMP/in/bundle/flashcode-$OC_VERSION-unsigned.apk" \
+            "$RUNNER_TEMP/flashcode-$OC_VERSION.aab" \
+            "$RUNNER_TEMP/flashcode-v$OC_VERSION.apk"
 
       - name: Upload to Google Play
         env:
@@ -175,10 +187,11 @@ jobs:
           bash .github/release/with-secrets.sh \
             PLAY_SERVICE_ACCOUNT_JSON=opencode-android/release/PLAY_SERVICE_ACCOUNT_JSON \
             -- bash .github/release/ship-play.sh \
-            "$RUNNER_TEMP/opencode-android-$OC_VERSION.aab" "$RUNNER_TEMP/in/bundle/mapping.txt"
+            "$RUNNER_TEMP/flashcode-$OC_VERSION.aab" "$RUNNER_TEMP/in/bundle/mapping.txt"
 
       - name: Tag and create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           OC_RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+          OC_RELEASE_APK: ${{ runner.temp }}/flashcode-v${{ needs.plan.outputs.version }}.apk
         run: bash .github/release/publish-github-release.sh
