@@ -15,6 +15,11 @@ local.properties
 google-services.json
 secrets.properties
 .env*
+*.p12
+*.p8
+*.key
+*.pem
+*.hprof
 # IDE
 .idea/
 *.iml

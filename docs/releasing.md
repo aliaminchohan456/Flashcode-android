@@ -5,6 +5,9 @@ the release boundary: changes there need Dax's review (`.github/CODEOWNERS` and 
 
 ## Branches
 
+`main` is the always-clean, always-runnable stable branch; never push experimental or untested code to it. The Play release automation below still targets `dev`; both are protected and neither takes direct commits. Work lands through reviewed feature branches and green CI.
+
+
 Feature branch → squash-merged PR into `dev`, the default branch. CI (`ci.yml`) must pass to
 merge. `production` only moves by fast-forward (`git push origin dev:production`) and releases
 nothing; both branches block deletion and force pushes.

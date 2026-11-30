@@ -223,17 +223,33 @@ Add a new library only with a one-line justification here.
   From the emulator connect to `http://10.0.2.2:4110` via Enter a Server Manually (cleartext
   is allowed for 10.0.2.2/localhost in debug builds only). Stop servers you start.
 
-## Commits
+## Git, GitHub and commits
 
-- Commit every completed, verified change on a feature branch and open a PR into `dev` (never
-  commit to `dev` directly), one coherent change per commit. The message says what changed,
-  why, and what was verified (commands run, emulator checks); call out removed or replaced
-  behaviour.
-- PRs that change visuals should include videos or images of the change.
-- In this shared checkout stage only the files you own (`git add <paths>`), never `git add -A`.
-  Don't amend, rebase, stash, or reset other agents' work.
-- Never commit secrets, `local.properties`, `google-services.json`, keystores, or private
-  screenshots/logs.
+- `main` is always clean, stable and runnable. Never push experimental, partial or untested
+  code to it. The upstream Play-release flow still targets `dev` (see `docs/releasing.md`);
+  treat both protected branches the same way and never commit to either directly.
+- Create a dedicated branch for every feature, fix or experiment: `feat/<short-name>`,
+  `fix/<short-name>`, `chore/<short-name>`, `docs/<short-name>`. Do not work on a shared
+  branch. Verify the build and focused tests pass before opening a PR or merging back.
+- Keep commits atomic: one logical change per commit. Use concise Conventional Commit messages
+  that say what changed and why: `feat: add search bar`, `fix: resolve login button crash`,
+  `refactor: clean up state handler`, `docs: update build steps`. Never use `fix`,
+  `update`, `wip` or `final` alone. The body names what was verified (commands, emulator
+  checks) and calls out removed or replaced behaviour.
+- Before every commit run `git status` and review the staged diff. Stage explicit paths with
+  `git add <paths>`; never `git add -A`. Don't amend, rebase, stash, or reset other agents'
+  work.
+- Never stage or commit secrets, API keys, tokens, `.env` files, signing keystores, local
+  credentials, generated build/cache artifacts, private screenshots or logs. `.gitignore`
+  must keep excluding them; if a new tool creates a generated directory, add it there first.
+- Track bugs, enhancements and follow-up work as GitHub Issues. Reference them in commit and
+  PR descriptions when relevant (`Closes #12`). Keep `README.md` accurate in the same task
+  whenever setup, environment variables, dependencies or build/run commands change.
+- Stable milestones use Semantic Versioning tags (`v1.0.0`, `v1.1.0`, ...) and a GitHub
+  Release so there is always a clean rollback point. Rolling pre-releases are not versions.
+- If `.github/workflows/` changes, keep `scripts/check.sh`, builds and tests green. Never
+  bypass or dismiss a failing CI check without explicit approval. PRs that change visuals
+  include videos or images of the change.
 
 ## Tests
 

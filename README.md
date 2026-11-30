@@ -64,10 +64,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the signed-by-you-needed APK from [Releases](../../releases/tag/v1.0.0), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.0.0), or build from source.
 
 ```powershell
-adb install -r opencode-android-local-first-v1.0.0.apk
+adb install -r opencode-android-v1.0.0.apk
 adb shell am start -n ai.opencode.mobilecode/ai.opencode.app.MainActivity
 ```
 
@@ -115,7 +115,7 @@ Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.
 
 ## Release artifact
 
-[v1.0.0](../../releases/tag/v1.0.0) — `opencode-android-local-first-v1.0.0.apk`, 156,525,798 bytes, SHA-256 `6CC369D9F0055F2D61EB0424C8E0ADF2C59D0BEBADB23651D3C07B8B4F237E57`. Both ABI runtime entries match the pinned manifest. The APK is unsigned:
+[v1.0.0](../../releases/tag/v1.0.0) — `opencode-android-v1.0.0.apk`, 156,664,641 bytes, SHA-256 `508DDD88B6E42240EB81E682D69351D96CE15D1D002649E4DDAD6C8F5AFF6D18`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
 apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release-unsigned.apk
@@ -128,6 +128,10 @@ apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release
 - Runtime download/update/rollback is not implemented; runtimes are bundled and checksummed.
 - Frame-time and idle-power numbers are emulator-bound; real-device sign-off is pending.
 - Remote-server parity needs a real remote server.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short: keep `main` stable, work on a `feat/`, `fix/`, `chore/` or `docs/` branch, make atomic Conventional Commits, run the focused tests (and `scripts/check.sh` for shared changes), and never commit secrets or generated artifacts. Bugs and follow-up work belong in GitHub Issues; stable milestones get SemVer tags and GitHub Releases.
 
 ## Documentation
 
