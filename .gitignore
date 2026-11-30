@@ -5,6 +5,7 @@ build/
 .kotlin/
 captures/
 *.apk
+toolchain-*.zip
 *.aab
 *.ap_
 *.dex

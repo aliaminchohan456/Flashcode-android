@@ -140,9 +140,12 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
                     name.string("name")?.let { it.startsWith(prefix) && it.endsWith(".apk") } == true
                 } ?: return@runCatching null
             val url = apk.string("browser_download_url") ?: return@runCatching null
+            val assetName = apk.string("name").orEmpty()
+            val version = Regex("v?\\d+\\.\\d+\\.\\d+").find(assetName)?.value?.removePrefix("v")
+                ?: tag.removePrefix("v")
             Release(
                 tag = tag,
-                version = tag.removePrefix("v"),
+                version = version,
                 apkURL = url,
                 size = apk["size"]?.jsonPrimitive?.longOrNull,
                 digest = apk.string("digest"),
