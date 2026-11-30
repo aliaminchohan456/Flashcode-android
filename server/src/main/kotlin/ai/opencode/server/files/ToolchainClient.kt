@@ -44,7 +44,7 @@ class ToolchainClient {
             OkHttpClient().newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return@runCatching null
                 val body = response.body?.string() ?: return@runCatching null
-                Json.decodeFromString<Manifest>(body)
+                Json { ignoreUnknownKeys = true }.decodeFromString<Manifest>(body)
             }
         }
     }
