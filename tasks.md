@@ -24,6 +24,12 @@
 - [x] Staged download for the device ABI with progress, size and SHA-256 verification; apply selects the staged runtime, rollback restores the bundled one.
 - [x] Phone QA: check reported 2.4.1-android, download completed and verified (142,156,264 bytes), apply showed Status: installed, rollback showed Status: bundled.
 
+## Milestone 13 — SAF folder bridge (2026-11-30)
+
+- [x] Persisted SAF tree grants with an AndroidX document walker; granted folders are mirrored into app-private workspaces for the native runtime.
+- [x] Settings > Folders lists granted folders with Open in session and Remove; Remove releases the persisted URI permission.
+- [x] Phone QA: selected Download/PHXDownloads, grant persisted, mirror created, Open in session started a draft in the mirrored workspace, Remove cleared the list.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.

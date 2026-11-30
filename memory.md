@@ -167,6 +167,11 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
 
+### SAF folder bridge (2026-11-30)
+
+- Added androidx.documentfile to walk SAF trees. Grants persist in SharedKeys.safGrantedUris; files are mirrored under files/runtime/home/workspaces/saf-<hash>. Settings > Folders can open a mirrored folder as a session draft and remove the grant.
+- Phone QA verified grant, mirror, draft open and remove.
+
 ### Runtime update mechanism (2026-11-30)
 
 - Runtime binaries are published as release assets and a manifest at `main/runtime-manifest.json`; Settings > Runtime checks it every time, downloads the ABI-specific .so with progress, verifies SHA-256, stages it, applies it via a shared override, and can roll back to the bundled runtime.
