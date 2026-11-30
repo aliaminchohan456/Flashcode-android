@@ -167,6 +167,11 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
 
+### Final release refresh (2026-11-30)
+
+- Both flavors rebuilt after toolchain manifest/checksum/extraction fixes. Dev uses its own key and dev-latest; production uses the production key and v1.0.0. APKs replaced on GitHub.
+- Toolchain extraction path fixed to files/toolchain/usr and verified with git, rg, node, python3 and script on the phone.
+
 ### Downloadable toolchain (2026-11-30)
 
 - Termux main packages resolved recursively for git, ripgrep, nodejs-lts, python and util-linux; extracted into a ZIP release asset with SHA-256 manifest. `script` provides PTY-style sessions.

@@ -117,9 +117,18 @@ On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 
 Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.md).
 
+## Dev and production variants
+
+One repository builds two independent Android apps from the same codebase: dev (`ai.flashcode.android.dev`, FlashCode Dev, DEV icon, dev-latest channel) and production (`ai.flashcode.android`, FlashCode, main icon, latest stable channel). Both apps can be installed side by side and only see their own updates. Build with `assembleDevDebug`, `assembleDevRelease`, `assembleProdDebug`, or `assembleProdRelease`.
+
+### Published channels
+
+- Production: `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`.
+- Dev: `flashcode-dev-v1.0.0.apk`, 156,824,792 bytes, SHA-256 `3E381957F67E38144C7AE7A131917D614C70A1F5A1E41596D76578C1DF675B47`.
+
 ## Release artifact
 
-[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,742,928 bytes, SHA-256 `20F32E1175910624E593E3FD5CC546FF1DA832C73967FEAF697349B1C918110D`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
+[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
 apksigner sign --ks my-release.jks --out flashcode-signed.apk app-release-unsigned.apk

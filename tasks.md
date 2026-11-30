@@ -43,6 +43,12 @@
 - [x] Splash screen icon switched from the old vector mark to the flavor launcher foreground; dev splash verified with the DEV logo.
 - [x] Dev release published at dev-latest with its own key and asset prefix; production release refreshed with the same codebase.
 
+## Milestone 16 — Final releases (2026-11-30)
+
+- [x] Dev release published at dev-latest with its own signing key: flashcode-dev-v1.0.0.apk, 156,824,792 bytes, SHA-256 3E381957F67E38144C7AE7A131917D614C70A1F5A1E41596D76578C1DF675B47.
+- [x] Production release refreshed with the final code: flashcode-v1.0.0.apk, 156,808,408 bytes, SHA-256 0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567.
+- [x] Toolchain install verified on phone: git, rg, node, python3 and script present under toolchain/usr/bin.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.
