@@ -36,6 +36,13 @@
 - [x] Update checks are channel-specific: dev reads the `dev-latest` release and `flashcode-dev-` assets; production reads the latest release and `flashcode-` assets. Runtime manifests are also per channel.
 - [x] Verified devDebug package `ai.flashcode.android.dev.debug` / FlashCode Dev and prodDebug package `ai.flashcode.android.debug` / FlashCode.
 
+## Milestone 15 — Toolchain and splash branding (2026-11-30)
+
+- [x] Downloadable toolchain bundle (git, rg, node, python3, util-linux/script) verified by SHA-256, installed into app-private storage and added to the runtime PATH/LD_LIBRARY_PATH.
+- [x] Settings > Toolchain check/download/cancel/remove controls.
+- [x] Splash screen icon switched from the old vector mark to the flavor launcher foreground; dev splash verified with the DEV logo.
+- [x] Dev release published at dev-latest with its own key and asset prefix; production release refreshed with the same codebase.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.

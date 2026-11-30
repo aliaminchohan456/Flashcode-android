@@ -167,6 +167,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
 
+### Downloadable toolchain (2026-11-30)
+
+- Termux main packages resolved recursively for git, ripgrep, nodejs-lts, python and util-linux; extracted into a ZIP release asset with SHA-256 manifest. `script` provides PTY-style sessions.
+- LocalRuntimeClient prepends the toolchain bin directory to PATH and sets LD_LIBRARY_PATH when installed; without it the bundled shell fallback remains.
+- Splash screen now uses the flavor-specific launcher foreground.
+
 ### Product flavors (2026-11-30)
 
 - One repo now builds two apps: dev (ai.flashcode.android.dev[.debug]) with DEV logo and dev-latest update channel, and production (ai.flashcode.android[.debug]) with the main logo and latest release channel.
