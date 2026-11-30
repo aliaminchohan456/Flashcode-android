@@ -199,10 +199,20 @@ private class AndroidLocalRuntimeClient(
                 password = shared(LocalRuntimeKeys.password).value ?: newPassword().also {
                     shared(LocalRuntimeKeys.password).set(it)
                 }
+                val toolchainBin = File(context.filesDir, "toolchain/usr/bin")
+                val toolchainLib = File(context.filesDir, "toolchain/usr/lib")
+                val path = buildList {
+                    if (toolchainBin.isDirectory) add(toolchainBin.path)
+                    add(context.applicationInfo.nativeLibraryDir)
+                    add("/system/bin")
+                }.joinToString(":")
+                val libraryPath = if (toolchainLib.isDirectory) {
+                    mapOf("LD_LIBRARY_PATH" to toolchainLib.path)
+                } else emptyMap()
                 environment = mapOf(
                     "HOME" to home.path,
                     "TMPDIR" to temporary.path,
-                    "PATH" to "${context.applicationInfo.nativeLibraryDir}:/system/bin",
+                    "PATH" to path,
                     "SHELL" to "/system/bin/sh",
                     "XDG_CONFIG_HOME" to File(home, ".config").path,
                     "XDG_DATA_HOME" to File(home, ".local/share").path,
@@ -216,7 +226,7 @@ private class AndroidLocalRuntimeClient(
                     "OPENCODE_DISABLE_AUTOUPDATE" to "1",
                     "NO_PROXY" to "127.0.0.1,localhost,::1",
                     "no_proxy" to "127.0.0.1,localhost,::1",
-                )
+                ) + libraryPath
             } catch (error: Exception) {
                 if (error is kotlinx.coroutines.CancellationException) throw error
                 val detail = error.message ?: "Couldn’t prepare the local engine."

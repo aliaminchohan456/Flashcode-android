@@ -473,6 +473,9 @@ object ServerSharedKeys {
     /** Persisted SAF tree URIs the user granted, for scoped folder access. */
     val safGrantedUris = SharedKey.fileStorage<Set<String>>(FileDirectory.Documents, "saf-grants.json", emptySet())
 
+    /** Installed downloadable toolchain version; empty means shell fallback only. */
+    val toolchainVersion = SharedKey.appStorage("toolchain-version", "")
+
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
         FileDirectory.Documents,

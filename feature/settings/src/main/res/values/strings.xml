@@ -327,4 +327,11 @@
     <string name="settings_folders_open">Open in session</string>
     <string name="settings_folders_remove">Remove</string>
     <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Toolchain</string>
+    <string name="settings_toolchain_version">Version %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Check toolchain</string>
+    <string name="settings_toolchain_download">Download toolchain</string>
+    <string name="settings_toolchain_cancel">Cancel download</string>
+    <string name="settings_toolchain_remove">Remove toolchain</string>
 </resources>

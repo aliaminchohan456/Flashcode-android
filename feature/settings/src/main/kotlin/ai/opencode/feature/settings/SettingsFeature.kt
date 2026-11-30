@@ -22,6 +22,7 @@ import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.files.SafFolderBridge
+import ai.opencode.server.files.ToolchainClient
 import ai.opencode.server.runtime.RuntimeUpdater
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
@@ -86,7 +87,7 @@ sealed interface SettingsPage {
  * pair, add, remove, retry, notifications, What's New's try actions, close).
  */
 class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
-    internal enum class CancelID { RuntimeDownload }
+    internal enum class CancelID { RuntimeDownload, ToolchainDownload }
 
     data class State(
         /** The server in use; null only before Home hands it over. */
@@ -118,6 +119,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val runtimeProgress: Float = 0f,
         val runtimeError: String? = null,
         val safFolders: Set<String> = emptySet(),
+        val toolchainVersion: String = "",
+        val toolchainStatus: String = "idle",
+        val toolchainProgress: Float = 0f,
+        val toolchainError: String? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -180,6 +185,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class RuntimeDownloaded(val result: Result<Unit>) : Action
         data object RuntimeApplyTapped : Action
         data object RuntimeRollbackTapped : Action
+        data object ToolchainCheckTapped : Action
+        data class ToolchainChecked(val result: Result<ToolchainClient.Manifest?>) : Action
+        data object ToolchainDownloadTapped : Action
+        data class ToolchainProgress(val fraction: Float) : Action
+        data class ToolchainDownloaded(val result: Result<Unit>) : Action
+        data object ToolchainRemoveTapped : Action
+        data object ToolchainDownloadCancelled : Action
         data class SafFolderGranted(val uri: String) : Action
         data class SafFolderImported(val result: Result<String>) : Action
         data class SafFolderRemoved(val uri: String) : Action
@@ -394,6 +406,54 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val directory = bridge.mirrorDir(dependency(AppContext), action.uri).path
             Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.OpenFolder(directory))))
         }
+        Action.ToolchainCheckTapped -> {
+            val context = dependency(AppContext)
+            Reduced(
+                state.copy(toolchainVersion = ToolchainClient.installedVersion(context), toolchainError = null),
+                Effect.run { send -> send(Action.ToolchainChecked(dependency(ToolchainClient.Key).check())) },
+            )
+        }
+        is Action.ToolchainChecked -> {
+            val manifest = action.result.getOrNull()
+            if (manifest == null) {
+                Reduced(state.copy(toolchainError = action.result.exceptionOrNull()?.message))
+            } else {
+                val installed = ToolchainClient.installedVersion(dependency(AppContext))
+                Reduced(state.copy(toolchainVersion = installed.ifBlank { manifest.version }, toolchainStatus = if (installed == manifest.version) "current" else "available"))
+            }
+        }
+        Action.ToolchainDownloadTapped -> {
+            if (state.toolchainStatus == "downloading") return Reduced(state)
+            val client = dependency(ToolchainClient.Key)
+            val context = dependency(AppContext)
+            Reduced(
+                state.copy(toolchainStatus = "downloading", toolchainProgress = 0f, toolchainError = null),
+                Effect.run<Action> { send ->
+                    val fresh = client.check().getOrNull()
+                    if (fresh == null) {
+                        send(Action.ToolchainDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
+                    } else {
+                        val result = client.download(fresh) { send(Action.ToolchainProgress(it)) }.map { Unit }
+                        send(Action.ToolchainDownloaded(result))
+                    }
+                }.cancellable(CancelID.ToolchainDownload, cancelInFlight = true),
+            )
+        }
+        is Action.ToolchainProgress -> Reduced(state.copy(toolchainProgress = action.fraction))
+        is Action.ToolchainDownloaded -> Reduced(
+            state.copy(
+                toolchainStatus = if (action.result.isSuccess) "installed" else "failed",
+                toolchainError = action.result.exceptionOrNull()?.message,
+            ),
+        )
+        Action.ToolchainRemoveTapped -> {
+            dependency(ToolchainClient.Key).remove(dependency(AppContext))
+            Reduced(state.copy(toolchainStatus = "idle", toolchainVersion = ""))
+        }
+        Action.ToolchainDownloadCancelled -> Reduced(
+            state.copy(toolchainStatus = "idle", toolchainProgress = 0f),
+            Effect.cancel(CancelID.ToolchainDownload),
+        )
         Action.RuntimeRollbackTapped -> {
             dependency(RuntimeUpdater.Key).rollback(dependency(AppContext))
             Reduced(state.copy(runtimeStatus = "bundled", runtimeVersion = RuntimeUpdater.bundledVersion(dependency(AppContext))))

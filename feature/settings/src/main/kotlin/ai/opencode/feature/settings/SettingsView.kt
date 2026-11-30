@@ -379,6 +379,34 @@ private fun LazyListScope.safFoldersSection(
     }
 }
 
+private fun LazyListScope.toolchainSection(store: SettingsStore) {
+    item(key = "toolchain", contentType = "toolchain") {
+        val version by store.observe { it.toolchainVersion }
+        val status by store.observe { it.toolchainStatus }
+        val progress by store.observe { it.toolchainProgress }
+        val error by store.observe { it.toolchainError }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(stringResource(R.string.settings_toolchain_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
+            Text(stringResource(R.string.settings_toolchain_version, version.ifBlank { "-" }), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
+            Text(stringResource(R.string.settings_toolchain_status, status), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
+            if (status == "downloading") {
+                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+            if (status == "downloading") {
+                SettingsButtonRow(stringResource(R.string.settings_toolchain_cancel), onClick = { store.send(SettingsFeature.Action.ToolchainDownloadCancelled) })
+            } else if (status == "available" || status == "current") {
+                SettingsButtonRow(stringResource(R.string.settings_toolchain_download), onClick = { store.send(SettingsFeature.Action.ToolchainDownloadTapped) })
+            }
+            if (status == "installed" || status == "current") {
+                SettingsButtonRow(stringResource(R.string.settings_toolchain_remove), onClick = { store.send(SettingsFeature.Action.ToolchainRemoveTapped) })
+            } else {
+                SettingsButtonRow(stringResource(R.string.settings_toolchain_check), onClick = { store.send(SettingsFeature.Action.ToolchainCheckTapped) })
+            }
+            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
+        }
+    }
+}
+
 @Composable
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
@@ -399,6 +427,7 @@ private fun SettingsRootPage(store: SettingsStore) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
             item(key = "update", contentType = "update") { SettingsUpdateBar() }
             runtimeSettingsSection(store)
+            toolchainSection(store)
             safFoldersSection(store, folderLauncher)
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
