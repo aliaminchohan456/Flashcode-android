@@ -680,7 +680,7 @@ class AppFeatureTests {
         val firstPending = AppFeature.PendingPairing(id = id(0), link = expectedLink, replacedServerNames = listOf("Mini Trial"))
         assertEquals("Pair with mini-trial.taila8e7c7.ts.net:4196?", firstPending.title)
         assertEquals(
-            "OpenCode will pair with mini-trial.taila8e7c7.ts.net:4196 and switch to it. Saved credentials for Mini Trial may be replaced.",
+            "FlashCode will pair with mini-trial.taila8e7c7.ts.net:4196 and switch to it. Saved credentials for Mini Trial may be replaced.",
             firstPending.message,
         )
 
@@ -689,7 +689,7 @@ class AppFeatureTests {
             link = OpenCodePairingLink(origin = "https://opencode.abc123.opentunnel.xyz", code = "Ab3_x-9Q"),
         )
         assertEquals("Pair with opencode.abc123.opentunnel.xyz?", freshPending.title)
-        assertEquals("OpenCode will pair with opencode.abc123.opentunnel.xyz and switch to it.", freshPending.message)
+        assertEquals("FlashCode will pair with opencode.abc123.opentunnel.xyz and switch to it.", freshPending.message)
 
         val freshMultiPending = AppFeature.PendingPairing(
             id = id(100),
@@ -700,7 +700,7 @@ class AppFeatureTests {
         )
         assertEquals("Pair with 100.64.0.3:4096?", freshMultiPending.title)
         assertEquals(
-            "OpenCode will try 100.64.0.3:4096, 192.168.1.10:4096, and box.local:4096 and switch to the first that answers.",
+            "FlashCode will try 100.64.0.3:4096, 192.168.1.10:4096, and box.local:4096 and switch to the first that answers.",
             freshMultiPending.message,
         )
 
@@ -715,7 +715,7 @@ class AppFeatureTests {
         val dualSchemePending = AppFeature.PendingPairing(id = id(101), link = dualSchemeLink.normalizedForRedemption)
         assertEquals(listOf("box.example.com"), dualSchemePending.hosts)
         assertEquals("Pair with box.example.com?", dualSchemePending.title)
-        assertEquals("OpenCode will try box.example.com and switch to the first address that answers.", dualSchemePending.message)
+        assertEquals("FlashCode will try box.example.com and switch to the first address that answers.", dualSchemePending.message)
 
         // 1. Tapping a pairing link in a transcript stages confirmation without redeeming or leaving Home.
         store.send(AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.LinkTapped(tailnetPairing)))) {
@@ -745,7 +745,7 @@ class AppFeatureTests {
         val expectedMultiPending = AppFeature.PendingPairing(id = id(1), link = expectedMultiLink, replacedServerNames = listOf("Box Tailnet", "Box LAN"))
         assertEquals("Pair with 100.64.0.3:4096?", expectedMultiPending.title)
         assertEquals(
-            "OpenCode will try 100.64.0.3:4096 and 192.168.1.10:4096 and switch to the first that answers. Saved credentials for Box Tailnet, Box LAN may be replaced.",
+            "FlashCode will try 100.64.0.3:4096 and 192.168.1.10:4096 and switch to the first that answers. Saved credentials for Box Tailnet, Box LAN may be replaced.",
             expectedMultiPending.message,
         )
         store.send(AppFeature.Action.PairingURLOpened(multiOriginPairing)) { it.copy(pendingPairing = expectedMultiPending) }
@@ -1567,6 +1567,7 @@ class AppFeatureTests {
         override fun folderBrowserRoot(server: OpenCodeServer): String? = null
         override suspend fun createWorkspace(name: String): Result<String> = Result.failure(IllegalStateException("Not used in reducer tests"))
         override suspend fun ensureStarted(): OpenCodeServer = error("Not used in reducer tests")
+        override suspend fun restart(): OpenCodeServer = ensureStarted()
         override fun stop() = Unit
         override fun isLocal(server: OpenCodeServer): Boolean =
             server.url == "http://127.0.0.1:4099" && server.username == "opencode"

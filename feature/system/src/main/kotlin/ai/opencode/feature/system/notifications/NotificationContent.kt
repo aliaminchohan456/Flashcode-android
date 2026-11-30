@@ -19,7 +19,7 @@ import kotlinx.serialization.json.jsonObject
  */
 object NotificationContent {
     const val ENVELOPE_KEY = "opencode"
-    const val PLACEHOLDER_TITLE = "OpenCode"
+    const val PLACEHOLDER_TITLE = "FlashCode"
     val PLACEHOLDER_BODY: String get() = localized(R.string.system_notification_placeholder_body)
 
     data class Verified(val ref: String, val box: String, val payload: NotificationCrypto.Payload)
