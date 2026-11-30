@@ -1,21 +1,30 @@
 # OpenCode Android — Local First
 
 <p align="center">
-  <img src="docs/images/qa-form-submitted.png" width="260" alt="OpenCode Android session with a native question form">
+  <img src="docs/images/qa-form-submitted.png" width="240" alt="Native question form in a session">
+  <img src="docs/images/qa-landscape.png" width="360" alt="Adaptive two-pane landscape layout">
 </p>
 
 <p align="center">
   <strong>The real OpenCode V2 coding agent, running natively on Android.</strong><br>
-  Kotlin · Jetpack Compose · Material 3 Expressive · On-device runtime
+  Kotlin · Jetpack Compose · Material 3 Expressive · Bundled on-device server
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
+  <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
+  <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
+  <a href="../../releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-blue" alt="Release"></a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
 ---
 
-## Overview
+## What this is
 
-OpenCode Android is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It does not wrap a web app and it is not a mock chat interface: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on `127.0.0.1:4099` at launch, and drives it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with Android-native UI.
+OpenCode Android is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It is **not** a web wrapper and **not** a mock chat UI: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on `127.0.0.1:4099`, and talks to it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with an Android-native UI.
 
-The UI follows the OpenCode desktop design system (Inter, OpenMono, flat surfaces, hairline borders, small radii) while behaving like an Android app: system back and predictive back, sheets, IME handling, TalkBack semantics, font scaling, and 48 dp touch targets.
+It starts offline, including in airplane mode. No account, cloud relay or companion desktop is required.
 
 > This is an independent local-first build based on the open-source [`anomalyco/opencode-android`](https://github.com/anomalyco/opencode-android) client. It is not an official upstream release.
 
@@ -23,17 +32,17 @@ The UI follows the OpenCode desktop design system (Inter, OpenMono, flat surface
 
 | | |
 |---|---|
-| **Real engine** | Official OpenCode V2 runtime bundled for `arm64-v8a` and `x86_64`; SHA-256 verified at startup. |
-| **Local-first** | Works offline, including airplane mode. No account or cloud relay is required. |
+| **Real engine** | OpenCode V2 (`2.4.1-android`) bundled for `arm64-v8a` and `x86_64`; SHA-256 verified at startup. |
+| **Local-first** | Works in airplane mode. No sign-in, no relay, no telemetry from the agent loop. |
 | **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, file-change cards with diffs, question forms, todos, skills, MCP and real `rpc.opencode.goal` APIs. |
-| **Agent controls** | Agent and model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning and tool disclosure. |
-| **Subagents & background work** | Real `task` tool runs, a live background-work capsule, panel, and page stack. |
-| **Android-native** | Edge-to-edge Compose, adaptive/tablet layouts, TalkBack, predictive back, share-sheet import, voice calls, in-app browser and media viewer. |
-| **Release-ready** | R8-minified release APK, baseline profiles, locale filters for 50 languages, and a pinned runtime manifest. |
+| **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning and tool disclosure. |
+| **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
+| **Android-native UI** | Edge-to-edge Compose, adaptive/tablet layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
+| **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
 
 ## Architecture
 
-`mermaid
+```mermaid
 flowchart LR
   UI["Compose UI<br/>sessions · transcript · composer · drawer"] --> Store["TCA-style Store<br/>Reducer / Effect / scoped children"]
   Store --> Client["OpenCodeClient<br/>REST + SSE + retry"]
@@ -41,67 +50,56 @@ flowchart LR
   Svc --> Work["Workspace<br/>app-private or all-files"]
   Store --> Shared["Shared keys / DataStore<br/>settings · secrets"]
   Store --> Deps["Dependency clients<br/>Clock · Uuid · Haptics · AppLog"]
-`
+```
 
-The module graph is acyclic: `:app` → feature modules → `:server` → `:core`. State is immutable, actions are sealed interfaces, durable state and cancellable I/O live in reducers, and composables receive immutable values plus action lambdas.
-
-See [architecture.md](architecture.md) for the full design and [design.md](design.md) for the UI system.
+The module graph is acyclic: `:app` → feature modules → `:server` → `:core`. State is immutable, actions are sealed interfaces, durable state and cancellable I/O live in reducers, and composables receive immutable values plus action lambdas. See [architecture.md](architecture.md) and [design.md](design.md).
 
 ## Feature tour
 
-- **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media and session info.
+- **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
 - **Transcript** — bottom-anchored streaming, reasoning disclosure, tool rows, file-change cards (`Created` / `Edited` / `Deleted`, `+added` / `−removed`, compact diff), question forms with selectable options.
-- **Composer** — + attachments menu, agent/model chips, slash commands, skills and subagents, dictation, file/image import, keyboard-preserving menus.
-- **Settings & onboarding** — providers, custom providers, MCP servers, skills CRUD, global skills, appearance, language, experimental flags, What's New.
+- **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
+- **Settings** — providers, custom providers, MCP servers, skills CRUD, global skills, appearance, language, experimental flags, What's New.
 - **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss.
 
-## Build
+## Quick start
 
-Requirements: **JDK 17**, **Android SDK 35+**, and **Bun 1.4.5** if you want to rebuild the native runtime.
+Download the signed-by-you-needed APK from [Releases](../../releases/tag/v1.0.0), or build from source.
 
-`powershell
-# Debug APK
+```powershell
+adb install -r opencode-android-local-first-v1.0.0.apk
+adb shell am start -n ai.opencode.mobilecode/ai.opencode.app.MainActivity
+```
+
+The first launch extracts and starts the local engine. App-private workspaces need no permission; grant all-files access only if you want OpenCode to work in shared storage.
+
+## Build from source
+
+Requirements: **JDK 17**, **Android SDK 35+**, and **Bun 1.4.5** to rebuild the bundled runtime.
+
+```powershell
 .\gradlew.bat :app:assembleDebug
-
-# Release APK (unsigned; CI signs it with the Play upload key)
 .\gradlew.bat :app:assembleRelease
 
 # Rebuild both bundled runtimes from the pinned upstream commit
 .\scripts\build-runtime.ps1
-`
+```
 
-Outputs:
+Outputs: `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/apk/release/app-release-unsigned.apk`.
 
-`text
-app/build/outputs/apk/debug/app-debug.apk
-app/build/outputs/apk/release/app-release-unsigned.apk
-`
+Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting.
 
-Runtime binaries live in `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting.
+## Verification
 
-## Install
-
-`powershell
-adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk
-adb -s emulator-5554 shell am start -n ai.opencode.mobilecode.debug/ai.opencode.app.MainActivity
-`
-
-The first launch starts the local engine. Grant all-files access only if you want OpenCode to work in shared storage; app-private workspaces need no storage permission.
-
-## Verify
-
-`powershell
+```powershell
 # Canonical check (Git Bash on Windows)
 & 'C:\Program Files\Git\bin\bash.exe' scripts/check.sh
 
 # Runtime integrity
 python3 scripts/verify-runtime.py
+```
 
-# Gradle directly
-.\gradlew.bat assembleDebug lintDebug testDebugUnitTest
-`
-
-Full verification passed with `BUILD SUCCESSFUL` (735 tasks). Focused tests cover the unarchive PATCH body, drawer reducers, voice call-log replacement, runtime manifest and wire requests.
+Full verification passed with `BUILD SUCCESSFUL` (735 tasks). Focused tests cover unarchive, drawer reducers, voice call log, wire requests and the runtime manifest.
 
 On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 
@@ -109,40 +107,37 @@ On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 - Notification permission, background revocation, process death and reconnect.
 - Share-sheet import, archive/delete/unarchive, slash palette, + menu, agent switching.
 - Free-model write producing a file-change card with `Created`, `+1`, diff, `Show change` and `Open QA.txt`.
-- Live `question` form: Red/Blue options, selection, submit, agent reply.
-- Live `task` subagent: result streamed into the transcript; background capsule and panel observed.
-- TalkBack focus navigation, all clickable nodes ≥ 48 dp, speech audio-focus observed.
-- Portrait, landscape (2400×1080) and font scale 1.3 visual review: no clipping or overlap.
-- Cold start `TotalTime 4784 ms`; idle CPU ~3.1% (emulator software rendering, so not a device verdict).
+- Live `question` form and live `task` subagent runs.
+- TalkBack focus navigation, all clickable nodes ≥ 48 dp, landscape and 1.3× font-scale visual review.
+- Cold start `TotalTime 4784 ms`; idle CPU ~3.1% (software-rendered emulator).
 
-More evidence and decisions are in [tasks.md](tasks.md) and [memory.md](memory.md).
+Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.md).
 
-## Releases
+## Release artifact
 
-The current artifact is [v1.0.0](../../releases/tag/v1.0.0): `opencode-android-local-first-v1.0.0.apk` (156,525,798 bytes), SHA-256 `6CC369D9F0055F2D61EB0424C8E0ADF2C59D0BEBADB23651D3C07B8B4F237E57`. Both ABI runtime entries match the pinned manifest. The release APK is unsigned; sign it with your own key before distributing:
+[v1.0.0](../../releases/tag/v1.0.0) — `opencode-android-local-first-v1.0.0.apk`, 156,525,798 bytes, SHA-256 `6CC369D9F0055F2D61EB0424C8E0ADF2C59D0BEBADB23651D3C07B8B4F237E57`. Both ABI runtime entries match the pinned manifest. The APK is unsigned:
 
-`powershell
+```powershell
 apksigner sign --ks my-release.jks --out opencode-android-signed.apk app-release-unsigned.apk
-`
+```
 
-## Current platform limits
+## Known limitations
 
-- The emulator uses software rendering, so frame-time and idle-power numbers are environment-bound; a physical-device pass is still pending.
-- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented. OpenCode's shell and glob/grep fallbacks work.
-- SAF URI grants are not bridged into the native runtime. Private workspaces and optional all-files direct access are the supported modes.
-- Runtime download/update/rollback is not implemented; APKs bundle checksummed runtimes.
-- Remote-server parity needs a real remote server to exercise end to end.
+- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented; OpenCode's shell and glob/grep fallbacks work.
+- SAF URI grants are not bridged into the native runtime. Private workspaces and optional all-files direct access are supported.
+- Runtime download/update/rollback is not implemented; runtimes are bundled and checksummed.
+- Frame-time and idle-power numbers are emulator-bound; real-device sign-off is pending.
+- Remote-server parity needs a real remote server.
 
 ## Documentation
 
-- [prd.md](prd.md) — product requirements and acceptance criteria
-- [architecture.md](architecture.md) — system design and data flow
-- [rules.md](rules.md) — engineering rules
+- [prd.md](prd.md) — product requirements
+- [architecture.md](architecture.md) — design and data flow
+- [rules.md](rules.md) — engineering conventions
 - [design.md](design.md) — UI/UX direction
-- [tasks.md](tasks.md) — implementation and verification checklist
-- [memory.md](memory.md) — decisions, evidence and current state
+- [tasks.md](tasks.md) — checklist and progress
+- [memory.md](memory.md) — decisions and evidence
 
 ## Credits & licences
 
-- [OpenCode](https://github.com/anomalyco/opencode) · [Android client](https://github.com/anomalyco/opencode-android) · [models.dev](https://github.com/anomalyco/models.dev) · [Bun](https://github.com/oven-sh/bun)
-- OpenCode and the Android client are MIT-licensed. Bundled fonts, icons and runtime components retain their respective licences and notices.
+[OpenCode](https://github.com/anomalyco/opencode) · [Android client](https://github.com/anomalyco/opencode-android) · [models.dev](https://github.com/anomalyco/models.dev) · [Bun](https://github.com/oven-sh/bun). OpenCode and the Android client are MIT-licensed. Bundled fonts, icons and runtime components retain their respective licences and notices.
