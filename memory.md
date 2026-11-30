@@ -167,6 +167,11 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
 
+### Runtime update mechanism (2026-11-30)
+
+- Runtime binaries are published as release assets and a manifest at `main/runtime-manifest.json`; Settings > Runtime checks it every time, downloads the ABI-specific .so with progress, verifies SHA-256, stages it, applies it via a shared override, and can roll back to the bundled runtime.
+- Phone QA verified check, download (142,156,264 bytes), apply and rollback states.
+
 ### FlashCode rebrand (2026-11-30)
 
 - User chose package ai.flashcode.android, app name FlashCode, and supplied a new logo. Generated launcher icons for all densities, notification mark, README asset and welcome wordmark replacement.

@@ -18,6 +18,12 @@
 - [x] Real-device QA: cold start 4179 ms, 5/410 janky frames (1.22%), p50 13 ms, idle CPU 327 ticks/60 s (~5.5%). Runtime config corruption was injected and recovered; config restored.
 - [x] Signed v1.0.0 APK rebuilt after rebrand: flashcode-v1.0.0.apk, 156,742,928 bytes, SHA-256 20F32E1175910624E593E3FD5CC546FF1DA832C73967FEAF697349B1C918110D, installed successfully from GitHub.
 
+## Milestone 12 — Runtime updates (2026-11-30)
+
+- [x] Runtime update manifest published on GitHub; app reads the latest version from `main` at runtime.
+- [x] Staged download for the device ABI with progress, size and SHA-256 verification; apply selects the staged runtime, rollback restores the bundled one.
+- [x] Phone QA: check reported 2.4.1-android, download completed and verified (142,156,264 bytes), apply showed Status: installed, rollback showed Status: bundled.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.
