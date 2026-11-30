@@ -15,6 +15,7 @@ import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.LocalUpdateBarInfo
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
@@ -33,9 +34,14 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -44,7 +50,11 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -59,7 +69,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
@@ -272,6 +284,37 @@ fun SettingsPageScaffold(
 
 /** Settings' root page. */
 @Composable
+private fun SettingsUpdateBar() {
+    val info = LocalUpdateBarInfo.current ?: return
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(info.title, style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.text)
+                Text(info.subtitle, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (info.isDownloading) {
+                    LinearProgressIndicator(
+                        progress = { info.progress },
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp),
+                        color = OpenCodeTheme.colors.text,
+                        trackColor = OpenCodeTheme.colors.border,
+                    )
+                }
+            }
+            info.actionLabel?.let { label ->
+                Spacer(Modifier.width(12.dp))
+                Button(
+                    onClick = info.onAction,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
+                ) {
+                    Text(label)
+                }
+            }
+        }
+    }
+    HorizontalDivider(color = OpenCodeTheme.colors.border)
+}
+
+@Composable
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
     val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
@@ -286,6 +329,7 @@ private fun SettingsRootPage(store: SettingsStore) {
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
+            item(key = "update", contentType = "update") { SettingsUpdateBar() }
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,

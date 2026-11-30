@@ -136,6 +136,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val pairingError: String? = null,
         val savedServer: Shared<OpenCodeServer?>,
         val savedServers: Shared<List<OpenCodeServer>>,
+        /** The one-shot GitHub release check and in-app APK download. */
+        val update: AppUpdateFeature.State = AppUpdateFeature.State(),
         val cachedHomeSnapshots: Shared<Map<String, CachedHomeSnapshot>>,
         val lastViewedSessionIDs: Shared<Map<String, String>>,
     ) {
@@ -522,6 +524,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class Home(val action: HomeFeature.Action) : Action
         data class Welcome(val action: WelcomeFeature.Action) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
+        data class Update(val action: AppUpdateFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
         data class VoiceDelegatorLocated(val location: ClientToolsLocation) : Action
         data class VoiceOpenSession(val action: VoiceOpenSessionFeature.Action) : Action
@@ -549,6 +552,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     private val welcomeBody: Reducer<State, Action> = combine(
         whatsNewBody,
+        scope(
+            state = { it.update },
+            setState = { s, update -> s.copy(update = update) },
+            action = { (it as? Action.Update)?.action },
+            embed = Action::Update,
+            child = AppUpdateFeature(),
+        ),
         scope(
             state = { it.welcome },
             setState = { s, welcome -> s.copy(welcome = welcome) },
@@ -741,7 +751,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
         is Action.Home -> home(state, action.action)
-        is Action.Welcome, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Welcome, is Action.ClientTools, is Action.Update, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     /**

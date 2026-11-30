@@ -58,6 +58,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -78,12 +82,18 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import ai.opencode.core.ui.LocalTopInsetConsumed
+import ai.opencode.core.ui.LocalTopInsetConsumed
+import ai.opencode.core.ui.LocalUpdateBarInfo
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.core.ui.UpdateBarInfo
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import ai.opencode.core.ui.OpenCodeTextField
@@ -93,6 +103,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -162,10 +174,43 @@ private fun clientTools(shareScreen: Boolean): Set<ClientTool> {
 fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     LaunchedEffect(store) {
         store.send(AppFeature.Action.Task)
+        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
+        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
         // The system action inbox is started by `AppWideWork`, in the window that owns it.
         store.send(AppFeature.Action.PendingSharesRequested)
     }
     val hasHome by store.observe { it.home != null }
+    val updateState by store.observe { it.update }
+    val updateBarShown by store.observe { it.update.showsBar }
+    val updateInfo = updateState.release?.let { release ->
+        UpdateBarInfo(
+            title = stringResource(R.string.app_update_available_title),
+            subtitle = when (updateState.status) {
+                AppUpdateFeature.State.Status.Downloading ->
+                    stringResource(R.string.app_update_downloading, (updateState.progress * 100).toInt())
+                AppUpdateFeature.State.Status.Ready -> release.version
+                AppUpdateFeature.State.Status.Failed ->
+                    stringResource(R.string.app_update_failed, updateState.error.orEmpty())
+                else -> stringResource(R.string.app_update_available_message, release.version)
+            },
+            actionLabel = when (updateState.status) {
+                AppUpdateFeature.State.Status.Available -> stringResource(R.string.app_update_download)
+                AppUpdateFeature.State.Status.Ready -> stringResource(R.string.app_update_install)
+                AppUpdateFeature.State.Status.Failed -> stringResource(R.string.app_update_retry)
+                else -> stringResource(R.string.app_update_download)
+            },
+            progress = updateState.progress,
+            isDownloading = updateState.status == AppUpdateFeature.State.Status.Downloading,
+            isFailed = updateState.status == AppUpdateFeature.State.Status.Failed,
+            onAction = {
+                when (updateState.status) {
+                    AppUpdateFeature.State.Status.Ready ->
+                        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped))
+                    else -> store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped))
+                }
+            },
+        )
+    }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
@@ -180,6 +225,13 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         // Media's file viewer renders Markdown files with the transcript's renderer.
         TranscriptMediaProviders {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            CompositionLocalProvider(
+                LocalTopInsetConsumed provides updateBarShown,
+                LocalUpdateBarInfo provides updateInfo,
+            ) {
+            Column(Modifier.fillMaxSize()) {
+            UpdateBar(store)
+            Box(Modifier.weight(1f)) {
             if (hasHome) {
                 val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
                     state = { it.home ?: HomeFeature.State.placeholder(OpenCodeServer(url = "", username = "", password = "")) },
@@ -202,6 +254,9 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isEditingServer) ServerFormSheet(store)
             if (isScanning) PairingScannerPresenter(store)
             AppAlerts(store)
+            }
+            }
+            }
         }
         }
     }
@@ -226,6 +281,109 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             confirmButton = { TextButton(onClick = { store.send(AppFeature.Action.PairingConfirmed(pending.id)) }) { Text(stringResource(R.string.app_pairing_confirm)) } },
             dismissButton = { TextButton(onClick = { store.send(AppFeature.Action.PairingCancelled(pending.id)) }) { Text(stringResource(CoreR.string.common_cancel)) } },
         )
+    }
+}
+
+@Composable
+private fun UpdateBar(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    val update by store.observe { it.update }
+    if (!update.showsBar) return
+    val release = update.release ?: return
+    val colors = OpenCodeTheme.colors
+    val status = update.status
+
+    Surface(color = colors.canvas) {
+        Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                    OpenCodeIcon(SFSymbol.ArrowDownCircle, contentDescription = null, size = 20.dp, tint = colors.text)
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.app_update_available_title),
+                            style = OpenCodeTextStyles.callout,
+                            color = colors.text,
+                            maxLines = 1,
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("(" + release.version + ")", style = OpenCodeTextStyles.footnote, color = colors.secondaryText, maxLines = 1)
+                    }
+                    when (status) {
+                        AppUpdateFeature.State.Status.Available,
+                        AppUpdateFeature.State.Status.Ready ->
+                            Text(
+                                stringResource(R.string.app_update_available_message, release.version),
+                                style = OpenCodeTextStyles.footnote,
+                                color = colors.secondaryText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        AppUpdateFeature.State.Status.Downloading ->
+                            Text(
+                                stringResource(R.string.app_update_downloading, (update.progress * 100).toInt()),
+                                style = OpenCodeTextStyles.footnote,
+                                color = colors.secondaryText,
+                                maxLines = 1,
+                            )
+                        AppUpdateFeature.State.Status.Failed ->
+                            Text(
+                                stringResource(R.string.app_update_failed, update.error.orEmpty()),
+                                style = OpenCodeTextStyles.footnote,
+                                color = colors.destructive,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        else -> Unit
+                    }
+                    if (status == AppUpdateFeature.State.Status.Downloading) {
+                        LinearProgressIndicator(
+                            progress = { update.progress },
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp),
+                            color = colors.text,
+                            trackColor = colors.border,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+                when (status) {
+                    AppUpdateFeature.State.Status.Available -> Button(
+                        onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped)) },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
+                    ) {
+                        Text(stringResource(R.string.app_update_download))
+                    }
+                    AppUpdateFeature.State.Status.Downloading -> Unit
+                    AppUpdateFeature.State.Status.Ready -> Button(
+                        onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped)) },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
+                    ) {
+                        Text(stringResource(R.string.app_update_install))
+                    }
+                    AppUpdateFeature.State.Status.Failed -> Button(
+                        onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped)) },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
+                    ) {
+                        Text(stringResource(R.string.app_update_retry))
+                    }
+                    else -> Unit
+                }
+                OpenCodeIconButton(
+                    symbol = SFSymbol.Xmark,
+                    contentDescription = stringResource(R.string.app_update_dismiss),
+                    onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Dismissed)) },
+                    style = OpenCodeIconButtonStyle.Standard,
+                    size = 48.dp,
+                    iconSize = 18.dp,
+                    tint = colors.secondaryText,
+                )
+            }
+            HorizontalDivider(color = colors.border)
+        }
     }
 }
 

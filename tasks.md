@@ -3,6 +3,13 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-11-29
 
+## Milestone 10 — In-app GitHub update flow
+
+- [x] One-shot check of the latest public GitHub release; top bar appears only when the tag is newer than the running app.
+- [x] In-app APK download with progress (0/28/47/77/93/100 observed), then Install update hands the file to Android's package installer through a FileProvider.
+- [x] Phone QA: update bar shown with no status-bar collision; header no longer hidden or separated by a large gap; white Download button; no spinner during download.
+- [x] Republished v1.0.0 as a signed, directly installable APK (versionCode 100, versionName 1.0.0), replacing the unsigned artifact that produced "package appears to be invalid".
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.

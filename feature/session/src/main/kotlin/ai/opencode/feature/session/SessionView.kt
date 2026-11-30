@@ -21,6 +21,7 @@ import ai.opencode.core.store.Store
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
+import ai.opencode.core.ui.LocalTopInsetConsumed
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
 import ai.opencode.core.ui.SFSymbol
@@ -328,11 +329,16 @@ fun SessionView(
                         }
                     }
                 }
+                val topInset = if (LocalTopInsetConsumed.current) {
+                    0.dp
+                } else {
+                    WindowInsets.statusBarsIgnoringVisibility.inContainer().asPaddingValues().calculateTopPadding()
+                }
                 SessionHeaderBackdrop(
                     backdrop = resolvedHeader.backdrop,
                     appBlur = resolvedHeader.appBlur,
                     header = resolvedHeader.header,
-                    safeTop = WindowInsets.statusBarsIgnoringVisibility.inContainer().asPaddingValues().calculateTopPadding(),
+                    safeTop = topInset,
                     scrolledUnderHeader = { scrollEdgeBridge.scrolledUnderHeader },
                     transcriptPlaced = { scrollEdgeBridge.hasPlacedTranscript },
                     modifier = Modifier.align(Alignment.TopCenter),
@@ -355,7 +361,7 @@ fun SessionView(
                     onHeaderHeight = { headerHeight = it.roundToInt().toFloat() },
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility)
+                        .then(if (LocalTopInsetConsumed.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility))
                         .semantics {
                             isTraversalGroup = true
                             traversalIndex = -1f

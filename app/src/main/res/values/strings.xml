@@ -120,4 +120,12 @@
     <string name="local_runtime_notification_text" translatable="false">The local coding agent is running.</string>
     <string name="local_runtime_notification_restart" translatable="false">Restart</string>
     <string name="local_runtime_notification_stop" translatable="false">Stop</string>
+<string name="app_update_available_title">Update available</string>
+    <string name="app_update_available_message">Version %1$s is ready to download.</string>
+    <string name="app_update_download">Download</string>
+    <string name="app_update_dismiss">Dismiss</string>
+    <string name="app_update_downloading">Downloading update %1$d%%</string>
+    <string name="app_update_install">Install update</string>
+    <string name="app_update_failed">Couldn’t download the update. %1$s</string>
+    <string name="app_update_retry">Retry</string>
 </resources>

@@ -163,6 +163,12 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### In-app update flow and signed release (2026-11-30)
+
+- Repo stayed independent (fork: false, parent: null), public at aliaminchohan456/Flashcode-android.
+- In-app update bar checks the latest GitHub release once per process, downloads the APK with progress, and opens Android's installer via the devtools FileProvider. A composition local tells SessionView the status-bar inset was consumed, avoiding a double gap and keeping the session header visible.
+- v1.0.0 release asset was replaced with a signed APK: 156,664,641 bytes, SHA-256 508DDD88B6E42240EB81E682D69351D96CE15D1D002649E4DDAD6C8F5AFF6D18, versionCode 100, versionName 1.0.0. Signing key stays outside the repo in the approved temp directory.
+
 ### Publication (2026-11-29)
 
 - Private GitHub repo 'aliaminchohan456/opencode-android-local-first' created; default branch 'feature/local-first-runtime'. Premium README with screenshots, architecture diagram, QA evidence and limits is committed and pushed.
