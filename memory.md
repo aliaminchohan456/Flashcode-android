@@ -167,6 +167,11 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 
 - On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
 
+### Product flavors (2026-11-30)
+
+- One repo now builds two apps: dev (ai.flashcode.android.dev[.debug]) with DEV logo and dev-latest update channel, and production (ai.flashcode.android[.debug]) with the main logo and latest release channel.
+- Update manifest URLs and release asset prefixes come from flavor string resources, so each installed app only sees its own updates.
+
 ### SAF folder bridge (2026-11-30)
 
 - Added androidx.documentfile to walk SAF trees. Grants persist in SharedKeys.safGrantedUris; files are mirrored under files/runtime/home/workspaces/saf-<hash>. Settings > Folders can open a mirrored folder as a session draft and remove the grant.

@@ -30,6 +30,12 @@
 - [x] Settings > Folders lists granted folders with Open in session and Remove; Remove releases the persisted URI permission.
 - [x] Phone QA: selected Download/PHXDownloads, grant persisted, mirror created, Open in session started a draft in the mirrored workspace, Remove cleared the list.
 
+## Milestone 14 — Dev and production variants (2026-11-30)
+
+- [x] Android product flavors `dev` and `prod`: separate applicationIds, labels, launcher marks, version suffix and signing identities from one codebase.
+- [x] Update checks are channel-specific: dev reads the `dev-latest` release and `flashcode-dev-` assets; production reads the latest release and `flashcode-` assets. Runtime manifests are also per channel.
+- [x] Verified devDebug package `ai.flashcode.android.dev.debug` / FlashCode Dev and prodDebug package `ai.flashcode.android.debug` / FlashCode.
+
 ## Milestone 0 — Research and planning
 
 - [x] Inspect official OpenCode V2 docs and source.
