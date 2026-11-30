@@ -78,7 +78,7 @@
 - [x] Emulator: free-model `question` tool produced a native form ("Favorite color", Red/Blue with descriptions); selecting Red and sending returned "You chose Red. Thanks for answering!" with no crash.
 - [x] Emulator: the composer agent chip opened Build/Plan, selecting Plan changed the chip, and switching back restored Build.
 - [x] Emulator: typing `/` opened the real slash palette (skills plus `/automation`, `/goal`, `/review`, `/init` with descriptions); the + menu offered Camera, Photos, Files and Location.
-- [BLOCKED] Emulator: live `task` subagents ran and streamed results, and the background-work capsule (\"1 subagent\") and panel opened; pushing into the subagent page on device was not captured before the agent completed.
+- [x] Phone 1266925482000950: live task subagent, background capsule (1 subagent), panel row, pushed subagent page (Count files on SD card) and system back to parent session verified.
 - [x] Verify file edit, diff, approval, and written-file read-back on the physical phone.
 - [x] Emulator force-stop/relaunch restored the session and the transient Reconnecting pill cleared; no crash.
 

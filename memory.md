@@ -163,6 +163,10 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 - Process death/reconnect: force-stop restored the QA.txt session; a transient reconnecting pill cleared on its own; no fatal exceptions.
 - Environment restored: airplane mode off, Wi-Fi/data on, all-files op default.
 
+### Subagent page push (2026-11-30)
+
+- On the connected phone, a long-running task subagent created the capsule; tapping it opened the panel and tapping its row pushed the subagent page with its own header and transcript. System back returned to the parent session. No code change needed.
+
 ### FlashCode rebrand (2026-11-30)
 
 - User chose package ai.flashcode.android, app name FlashCode, and supplied a new logo. Generated launcher icons for all densities, notification mark, README asset and welcome wordmark replacement.
