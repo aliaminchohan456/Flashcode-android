@@ -17,7 +17,10 @@ import ai.opencode.feature.settings.whatsnew.whatsNewVoiceAvailable
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.voice.VoiceCallLog
+import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.runtime.RuntimeUpdater
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
 
@@ -106,6 +109,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
         val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
+        val runtimeVersion: String = "",
+        val runtimeStatus: String = "bundled",
+        val runtimeProgress: Float = 0f,
+        val runtimeError: String? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -160,6 +167,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
+        data object RuntimeCheckTapped : Action
+        data class RuntimeChecked(val result: Result<RuntimeUpdater.Manifest?>) : Action
+        data object RuntimeDownloadTapped : Action
+        data class RuntimeProgress(val fraction: Float) : Action
+        data class RuntimeDownloaded(val result: Result<Unit>) : Action
+        data object RuntimeApplyTapped : Action
+        data object RuntimeRollbackTapped : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
@@ -298,6 +312,53 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         }
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        Action.RuntimeCheckTapped -> {
+            val updater = dependency(RuntimeUpdater.Key)
+            val context = dependency(AppContext)
+            Reduced(
+                state.copy(runtimeVersion = RuntimeUpdater.activeVersion(context), runtimeError = null),
+                Effect.run { send -> send(Action.RuntimeChecked(updater.check())) },
+            )
+        }
+        is Action.RuntimeChecked -> {
+            val manifest = action.result.getOrNull()
+            if (manifest == null) {
+                Reduced(state.copy(runtimeError = action.result.exceptionOrNull()?.message))
+            } else {
+                val bundled = RuntimeUpdater.bundledVersion(dependency(AppContext))
+                Reduced(state.copy(runtimeVersion = manifest.version, runtimeStatus = if (manifest.version == bundled) "current" else "available"))
+            }
+        }
+        Action.RuntimeDownloadTapped -> {
+            val updater = dependency(RuntimeUpdater.Key)
+            Reduced(
+                state.copy(runtimeStatus = "downloading", runtimeProgress = 0f, runtimeError = null),
+                Effect.run { send ->
+                    val fresh = dependency(RuntimeUpdater.Key).check().getOrNull()
+                    if (fresh == null) {
+                        send(Action.RuntimeDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
+                    } else {
+                        val result = updater.download(fresh) { send(Action.RuntimeProgress(it)) }.map { Unit }
+                        send(Action.RuntimeDownloaded(result))
+                    }
+                },
+            )
+        }
+        is Action.RuntimeProgress -> Reduced(state.copy(runtimeProgress = action.fraction))
+        is Action.RuntimeDownloaded -> Reduced(
+            state.copy(
+                runtimeStatus = if (action.result.isSuccess) "ready" else "failed",
+                runtimeError = action.result.exceptionOrNull()?.message,
+            ),
+        )
+        Action.RuntimeApplyTapped -> {
+            val result = dependency(RuntimeUpdater.Key).apply(dependency(AppContext), state.runtimeVersion)
+            Reduced(state.copy(runtimeStatus = if (result.isSuccess) "installed" else "failed", runtimeError = result.exceptionOrNull()?.message))
+        }
+        Action.RuntimeRollbackTapped -> {
+            dependency(RuntimeUpdater.Key).rollback(dependency(AppContext))
+            Reduced(state.copy(runtimeStatus = "bundled", runtimeVersion = RuntimeUpdater.bundledVersion(dependency(AppContext))))
+        }
         is Action.OnboardingPlayground -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)

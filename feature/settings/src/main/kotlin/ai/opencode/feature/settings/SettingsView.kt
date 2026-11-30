@@ -314,6 +314,34 @@ private fun SettingsUpdateBar() {
     HorizontalDivider(color = OpenCodeTheme.colors.border)
 }
 
+private fun LazyListScope.runtimeSettingsSection(store: SettingsStore) {
+    item(key = "runtime", contentType = "runtime") {
+        val version by store.observe { it.runtimeVersion }
+        val status by store.observe { it.runtimeStatus }
+        val progress by store.observe { it.runtimeProgress }
+        val error by store.observe { it.runtimeError }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(stringResource(R.string.settings_runtime_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
+            Text(stringResource(R.string.settings_runtime_version, version.ifBlank { "-" }), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
+            Text(stringResource(R.string.settings_runtime_status, status), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
+            if (status == "downloading") {
+                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+            SettingsButtonRow(stringResource(R.string.settings_runtime_check), onClick = { store.send(SettingsFeature.Action.RuntimeCheckTapped) })
+            if (status == "available" || status == "current") {
+                SettingsButtonRow(stringResource(R.string.settings_runtime_download), onClick = { store.send(SettingsFeature.Action.RuntimeDownloadTapped) })
+            }
+            if (status == "ready") {
+                SettingsButtonRow(stringResource(R.string.settings_runtime_apply), onClick = { store.send(SettingsFeature.Action.RuntimeApplyTapped) })
+            }
+            if (status == "installed" || status == "bundled" || status == "current") {
+                SettingsButtonRow(stringResource(R.string.settings_runtime_rollback), onClick = { store.send(SettingsFeature.Action.RuntimeRollbackTapped) })
+            }
+            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
+        }
+    }
+}
+
 @Composable
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
@@ -330,6 +358,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
             item(key = "update", contentType = "update") { SettingsUpdateBar() }
+            runtimeSettingsSection(store)
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,

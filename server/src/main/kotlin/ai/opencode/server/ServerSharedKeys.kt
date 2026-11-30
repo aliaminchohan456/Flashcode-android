@@ -464,6 +464,15 @@ object ServerSharedKeys {
     /** Every server you've connected to, most recent first. */
     val savedServers = SharedKey.keychain<List<OpenCodeServer>>("saved-servers", emptyList())
 
+    /** Staged runtime version to use instead of the bundled one; empty means bundled. */
+    val runtimeOverrideVersion = SharedKey.appStorage("runtime-override-version", "")
+
+    /** Last runtime version that started successfully, for rollback status. */
+    val runtimeLastVersion = SharedKey.appStorage("runtime-last-version", "")
+
+    /** Persisted SAF tree URIs the user granted, for scoped folder access. */
+    val safGrantedUris = SharedKey.fileStorage<Set<String>>(FileDirectory.Documents, "saf-grants.json", emptySet())
+
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
         FileDirectory.Documents,

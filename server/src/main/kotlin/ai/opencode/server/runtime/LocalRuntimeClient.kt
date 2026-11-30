@@ -7,6 +7,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -152,10 +153,18 @@ private class AndroidLocalRuntimeClient(
             if (current?.isAlive == true) {
                 mutableState.value.server?.let { return@withContext it }
             }
-            val executable = File(context.applicationInfo.nativeLibraryDir, EXECUTABLE)
+            val currentAbi = android.os.Build.SUPPORTED_ABIS.firstOrNull { it == "arm64-v8a" || it == "x86_64" }
+            val overrideVersion = shared(ServerSharedKeys.runtimeOverrideVersion).value
+            val stagedVersion = overrideVersion.takeIf { it.isNotBlank() }?.let {
+                RuntimeUpdater.verifyStaged(context, it, currentAbi ?: RuntimeUpdater.abi())
+            }
+            val executable = if (stagedVersion != null) {
+                File(RuntimeUpdater.stageDir(context, overrideVersion, currentAbi ?: RuntimeUpdater.abi()), EXECUTABLE)
+            } else {
+                File(context.applicationInfo.nativeLibraryDir, EXECUTABLE)
+            }
             if (!executable.isFile) {
-                val abi = android.os.Build.SUPPORTED_ABIS.firstOrNull { it == "arm64-v8a" || it == "x86_64" }
-                val supported = abi != null
+                val supported = currentAbi != null
                 val detail = if (supported) {
                     "The local OpenCode runtime is missing from this install. Reinstall the app and try again."
                 } else {
@@ -168,7 +177,7 @@ private class AndroidLocalRuntimeClient(
                 throw IOException(detail)
             }
             val expectedVersion = try {
-                verifyBundledRuntime(executable)
+                if (stagedVersion != null) overrideVersion else verifyBundledRuntime(executable)
             } catch (error: Exception) {
                 val detail = error.message ?: "The local engine failed its integrity check."
                 mutableState.value = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Failed, detail = detail)
