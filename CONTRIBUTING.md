@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve OpenCode Android. This project is a native Android client for the real OpenCode V2 agent; keep changes small, verified and easy to review.
+Thanks for helping improve FlashCode. This project is a native Android client for the real OpenCode V2 agent; keep changes small, verified and easy to review.
 
 ## Branches
 

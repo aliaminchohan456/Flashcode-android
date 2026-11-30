@@ -1,4 +1,4 @@
-# Design Direction — OpenCode Android
+# Design Direction — FlashCode
 
 ## 1. Design thesis
 

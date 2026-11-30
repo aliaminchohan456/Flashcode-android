@@ -1,13 +1,13 @@
-# Project Memory — OpenCode Android
+# Project Memory — FlashCode
 
-**Last updated:** 2026-11-29  
+**Last updated:** 2026-11-30
 **Goal:** a premium Android-native, local-first OpenCode V2 client with real on-device execution and official remote compatibility.
 
 ## Current state
 
 - The official `anomalyco/opencode-android` Compose client is the foundation.
 - Real OpenCode `2.4.1-android` server executables run on Android Bionic for x86_64 and ARM64.
-- The app starts the engine as a child process, binds it to `127.0.0.1:4099`, authenticates with a Keystore-backed random password, and connects through the official client.
+- The app starts the engine as a child process on an allocated loopback port (reusing this install's last free port), authenticates with a Keystore-backed random password, and connects through the official client.
 - Local startup, sessions, REST/SSE, shell fallback, a fixture tool loop, and the actual free model `opencode/big-pickle` have passed on `emulator-5554`.
 - The UI completed a real `PING` → `Pong!` journey.
 - Background service persistence, force-stop recovery, notification Restart/Stop, and restart from the stopped local-server row have passed.
@@ -17,7 +17,10 @@
 - The service holds a partial wake lock only during startup or active local work.
 - Physical ARM64 phone QA now covers shared-storage browse/read, private workspace creation, permission deny/allow-once, shell execution, file-write diff approval, manual remote pairing, and session rename.
 - Session Goals now use the real opencode.goal RPC and live changed events, with create/view/pause/resume/clear UI implemented.
-- Full final Gradle verification, remaining phone accessibility/performance journeys, and the release artifact are still in progress.
+- The GitHub updater now opens release notes, streams a `.part` download, verifies exact size and SHA-256, renames atomically, and hands the APK to Android's installer.
+- Final `scripts/check.sh` on `fix/release-runtime-hardening`: BUILD SUCCESSFUL in 35m44s, 761 actionable tasks (132 executed, 1 from cache, 628 up-to-date); translations validated for 56 languages.
+- Runtime and toolchain updates are staged atomically and restart the local engine after apply; SAF grants are mirrored with file-count/byte limits.
+- On the connected ARM64 phone the staged runtime was applied and launched via `/system/bin/linker64`; the child process used `runtime-updates/2.4.1-android/arm64-v8a/libopencode_server.so`, listened on `127.0.0.1:44633`, and logged `Local OpenCode ready (arm64-v8a, 2.4.1-android)`. The new update sheet showed release notes/date, `89 MB / 149 MB (59%)` download progress, and `Install update`; the package's `lastUpdateTime` advanced to `2026-11-30 19:11:17`.
 
 ## Environment
 
@@ -30,8 +33,8 @@
 - Emulator: `QuickPastePremiumQA`, Android 15/API 35, Google APIs x86_64, 1080×2400, 420 dpi
 - ADB serial: `emulator-5554`
 - Primary physical test device: Infinix_X6860, serial `1266925482000950`, Android 15, ARM64
-- Debug application ID: `ai.opencode.mobilecode.debug`
-- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
+- Debug application IDs: `ai.flashcode.android.dev.debug` (dev) and `ai.flashcode.android.debug` (production)
+- Debug APKs: `app/build/outputs/apk/dev/debug/app-dev-debug.apk` and `app/build/outputs/apk/prod/debug/app-prod-debug.apk`
 
 ## Research sources
 
@@ -258,12 +261,13 @@ The server-only Bun build stubs FFF, Parcel watcher, OpenCode PTY, and bun-pty. 
 ## Known limitations
 
 - ARM64 execution is verified on the physical ARM64 phone; the supplied emulator remains x86_64.
-- Persistent PTY and a full git/ripgrep/Node/Python toolchain are not implemented.
+- The optional git/ripgrep/Node/Python toolchain is ARM64-only and must match the device ABI.
+- There is no terminal-emulator UI; the toolchain supplies util-linux/script for PTY-style shell commands.
 - Linux glibc binaries cannot be assumed to run on Bionic.
-- SAF URI grants are not yet bridged into the native runtime. Implemented workspace paths are private storage and optional all-files direct mode.
-- Runtime download/update/staging/rollback is designed but not implemented; the current APK bundles verified runtimes.
-- Android behavior across OEMs cannot be proven on one emulator.
-- There is no Git remote, so a PR cannot be opened from this checkout.
+- SAF grants are mirrored into an app-private snapshot; agent edits do not write back to the original tree.
+- Runtime/toolchain downloads are staged and verified, but an updated runtime must be launched on the target device as part of release QA.
+- Android behavior across OEMs cannot be proven on one phone.
+- The GitHub APK and Play-signed app are separate install channels.
 - Device QA is physical-phone-only through `adb`; the emulator is not used for acceptance testing.
 - Latest physical-phone QA: slash palette showed real `/init`, `/review`, `/goal`, `/automation` commands plus skills; direct `/goal say GOAL_QA_OK` created a real active goal with floating Pause/Stop controls and completed with a reviewer reason.
 - Hy4 flash Free was selected on the physical phone and wrote `Test.txt` with a real paragraph via a tool; live UI showed `Working` then `Used 1 tool` and partial text before completion. The follow-up `where are you running now` streamed partial text at t1 and completed at t2 with the app sandbox path.

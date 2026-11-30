@@ -1,7 +1,7 @@
-# Architecture — OpenCode Android
+# Architecture — FlashCode
 
-**Status:** Local-first client implemented; final verification and release in progress  
-**Last updated:** 2026-11-29
+**Status:** Local-first client with shipped runtime, SAF mirror, toolchain and GitHub update flows
+**Last updated:** 2026-11-30
 
 ## 1. Architectural decision
 
@@ -35,7 +35,7 @@ Native OpenCode V2 process
 | Persistence | DataStore + app-private files + encrypted credential storage |
 | Local engine | OpenCode V2 compiled for Android Bionic with Bun Android |
 | Native process | Foreground service + child process + loopback server |
-| Terminal | Native PTY + terminal renderer; PRoot only where a Linux userspace is required |
+| Terminal | Shell fallback; optional util-linux/script toolchain; no terminal renderer or PRoot in the shipped build |
 | Files | SAF/document tree, app-private workspaces, optional all-files mode |
 | Models | OpenCode provider API + models.dev metadata |
 | Testing | JUnit, Turbine, Robolectric, Compose UI tests, fixture server, emulator journeys |
@@ -82,37 +82,34 @@ Bun `v1.4.5` provides official `bun-linux-x64-android.zip` and `bun-linux-aarch6
 android-bun-smoke android x64 1.4.5
 ```
 
-### 4.2 Installation state machine
+### 4.2 Runtime state and updates
 
 ```text
-Unsupported -> Checking -> Downloading -> Verifying -> Extracting -> Probing -> Ready
-                                  |          |          |
-                                  +----------+----------+-> Failed(retryable)
-Ready -> Starting -> Healthy -> Stopping -> Stopped
-                 \-> Crashed -> Backoff -> Starting
-Ready -> Updating -> Verifying -> Probing -> Ready
-                              \-> Failed -> Rollback
+Bundled runtime -> Starting -> Healthy -> Stopping -> Stopped
+        |                         \-> Crashed -> Failed
+        +-> Staged update -> Verifying -> Applied -> Starting -> Healthy
+                                      \-> Failed -> Rollback
 ```
 
-State is represented by one sealed type/enum carrying only valid data. Downloads write `.part` files, verify size and SHA-256, extract to staging, probe `--version`, and atomically promote. The previous known-good runtime remains available until the new one is healthy.
+The bundled runtime is always available. An optional newer runtime downloads to a `.part` file, is checked with streaming SHA-256 and an exact size, renamed atomically into a staged directory, and verified again before selection. Applying a runtime or installing/removing a toolchain restarts the local engine so the change takes effect.
 
 ### 4.3 Process launch
 
-1. Allocate a loopback port.
+1. Allocate a free loopback port, reusing this install's last port while it remains available so dev and production builds do not fight over one fixed port.
 2. Build a minimal Android-safe environment: `HOME`, `TMPDIR`, `PATH`, `XDG_*`, proxy/DNS settings, and runtime-specific variables.
 3. Create canonical app-private home and config directories.
-4. Launch the native executable from `nativeLibraryDir` or verified runtime directory.
+4. Launch the bundled executable from `nativeLibraryDir` directly, or launch a verified staged runtime through `/system/bin/linker64`.
 5. Run `serve --hostname 127.0.0.1 --port <allocated>`.
 6. Poll `/api/info` with the generated Basic credential until identity and version are valid.
 7. Register an `OpenCodeServer` entry marked `local` and connect the existing client.
 
-Android blocks executing scripts directly from app data. Native executables are packaged as extracted native libraries or invoked through a verified launcher. Shell commands go through an Android-aware wrapper; commands that require a Linux userspace use PRoot explicitly.
+Android restricts direct `exec()` of app-data files. Bundled runtimes ship as extracted native libraries; staged updates are executed by the platform linker after size/hash verification. This path was verified on the connected ARM64 phone. The app does not use PRoot in the shipped build.
 
 ### 4.4 Runtime lifecycle
 
 - A foreground service owns the process and publishes a persistent notification with Stop/Restart actions.
 - A partial wake lock is held only during startup or active local session/background work, never for the idle service lifetime.
-- The UI may leave while work continues; an idle server can stop after a configurable grace period.
+- The UI may leave while work continues; the foreground service and notification remain until the user stops it.
 - A process watchdog distinguishes clean exit, crash, and health timeout.
 - Only one runtime coordinator may start/stop the process.
 - Shutdown terminates children gracefully, then forcefully after a timeout.
@@ -162,16 +159,16 @@ Workspace
  └─ AllFiles     File(path)   optional explicit power-user mode
 ```
 
-The implemented paths are app-private workspaces and optional all-files direct mode. Local browsing starts at `/storage/emulated/0` or the private workspace root and cannot climb above that boundary. SAF remains a target path: Android URI grants are not yet bridged into the native runtime.
+The implemented paths are app-private workspaces, optional all-files direct mode, and a SAF mirror. A granted SAF tree is copied into an app-private workspace with file-count and byte limits; the runtime edits that mirror. Writes do not flow back through SAF, so the mirror is a snapshot rather than a live filesystem bridge. Local browsing starts at `/storage/emulated/0` or the private workspace root and cannot climb above that boundary.
 
 ### 6.2 External folders without root
 
-Two supported paths:
+Supported paths:
 
 1. **Native direct mode:** OpenCode accesses paths the app can access under the Android sandbox/all-files grant.
-2. **PRoot workspace mode:** a writable app-private workspace is bind-mounted into a minimal Linux userspace for tools that require POSIX paths.
+2. **SAF snapshot mode:** a granted tree is mirrored into an app-private workspace within file-count and byte limits, with canonical-path and filename validation.
 
-The UI always shows the real user-facing folder name. Internal paths are an implementation detail. Every file operation validates canonical paths and rejects traversal/symlink escapes.
+PRoot is not part of the shipped build. The UI always shows the real user-facing folder name; internal paths are an implementation detail.
 
 ### 6.3 Session storage
 
@@ -214,7 +211,7 @@ Tool requests permission
 - Provider keys are encrypted and never logged.
 - Logs redact tokens, auth headers, prompts, file contents, and pairing codes.
 - MCP/plugin code is user-installed code and requires explicit informed action.
-- PRoot emulates users but is not a kernel security boundary; this is disclosed in Developer diagnostics.
+- PRoot is not used by the shipped build.
 - Optional all-files/root features are off by default and never required for the core SAF flow.
 
 ## 10. UI architecture
@@ -270,9 +267,9 @@ Opt-in only. Require explicit environment credentials, record model/provider/ver
 
 - Android cannot provide unrestricted desktop filesystem access without user grants.
 - Native ARM64 runtime cannot run on the x86_64 emulator; a separate x86_64 build is required.
-- Some Linux/glibc tools require PRoot or a package built for Bionic.
+- Some Linux/glibc tools need a package built for Bionic.
 - Android may kill background processes; foreground service and wake lock are required for active work.
-- PRoot is not a security sandbox.
+
 - Model/provider availability and free-tier limits are external and may change.
 
 ## 14. Migration strategy
