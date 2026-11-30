@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Irányítás</string>
     <string name="system_delivery_queue">Sorba állítás</string>
     <string name="system_ask_title">Kérdezze az FlashCode-ot</string>
-    <string name="system_ask_description">Üzenetet küld egy FlashCode-munkamenetbe az alkalmazás megnyitása nélkül.</string>
+    <string name="system_ask_description">Üzenetet küld egy FlashCode-munkamenetnek az alkalmazás megnyitása nélkül.</string>
     <string name="system_ask_message_title">Üzenet</string>
     <string name="system_ask_message_placeholder">Mit csináljon az FlashCode?</string>
     <string name="system_ask_session_title">Munkamenet</string>

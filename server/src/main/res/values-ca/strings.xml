@@ -61,10 +61,10 @@
     <string name="server_run_retry_now">%1$s · tornant a provar</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'FlashCode</string>
+    <string name="server_error_unreachable">No s\'ha pogut connectar amb el servidor OpenCode</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
-    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza FlashCode a l\'ordinador.</string>
-    <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza FlashCode al teu ordinador.</string>
+    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenCode al teu ordinador.</string>
+    <string name="server_error_archiving_unsupported">Aquest servidor no admet l\'arxivament. Actualitza OpenCode al teu ordinador.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a FlashCode a Configuració i torna-ho a provar.</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza FlashCode a l\'ordinador o afegeix el servidor manualment.</string>
+    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenCode al teu ordinador o introdueix el servidor manualment.</string>
     <string name="server_error_notification_previews_need_https">Les vistes prèvies xifrades de les notificacions necessiten una connexió HTTPS al servidor.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

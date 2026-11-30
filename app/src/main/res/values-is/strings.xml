@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skanna pörunarkóða</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Opnaðu FlashCode á tölvunni og farðu í Stillingar → Pörun, eða keyrðu opencode pair --remote í skel. Skannaðu svo kóðann með þessu tæki: %1$s.</string>
-    <string name="app_setup_install_title">Ertu ekki með FlashCode enn?</string>
+    <string name="app_setup_instructions">Á tölvunni þinni skaltu opna OpenCode og fara í Stillingar → Pörun, eða keyra opencode pair --remote í skipanalínu. Skannaðu síðan kóðann með þessu %1$s.</string>
+    <string name="app_setup_install_title">Ertu ekki með OpenCode ennþá?</string>
     <string name="app_setup_other_ways_to_install">Aðrar uppsetningarleiðir</string>
     <string name="app_setup_terminal_title">Eða keyrðu þetta í skel</string>
     <string name="app_setup_terminal_detail">Þetta virkar á hvaða neti sem er.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
-    <string name="app_pairing_invalid_code">Þetta er ekki FlashCode pörunarkóði. Keyrðu opencode pair --remote á tölvunni þinni og skannaðu svo QR kóðann eða límdu tengilinn sem birtist.</string>
+    <string name="app_pairing_invalid_code">Þetta er ekki pörunarkóði fyrir OpenCode. Keyrðu opencode pair --remote á tölvunni þinni og skannaðu síðan QR-kóðann eða límdu tengilinn sem birtist.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
     <string name="app_pairing_loopback">Þessi netþjónn hlustar aðeins á localhost, svo þetta tæki (%1$s) nær ekki sambandi við hann. Keyrðu frekar opencode pair --remote á tölvunni þinni. Það virkar á hvaða neti sem er.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">síðast notað</string>
-    <string name="app_server_form_hint_new">Límdu tengilinn sem `opencode pair --remote` birtir til að para, eða notaðu vistfang og lykilorð FlashCode netþjónsins þíns. Notandanafnið er yfirleitt opencode.</string>
+    <string name="app_server_form_hint_new">Límdu tengilinn sem `opencode pair --remote` birtir til að para, eða notaðu slóðina og lykilorðið sem OpenCode-þjónninn þinn keyrir með. Notandanafnið er venjulega opencode.</string>
     <string name="app_server_form_hint_edit_paired">Breytingar vistast þegar tenging næst við þennan netþjón. Hann var paraður, svo lykilorðið er setutóki. Skannaðu nýjan pörunarkóða í stað þess að breyta því.</string>
     <string name="app_server_form_hint_edit">Breytingar vistast þegar tenging næst við þennan netþjón.</string>
 </resources>

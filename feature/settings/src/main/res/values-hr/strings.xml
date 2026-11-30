@@ -58,7 +58,7 @@
     <string name="settings_notifications_turn_on">Uključi obavijesti</string>
     <string name="settings_notifications_server_header">Poslužitelj</string>
     <string name="settings_notifications_set_up_footer">Otvara sesiju s upitom da FlashCode instalira dodatak. Pošaljite upit pa ponovno provjerite.</string>
-    <string name="settings_notifications_plugin_needed_footer">Poslužitelju je potreban dodatak FlashCode notify.</string>
+    <string name="settings_notifications_plugin_needed_footer">Poslužitelj treba OpenCode dodatak za obavijesti.</string>
     <string name="settings_notifications_notify_plugin">Dodatak notify</string>
     <string name="settings_notifications_plugin_installed">Instaliran</string>
     <string name="settings_notifications_plugin_not_running">Nije pokrenut</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">U međuspremniku nema veze za uparivanje. Kopirajte vezu koju ispiše opencode pair pa pokušajte ponovno.</string>
     <string name="settings_pairing_point_camera">Usmjerite kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi vezu za uparivanje</string>
-    <string name="settings_pairing_computer_hint">Na računalu otvorite FlashCode → Postavke → Uparivanje ili pokrenite %1$s u terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na računalu otvorite Postavke OpenCodea → Uparivanje ili u terminalu pokrenite %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Razmišljanja</string>
@@ -309,4 +309,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Izvršno okruženje</string>
+    <string name="settings_runtime_version">Verzija %1$s</string>
+    <string name="settings_runtime_check">Provjeri ažuriranja</string>
+    <string name="settings_runtime_download">Preuzmi izvršno okruženje</string>
+    <string name="settings_runtime_apply">Primijeni i ponovno pokreni</string>
+    <string name="settings_runtime_cancel">Otkaži preuzimanje</string>
+    <string name="settings_runtime_rollback">Koristi ugrađeno izvršno okruženje</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Mape</string>
+    <string name="settings_folders_add">Dodaj mapu</string>
+    <string name="settings_folders_open">Otvori u sesiji</string>
+    <string name="settings_folders_remove">Ukloni</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Skup alata</string>
+    <string name="settings_toolchain_version">Verzija %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Provjeri skup alata</string>
+    <string name="settings_toolchain_download">Preuzmi skup alata</string>
+    <string name="settings_toolchain_cancel">Otkaži preuzimanje</string>
+    <string name="settings_toolchain_remove">Ukloni skup alata</string>
 </resources>

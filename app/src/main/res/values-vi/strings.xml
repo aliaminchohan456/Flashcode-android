@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Quét mã ghép cặp</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Trên máy tính, mở FlashCode rồi vào Cài đặt → Ghép cặp, hoặc chạy opencode pair --remote trong terminal. Sau đó dùng %1$s này để quét mã.</string>
-    <string name="app_setup_install_title">Bạn chưa có FlashCode?</string>
+    <string name="app_setup_instructions">Trên máy tính, mở OpenCode và vào Cài đặt → Ghép nối, hoặc chạy opencode pair --remote trong terminal. Sau đó quét mã bằng %1$s này.</string>
+    <string name="app_setup_install_title">Chưa có OpenCode?</string>
     <string name="app_setup_other_ways_to_install">Cách cài đặt khác</string>
     <string name="app_setup_terminal_title">Hoặc chạy lệnh này trong terminal</string>
     <string name="app_setup_terminal_detail">Dùng được trên mọi mạng.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
-    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp FlashCode. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
+    <string name="app_pairing_invalid_code">Đó không phải là mã ghép nối OpenCode. Chạy opencode pair --remote trên máy tính, sau đó quét mã QR hoặc dán liên kết mà nó in ra.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
     <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost nên %1$s này không thể kết nối. Hãy chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">dùng lần cuối</string>
-    <string name="app_server_form_hint_new">Dán liên kết do `opencode pair --remote` in ra để ghép cặp, hoặc dùng địa chỉ và mật khẩu của máy chủ FlashCode. Tên người dùng thường là opencode.</string>
+    <string name="app_server_form_hint_new">Dán liên kết mà `opencode pair --remote` in ra để ghép nối, hoặc dùng địa chỉ và mật khẩu mà máy chủ OpenCode của bạn chạy. Tên người dùng thường là opencode.</string>
     <string name="app_server_form_hint_edit_paired">Thay đổi sẽ được lưu khi kết nối với máy chủ này. Máy chủ đã được ghép cặp nên mật khẩu là mã thông báo phiên; hãy quét mã ghép cặp mới thay vì đổi mật khẩu.</string>
     <string name="app_server_form_hint_edit">Thay đổi sẽ được lưu khi kết nối với máy chủ này.</string>
 </resources>

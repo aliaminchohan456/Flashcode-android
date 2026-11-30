@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">開啟通知</string>
     <string name="settings_notifications_server_header">伺服器</string>
     <string name="settings_notifications_set_up_footer">開啟工作階段，請 FlashCode 安裝外掛程式。傳送訊息後，再檢查一次。</string>
-    <string name="settings_notifications_plugin_needed_footer">伺服器需要 FlashCode notify 外掛程式。</string>
+    <string name="settings_notifications_plugin_needed_footer">伺服器需要 OpenCode 通知外掛程式。</string>
     <string name="settings_notifications_notify_plugin">通知外掛程式</string>
     <string name="settings_notifications_plugin_installed">已安裝</string>
     <string name="settings_notifications_plugin_not_running">未執行</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">剪貼簿中沒有配對連結。請複製 opencode pair 顯示的連結，再試一次。</string>
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
-    <string name="settings_pairing_computer_hint">在電腦上開啟 FlashCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+    <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定」→「配對」，或在終端機執行 %1$s。</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">對話紀錄</string>
     <string name="settings_sessions_thoughts_title">思考</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">執行環境</string>
+    <string name="settings_runtime_version">版本 %1$s</string>
+    <string name="settings_runtime_check">檢查更新</string>
+    <string name="settings_runtime_download">下載執行環境</string>
+    <string name="settings_runtime_apply">套用並重新啟動</string>
+    <string name="settings_runtime_cancel">取消下載</string>
+    <string name="settings_runtime_rollback">使用內建執行環境</string>
+    <string name="settings_runtime_status">狀態：%1$s</string>
+    <string name="settings_folders_title">資料夾</string>
+    <string name="settings_folders_add">新增資料夾</string>
+    <string name="settings_folders_open">在工作階段中開啟</string>
+    <string name="settings_folders_remove">移除</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">工具鏈</string>
+    <string name="settings_toolchain_version">版本 %1$s</string>
+    <string name="settings_toolchain_status">狀態：%1$s</string>
+    <string name="settings_toolchain_check">檢查工具鏈</string>
+    <string name="settings_toolchain_download">下載工具鏈</string>
+    <string name="settings_toolchain_cancel">取消下載</string>
+    <string name="settings_toolchain_remove">移除工具鏈</string>
 </resources>

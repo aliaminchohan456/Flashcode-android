@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Ուղղորդել</string>
     <string name="system_delivery_queue">Հերթագրել</string>
     <string name="system_ask_title">Հարցնել FlashCode-ին</string>
-    <string name="system_ask_description">Հաղորդագրություն է ուղարկում FlashCode-ի նիստին՝ առանց հավելվածը բացելու։</string>
+    <string name="system_ask_description">Հաղորդագրություն է ուղարկում FlashCode սեսիային՝ առանց հավելվածը բացելու։</string>
     <string name="system_ask_message_title">Հաղորդագրություն</string>
     <string name="system_ask_message_placeholder">Ի՞նչ պետք է անի FlashCode-ը։</string>
     <string name="system_ask_session_title">Նիստ</string>

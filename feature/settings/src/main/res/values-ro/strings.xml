@@ -58,7 +58,7 @@
     <string name="settings_notifications_turn_on">Activează notificările</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Deschide o sesiune cu o solicitare către FlashCode de a instala pluginul. Trimite solicitarea, apoi verifică din nou.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverul are nevoie de pluginul notify pentru FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverul are nevoie de pluginul de notificări OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin notify</string>
     <string name="settings_notifications_plugin_installed">Instalat</string>
     <string name="settings_notifications_plugin_not_running">Nu rulează</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Clipboardul nu conține un link de asociere. Copiază linkul afișat de opencode pair, apoi încearcă din nou.</string>
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
-    <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în FlashCode sau rulează %1$s într-un terminal.</string>
+    <string name="settings_pairing_computer_hint">Pe computer, deschide Setările OpenCode → Împerechere sau rulează %1$s într-un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcriere</string>
     <string name="settings_sessions_thoughts_title">Gânduri</string>
@@ -309,4 +309,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Motor de execuție</string>
+    <string name="settings_runtime_version">Versiunea %1$s</string>
+    <string name="settings_runtime_check">Verifică actualizările</string>
+    <string name="settings_runtime_download">Descarcă motorul de execuție</string>
+    <string name="settings_runtime_apply">Aplică și repornește</string>
+    <string name="settings_runtime_cancel">Anulează descărcarea</string>
+    <string name="settings_runtime_rollback">Folosește motorul de execuție inclus</string>
+    <string name="settings_runtime_status">Stare: %1$s</string>
+    <string name="settings_folders_title">Dosare</string>
+    <string name="settings_folders_add">Adaugă dosar</string>
+    <string name="settings_folders_open">Deschide în sesiune</string>
+    <string name="settings_folders_remove">Elimină</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Instrumente pentru dezvoltatori</string>
+    <string name="settings_toolchain_version">Versiunea %1$s</string>
+    <string name="settings_toolchain_status">Stare: %1$s</string>
+    <string name="settings_toolchain_check">Verifică instrumentele pentru dezvoltatori</string>
+    <string name="settings_toolchain_download">Descarcă instrumentele pentru dezvoltatori</string>
+    <string name="settings_toolchain_cancel">Anulează descărcarea</string>
+    <string name="settings_toolchain_remove">Elimină instrumentele pentru dezvoltatori</string>
 </resources>

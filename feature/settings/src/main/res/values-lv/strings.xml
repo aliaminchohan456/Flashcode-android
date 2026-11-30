@@ -58,7 +58,7 @@
     <string name="settings_notifications_turn_on">Ieslēgt paziņojumus</string>
     <string name="settings_notifications_server_header">Serveris</string>
     <string name="settings_notifications_set_up_footer">Atver sesiju ar lūgumu FlashCode instalēt spraudni. Nosūti ziņu un pārbaudi vēlreiz.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverim nepieciešams FlashCode paziņojumu spraudnis.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverim ir nepieciešams OpenCode paziņojumu spraudnis.</string>
     <string name="settings_notifications_notify_plugin">Paziņojumu spraudnis</string>
     <string name="settings_notifications_plugin_installed">Instalēts</string>
     <string name="settings_notifications_plugin_not_running">Nedarbojas</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Starpliktuvē nav saites savienošanai pārī. Nokopē saiti, ko izvada opencode pair, un mēģini vēlreiz.</string>
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
-    <string name="settings_pairing_computer_hint">Datorā atver FlashCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
+    <string name="settings_pairing_computer_hint">Datorā atveriet OpenCode Iestatījumi → Savienošana pāros vai terminālī palaidiet %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkripts</string>
     <string name="settings_sessions_thoughts_title">Domāšana</string>
@@ -309,4 +309,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Izpildlaiks</string>
+    <string name="settings_runtime_version">Versija %1$s</string>
+    <string name="settings_runtime_check">Pārbaudīt atjauninājumus</string>
+    <string name="settings_runtime_download">Lejupielādēt izpildlaiku</string>
+    <string name="settings_runtime_apply">Piemērot un restartēt</string>
+    <string name="settings_runtime_cancel">Atcelt lejupielādi</string>
+    <string name="settings_runtime_rollback">Izmantot iebūvēto izpildlaiku</string>
+    <string name="settings_runtime_status">Statuss: %1$s</string>
+    <string name="settings_folders_title">Mapes</string>
+    <string name="settings_folders_add">Pievienot mapi</string>
+    <string name="settings_folders_open">Atvērt sesijā</string>
+    <string name="settings_folders_remove">Noņemt</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Rīku ķēde</string>
+    <string name="settings_toolchain_version">Versija %1$s</string>
+    <string name="settings_toolchain_status">Statuss: %1$s</string>
+    <string name="settings_toolchain_check">Pārbaudīt rīku ķēdi</string>
+    <string name="settings_toolchain_download">Lejupielādēt rīku ķēdi</string>
+    <string name="settings_toolchain_cancel">Atcelt lejupielādi</string>
+    <string name="settings_toolchain_remove">Noņemt rīku ķēdi</string>
 </resources>

@@ -58,7 +58,7 @@
     <string name="settings_notifications_turn_on">Activa les notificacions</string>
     <string name="settings_notifications_server_header">Servidor</string>
     <string name="settings_notifications_set_up_footer">Obre una sessió amb una petició perquè FlashCode instal·li el connector. Envia-la i torna-ho a comprovar.</string>
-    <string name="settings_notifications_plugin_needed_footer">El servidor necessita el connector notify d\'FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">El servidor necessita el connector notify d\'OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Connector notify</string>
     <string name="settings_notifications_plugin_installed">Instal·lat</string>
     <string name="settings_notifications_plugin_not_running">No està en execució</string>
@@ -223,7 +223,7 @@
     <string name="settings_pairing_nothing_to_paste_message">El porta-retalls no conté cap enllaç d\'aparellament. Copia l\'enllaç que mostra opencode pair i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'FlashCode, o executa %1$s en un terminal.</string>
+    <string name="settings_pairing_computer_hint">Al teu ordinador, obre la Configuració d\'OpenCode → Aparellament, o executa %1$s en un terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcripció</string>
     <string name="settings_sessions_thoughts_title">Raonament</string>
@@ -309,4 +309,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Entorn d\'execució</string>
+    <string name="settings_runtime_version">Versió %1$s</string>
+    <string name="settings_runtime_check">Comprova si hi ha actualitzacions</string>
+    <string name="settings_runtime_download">Baixa l\'entorn d\'execució</string>
+    <string name="settings_runtime_apply">Aplica i reinicia</string>
+    <string name="settings_runtime_cancel">Cancel·la la baixada</string>
+    <string name="settings_runtime_rollback">Utilitza l\'entorn d\'execució integrat</string>
+    <string name="settings_runtime_status">Estat: %1$s</string>
+    <string name="settings_folders_title">Carpetes</string>
+    <string name="settings_folders_add">Afegeix una carpeta</string>
+    <string name="settings_folders_open">Obre a la sessió</string>
+    <string name="settings_folders_remove">Elimina</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Cadena d\'eines</string>
+    <string name="settings_toolchain_version">Versió %1$s</string>
+    <string name="settings_toolchain_status">Estat: %1$s</string>
+    <string name="settings_toolchain_check">Comprova la cadena d\'eines</string>
+    <string name="settings_toolchain_download">Baixa la cadena d\'eines</string>
+    <string name="settings_toolchain_cancel">Cancel·la la baixada</string>
+    <string name="settings_toolchain_remove">Elimina la cadena d\'eines</string>
 </resources>

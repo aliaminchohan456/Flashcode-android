@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Միացնել ծանուցումները</string>
     <string name="settings_notifications_server_header">Սերվեր</string>
     <string name="settings_notifications_set_up_footer">Բացում է նիստ՝ FlashCode-ին ընդլայնումը տեղադրելու խնդրանքով։ Ուղարկեք այն, ապա կրկին ստուգեք։</string>
-    <string name="settings_notifications_plugin_needed_footer">Սերվերին անհրաժեշտ է FlashCode-ի notify ընդլայնումը։</string>
+    <string name="settings_notifications_plugin_needed_footer">Սերվերին անհրաժեշտ է OpenCode notify փլագինը։</string>
     <string name="settings_notifications_notify_plugin">Notify ընդլայնում</string>
     <string name="settings_notifications_plugin_installed">Տեղադրված է</string>
     <string name="settings_notifications_plugin_not_running">Չի աշխատում</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Սեղմատախտակում զուգակցման հղում չկա։ Պատճենեք opencode pair հրամանի ցուցադրած հղումը և կրկին փորձեք։</string>
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
-    <string name="settings_pairing_computer_hint">Համակարգչում բացեք FlashCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
+    <string name="settings_pairing_computer_hint">Ձեր համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգավորում բաժինը, կամ տերմինալում գործարկեք %1$s։</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Տեղեկագիր</string>
     <string name="settings_sessions_thoughts_title">Մտքեր</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Գործարկման միջավայր</string>
+    <string name="settings_runtime_version">Տարբերակ %1$s</string>
+    <string name="settings_runtime_check">Ստուգել թարմացումները</string>
+    <string name="settings_runtime_download">Ներբեռնել գործարկման միջավայրը</string>
+    <string name="settings_runtime_apply">Կիրառել և վերագործարկել</string>
+    <string name="settings_runtime_cancel">Չեղարկել ներբեռնումը</string>
+    <string name="settings_runtime_rollback">Օգտագործել ներկառուցված գործարկման միջավայրը</string>
+    <string name="settings_runtime_status">Կարգավիճակ՝ %1$s</string>
+    <string name="settings_folders_title">Պանակներ</string>
+    <string name="settings_folders_add">Ավելացնել պանակ</string>
+    <string name="settings_folders_open">Բացել նստաշրջանում</string>
+    <string name="settings_folders_remove">Հեռացնել</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Գործիքաշար</string>
+    <string name="settings_toolchain_version">Տարբերակ %1$s</string>
+    <string name="settings_toolchain_status">Կարգավիճակ՝ %1$s</string>
+    <string name="settings_toolchain_check">Ստուգել գործիքաշարը</string>
+    <string name="settings_toolchain_download">Ներբեռնել գործիքաշարը</string>
+    <string name="settings_toolchain_cancel">Չեղարկել ներբեռնումը</string>
+    <string name="settings_toolchain_remove">Հեռացնել գործիքաշարը</string>
 </resources>

@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">ชี้นำ</string>
     <string name="system_delivery_queue">เข้าคิว</string>
     <string name="system_ask_title">ถาม FlashCode</string>
-    <string name="system_ask_description">ส่งข้อความไปยังเซสชัน FlashCode โดยไม่เปิดแอป</string>
+    <string name="system_ask_description">ส่งข้อความไปยังเซสชัน FlashCode โดยไม่ต้องเปิดแอป</string>
     <string name="system_ask_message_title">ข้อความ</string>
     <string name="system_ask_message_placeholder">อยากให้ FlashCode ทำอะไร?</string>
     <string name="system_ask_session_title">เซสชัน</string>

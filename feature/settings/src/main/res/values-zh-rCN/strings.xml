@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">开启通知</string>
     <string name="settings_notifications_server_header">服务器</string>
     <string name="settings_notifications_set_up_footer">打开一个会话，请 FlashCode 安装插件。发送后，再检查一次。</string>
-    <string name="settings_notifications_plugin_needed_footer">服务器需要安装 FlashCode notify 插件。</string>
+    <string name="settings_notifications_plugin_needed_footer">服务器需要 OpenCode 通知插件。</string>
     <string name="settings_notifications_notify_plugin">通知插件</string>
     <string name="settings_notifications_plugin_installed">已安装</string>
     <string name="settings_notifications_plugin_not_running">未运行</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">剪贴板中没有配对链接。复制 opencode pair 输出的链接，然后再试一次。</string>
     <string name="settings_pairing_point_camera">将相机对准二维码</string>
     <string name="settings_pairing_paste_link">粘贴配对链接</string>
-    <string name="settings_pairing_computer_hint">在电脑上打开 FlashCode 的设置 → 配对，或在终端中运行 %1$s。</string>
+    <string name="settings_pairing_computer_hint">在电脑上打开 OpenCode 的“设置”→“配对”，或在终端中运行 %1$s。</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">对话记录</string>
     <string name="settings_sessions_thoughts_title">思考过程</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">运行时</string>
+    <string name="settings_runtime_version">版本 %1$s</string>
+    <string name="settings_runtime_check">检查更新</string>
+    <string name="settings_runtime_download">下载运行时</string>
+    <string name="settings_runtime_apply">应用并重启</string>
+    <string name="settings_runtime_cancel">取消下载</string>
+    <string name="settings_runtime_rollback">使用内置运行时</string>
+    <string name="settings_runtime_status">状态：%1$s</string>
+    <string name="settings_folders_title">文件夹</string>
+    <string name="settings_folders_add">添加文件夹</string>
+    <string name="settings_folders_open">在会话中打开</string>
+    <string name="settings_folders_remove">移除</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">工具链</string>
+    <string name="settings_toolchain_version">版本 %1$s</string>
+    <string name="settings_toolchain_status">状态：%1$s</string>
+    <string name="settings_toolchain_check">检查工具链</string>
+    <string name="settings_toolchain_download">下载工具链</string>
+    <string name="settings_toolchain_cancel">取消下载</string>
+    <string name="settings_toolchain_remove">移除工具链</string>
 </resources>

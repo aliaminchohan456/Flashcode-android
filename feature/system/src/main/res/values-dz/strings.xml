@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">ཁ་སྒྱུར།</string>
     <string name="system_delivery_queue">བསྒུག་ཐོ་ནང་བཙུགས།</string>
     <string name="system_ask_title">FlashCode ལུ་འདྲི།</string>
-    <string name="system_ask_description">གློག་རིམ་ཁ་མ་ཕྱེ་བར་ FlashCode ལཱ་ཡུན་ལུ་འཕྲིན་དོན་གཏངམ་ཨིན།</string>
+    <string name="system_ask_description">App ཁ་མ་ཕྱེ་པར་ FlashCode session ལ་ message གཏོང་ཀྱི་ཨིན།</string>
     <string name="system_ask_message_title">འཕྲིན་དོན།</string>
     <string name="system_ask_message_placeholder">FlashCode གིས་ག་ཅི་འབད་དགོ?</string>
     <string name="system_ask_session_title">ལཱ་ཡུན།</string>

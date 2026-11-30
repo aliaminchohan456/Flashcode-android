@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Drejto</string>
     <string name="system_delivery_queue">Vendos në radhë</string>
     <string name="system_ask_title">Pyet FlashCode</string>
-    <string name="system_ask_description">Dërgon një mesazh në një sesion të FlashCode pa hapur aplikacionin.</string>
+    <string name="system_ask_description">Dërgon një mesazh te një sesion FlashCode pa e hapur aplikacionin.</string>
     <string name="system_ask_message_title">Mesazh</string>
     <string name="system_ask_message_placeholder">Çfarë duhet të bëjë FlashCode?</string>
     <string name="system_ask_session_title">Sesioni</string>

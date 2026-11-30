@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skann sammenkoblingskode</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Åpne FlashCode på datamaskinen og gå til Innstillinger → Sammenkobling, eller kjør opencode pair --remote i en terminal. Skann deretter koden med denne %1$s.</string>
-    <string name="app_setup_install_title">Har du ikke FlashCode ennå?</string>
+    <string name="app_setup_instructions">På datamaskinen åpner du OpenCode og går til Innstillinger → Paring, eller kjører opencode pair --remote i en terminal. Skann deretter koden med denne %1$s.</string>
+    <string name="app_setup_install_title">Har du ikke OpenCode ennå?</string>
     <string name="app_setup_other_ways_to_install">Andre måter å installere på</string>
     <string name="app_setup_terminal_title">Eller kjør dette i en terminal</string>
     <string name="app_setup_terminal_detail">Det fungerer fra alle nettverk.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for FlashCode. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_pairing_invalid_code">Dette er ikke en OpenCode-paringskode. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken den skriver ut.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
     <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til FlashCode-serveren. Brukernavnet er vanligvis opencode.</string>
+    <string name="app_server_form_hint_new">Lim inn lenken som `opencode pair --remote` skriver ut for å pare, eller bruk adressen og passordet som OpenCode-serveren bruker. Brukernavnet er vanligvis opencode.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
 </resources>

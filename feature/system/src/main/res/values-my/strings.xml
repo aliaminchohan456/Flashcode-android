@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">လမ်းညွှန်ပါ</string>
     <string name="system_delivery_queue">တန်းစီပါ</string>
     <string name="system_ask_title">FlashCode ကို မေးပါ</string>
-    <string name="system_ask_description">အက်ပ်ကို မဖွင့်ဘဲ FlashCode စက်ရှင်သို့ မက်ဆေ့ဂျ် ပို့ပါမည်။</string>
+    <string name="system_ask_description">အက်ပ်ကို မဖွင့်ဘဲ FlashCode session သို့ မက်ဆေ့ချ်ပို့သည်။</string>
     <string name="system_ask_message_title">မက်ဆေ့ဂျ်</string>
     <string name="system_ask_message_placeholder">FlashCode ကို ဘာလုပ်စေချင်ပါသလဲ။</string>
     <string name="system_ask_session_title">စက်ရှင်</string>

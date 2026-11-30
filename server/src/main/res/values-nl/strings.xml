@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · opnieuw proberen</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">De FlashCode-server kon niet worden bereikt</string>
+    <string name="server_error_unreachable">Kon de OpenCode-server niet bereiken</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
-    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk FlashCode bij op je computer.</string>
-    <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk FlashCode bij op je computer.</string>
+    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenCode bij op je computer.</string>
+    <string name="server_error_archiving_unsupported">Deze server ondersteunt geen archivering. Werk OpenCode bij op je computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor FlashCode in Instellingen en probeer het opnieuw.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Voer `opencode pair --remote` opnieuw uit.</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk FlashCode op je computer bij of voer de server handmatig in.</string>
+    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppelingslinks. Werk OpenCode bij op je computer of voer de server handmatig in.</string>
     <string name="server_error_notification_previews_need_https">Versleutelde meldingsvoorbeelden vereisen een HTTPS-serververbinding.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Nuskaityti susiejimo kodą</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Kompiuteryje atidarykite FlashCode ir eikite į Nustatymai → Susiejimas arba terminale paleiskite opencode pair --remote. Tada nuskaitykite kodą šiuo įrenginiu (%1$s).</string>
-    <string name="app_setup_install_title">Dar neturite FlashCode?</string>
+    <string name="app_setup_instructions">Kompiuteryje atidarykite OpenCode ir eikite į Nustatymai → Susiejimas arba terminale paleiskite opencode pair --remote. Tada nuskaitykite kodą šiuo %1$s.</string>
+    <string name="app_setup_install_title">Dar neturite OpenCode?</string>
     <string name="app_setup_other_ways_to_install">Kiti diegimo būdai</string>
     <string name="app_setup_terminal_title">Arba paleiskite tai terminale</string>
     <string name="app_setup_terminal_detail">Veikia bet kuriame tinkle.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Prisijungta prie %1$s</string>
-    <string name="app_pairing_invalid_code">Tai nėra FlashCode susiejimo kodas. Kompiuteryje paleiskite opencode pair --remote, tada nuskaitykite QR kodą arba įklijuokite parodytą nuorodą.</string>
+    <string name="app_pairing_invalid_code">Tai ne OpenCode susiejimo kodas. Kompiuteryje paleiskite opencode pair --remote, tada nuskaitykite jo QR kodą arba įklijuokite jo parodytą nuorodą.</string>
     <string name="app_pairing_unusable_address">Nepavyko naudoti „%1$s“ iš šio susiejimo kodo: %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris priima ryšius tik per localhost, todėl šis įrenginys (%1$s) jo nepasiekia. Kompiuteryje paleiskite opencode pair --remote – taip prisijungsite iš bet kurio tinklo.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">paskutinį kartą naudotas</string>
-    <string name="app_server_form_hint_new">Norėdami susieti, įklijuokite `opencode pair --remote` parodytą nuorodą arba įveskite FlashCode serverio adresą ir slaptažodį. Naudotojo vardas paprastai yra opencode.</string>
+    <string name="app_server_form_hint_new">Įklijuokite nuorodą, kurią išspausdina `opencode pair --remote`, kad susietumėte, arba naudokite adresą ir slaptažodį, su kuriais veikia jūsų OpenCode serveris. Vartotojo vardas paprastai yra opencode.</string>
     <string name="app_server_form_hint_edit_paired">Pakeitimai išsaugomi prisijungus prie šio serverio. Šis serveris buvo susietas, todėl jo slaptažodis yra seanso prieigos raktas. Užuot jį keitę, nuskaitykite naują susiejimo kodą.</string>
     <string name="app_server_form_hint_edit">Pakeitimai išsaugomi prisijungus prie šio serverio.</string>
 </resources>

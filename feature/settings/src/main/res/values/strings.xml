@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Turn On Notifications</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Opens a session that asks FlashCode to install the plugin. Send it, then check again.</string>
-    <string name="settings_notifications_plugin_needed_footer">The server needs the FlashCode notify plugin.</string>
+    <string name="settings_notifications_plugin_needed_footer">The server needs the OpenCode notify plugin.</string>
     <string name="settings_notifications_notify_plugin">Notify Plugin</string>
     <string name="settings_notifications_plugin_installed">Installed</string>
     <string name="settings_notifications_plugin_not_running">Not running</string>
@@ -313,7 +313,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy the link that opencode pair prints, then try again.</string>
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
-    <string name="settings_pairing_computer_hint">On your computer, open FlashCode’s Settings → Pairing, or run %1$s in a terminal.</string>
+    <string name="settings_pairing_computer_hint">On your computer, open OpenCode’s Settings → Pairing, or run %1$s in a terminal.</string>
 <string name="settings_runtime_title">Runtime</string>
     <string name="settings_runtime_version">Version %1$s</string>
     <string name="settings_runtime_check">Check for updates</string>

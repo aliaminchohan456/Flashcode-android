@@ -67,10 +67,10 @@
     <string name="server_run_retry_now">%1$s · bandoma dar kartą</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Nepavyko pasiekti FlashCode serverio</string>
+    <string name="server_error_unreachable">Nepavyko pasiekti OpenCode serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
-    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite FlashCode kompiuteryje.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite FlashCode savo kompiuteryje.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenCode kompiuteryje.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenCode kompiuteryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite FlashCode leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau panaudotas. Dar kartą paleiskite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite FlashCode kompiuteryje arba įveskite serverį rankiniu būdu.</string>
+    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenCode kompiuteryje arba įveskite serverį rankiniu būdu.</string>
     <string name="server_error_notification_previews_need_https">Šifruotoms pranešimų peržiūroms reikia HTTPS ryšio su serveriu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

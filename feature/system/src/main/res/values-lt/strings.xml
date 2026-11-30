@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Nukreipti</string>
     <string name="system_delivery_queue">Įtraukti į eilę</string>
     <string name="system_ask_title">Klausti FlashCode</string>
-    <string name="system_ask_description">Siunčia žinutę į FlashCode seansą neatidarant programos.</string>
+    <string name="system_ask_description">Siunčia žinutę į FlashCode sesiją neatidarant programėlės.</string>
     <string name="system_ask_message_title">Žinutė</string>
     <string name="system_ask_message_placeholder">Ką FlashCode turėtų padaryti?</string>
     <string name="system_ask_session_title">Seansas</string>

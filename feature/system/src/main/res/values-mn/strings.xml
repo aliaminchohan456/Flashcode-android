@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Чиглүүлэх</string>
     <string name="system_delivery_queue">Дараалалд оруулах</string>
     <string name="system_ask_title">FlashCode-оос асуух</string>
-    <string name="system_ask_description">Аппыг нээхгүйгээр FlashCode сесс рүү мессеж илгээнэ.</string>
+    <string name="system_ask_description">Аппыг нээхгүйгээр FlashCode сесс рүү мессеж илгээдэг.</string>
     <string name="system_ask_message_title">Мессеж</string>
     <string name="system_ask_message_placeholder">FlashCode юу хийх вэ?</string>
     <string name="system_ask_session_title">Сесс</string>

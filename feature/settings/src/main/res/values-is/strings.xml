@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Kveikja á tilkynningum</string>
     <string name="settings_notifications_server_header">Netþjónn</string>
     <string name="settings_notifications_set_up_footer">Opnar setu með beiðni til FlashCode um að setja upp viðbótina. Sendu beiðnina og athugaðu svo aftur.</string>
-    <string name="settings_notifications_plugin_needed_footer">Netþjónninn þarf notify-viðbótina fyrir FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Þjónninn þarf OpenCode-tilkynninguviðbótina.</string>
     <string name="settings_notifications_notify_plugin">Tilkynningaviðbót</string>
     <string name="settings_notifications_plugin_installed">Uppsett</string>
     <string name="settings_notifications_plugin_not_running">Ekki í gangi</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Enginn pörunartengill er á klemmuspjaldinu. Afritaðu tengilinn sem opencode pair birtir og reyndu aftur.</string>
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
-    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í FlashCode á tölvunni þinni eða keyrðu %1$s í skel.</string>
+    <string name="settings_pairing_computer_hint">Á tölvunni þinni skaltu opna Stillingar → Pörun í OpenCode, eða keyra %1$s í skipanalínu.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Samrit</string>
     <string name="settings_sessions_thoughts_title">Hugsanir</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Keyrsluumhverfi</string>
+    <string name="settings_runtime_version">Útgáfa %1$s</string>
+    <string name="settings_runtime_check">Athuga með uppfærslur</string>
+    <string name="settings_runtime_download">Sækja keyrsluumhverfi</string>
+    <string name="settings_runtime_apply">Beita og endurræsa</string>
+    <string name="settings_runtime_cancel">Hætta við niðurhal</string>
+    <string name="settings_runtime_rollback">Nota meðfylgjandi keyrsluumhverfi</string>
+    <string name="settings_runtime_status">Staða: %1$s</string>
+    <string name="settings_folders_title">Möppur</string>
+    <string name="settings_folders_add">Bæta við möppu</string>
+    <string name="settings_folders_open">Opna í lotu</string>
+    <string name="settings_folders_remove">Fjarlægja</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Verkfærasett</string>
+    <string name="settings_toolchain_version">Útgáfa %1$s</string>
+    <string name="settings_toolchain_status">Staða: %1$s</string>
+    <string name="settings_toolchain_check">Athuga verkfærasett</string>
+    <string name="settings_toolchain_download">Sækja verkfærasett</string>
+    <string name="settings_toolchain_cancel">Hætta við niðurhal</string>
+    <string name="settings_toolchain_remove">Fjarlægja verkfærasett</string>
 </resources>

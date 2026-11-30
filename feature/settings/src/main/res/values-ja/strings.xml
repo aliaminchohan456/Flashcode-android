@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">通知をオンにする</string>
     <string name="settings_notifications_server_header">サーバー</string>
     <string name="settings_notifications_set_up_footer">FlashCodeにプラグインのインストールを依頼するセッションを開きます。メッセージを送信してから、もう一度確認してください。</string>
-    <string name="settings_notifications_plugin_needed_footer">サーバーにFlashCodeのnotifyプラグインが必要です。</string>
+    <string name="settings_notifications_plugin_needed_footer">サーバーには OpenCode notify プラグインが必要です。</string>
     <string name="settings_notifications_notify_plugin">notifyプラグイン</string>
     <string name="settings_notifications_plugin_installed">インストール済み</string>
     <string name="settings_notifications_plugin_not_running">停止中</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。opencode pairが表示するリンクをコピーして、もう一度試してください。</string>
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
-    <string name="settings_pairing_computer_hint">コンピューターでFlashCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+    <string name="settings_pairing_computer_hint">パソコンで OpenCode の設定 → ペアリングを開くか、ターミナルで %1$s を実行してください。</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">記録</string>
     <string name="settings_sessions_thoughts_title">思考</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">ランタイム</string>
+    <string name="settings_runtime_version">バージョン %1$s</string>
+    <string name="settings_runtime_check">アップデートを確認</string>
+    <string name="settings_runtime_download">ランタイムをダウンロード</string>
+    <string name="settings_runtime_apply">適用して再起動</string>
+    <string name="settings_runtime_cancel">ダウンロードをキャンセル</string>
+    <string name="settings_runtime_rollback">同梱ランタイムを使用</string>
+    <string name="settings_runtime_status">状態: %1$s</string>
+    <string name="settings_folders_title">フォルダ</string>
+    <string name="settings_folders_add">フォルダを追加</string>
+    <string name="settings_folders_open">セッションで開く</string>
+    <string name="settings_folders_remove">削除</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ツールチェーン</string>
+    <string name="settings_toolchain_version">バージョン %1$s</string>
+    <string name="settings_toolchain_status">状態: %1$s</string>
+    <string name="settings_toolchain_check">ツールチェーンを確認</string>
+    <string name="settings_toolchain_download">ツールチェーンをダウンロード</string>
+    <string name="settings_toolchain_cancel">ダウンロードをキャンセル</string>
+    <string name="settings_toolchain_remove">ツールチェーンを削除</string>
 </resources>

@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">ເປີດການແຈ້ງເຕືອນ</string>
     <string name="settings_notifications_server_header">ເຊີບເວີ</string>
     <string name="settings_notifications_set_up_footer">ເປີດເຊດຊັນເພື່ອຂໍໃຫ້ FlashCode ຕິດຕັ້ງປລັກອິນ. ສົ່ງຂໍ້ຄວາມແລ້ວກວດອີກຄັ້ງ.</string>
-    <string name="settings_notifications_plugin_needed_footer">ເຊີບເວີຕ້ອງມີປລັກອິນແຈ້ງເຕືອນຂອງ FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">ເຊີບເວີຕ້ອງການປລັກອິນ OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">ປລັກອິນແຈ້ງເຕືອນ</string>
     <string name="settings_notifications_plugin_installed">ຕິດຕັ້ງແລ້ວ</string>
     <string name="settings_notifications_plugin_not_running">ບໍ່ໄດ້ເຮັດວຽກ</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງທີ່ opencode pair ສະແດງ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
-    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ FlashCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+    <string name="settings_pairing_computer_hint">ຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ, ເປີດ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຂອງ OpenCode, ຫຼື ຮັນ %1$s ໃນ terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">ການສົນທະນາ</string>
     <string name="settings_sessions_thoughts_title">ຄວາມຄິດ</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">ຣັນໄທມ</string>
+    <string name="settings_runtime_version">ເວີຊັນ %1$s</string>
+    <string name="settings_runtime_check">ກວດເບິ່ງການອັບເດດ</string>
+    <string name="settings_runtime_download">ດາວໂຫລດຣັນໄທມ</string>
+    <string name="settings_runtime_apply">ນຳໃຊ້ ແລະ ຣີສະຕາດ</string>
+    <string name="settings_runtime_cancel">ຍົກເລີກການດາວໂຫລດ</string>
+    <string name="settings_runtime_rollback">ໃຊ້ຣັນໄທມທີ່ມາພ້ອມ</string>
+    <string name="settings_runtime_status">ສະຖານະ: %1$s</string>
+    <string name="settings_folders_title">ໂຟນເດີ</string>
+    <string name="settings_folders_add">ເພີ່ມໂຟນເດີ</string>
+    <string name="settings_folders_open">ເປີດໃນເຊສຊັນ</string>
+    <string name="settings_folders_remove">ລຶບ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ຊຸດເຄື່ອງມື</string>
+    <string name="settings_toolchain_version">ເວີຊັນ %1$s</string>
+    <string name="settings_toolchain_status">ສະຖານະ: %1$s</string>
+    <string name="settings_toolchain_check">ກວດເບິ່ງຊຸດເຄື່ອງມື</string>
+    <string name="settings_toolchain_download">ດາວໂຫລດຊຸດເຄື່ອງມື</string>
+    <string name="settings_toolchain_cancel">ຍົກເລີກການດາວໂຫລດ</string>
+    <string name="settings_toolchain_remove">ລຶບຊຸດເຄື່ອງມື</string>
 </resources>

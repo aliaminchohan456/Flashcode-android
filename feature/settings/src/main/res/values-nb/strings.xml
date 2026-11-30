@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Slå på varsler</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Åpner en sesjon med en melding som ber FlashCode installere programtillegget. Send meldingen, og sjekk igjen.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serveren trenger varslingsprogramtillegget til FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serveren trenger OpenCode-varslingspluginen.</string>
     <string name="settings_notifications_notify_plugin">Varslingsprogramtillegg</string>
     <string name="settings_notifications_plugin_installed">Installert</string>
     <string name="settings_notifications_plugin_not_running">Kjører ikke</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Utklippstavlen har ingen sammenkoblingslenke. Kopier lenken som opencode pair skriver ut, og prøv igjen.</string>
     <string name="settings_pairing_point_camera">Rett kameraet mot QR-koden</string>
     <string name="settings_pairing_paste_link">Lim inn sammenkoblingslenke</string>
-    <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i FlashCode på datamaskinen, eller kjør %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">På datamaskinen åpner du OpenCode-innstillingene → Paring, eller kjører %1$s i en terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkripsjon</string>
     <string name="settings_sessions_thoughts_title">Tanker</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Kjøretid</string>
+    <string name="settings_runtime_version">Versjon %1$s</string>
+    <string name="settings_runtime_check">Se etter oppdateringer</string>
+    <string name="settings_runtime_download">Last ned kjøretid</string>
+    <string name="settings_runtime_apply">Bruk og start på nytt</string>
+    <string name="settings_runtime_cancel">Avbryt nedlasting</string>
+    <string name="settings_runtime_rollback">Bruk innebygd kjøretid</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Mapper</string>
+    <string name="settings_folders_add">Legg til mappe</string>
+    <string name="settings_folders_open">Åpne i økt</string>
+    <string name="settings_folders_remove">Fjern</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Verktøykjede</string>
+    <string name="settings_toolchain_version">Versjon %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Kontroller verktøykjede</string>
+    <string name="settings_toolchain_download">Last ned verktøykjede</string>
+    <string name="settings_toolchain_cancel">Avbryt nedlasting</string>
+    <string name="settings_toolchain_remove">Fjern verktøykjede</string>
 </resources>

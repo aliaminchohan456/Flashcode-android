@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Огоҳиҳоро фаъол кунед</string>
     <string name="settings_notifications_server_header">Сервер</string>
     <string name="settings_notifications_set_up_footer">Сессияеро мекушояд, ки аз FlashCode насби плагинро мепурсад. Паёмро фиристед, сипас аз нав санҷед.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ба сервер плагини notify-и FlashCode лозим аст.</string>
+    <string name="settings_notifications_plugin_needed_footer">Сервер ба плагини OpenCode notify ниёз дорад.</string>
     <string name="settings_notifications_notify_plugin">Плагини notify</string>
     <string name="settings_notifications_plugin_installed">Насб шудааст</string>
     <string name="settings_notifications_plugin_not_running">Иҷро намешавад</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Дар буфер истиноди ҷуфткунӣ нест. Истинодеро, ки opencode pair нишон медиҳад, нусхабардорӣ карда, аз нав кӯшиш кунед.</string>
     <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
     <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
-    <string name="settings_pairing_computer_hint">Дар компютер Танзимотҳо → Ҷуфткунӣ-и FlashCode-ро кушоед ё %1$s-ро дар терминал иҷро кунед.</string>
+    <string name="settings_pairing_computer_hint">Дар компютери худ Танзимот → Ҷуфтсозии OpenCode-ро кушоед, ё дар терминал %1$s-ро иҷро кунед.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Сабти гуфтугӯ</string>
     <string name="settings_sessions_thoughts_title">Хаёлҳо</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Муҳити иҷро</string>
+    <string name="settings_runtime_version">Нусхаи %1$s</string>
+    <string name="settings_runtime_check">Санҷиши навсозиҳо</string>
+    <string name="settings_runtime_download">Боргирии муҳити иҷро</string>
+    <string name="settings_runtime_apply">Татбиқ ва аз нав оғоз</string>
+    <string name="settings_runtime_cancel">Бекор кардани боргирӣ</string>
+    <string name="settings_runtime_rollback">Истифодаи муҳити иҷрои дохилӣ</string>
+    <string name="settings_runtime_status">Ҳолат: %1$s</string>
+    <string name="settings_folders_title">Ҷузвдонҳо</string>
+    <string name="settings_folders_add">Илова кардани ҷузвдон</string>
+    <string name="settings_folders_open">Кушодан дар сессия</string>
+    <string name="settings_folders_remove">Нест кардан</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Маҷмӯаи асбобҳо</string>
+    <string name="settings_toolchain_version">Нусхаи %1$s</string>
+    <string name="settings_toolchain_status">Ҳолат: %1$s</string>
+    <string name="settings_toolchain_check">Санҷиши маҷмӯаи асбобҳо</string>
+    <string name="settings_toolchain_download">Боргирии маҷмӯаи асбобҳо</string>
+    <string name="settings_toolchain_cancel">Бекор кардани боргирӣ</string>
+    <string name="settings_toolchain_remove">Нест кардани маҷмӯаи асбобҳо</string>
 </resources>

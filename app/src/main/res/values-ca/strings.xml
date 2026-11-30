@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Escaneja el codi d\'aparellament</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">A l\'ordinador, obre FlashCode i ves a Configuració → Aparellament, o executa opencode pair --remote en un terminal. Després escaneja el codi amb aquest %1$s.</string>
-    <string name="app_setup_install_title">Encara no tens FlashCode?</string>
+    <string name="app_setup_instructions">Al teu ordinador, obre OpenCode i ves a Configuració → Aparellament, o executa opencode pair --remote en un terminal. Després, escaneja el codi amb aquest %1$s.</string>
+    <string name="app_setup_install_title">Encara no tens OpenCode?</string>
     <string name="app_setup_other_ways_to_install">Altres maneres d\'instal·lar</string>
     <string name="app_setup_terminal_title">O executa això en un terminal</string>
     <string name="app_setup_terminal_detail">Funciona des de qualsevol xarxa.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connectat a %1$s</string>
-    <string name="app_pairing_invalid_code">Això no és un codi d\'aparellament d\'FlashCode. Executa opencode pair --remote a l\'ordinador i escaneja el codi QR o enganxa l\'enllaç que mostra.</string>
+    <string name="app_pairing_invalid_code">Això no és un codi d\'aparellament d\'OpenCode. Executa opencode pair --remote al teu ordinador, després escaneja el seu codi QR o enganxa l\'enllaç que imprimeix.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
     <string name="app_pairing_loopback">Aquest servidor només escolta a localhost i aquest %1$s no hi pot accedir. Executa opencode pair --remote a l\'ordinador per connectar-t\'hi des de qualsevol xarxa.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">últim ús</string>
-    <string name="app_server_form_hint_new">Enganxa l\'enllaç que mostra `opencode pair --remote` per fer l\'aparellament, o fes servir l\'adreça i la contrasenya del teu servidor FlashCode. El nom d\'usuari sol ser opencode.</string>
+    <string name="app_server_form_hint_new">Enganxa l\'enllaç que imprimeix `opencode pair --remote` per fer l\'aparellament, o utilitza l\'adreça i la contrasenya amb què s\'executa el teu servidor OpenCode. Normalment, l\'usuari és opencode.</string>
     <string name="app_server_form_hint_edit_paired">Els canvis es desen quan es connecta aquest servidor. Com que es va aparellar, la contrasenya és un testimoni de sessió; escaneja un codi d\'aparellament nou en lloc de canviar-la.</string>
     <string name="app_server_form_hint_edit">Els canvis es desen quan es connecta aquest servidor.</string>
 </resources>

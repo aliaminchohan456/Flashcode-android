@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · дубора кӯшиш кардан</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Ба сервери FlashCode пайваст шудан нашуд</string>
+    <string name="server_error_unreachable">Ба сервери OpenCode дастрасӣ наёфт</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
-    <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. FlashCode-ро дар компютератон навсозӣ кунед.</string>
-    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. FlashCode-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="server_error_uploads_unsupported">Ин сервер замимаҳои файлро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="server_error_archiving_unsupported">Ин сервер бойгонӣ карданро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои FlashCode фаъол кунед ва аз нав кӯшиш кунед.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. `opencode pair --remote`-ро аз нав иҷро кунед.</string>
-    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. FlashCode-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+    <string name="server_error_pairing_unsupported">Ин сервер пайвандҳои ҷуфтсозиро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
     <string name="server_error_notification_previews_need_https">Пешнамоишҳои рамзгузоришудаи огоҳиҳо пайвасти HTTPS ба серверро талаб мекунанд.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

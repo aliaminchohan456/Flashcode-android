@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Lülita teavitused sisse</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Avab seansi, kus palutakse FlashCode\'il plugin paigaldada. Saada sõnum ja kontrolli siis uuesti.</string>
-    <string name="settings_notifications_plugin_needed_footer">Server vajab FlashCode notify pluginat.</string>
+    <string name="settings_notifications_plugin_needed_footer">Server vajab OpenCode\'i teavituste pistikprogrammi.</string>
     <string name="settings_notifications_notify_plugin">Notify plugin</string>
     <string name="settings_notifications_plugin_installed">Paigaldatud</string>
     <string name="settings_notifications_plugin_not_running">Ei tööta</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri link, mille opencode pair väljastab, ja proovi uuesti.</string>
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
-    <string name="settings_pairing_computer_hint">Ava arvutis FlashCode’i Seaded → Sidumine või käivita terminalis %1$s.</string>
+    <string name="settings_pairing_computer_hint">Avage arvutis OpenCode\'i Seaded → Sidumine või käivitage terminalis %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Mõtted</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Käituskeskkond</string>
+    <string name="settings_runtime_version">Versioon %1$s</string>
+    <string name="settings_runtime_check">Otsi värskendusi</string>
+    <string name="settings_runtime_download">Laadi käituskeskkond alla</string>
+    <string name="settings_runtime_apply">Rakenda ja taaskäivita</string>
+    <string name="settings_runtime_cancel">Tühista allalaadimine</string>
+    <string name="settings_runtime_rollback">Kasuta kaasasolevat käituskeskkonda</string>
+    <string name="settings_runtime_status">Olek: %1$s</string>
+    <string name="settings_folders_title">Kaustad</string>
+    <string name="settings_folders_add">Lisa kaust</string>
+    <string name="settings_folders_open">Ava seansis</string>
+    <string name="settings_folders_remove">Eemalda</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Tööriistakomplekt</string>
+    <string name="settings_toolchain_version">Versioon %1$s</string>
+    <string name="settings_toolchain_status">Olek: %1$s</string>
+    <string name="settings_toolchain_check">Kontrolli tööriistakomplekti</string>
+    <string name="settings_toolchain_download">Laadi tööriistakomplekt alla</string>
+    <string name="settings_toolchain_cancel">Tühista allalaadimine</string>
+    <string name="settings_toolchain_remove">Eemalda tööriistakomplekt</string>
 </resources>

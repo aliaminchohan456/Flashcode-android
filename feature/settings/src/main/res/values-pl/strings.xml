@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Włącz powiadomienia</string>
     <string name="settings_notifications_server_header">Serwer</string>
     <string name="settings_notifications_set_up_footer">Otwiera sesję z prośbą do FlashCode o instalację wtyczki. Wyślij wiadomość, a potem sprawdź ponownie.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serwer wymaga wtyczki notify do FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serwer wymaga wtyczki powiadomień OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Wtyczka notify</string>
     <string name="settings_notifications_plugin_installed">Zainstalowana</string>
     <string name="settings_notifications_plugin_not_running">Nie działa</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">W schowku nie ma linku parowania. Skopiuj link wyświetlony przez opencode pair i spróbuj ponownie.</string>
     <string name="settings_pairing_point_camera">Skieruj aparat na kod QR</string>
     <string name="settings_pairing_paste_link">Wklej link parowania</string>
-    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w FlashCode lub uruchom %1$s w terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia OpenCode → Parowanie lub uruchom %1$s w terminalu.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkrypcja</string>
     <string name="settings_sessions_thoughts_title">Myśli</string>
@@ -312,4 +312,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Środowisko uruchomieniowe</string>
+    <string name="settings_runtime_version">Wersja %1$s</string>
+    <string name="settings_runtime_check">Sprawdź aktualizacje</string>
+    <string name="settings_runtime_download">Pobierz środowisko uruchomieniowe</string>
+    <string name="settings_runtime_apply">Zastosuj i uruchom ponownie</string>
+    <string name="settings_runtime_cancel">Anuluj pobieranie</string>
+    <string name="settings_runtime_rollback">Użyj wbudowanego środowiska uruchomieniowego</string>
+    <string name="settings_runtime_status">Stan: %1$s</string>
+    <string name="settings_folders_title">Foldery</string>
+    <string name="settings_folders_add">Dodaj folder</string>
+    <string name="settings_folders_open">Otwórz w sesji</string>
+    <string name="settings_folders_remove">Usuń</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Narzędzia programistyczne</string>
+    <string name="settings_toolchain_version">Wersja %1$s</string>
+    <string name="settings_toolchain_status">Stan: %1$s</string>
+    <string name="settings_toolchain_check">Sprawdź narzędzia programistyczne</string>
+    <string name="settings_toolchain_download">Pobierz narzędzia programistyczne</string>
+    <string name="settings_toolchain_cancel">Anuluj pobieranie</string>
+    <string name="settings_toolchain_remove">Usuń narzędzia programistyczne</string>
 </resources>

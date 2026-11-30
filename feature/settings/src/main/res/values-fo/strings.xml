@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Tendra fráboðanir</string>
     <string name="settings_notifications_server_header">Ambætari</string>
     <string name="settings_notifications_set_up_footer">Opnar eina setu, sum biður FlashCode leggja tilskotið inn. Send boðini og kanna so aftur.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ambætarin krevur FlashCode-tilskotið til fráboðanir.</string>
+    <string name="settings_notifications_plugin_needed_footer">Ambætarin tørvar OpenCode notify-ískoytið.</string>
     <string name="settings_notifications_notify_plugin">Fráboðanartilskot</string>
     <string name="settings_notifications_plugin_installed">Lagt inn</string>
     <string name="settings_notifications_plugin_not_running">Koyrir ikki</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Eingin paringarleinkja er á klippiborðinum. Avrita leinkjuna, sum opencode pair vísir, og royn aftur.</string>
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
-    <string name="settings_pairing_computer_hint">Opna innstillingarnar í FlashCode → Paring á telduni, ella koyr %1$s í eini farstøð.</string>
+    <string name="settings_pairing_computer_hint">Á telduni, opna Stillingar → Paring í OpenCode, ella koyr %1$s í einum terminali.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Samrit</string>
     <string name="settings_sessions_thoughts_title">Hugskot</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Keyrsluumhvørvi</string>
+    <string name="settings_runtime_version">Versjón %1$s</string>
+    <string name="settings_runtime_check">Kanna eftir dagføringum</string>
+    <string name="settings_runtime_download">Heinta keyrsluumhvørvi</string>
+    <string name="settings_runtime_apply">Set í gildi og endurræs</string>
+    <string name="settings_runtime_cancel">Avlýs heintan</string>
+    <string name="settings_runtime_rollback">Brúka innbygda keyrsluumhvørvið</string>
+    <string name="settings_runtime_status">Støða: %1$s</string>
+    <string name="settings_folders_title">Mappur</string>
+    <string name="settings_folders_add">Legg mappu aftrat</string>
+    <string name="settings_folders_open">Lat upp í setu</string>
+    <string name="settings_folders_remove">Tak burtur</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Tólkeðja</string>
+    <string name="settings_toolchain_version">Versjón %1$s</string>
+    <string name="settings_toolchain_status">Støða: %1$s</string>
+    <string name="settings_toolchain_check">Kanna tólkeðjuna</string>
+    <string name="settings_toolchain_download">Heinta tólkeðju</string>
+    <string name="settings_toolchain_cancel">Avlýs heintan</string>
+    <string name="settings_toolchain_remove">Tak tólkeðjuna burtur</string>
 </resources>

@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Ota ilmoitukset käyttöön</string>
     <string name="settings_notifications_server_header">Palvelin</string>
     <string name="settings_notifications_set_up_footer">Avaa istunnon, jossa FlashCodea pyydetään asentamaan laajennus. Lähetä pyyntö ja tarkista uudelleen.</string>
-    <string name="settings_notifications_plugin_needed_footer">Palvelin tarvitsee FlashCode-ilmoituslaajennuksen.</string>
+    <string name="settings_notifications_plugin_needed_footer">Palvelin tarvitsee OpenCode notify -laajennuksen.</string>
     <string name="settings_notifications_notify_plugin">Ilmoituslaajennus</string>
     <string name="settings_notifications_plugin_installed">Asennettu</string>
     <string name="settings_notifications_plugin_not_running">Ei käynnissä</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Leikepöydällä ei ole pariliitoslinkkiä. Kopioi komennon opencode pair tulostama linkki ja yritä uudelleen.</string>
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
-    <string name="settings_pairing_computer_hint">Avaa tietokoneella FlashCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+    <string name="settings_pairing_computer_hint">Avaa tietokoneellasi OpenCode-sovelluksen Asetukset → Pariliitos tai suorita %1$s päätteessä.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Keskustelu</string>
     <string name="settings_sessions_thoughts_title">Ajatukset</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Suoritusympäristö</string>
+    <string name="settings_runtime_version">Versio %1$s</string>
+    <string name="settings_runtime_check">Tarkista päivitykset</string>
+    <string name="settings_runtime_download">Lataa suoritusympäristö</string>
+    <string name="settings_runtime_apply">Ota käyttöön ja käynnistä uudelleen</string>
+    <string name="settings_runtime_cancel">Peruuta lataus</string>
+    <string name="settings_runtime_rollback">Käytä mukana toimitettua suoritusympäristöä</string>
+    <string name="settings_runtime_status">Tila: %1$s</string>
+    <string name="settings_folders_title">Kansiot</string>
+    <string name="settings_folders_add">Lisää kansio</string>
+    <string name="settings_folders_open">Avaa istunnossa</string>
+    <string name="settings_folders_remove">Poista</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Työkaluketju</string>
+    <string name="settings_toolchain_version">Versio %1$s</string>
+    <string name="settings_toolchain_status">Tila: %1$s</string>
+    <string name="settings_toolchain_check">Tarkista työkaluketju</string>
+    <string name="settings_toolchain_download">Lataa työkaluketju</string>
+    <string name="settings_toolchain_cancel">Peruuta lataus</string>
+    <string name="settings_toolchain_remove">Poista työkaluketju</string>
 </resources>

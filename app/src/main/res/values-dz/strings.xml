@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">ཆ་སྒྲིག་ཨང་རྟགས་པར་བཤུས།</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">ཁྱོད་རའི་གློག་རིག་ནང་ FlashCode ཁ་ཕྱེ་སྟེ་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་ ནང་འགྱོ་ ཡང་ན་ ཊར་མི་ནཱལ་ནང་ opencode pair --remote གཡོག་བཀོལ། དེ་ལས་ %1$s འདི་གིས་ཨང་རྟགས་པར་བཤུས།</string>
-    <string name="app_setup_install_title">ད་ལྟོ་ FlashCode མེད་ག?</string>
+    <string name="app_setup_instructions">ཁྱེད་ཀྱི་གློག་ཀླད་ནང་ OpenCode ཁ་ཕྱེ་ཞིང་ སྒྲིག་བཀོད → Pairing ལ་འགྲོ་བ་ལམ་སྟོན་གྱིས་ཤིག་ ཡང་ན་ terminal ནང་ opencode pair --remote གཡོག་བཀོལ་གྱིས་ཤིག་ དེ་ནས་ %1$s གིས་ཀོཌ་འདི་སྐེན་གྱིས་ཤིག་</string>
+    <string name="app_setup_install_title">OpenCode ད་དུང་མེད་པས།</string>
     <string name="app_setup_other_ways_to_install">བཙུགས་ཐབས་གཞན་ཚུ།</string>
     <string name="app_setup_terminal_title">ཡང་ན་འདི་ཊར་མི་ནཱལ་ནང་གཡོག་བཀོལ།</string>
     <string name="app_setup_terminal_detail">ཡོངས་འབྲེལ་གང་རུང་ལས་ལཱ་འབད་བཏུབ།</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ལུ་མཐུད་ཡོདཔ།</string>
-    <string name="app_pairing_invalid_code">འདི་ FlashCode ཆ་སྒྲིག་ཨང་རྟགས་མེན་པས། ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ་ཏེ་ དེའི་ QR ཨང་རྟགས་པར་བཤུས་ ཡང་ན་ དེ་གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར།</string>
+    <string name="app_pairing_invalid_code">འདི་ OpenCode གི་ pairing ཀོཌ་མིན། ཁྱེད་ཀྱི་གློག་ཀླད་ནང་ opencode pair --remote གཡོག་བཀོལ་གྱིས་ཤིག་ དེ་ནས་དེའི་ QR ཀོཌ་སྐེན་གྱིས་ཤིག་ ཡང་ན་དེས་བཏོན་པའི་ link དེ་ paste གྱིས་ཤིག་</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
     <string name="app_pairing_loopback">སར་བར་འདི་ localhost ལས་རྐྱངམ་ཅིག་མཐུད་བཏུབ་ལས་ %1$s འདི་གིས་མཐུད་མི་ཚུགས། དེ་གི་ཚབ་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ། འདི་ཡོངས་འབྲེལ་གང་རུང་ལས་ལཱ་འབད་བཏུབ།</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">མཇུག་ལག་ལེན་འཐབ་ཡོདཔ།</string>
-    <string name="app_server_form_hint_new">ཆ་སྒྲིག་འབད་ནི་ལུ་ `opencode pair --remote` གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར་ ཡང་ན་ ཁྱོད་ཀྱི་ FlashCode སར་བར་གྱི་ཁ་བྱང་དང་ཆོག་ཡིག་ལག་ལེན་འཐབ། སྤྱིར་བཏང་ལག་ལེན་པའི་མིང་འདི་ opencode ཨིན།</string>
+    <string name="app_server_form_hint_new">Pair བྱེད་པའི་ཆེད་དུ་ `opencode pair --remote` གིས་བཏོན་པའི་ link དེ་ paste གྱིས་ཤིག་ ཡང་ན་ཁྱེད་ཀྱི་ OpenCode server གཡོག་བཀོལ་སའི་ address དང་ password བེད་སྤྱོད་གྱིས་ཤིག་ ཡུསར་ནེམ་དེ་སྤྱིར་ opencode ཨིན།</string>
     <string name="app_server_form_hint_edit_paired">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་། སར་བར་འདི་ཆ་སྒྲིག་འབད་ཡོདཔ་ལས་ དེའི་ཆོག་ཡིག་འདི་ལཱ་ཡུན་གྱི་ངོས་འཛིན་རྟགས་ཨིན། འདི་མ་སོར་བར་ ཆ་སྒྲིག་ཨང་རྟགས་གསརཔ་པར་བཤུས།</string>
     <string name="app_server_form_hint_edit">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་།</string>
 </resources>

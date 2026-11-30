@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Įjungti pranešimus</string>
     <string name="settings_notifications_server_header">Serveris</string>
     <string name="settings_notifications_set_up_footer">Atidaro seansą su užklausa FlashCode įdiegti papildinį. Išsiųskite ją ir patikrinkite dar kartą.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serveriui reikia FlashCode pranešimų papildinio.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serveriui reikia OpenCode notify papildinio.</string>
     <string name="settings_notifications_notify_plugin">Pranešimų papildinys</string>
     <string name="settings_notifications_plugin_installed">Įdiegtas</string>
     <string name="settings_notifications_plugin_not_running">Neveikia</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Mainų srityje nėra susiejimo nuorodos. Nukopijuokite nuorodą, kurią pateikia opencode pair, ir bandykite dar kartą.</string>
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
-    <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite FlashCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
+    <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkriptas</string>
     <string name="settings_sessions_thoughts_title">Mintys</string>
@@ -312,4 +312,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Vykdymo aplinka</string>
+    <string name="settings_runtime_version">Versija %1$s</string>
+    <string name="settings_runtime_check">Tikrinti naujinius</string>
+    <string name="settings_runtime_download">Atsisiųsti vykdymo aplinką</string>
+    <string name="settings_runtime_apply">Taikyti ir paleisti iš naujo</string>
+    <string name="settings_runtime_cancel">Atšaukti atsisiuntimą</string>
+    <string name="settings_runtime_rollback">Naudoti integruotą vykdymo aplinką</string>
+    <string name="settings_runtime_status">Būsena: %1$s</string>
+    <string name="settings_folders_title">Aplankai</string>
+    <string name="settings_folders_add">Pridėti aplanką</string>
+    <string name="settings_folders_open">Atidaryti sesijoje</string>
+    <string name="settings_folders_remove">Pašalinti</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Kūrimo įrankiai</string>
+    <string name="settings_toolchain_version">Versija %1$s</string>
+    <string name="settings_toolchain_status">Būsena: %1$s</string>
+    <string name="settings_toolchain_check">Tikrinti kūrimo įrankius</string>
+    <string name="settings_toolchain_download">Atsisiųsti kūrimo įrankius</string>
+    <string name="settings_toolchain_cancel">Atšaukti atsisiuntimą</string>
+    <string name="settings_toolchain_remove">Pašalinti kūrimo įrankius</string>
 </resources>

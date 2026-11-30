@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Включване на известия</string>
     <string name="settings_notifications_server_header">Сървър</string>
     <string name="settings_notifications_set_up_footer">Отваря сесия със заявка към FlashCode да инсталира плъгина. Изпратете я, после проверете отново.</string>
-    <string name="settings_notifications_plugin_needed_footer">Сървърът се нуждае от плъгина notify за FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Сървърът се нуждае от плъгина за известия на OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Плъгин за известия</string>
     <string name="settings_notifications_plugin_installed">Инсталиран</string>
     <string name="settings_notifications_plugin_not_running">Не работи</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">В клипборда няма връзка за сдвояване. Копирайте връзката, която opencode pair показва, и опитайте отново.</string>
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
-    <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в FlashCode или изпълнете %1$s в терминал.</string>
+    <string name="settings_pairing_computer_hint">На компютъра си отворете Настройки → Сдвояване на OpenCode или изпълнете %1$s в терминал.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Транскрипция</string>
     <string name="settings_sessions_thoughts_title">Разсъждения</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Среда за изпълнение</string>
+    <string name="settings_runtime_version">Версия %1$s</string>
+    <string name="settings_runtime_check">Проверка за актуализации</string>
+    <string name="settings_runtime_download">Изтегляне на средата за изпълнение</string>
+    <string name="settings_runtime_apply">Прилагане и рестартиране</string>
+    <string name="settings_runtime_cancel">Отказ от изтеглянето</string>
+    <string name="settings_runtime_rollback">Използване на вградената среда за изпълнение</string>
+    <string name="settings_runtime_status">Състояние: %1$s</string>
+    <string name="settings_folders_title">Папки</string>
+    <string name="settings_folders_add">Добавяне на папка</string>
+    <string name="settings_folders_open">Отваряне в сесия</string>
+    <string name="settings_folders_remove">Премахване</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Инструменти за разработка</string>
+    <string name="settings_toolchain_version">Версия %1$s</string>
+    <string name="settings_toolchain_status">Състояние: %1$s</string>
+    <string name="settings_toolchain_check">Проверка на инструментите за разработка</string>
+    <string name="settings_toolchain_download">Изтегляне на инструментите за разработка</string>
+    <string name="settings_toolchain_cancel">Отказ от изтеглянето</string>
+    <string name="settings_toolchain_remove">Премахване на инструментите за разработка</string>
 </resources>

@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">เปิดการแจ้งเตือน</string>
     <string name="settings_notifications_server_header">เซิร์ฟเวอร์</string>
     <string name="settings_notifications_set_up_footer">เปิดเซสชันเพื่อขอให้ FlashCode ติดตั้งปลั๊กอิน ส่งข้อความแล้วตรวจสอบอีกครั้ง</string>
-    <string name="settings_notifications_plugin_needed_footer">เซิร์ฟเวอร์ต้องมีปลั๊กอินแจ้งเตือนของ FlashCode</string>
+    <string name="settings_notifications_plugin_needed_footer">เซิร์ฟเวอร์จำเป็นต้องมีปลั๊กอิน OpenCode notify</string>
     <string name="settings_notifications_notify_plugin">ปลั๊กอินแจ้งเตือน</string>
     <string name="settings_notifications_plugin_installed">ติดตั้งแล้ว</string>
     <string name="settings_notifications_plugin_not_running">ไม่ได้ทำงานอยู่</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ไม่มีลิงก์จับคู่ในคลิปบอร์ด คัดลอกลิงก์ที่ opencode pair แสดง แล้วลองอีกครั้ง</string>
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
-    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน FlashCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
+    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ของคุณ เปิดการตั้งค่า → การจับคู่ของ OpenCode หรือรัน %1$s ในเทอร์มินัล</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">บทสนทนา</string>
     <string name="settings_sessions_thoughts_title">ความคิด</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">รันไทม์</string>
+    <string name="settings_runtime_version">เวอร์ชัน %1$s</string>
+    <string name="settings_runtime_check">ตรวจสอบอัปเดต</string>
+    <string name="settings_runtime_download">ดาวน์โหลดรันไทม์</string>
+    <string name="settings_runtime_apply">นำไปใช้และรีสตาร์ท</string>
+    <string name="settings_runtime_cancel">ยกเลิกการดาวน์โหลด</string>
+    <string name="settings_runtime_rollback">ใช้รันไทม์ที่มาพร้อมแอป</string>
+    <string name="settings_runtime_status">สถานะ: %1$s</string>
+    <string name="settings_folders_title">โฟลเดอร์</string>
+    <string name="settings_folders_add">เพิ่มโฟลเดอร์</string>
+    <string name="settings_folders_open">เปิดในเซสชัน</string>
+    <string name="settings_folders_remove">นำออก</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ชุดเครื่องมือ</string>
+    <string name="settings_toolchain_version">เวอร์ชัน %1$s</string>
+    <string name="settings_toolchain_status">สถานะ: %1$s</string>
+    <string name="settings_toolchain_check">ตรวจสอบชุดเครื่องมือ</string>
+    <string name="settings_toolchain_download">ดาวน์โหลดชุดเครื่องมือ</string>
+    <string name="settings_toolchain_cancel">ยกเลิกการดาวน์โหลด</string>
+    <string name="settings_toolchain_remove">นำชุดเครื่องมือออก</string>
 </resources>

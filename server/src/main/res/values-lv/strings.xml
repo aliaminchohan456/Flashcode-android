@@ -61,10 +61,10 @@
     <string name="server_run_retry_now">%1$s · atkārto</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Neizdevās sasniegt FlashCode serveri</string>
+    <string name="server_error_unreachable">Nevarēja sasniegt OpenCode serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
-    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini FlashCode savā datorā.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini FlashCode savā datorā.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjauniniet OpenCode datorā.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjauniniet OpenCode datorā.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj FlashCode piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Palaid `opencode pair --remote` vēlreiz.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini FlashCode datorā vai ievadi serveri manuāli.</string>
+    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas pāros saites. Atjauniniet OpenCode datorā vai ievadiet serveri manuāli.</string>
     <string name="server_error_notification_previews_need_https">Šifrētiem paziņojumu priekšskatījumiem vajadzīgs HTTPS savienojums ar serveri.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

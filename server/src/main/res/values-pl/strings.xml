@@ -67,10 +67,10 @@
     <string name="server_run_retry_now">%1$s · ponawianie</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Nie udało się połączyć z serwerem FlashCode</string>
+    <string name="server_error_unreachable">Nie można połączyć się z serwerem OpenCode</string>
     <string name="server_error_folder_gone">Folder już nie istnieje</string>
-    <string name="server_error_uploads_unsupported">Ten serwer nie obsługuje załączników. Zaktualizuj FlashCode na komputerze.</string>
-    <string name="server_error_archiving_unsupported">Ten serwer nie obsługuje archiwizacji. Zaktualizuj FlashCode na swoim komputerze.</string>
+    <string name="server_error_uploads_unsupported">Ten serwer nie obsługuje załączników. Zaktualizuj OpenCode na komputerze.</string>
+    <string name="server_error_archiving_unsupported">Ten serwer nie obsługuje archiwizacji. Zaktualizuj OpenCode na komputerze.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode nie ma dostępu do urządzeń w sieci lokalnej. W ustawieniach włącz uprawnienie „Urządzenia w pobliżu” dla FlashCode i spróbuj ponownie.</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ten kod parowania wygasł lub został już użyty. Uruchom ponownie `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ten serwer nie obsługuje linków parowania. Zaktualizuj FlashCode na komputerze lub dodaj serwer ręcznie.</string>
+    <string name="server_error_pairing_unsupported">Ten serwer nie obsługuje linków parowania. Zaktualizuj OpenCode na komputerze lub wprowadź dane serwera ręcznie.</string>
     <string name="server_error_notification_previews_need_https">Szyfrowane podglądy powiadomień wymagają połączenia HTTPS z serwerem.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

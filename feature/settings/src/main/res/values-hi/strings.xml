@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">सूचनाएँ चालू करें</string>
     <string name="settings_notifications_server_header">सर्वर</string>
     <string name="settings_notifications_set_up_footer">ऐसा सेशन खोलता है जो FlashCode से प्लग-इन इंस्टॉल करने को कहता है। संदेश भेजें, फिर दोबारा जाँचें।</string>
-    <string name="settings_notifications_plugin_needed_footer">सर्वर को FlashCode notify प्लग-इन चाहिए।</string>
+    <string name="settings_notifications_plugin_needed_footer">सर्वर को OpenCode notify प्लगइन चाहिए।</string>
     <string name="settings_notifications_notify_plugin">Notify प्लग-इन</string>
     <string name="settings_notifications_plugin_installed">इंस्टॉल है</string>
     <string name="settings_notifications_plugin_not_running">चल नहीं रहा है</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्ड में पेयरिंग लिंक नहीं है। opencode pair से दिखने वाला लिंक कॉपी करें, फिर से कोशिश करें।</string>
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
-    <string name="settings_pairing_computer_hint">कंप्यूटर पर FlashCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
+    <string name="settings_pairing_computer_hint">अपने कंप्यूटर पर OpenCode की Settings → Pairing खोलें, या टर्मिनल में %1$s चलाएँ।</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">ट्रांसक्रिप्ट</string>
     <string name="settings_sessions_thoughts_title">विचार</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">रनटाइम</string>
+    <string name="settings_runtime_version">संस्करण %1$s</string>
+    <string name="settings_runtime_check">अपडेट जाँचें</string>
+    <string name="settings_runtime_download">रनटाइम डाउनलोड करें</string>
+    <string name="settings_runtime_apply">लागू करें और पुनः प्रारंभ करें</string>
+    <string name="settings_runtime_cancel">डाउनलोड रद्द करें</string>
+    <string name="settings_runtime_rollback">बंडल किए गए रनटाइम का उपयोग करें</string>
+    <string name="settings_runtime_status">स्थिति: %1$s</string>
+    <string name="settings_folders_title">फ़ोल्डर</string>
+    <string name="settings_folders_add">फ़ोल्डर जोड़ें</string>
+    <string name="settings_folders_open">सत्र में खोलें</string>
+    <string name="settings_folders_remove">हटाएँ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">टूलचेन</string>
+    <string name="settings_toolchain_version">संस्करण %1$s</string>
+    <string name="settings_toolchain_status">स्थिति: %1$s</string>
+    <string name="settings_toolchain_check">टूलचेन जाँचें</string>
+    <string name="settings_toolchain_download">टूलचेन डाउनलोड करें</string>
+    <string name="settings_toolchain_cancel">डाउनलोड रद्द करें</string>
+    <string name="settings_toolchain_remove">टूलचेन हटाएँ</string>
 </resources>

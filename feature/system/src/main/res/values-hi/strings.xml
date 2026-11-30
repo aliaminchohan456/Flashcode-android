@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">दिशा दें</string>
     <string name="system_delivery_queue">कतार में रखें</string>
     <string name="system_ask_title">FlashCode से पूछें</string>
-    <string name="system_ask_description">ऐप खोले बिना FlashCode सेशन में संदेश भेजता है।</string>
+    <string name="system_ask_description">ऐप खोले बिना FlashCode सत्र को संदेश भेजता है।</string>
     <string name="system_ask_message_title">संदेश</string>
     <string name="system_ask_message_placeholder">FlashCode को क्या करना चाहिए?</string>
     <string name="system_ask_session_title">सेशन</string>

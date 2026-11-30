@@ -61,10 +61,10 @@
     <string name="server_run_retry_now">%1$s · поновни покушај</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Није могуће приступити FlashCode серверу</string>
+    <string name="server_error_unreachable">Није могуће повезати се са OpenCode сервером</string>
     <string name="server_error_folder_gone">Фасцикла више не постоји</string>
-    <string name="server_error_uploads_unsupported">Овај сервер не подржава прилагање датотека. Ажурирајте FlashCode на рачунару.</string>
-    <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте FlashCode на свом рачунару.</string>
+    <string name="server_error_uploads_unsupported">Овај сервер не подржава прилоге датотека. Ажурирајте OpenCode на рачунару.</string>
+    <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenCode на рачунару.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode нема дозволу за приступ уређајима на локалној мрежи. У подешавањима укључите дозволу „Уређаји у близини“ за FlashCode, па покушајте поново.</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Поново покрените `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Овај сервер не подржава везе за упаривање. Ажурирајте FlashCode на рачунару или ручно унесите сервер.</string>
+    <string name="server_error_pairing_unsupported">Овај сервер не подржава линкове за упаривање. Ажурирајте OpenCode на рачунару или ручно унесите сервер.</string>
     <string name="server_error_notification_previews_need_https">За шифроване прегледе обавештења потребна је HTTPS веза са сервером.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

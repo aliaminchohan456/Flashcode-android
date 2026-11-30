@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">알림 켜기</string>
     <string name="settings_notifications_server_header">서버</string>
     <string name="settings_notifications_set_up_footer">FlashCode에 플러그인 설치를 요청하는 세션을 열어요. 요청을 보낸 뒤 다시 확인해 주세요.</string>
-    <string name="settings_notifications_plugin_needed_footer">서버에 FlashCode notify 플러그인이 필요해요.</string>
+    <string name="settings_notifications_plugin_needed_footer">서버에 OpenCode notify 플러그인이 필요합니다.</string>
     <string name="settings_notifications_notify_plugin">알림 플러그인</string>
     <string name="settings_notifications_plugin_installed">설치됨</string>
     <string name="settings_notifications_plugin_not_running">실행 중 아님</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">클립보드에 페어링 링크가 없어요. opencode pair가 출력한 링크를 복사한 뒤 다시 시도하세요.</string>
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
-    <string name="settings_pairing_computer_hint">컴퓨터에서 FlashCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
+    <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s를 실행하세요.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">대화 기록</string>
     <string name="settings_sessions_thoughts_title">사고</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">런타임</string>
+    <string name="settings_runtime_version">버전 %1$s</string>
+    <string name="settings_runtime_check">업데이트 확인</string>
+    <string name="settings_runtime_download">런타임 다운로드</string>
+    <string name="settings_runtime_apply">적용 후 다시 시작</string>
+    <string name="settings_runtime_cancel">다운로드 취소</string>
+    <string name="settings_runtime_rollback">번들 런타임 사용</string>
+    <string name="settings_runtime_status">상태: %1$s</string>
+    <string name="settings_folders_title">폴더</string>
+    <string name="settings_folders_add">폴더 추가</string>
+    <string name="settings_folders_open">세션에서 열기</string>
+    <string name="settings_folders_remove">제거</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">툴체인</string>
+    <string name="settings_toolchain_version">버전 %1$s</string>
+    <string name="settings_toolchain_status">상태: %1$s</string>
+    <string name="settings_toolchain_check">툴체인 확인</string>
+    <string name="settings_toolchain_download">툴체인 다운로드</string>
+    <string name="settings_toolchain_cancel">다운로드 취소</string>
+    <string name="settings_toolchain_remove">툴체인 제거</string>
 </resources>

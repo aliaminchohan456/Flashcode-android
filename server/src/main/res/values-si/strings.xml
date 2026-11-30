@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · නැවත උත්සාහ කරනවා</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">FlashCode සේවාදායකයට සම්බන්ධ වීමට නොහැකි වුණා</string>
+    <string name="server_error_unreachable">OpenCode සේවාදායකයට ළඟා විය නොහැක</string>
     <string name="server_error_folder_gone">ෆෝල්ඩරය තවදුරටත් නැහැ</string>
-    <string name="server_error_uploads_unsupported">මෙම සේවාදායකය ගොනු ඇමුණුම් සඳහා සහය නොදක්වයි. ඔබේ පරිගණකයේ FlashCode යාවත්කාලීන කරන්න.</string>
-    <string name="server_error_archiving_unsupported">මෙම සේවාදායකය සංරක්ෂණයට සහය නොදක්වයි. ඔබේ පරිගණකයේ FlashCode යාවත්කාලීන කරන්න.</string>
+    <string name="server_error_uploads_unsupported">මෙම සේවාදායකය ගොනු ඇමිණුම් සඳහා සහාය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න.</string>
+    <string name="server_error_archiving_unsupported">මෙම සේවාදායකය සංරක්ෂණය සඳහා සහාය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">ඔබේ දේශීය ජාලයේ උපාංග වෙත සම්බන්ධ වීමට FlashCode හට අවසර නැහැ. සැකසීම් තුළ FlashCode සඳහා අවට උපාංග අවසරය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. නැවත `opencode pair --remote` ක්‍රියාත්මක කරන්න.</string>
-    <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වයි. පරිගණකයේ FlashCode යාවත්කාලීන කරන්න, නැත්නම් සේවාදායක විස්තර අතින් ඇතුළත් කරන්න.</string>
+    <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගලන සබැඳි සඳහා සහාය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න, නැතහොත් සේවාදායකය අතින් ඇතුළත් කරන්න.</string>
     <string name="server_error_notification_previews_need_https">සංකේතනය කළ දැනුම්දීම් පෙරදසුන් සඳහා HTTPS සේවාදායක සම්බන්ධතාවයක් අවශ්‍යයි.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

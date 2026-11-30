@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">ຊີ້ນຳ</string>
     <string name="system_delivery_queue">ຈັດເຂົ້າຄິວ</string>
     <string name="system_ask_title">ຖາມ FlashCode</string>
-    <string name="system_ask_description">ສົ່ງຂໍ້ຄວາມໄປຫາເຊດຊັນ FlashCode ໂດຍບໍ່ເປີດແອັບ.</string>
+    <string name="system_ask_description">ສົ່ງຂໍ້ຄວາມໄປຫາເຊສຊັນ FlashCode ໂດຍບໍ່ຕ້ອງເປີດແອັບ.</string>
     <string name="system_ask_message_title">ຂໍ້ຄວາມ</string>
     <string name="system_ask_message_placeholder">ຢາກໃຫ້ FlashCode ເຮັດຫຍັງ?</string>
     <string name="system_ask_session_title">ເຊດຊັນ</string>

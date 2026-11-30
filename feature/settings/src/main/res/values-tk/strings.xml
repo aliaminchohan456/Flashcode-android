@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Bildirişleri işlediň</string>
     <string name="settings_notifications_server_header">Serwer</string>
     <string name="settings_notifications_set_up_footer">FlashCode-dan plugini gurnamagy soraýan sessiýa açýar. Habary iberiň, soň täzeden barlaň.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serwere FlashCode notify plugini gerek.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serwere OpenCode notify plugini gerek.</string>
     <string name="settings_notifications_notify_plugin">Bildiriş plugini</string>
     <string name="settings_notifications_plugin_installed">Gurnalan</string>
     <string name="settings_notifications_plugin_not_running">Işlemeýär</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Göçürme paneliňizde jübütleşdiriş baglanyşygy ýok. opencode pair buýrugynyň görkezýän baglanyşygyny göçüriň we täzeden synanyşyň.</string>
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
-    <string name="settings_pairing_computer_hint">Kompýuteriňizde FlashCode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
+    <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenCode programmasynyň Sazlamalar → Jübütleme bölümini açyň ýa-da terminalda %1$s buýrugyny ýerine ýetiriň.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Pikirler</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Işleýiş gurşawy</string>
+    <string name="settings_runtime_version">Wersiýa %1$s</string>
+    <string name="settings_runtime_check">Täzelenmeleri barla</string>
+    <string name="settings_runtime_download">Işleýiş gurşawyny ýükle</string>
+    <string name="settings_runtime_apply">Ulgula we täzeden aç</string>
+    <string name="settings_runtime_cancel">Ýüklemäni ýatyr</string>
+    <string name="settings_runtime_rollback">Bilelikde gelen işleýiş gurşawyny ulan</string>
+    <string name="settings_runtime_status">Ýagdaý: %1$s</string>
+    <string name="settings_folders_title">Papkalar</string>
+    <string name="settings_folders_add">Papka goş</string>
+    <string name="settings_folders_open">Sessiýada aç</string>
+    <string name="settings_folders_remove">Aýyr</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Gurallar toplumy</string>
+    <string name="settings_toolchain_version">Wersiýa %1$s</string>
+    <string name="settings_toolchain_status">Ýagdaý: %1$s</string>
+    <string name="settings_toolchain_check">Gurallar toplumyny barla</string>
+    <string name="settings_toolchain_download">Gurallar toplumyny ýükle</string>
+    <string name="settings_toolchain_cancel">Ýüklemäni ýatyr</string>
+    <string name="settings_toolchain_remove">Gurallar toplumyny aýyr</string>
 </resources>

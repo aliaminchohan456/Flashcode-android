@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Вклучи известувања</string>
     <string name="settings_notifications_server_header">Сервер</string>
     <string name="settings_notifications_set_up_footer">Отвора сесија со барање FlashCode да го инсталира приклучокот. Испрати го барањето, па провери повторно.</string>
-    <string name="settings_notifications_plugin_needed_footer">На серверот му треба приклучокот за известувања на FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Серверот го бара додатокот OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">Приклучок за известувања</string>
     <string name="settings_notifications_plugin_installed">Инсталиран</string>
     <string name="settings_notifications_plugin_not_running">Не работи</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Во таблата со исечоци нема врска за спарување. Копирај ја врската што ја прикажува opencode pair, па обиди се повторно.</string>
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
-    <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во FlashCode или изврши %1$s во терминал.</string>
+    <string name="settings_pairing_computer_hint">На вашиот компјутер, отворете Поставки → Парење во OpenCode или извршете %1$s во терминал.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Препис</string>
     <string name="settings_sessions_thoughts_title">Размисли</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Извршна околина</string>
+    <string name="settings_runtime_version">Верзија %1$s</string>
+    <string name="settings_runtime_check">Провери за ажурирања</string>
+    <string name="settings_runtime_download">Преземи извршна околина</string>
+    <string name="settings_runtime_apply">Примени и рестартирај</string>
+    <string name="settings_runtime_cancel">Откажи преземање</string>
+    <string name="settings_runtime_rollback">Користи вградена извршна околина</string>
+    <string name="settings_runtime_status">Состојба: %1$s</string>
+    <string name="settings_folders_title">Папки</string>
+    <string name="settings_folders_add">Додај папка</string>
+    <string name="settings_folders_open">Отвори во сесија</string>
+    <string name="settings_folders_remove">Отстрани</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Синџир на алатки</string>
+    <string name="settings_toolchain_version">Верзија %1$s</string>
+    <string name="settings_toolchain_status">Состојба: %1$s</string>
+    <string name="settings_toolchain_check">Провери синџир на алатки</string>
+    <string name="settings_toolchain_download">Преземи синџир на алатки</string>
+    <string name="settings_toolchain_cancel">Откажи преземање</string>
+    <string name="settings_toolchain_remove">Отстрани синџир на алатки</string>
 </resources>

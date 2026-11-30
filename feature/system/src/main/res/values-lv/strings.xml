@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Virzīt</string>
     <string name="system_delivery_queue">Ievietot rindā</string>
     <string name="system_ask_title">Jautāt FlashCode</string>
-    <string name="system_ask_description">Nosūta ziņu FlashCode sesijai, neatverot lietotni.</string>
+    <string name="system_ask_description">Nosūta ziņojumu uz FlashCode sesiju, neatverot lietotni.</string>
     <string name="system_ask_message_title">Ziņa</string>
     <string name="system_ask_message_placeholder">Kas FlashCode jādara?</string>
     <string name="system_ask_session_title">Sesija</string>

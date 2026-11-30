@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Styr</string>
     <string name="system_delivery_queue">Legg i kø</string>
     <string name="system_ask_title">Spør FlashCode</string>
-    <string name="system_ask_description">Sender en melding til en FlashCode-sesjon uten å åpne appen.</string>
+    <string name="system_ask_description">Sender en melding til en FlashCode-økt uten å åpne appen.</string>
     <string name="system_ask_message_title">Melding</string>
     <string name="system_ask_message_placeholder">Hva skal FlashCode gjøre?</string>
     <string name="system_ask_session_title">Sesjon</string>

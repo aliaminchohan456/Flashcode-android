@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Мэдэгдэл асаах</string>
     <string name="settings_notifications_server_header">Сервер</string>
     <string name="settings_notifications_set_up_footer">FlashCode-оор нэмэлт суулгуулах хүсэлттэй сесс нээнэ. Хүсэлтийг илгээгээд дахин шалгана уу.</string>
-    <string name="settings_notifications_plugin_needed_footer">Серверт FlashCode мэдэгдлийн нэмэлт хэрэгтэй.</string>
+    <string name="settings_notifications_plugin_needed_footer">Серверт OpenCode notify plugin хэрэгтэй.</string>
     <string name="settings_notifications_notify_plugin">Мэдэгдлийн нэмэлт</string>
     <string name="settings_notifications_plugin_installed">Суулгасан</string>
     <string name="settings_notifications_plugin_not_running">Ажиллаагүй байна</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Түр санах ойд хослуулах холбоос алга. opencode pair ажиллуулахад гарсан холбоосыг хуулаад дахин оролдоно уу.</string>
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
-    <string name="settings_pairing_computer_hint">Компьютер дээрээ FlashCode-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
+    <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenCode-ийн Тохиргоо → Холболт руу орно уу, эсвэл терминалд %1$s ажиллуулна уу.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Дэлгэрэнгүй</string>
     <string name="settings_sessions_thoughts_title">Бодол</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Ажиллах орчин</string>
+    <string name="settings_runtime_version">Хувилбар %1$s</string>
+    <string name="settings_runtime_check">Шинэчлэлт шалгах</string>
+    <string name="settings_runtime_download">Ажиллах орчин татах</string>
+    <string name="settings_runtime_apply">Хэрэглээд дахин эхлүүлэх</string>
+    <string name="settings_runtime_cancel">Татахыг цуцлах</string>
+    <string name="settings_runtime_rollback">Багцлагдсан ажиллах орчин ашиглах</string>
+    <string name="settings_runtime_status">Төлөв: %1$s</string>
+    <string name="settings_folders_title">Хавтас</string>
+    <string name="settings_folders_add">Хавтас нэмэх</string>
+    <string name="settings_folders_open">Сесс дотор нээх</string>
+    <string name="settings_folders_remove">Хасах</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Хөгжүүлэгчийн хэрэгсэл</string>
+    <string name="settings_toolchain_version">Хувилбар %1$s</string>
+    <string name="settings_toolchain_status">Төлөв: %1$s</string>
+    <string name="settings_toolchain_check">Хөгжүүлэгчийн хэрэгсэл шалгах</string>
+    <string name="settings_toolchain_download">Хөгжүүлэгчийн хэрэгсэл татах</string>
+    <string name="settings_toolchain_cancel">Татахыг цуцлах</string>
+    <string name="settings_toolchain_remove">Хөгжүүлэгчийн хэрэгслийг хасах</string>
 </resources>

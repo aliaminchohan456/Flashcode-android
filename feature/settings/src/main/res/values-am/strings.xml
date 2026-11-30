@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">ማሳወቂያዎችን አብራ</string>
     <string name="settings_notifications_server_header">አገልጋይ</string>
     <string name="settings_notifications_set_up_footer">ፕለጊኑን እንዲጭን FlashCodeን የሚጠይቅ ክፍለ ጊዜ ይከፍታል። ጥያቄውን ይላኩና እንደገና ያረጋግጡ።</string>
-    <string name="settings_notifications_plugin_needed_footer">አገልጋዩ የFlashCode notify ፕለጊን ያስፈልገዋል።</string>
+    <string name="settings_notifications_plugin_needed_footer">አገልጋዩ OpenCode notify ፕለጊን ያስፈልገዋል።</string>
     <string name="settings_notifications_notify_plugin">የማሳወቂያ ፕለጊን</string>
     <string name="settings_notifications_plugin_installed">ተጭኗል</string>
     <string name="settings_notifications_plugin_not_running">እየሠራ አይደለም</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">በቅንጥብ ሰሌዳዎ ላይ የማጣመሪያ አገናኝ የለም። opencode pair የሚያሳየውን አገናኝ ኮፒ ያድርጉና እንደገና ይሞክሩ።</string>
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
-    <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የFlashCode ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
+    <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የ OpenCode ቅንብሮች → ማጣመርን ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ን ያስፈጽሙ።</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">የውይይት መዝገብ</string>
     <string name="settings_sessions_thoughts_title">ሐሳቦች</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">ራንታይም</string>
+    <string name="settings_runtime_version">ስሪት %1$s</string>
+    <string name="settings_runtime_check">ማሻሻያዎችን ፈትሽ</string>
+    <string name="settings_runtime_download">ራንታይም አውርድ</string>
+    <string name="settings_runtime_apply">ተግብር እና እንደገና አስጀምር</string>
+    <string name="settings_runtime_cancel">ማውረዱን ሰርዝ</string>
+    <string name="settings_runtime_rollback">በተካተተው ራንታይም ተጠቀም</string>
+    <string name="settings_runtime_status">ሁኔታ፦ %1$s</string>
+    <string name="settings_folders_title">አቃፊዎች</string>
+    <string name="settings_folders_add">አቃፊ አክል</string>
+    <string name="settings_folders_open">በክፍለ ጊዜ ውስጥ ክፈት</string>
+    <string name="settings_folders_remove">አስወግድ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">የመሳሪያ ስብስብ</string>
+    <string name="settings_toolchain_version">ስሪት %1$s</string>
+    <string name="settings_toolchain_status">ሁኔታ፦ %1$s</string>
+    <string name="settings_toolchain_check">የመሳሪያ ስብስቡን ፈትሽ</string>
+    <string name="settings_toolchain_download">የመሳሪያ ስብስብ አውርድ</string>
+    <string name="settings_toolchain_cancel">ማውረዱን ሰርዝ</string>
+    <string name="settings_toolchain_remove">የመሳሪያ ስብስቡን አስወግድ</string>
 </resources>

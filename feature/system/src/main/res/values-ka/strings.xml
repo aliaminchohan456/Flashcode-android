@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">მიმართვა</string>
     <string name="system_delivery_queue">რიგში ჩადგომა</string>
     <string name="system_ask_title">ჰკითხეთ FlashCode-ს</string>
-    <string name="system_ask_description">აგზავნის შეტყობინებას FlashCode-ის სესიაში აპის გახსნის გარეშე.</string>
+    <string name="system_ask_description">აგზავნის შეტყობინებას FlashCode სესიაში აპის გახსნის გარეშე.</string>
     <string name="system_ask_message_title">შეტყობინება</string>
     <string name="system_ask_message_placeholder">რა უნდა გააკეთოს FlashCode-მა?</string>
     <string name="system_ask_session_title">სესია</string>

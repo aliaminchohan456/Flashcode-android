@@ -49,10 +49,10 @@
     <string name="server_run_retry_now">%1$s · thử lại</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Không thể kết nối với máy chủ FlashCode</string>
+    <string name="server_error_unreachable">Không thể kết nối đến máy chủ OpenCode</string>
     <string name="server_error_folder_gone">Thư mục không còn tồn tại</string>
-    <string name="server_error_uploads_unsupported">Máy chủ này không hỗ trợ tệp đính kèm. Hãy cập nhật FlashCode trên máy tính.</string>
-    <string name="server_error_archiving_unsupported">Máy chủ này không hỗ trợ lưu trữ. Hãy cập nhật FlashCode trên máy tính của bạn.</string>
+    <string name="server_error_uploads_unsupported">Máy chủ này không hỗ trợ tệp đính kèm. Cập nhật OpenCode trên máy tính.</string>
+    <string name="server_error_archiving_unsupported">Máy chủ này không hỗ trợ lưu trữ. Cập nhật OpenCode trên máy tính.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode chưa được phép kết nối với thiết bị trên mạng cục bộ. Hãy bật quyền Thiết bị ở gần cho FlashCode trong Cài đặt rồi thử lại.</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Chạy lại `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Máy chủ này không hỗ trợ liên kết ghép cặp. Hãy cập nhật FlashCode trên máy tính hoặc nhập máy chủ thủ công.</string>
+    <string name="server_error_pairing_unsupported">Máy chủ này không hỗ trợ liên kết ghép nối. Cập nhật OpenCode trên máy tính, hoặc nhập máy chủ theo cách thủ công.</string>
     <string name="server_error_notification_previews_need_https">Bản xem trước thông báo được mã hóa cần kết nối HTTPS tới máy chủ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

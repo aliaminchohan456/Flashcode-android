@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Párosítási kód beolvasása</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">A számítógépén nyissa meg az FlashCode-ot, majd a Beállítások → Párosítás menüt, vagy futtassa az opencode pair --remote parancsot egy terminálban. Ezután olvassa be a kódot ezzel az eszközzel: %1$s.</string>
-    <string name="app_setup_install_title">Még nincs FlashCode-ja?</string>
+    <string name="app_setup_instructions">A számítógépeden nyisd meg az OpenCode-ot, és lépj a Beállítások → Párosítás menüpontra, vagy futtasd a terminálban az opencode pair --remote parancsot. Ezután olvasd be a kódot ezzel: %1$s.</string>
+    <string name="app_setup_install_title">Még nincs OpenCode-od?</string>
     <string name="app_setup_other_ways_to_install">További telepítési módok</string>
     <string name="app_setup_terminal_title">Vagy futtassa ezt egy terminálban</string>
     <string name="app_setup_terminal_detail">Bármely hálózatról működik.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Csatlakoztatva: %1$s</string>
-    <string name="app_pairing_invalid_code">Ez nem FlashCode-párosítási kód. Futtassa az opencode pair --remote parancsot a számítógépén, majd olvassa be a QR-kódot, vagy illessze be a kiírt linket.</string>
+    <string name="app_pairing_invalid_code">Ez nem OpenCode párosítási kód. Futtasd a számítógépeden az opencode pair --remote parancsot, majd olvasd be a QR-kódját, vagy illeszd be a kiírt hivatkozást.</string>
     <string name="app_pairing_unusable_address">A párosítási kódban lévő „%1$s” nem használható: %2$s.</string>
     <string name="app_pairing_loopback">Ez a kiszolgáló csak a localhost címen fogad kapcsolatokat, ezért ez az eszköz (%1$s) nem éri el. Futtassa inkább az opencode pair --remote parancsot a számítógépén; ez bármely hálózatról működik.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">legutóbb használt</string>
-    <string name="app_server_form_hint_new">A párosításhoz illessze be az `opencode pair --remote` által kiírt linket, vagy adja meg az FlashCode-kiszolgáló címét és jelszavát. A felhasználónév általában opencode.</string>
+    <string name="app_server_form_hint_new">A párosításhoz illeszd be az `opencode pair --remote` által kiírt hivatkozást, vagy használd az OpenCode-kiszolgálód címét és jelszavát. A felhasználónév általában opencode.</string>
     <string name="app_server_form_hint_edit_paired">A módosításokat a kiszolgálóhoz való csatlakozáskor mentjük. Ez párosított kiszolgáló, így a jelszava egy munkamenettoken; módosítás helyett olvasson be új párosítási kódot.</string>
     <string name="app_server_form_hint_edit">A módosításokat a kiszolgálóhoz való csatlakozáskor mentjük.</string>
 </resources>

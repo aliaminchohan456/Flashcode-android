@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Suuna</string>
     <string name="system_delivery_queue">Pane järjekorda</string>
     <string name="system_ask_title">Küsi FlashCode\'ilt</string>
-    <string name="system_ask_description">Saadab sõnumi FlashCode\'i seanssi rakendust avamata.</string>
+    <string name="system_ask_description">Saadab sõnumi FlashCode\'i seansile ilma rakendust avamata.</string>
     <string name="system_ask_message_title">Sõnum</string>
     <string name="system_ask_message_placeholder">Mida peaks FlashCode tegema?</string>
     <string name="system_ask_session_title">Seanss</string>

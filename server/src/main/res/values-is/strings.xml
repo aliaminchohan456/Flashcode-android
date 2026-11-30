@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · reynir aftur</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Ekki tókst að ná sambandi við FlashCode-netþjóninn</string>
+    <string name="server_error_unreachable">Náði ekki sambandi við OpenCode-þjóninn</string>
     <string name="server_error_folder_gone">Mappan er ekki lengur til</string>
-    <string name="server_error_uploads_unsupported">Þessi netþjónn styður ekki skráaviðhengi. Uppfærðu FlashCode á tölvunni þinni.</string>
-    <string name="server_error_archiving_unsupported">Þessi netþjónn styður ekki vistun í skjalasafn. Uppfærðu FlashCode á tölvunni þinni.</string>
+    <string name="server_error_uploads_unsupported">Þessi þjónn styður ekki skráarviðhengi. Uppfærðu OpenCode á tölvunni þinni.</string>
+    <string name="server_error_archiving_unsupported">Þessi þjónn styður ekki arkiveringu. Uppfærðu OpenCode á tölvunni þinni.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode hefur ekki leyfi til að tengjast tækjum á staðarnetinu þínu. Kveiktu á „Nálæg tæki“ fyrir FlashCode í stillingum og reyndu svo aftur.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Þessi pörunarkóði er útrunninn eða hefur þegar verið notaður. Keyrðu `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Þessi netþjónn styður ekki pörunartengla. Uppfærðu FlashCode á tölvunni eða sláðu inn netþjóninn handvirkt.</string>
+    <string name="server_error_pairing_unsupported">Þessi þjónn styður ekki pörunartengla. Uppfærðu OpenCode á tölvunni þinni eða sláðu þjóninn inn handvirkt.</string>
     <string name="server_error_notification_previews_need_https">Dulkóðuð forskoðun tilkynninga krefst HTTPS-tengingar við netþjón.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

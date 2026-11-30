@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">দিকনির্দেশ দিন</string>
     <string name="system_delivery_queue">সারিতে রাখুন</string>
     <string name="system_ask_title">FlashCode-কে জিজ্ঞেস করুন</string>
-    <string name="system_ask_description">অ্যাপ না খুলেই FlashCode সেশনে বার্তা পাঠায়।</string>
+    <string name="system_ask_description">অ্যাপ না খুলেই FlashCode সেশনে একটি বার্তা পাঠায়।</string>
     <string name="system_ask_message_title">বার্তা</string>
     <string name="system_ask_message_placeholder">FlashCode কী করবে?</string>
     <string name="system_ask_session_title">সেশন</string>
