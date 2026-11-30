@@ -16,6 +16,8 @@ android {
 dependencies {
     api(project(":core"))
     api(libs.okhttp)
+    // Walks SAF-granted document trees so scoped folders can be mirrored into app-private workspaces.
+    implementation(libs.androidx.documentfile)
     implementation(libs.okhttp.sse)
     testImplementation(libs.okhttp.mockwebserver)
     testFixturesApi(testFixtures(project(":core")))

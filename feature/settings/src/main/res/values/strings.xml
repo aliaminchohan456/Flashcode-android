@@ -321,4 +321,9 @@
     <string name="settings_runtime_apply">Apply and restart</string>
     <string name="settings_runtime_rollback">Use bundled runtime</string>
     <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Folders</string>
+    <string name="settings_folders_add">Add folder</string>
+    <string name="settings_folders_open">Open in session</string>
+    <string name="settings_folders_remove">Remove</string>
+    <string name="settings_folders_name">%1$s</string>
 </resources>

@@ -20,6 +20,7 @@ import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.files.SafFolderBridge
 import ai.opencode.server.runtime.RuntimeUpdater
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
@@ -113,6 +114,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val runtimeStatus: String = "bundled",
         val runtimeProgress: Float = 0f,
         val runtimeError: String? = null,
+        val safFolders: Set<String> = emptySet(),
     ) {
         enum class Root { settings, whatsNew }
 
@@ -174,6 +176,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class RuntimeDownloaded(val result: Result<Unit>) : Action
         data object RuntimeApplyTapped : Action
         data object RuntimeRollbackTapped : Action
+        data class SafFolderGranted(val uri: String) : Action
+        data class SafFolderImported(val result: Result<String>) : Action
+        data class SafFolderRemoved(val uri: String) : Action
+        data class SafFolderOpened(val uri: String) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
@@ -183,6 +189,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     sealed interface SettingsDelegate {
         /** Back at the root, or the swipe that closes Settings. */
         data object Close : SettingsDelegate
+        data class OpenFolder(val directory: String) : SettingsDelegate
         data class SwitchServer(val server: OpenCodeServer) : SettingsDelegate
         data class RenameServer(val server: OpenCodeServer, val name: String) : SettingsDelegate
         data object RetryConnection : SettingsDelegate
@@ -354,6 +361,28 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.RuntimeApplyTapped -> {
             val result = dependency(RuntimeUpdater.Key).apply(dependency(AppContext), state.runtimeVersion)
             Reduced(state.copy(runtimeStatus = if (result.isSuccess) "installed" else "failed", runtimeError = result.exceptionOrNull()?.message))
+        }
+        is Action.SafFolderGranted -> {
+            val bridge = dependency(SafFolderBridge.Key)
+            val context = dependency(AppContext)
+            Reduced(
+                state,
+                Effect.run { send -> send(Action.SafFolderImported(bridge.import(context, action.uri))) },
+            )
+        }
+        is Action.SafFolderImported -> Reduced(
+            state.copy(safFolders = dependency(SafFolderBridge.Key).granted()),
+            action.result.exceptionOrNull()?.let { null } ?: Effect.none(),
+        )
+        is Action.SafFolderRemoved -> {
+            val bridge = dependency(SafFolderBridge.Key)
+            bridge.remove(dependency(AppContext), action.uri)
+            Reduced(state.copy(safFolders = bridge.granted()))
+        }
+        is Action.SafFolderOpened -> {
+            val bridge = dependency(SafFolderBridge.Key)
+            val directory = bridge.mirrorDir(dependency(AppContext), action.uri).path
+            Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.OpenFolder(directory))))
         }
         Action.RuntimeRollbackTapped -> {
             dependency(RuntimeUpdater.Key).rollback(dependency(AppContext))

@@ -58,10 +58,13 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
@@ -342,6 +345,38 @@ private fun LazyListScope.runtimeSettingsSection(store: SettingsStore) {
     }
 }
 
+private fun LazyListScope.safFoldersSection(
+    store: SettingsStore,
+    launcher: androidx.activity.result.ActivityResultLauncher<android.net.Uri?>,
+) {
+    item(key = "saf-folders", contentType = "saf-folders") {
+        val folders by store.observe { it.safFolders }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(stringResource(R.string.settings_folders_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
+            folders.forEach { uri ->
+                SettingsRowFrame {
+                    Column {
+                        Text(
+                            stringResource(R.string.settings_folders_name, uri.substringAfterLast('/')),
+                            style = OpenCodeTextStyles.body,
+                            color = OpenCodeTheme.colors.text,
+                        )
+                        Row {
+                            TextButton(onClick = { store.send(SettingsFeature.Action.SafFolderOpened(uri)) }) {
+                                Text(stringResource(R.string.settings_folders_open))
+                            }
+                            TextButton(onClick = { store.send(SettingsFeature.Action.SafFolderRemoved(uri)) }) {
+                                Text(stringResource(R.string.settings_folders_remove))
+                            }
+                        }
+                    }
+                }
+            }
+            SettingsButtonRow(stringResource(R.string.settings_folders_add), onClick = { launcher.launch(null) })
+        }
+    }
+}
+
 @Composable
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
@@ -350,6 +385,9 @@ private fun SettingsRootPage(store: SettingsStore) {
     val notificationPermission by store.observe { it.notificationPermission }
     val server by store.observe { it.server }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
+    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) store.send(SettingsFeature.Action.SafFolderGranted(uri.toString()))
+    }
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
         store.send(SettingsFeature.Action.PagePushed(page))
@@ -359,6 +397,7 @@ private fun SettingsRootPage(store: SettingsStore) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
             item(key = "update", contentType = "update") { SettingsUpdateBar() }
             runtimeSettingsSection(store)
+            safFoldersSection(store, folderLauncher)
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,

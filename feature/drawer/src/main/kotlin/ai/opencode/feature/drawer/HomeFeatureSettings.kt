@@ -158,6 +158,10 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
             }
         is SettingsFeature.Action.Delegate -> when (val delegate = presented.action) {
             SettingsDelegate.Close -> Reduced(state.copy(settings = null))
+            is SettingsDelegate.OpenFolder -> {
+                val closed = state.copy(settings = null, drawerCloseRequests = state.drawerCloseRequests + 1)
+                Reduced(closed.openingDraft(directory = delegate.directory, reason = "the folder you chose"))
+            }
             is SettingsDelegate.SwitchServer -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.ServerSwitchTapped(delegate.server))))
             is SettingsDelegate.RenameServer ->
                 Reduced(state, Effect.send(Action.Delegate(DelegateAction.ServerRenamed(delegate.server, delegate.name))))
