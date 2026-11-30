@@ -62,6 +62,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -83,7 +85,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import ai.opencode.core.ui.LocalTopInsetConsumed
-import ai.opencode.core.ui.LocalTopInsetConsumed
 import ai.opencode.core.ui.LocalUpdateBarInfo
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.UpdateBarInfo
@@ -92,6 +93,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -103,6 +105,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -176,12 +179,13 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         store.send(AppFeature.Action.Task)
         store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
         store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
+        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
         // The system action inbox is started by `AppWideWork`, in the window that owns it.
         store.send(AppFeature.Action.PendingSharesRequested)
     }
     val hasHome by store.observe { it.home != null }
     val updateState by store.observe { it.update }
-    val updateBarShown by store.observe { it.update.showsBar }
+    val updateBarShown by store.observe { it.update.showsBar && it.home?.settings == null }
     val updateInfo = updateState.release?.let { release ->
         UpdateBarInfo(
             title = stringResource(R.string.app_update_available_title),
@@ -230,7 +234,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 LocalUpdateBarInfo provides updateInfo,
             ) {
             Column(Modifier.fillMaxSize()) {
-            UpdateBar(store)
+            if (updateBarShown) { UpdateBar(store) }
             Box(Modifier.weight(1f)) {
             if (hasHome) {
                 val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
@@ -238,7 +242,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                     action = AppFeature.Action::Home,
                 )
                 // The app's one media root: the fullscreen viewer covers the whole Home.
-                MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.opencode_app_mark)) }
+                MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.flashcode_logo)) }
             } else if (showsWelcome) {
                 val welcome = store.rememberScope<AppFeature.State, AppFeature.Action, WelcomeFeature.State, WelcomeFeature.Action>(
                     state = { it.welcome },
@@ -246,7 +250,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 )
                 val progress by store.observe { it.connectionProgressLabel }
                 val problem by store.observe { it.errorMessage }
-                WelcomeView(welcome, progress, problem, mark = painterResource(R.drawable.opencode_app_mark))
+                WelcomeView(welcome, progress, problem, mark = painterResource(R.drawable.flashcode_logo))
             } else {
                 ConnectionView(store)
             }
@@ -441,7 +445,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     modifier = Modifier.padding(top = if (savedServers.isEmpty()) 24.dp else 0.dp),
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.opencode_wordmark),
+                        painter = painterResource(R.drawable.flashcode_logo),
                         contentDescription = "OpenCode",
                         modifier = Modifier.size(width = 200.dp, height = 36.dp),
                         alignment = Alignment.CenterStart,
