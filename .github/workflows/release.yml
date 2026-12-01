@@ -2,7 +2,7 @@
 # true), at noon and 6 p.m. Central or when dispatched from dev with a bump (docs/releasing.md).
 #
 # - plan and build run repo code with read-only contents and no secrets, environment or OIDC
-#   token. build makes the unsigned prod bundle and APK and reports their SHA256SUMS digest.
+#   token. build makes the unsigned release bundle and APK and reports their SHA256SUMS digest.
 # - publish holds the release secrets. It checks out only .github/release/, verifies the build
 #   artifacts against that digest and treats them as data: it signs them and uploads the bundle to
 #   Play, never runs either. AWS credentials are step outputs passed to the one step that reads a
@@ -98,14 +98,14 @@ jobs:
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
-      - name: Build the unsigned prod release bundle and APK
+      - name: Build the unsigned release bundle and APK
         run: |
-          ./gradlew :app:bundleProdRelease :app:assembleProdRelease
+          ./gradlew :app:bundleRelease :app:assembleRelease
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/bundle/prodRelease/app-prod-release.aab "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}.aab"
-          cp app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}-unsigned.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}.aab"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/out/flashcode-${OC_VERSION_NAME}-unsigned.apk"
           # R8 renames classes in release; Play needs the mapping to show readable crash traces.
-          cp app/build/outputs/mapping/prodRelease/mapping.txt "$RUNNER_TEMP/out/mapping.txt"
+          cp app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/out/mapping.txt"
 
       - id: upload
         uses: ./.github/release/upload

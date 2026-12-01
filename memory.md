@@ -1,9 +1,11 @@
 # Project Memory — FlashCode
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 **Goal:** a premium Android-native, local-first OpenCode V2 client with real on-device execution and official remote compatibility.
 
 ## Current state
+
+- The dev product flavor was removed. One package remains (`ai.flashcode.android`). Debug adds `.debug` and the DEV launcher icon; release keeps the production icon and the `flashcode-v` update channel. The GitHub `dev-latest` release was left in place.
 
 - The official `anomalyco/opencode-android` Compose client is the foundation.
 - Real OpenCode `2.4.1-android` server executables run on Android Bionic for x86_64 and ARM64.
@@ -33,8 +35,8 @@
 - Emulator: `QuickPastePremiumQA`, Android 15/API 35, Google APIs x86_64, 1080×2400, 420 dpi
 - ADB serial: `emulator-5554`
 - Primary physical test device: Infinix_X6860, serial `1266925482000950`, Android 15, ARM64
-- Debug application IDs: `ai.flashcode.android.dev.debug` (dev) and `ai.flashcode.android.debug` (production)
-- Debug APKs: `app/build/outputs/apk/dev/debug/app-dev-debug.apk` and `app/build/outputs/apk/prod/debug/app-prod-debug.apk`
+- Debug application ID: `ai.flashcode.android.debug` (debug build type suffix only)
+- Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Research sources
 

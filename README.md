@@ -82,24 +82,20 @@ The first launch extracts and starts the local engine. App-private workspaces ne
 Requirements: **JDK 17**, **Android SDK 37**, and **Bun 1.4.5** to rebuild the bundled runtime.
 
 ```powershell
-.\gradlew.bat :app:assembleDevDebug
-.\gradlew.bat :app:assembleProdDebug
-.\gradlew.bat :app:bundleProdRelease
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:bundleRelease
 
 # Rebuild both bundled runtimes from the pinned upstream commit
 .\scripts\build-runtime.ps1
 ```
 
-Outputs are flavored:
-
 ```text
-app/build/outputs/apk/dev/debug/app-dev-debug.apk
-app/build/outputs/apk/prod/debug/app-prod-debug.apk
-app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk
-app/build/outputs/bundle/prodRelease/app-prod-release.aab
+app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/release/app-release-unsigned.apk
+app/build/outputs/bundle/release/app-release.aab
 ```
 
-Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting. The local server chooses a free loopback port per install and reuses it while available, so dev and production builds can run side by side.
+Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting. The local server chooses a free loopback port per install and reuses it while available. A debug install uses `ai.flashcode.android.debug`, so it does not replace the Play install.
 
 ## Verification
 
@@ -131,23 +127,22 @@ On the connected ARM64 phone:
 
 Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.md).
 
-## Dev and production variants
+## One app
 
-One repository builds two independent Android apps from the same codebase: dev (`ai.flashcode.android.dev`, FlashCode Dev, DEV icon, dev-latest channel) and production (`ai.flashcode.android`, FlashCode, main icon, latest stable channel). Both apps can be installed side by side and only see their own updates. Their local engines use separate allocated loopback ports. Build with `assembleDevDebug`, `assembleDevRelease`, `assembleProdDebug`, `bundleProdRelease`, or `assembleProdRelease`.
+There is one package, `ai.flashcode.android`, labeled FlashCode. Debug adds `.debug` and the DEV launcher icon; release and benchmark keep the production icon. The updater reads the latest stable GitHub release and `flashcode-v*.apk` only.
 
-The in-app updater checks GitHub Releases on launch, opens release notes for a newer build, downloads the APK atomically with size and SHA-256 verification, then hands it to Android's package installer. The **dev** channel follows the rolling `dev-latest` release and `flashcode-dev-*.apk`; production follows the latest stable release and `flashcode-v*.apk`.
+The in-app updater checks GitHub Releases on launch, opens release notes for a newer build, downloads the APK atomically with size and SHA-256 verification, then hands it to Android's package installer.
 
-### Published channels
+### Published release
 
 - Production: `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`.
-- Dev: `flashcode-dev-v1.0.0.apk`, 156,824,792 bytes, SHA-256 `3E381957F67E38144C7AE7A131917D614C70A1F5A1E41596D76578C1DF675B47`.
 
 ## Release artifact
 
 [v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
-apksigner sign --ks my-release.jks --out flashcode-signed.apk app\build\outputs\apk\prod\release\app-prod-release-unsigned.apk
+apksigner sign --ks my-release.jks --out flashcode-signed.apk app\build\outputs\apk\release\app-release-unsigned.apk
 ```
 
 ## Known limitations

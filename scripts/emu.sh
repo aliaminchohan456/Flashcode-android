@@ -63,8 +63,8 @@ case "$command" in
     ;;
   install)
     port=${2:-5554}
-    ./gradlew :app:assembleProdDebug
-    "$ADB" -s "emulator-$port" install -r -t app/build/outputs/apk/prod/debug/app-prod-debug.apk
+    ./gradlew :app:assembleDebug
+    "$ADB" -s "emulator-$port" install -r -t app/build/outputs/apk/debug/app-debug.apk
     "$ADB" -s "emulator-$port" shell am start -W -n "$APP_ID/ai.opencode.app.MainActivity"
     ;;
   shot)

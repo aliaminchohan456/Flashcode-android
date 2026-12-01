@@ -1,7 +1,9 @@
 # Tasks and Milestones — FlashCode
 
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
+
+The dev product flavor and the `dev-latest` update channel were removed. One app remains (`ai.flashcode.android`). Debug still adds `.debug` and uses the DEV launcher icon; release uses the production icon. The GitHub `dev-latest` release was not deleted.
 
 ## Milestone 10 — In-app GitHub update flow
 
@@ -253,6 +255,6 @@
 
 ## Next actions / final state
 
-1. Open the PR from `fix/release-runtime-hardening`; CI publishes the dev-latest asset.
+1. Open the PR from `fix/release-runtime-hardening`. CI runs `scripts/check.sh` and does not publish a rolling APK.
 2. Cut the next production release with `release.yml` and confirm the GitHub asset is `flashcode-vX.Y.Z.apk`.
 3. Remaining device QA stays scoped in the milestones above (accessibility/IME audit, measured performance/idle power, fault injection, remaining journey items).

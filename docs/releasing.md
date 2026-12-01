@@ -1,11 +1,10 @@
 # Releasing
 
-FlashCode ships from this repository as two independent Android applications:
+FlashCode ships as one Android application:
 
 | Channel | Package | GitHub release | APK asset |
 | --- | --- | --- | --- |
 | Production | `ai.flashcode.android` | latest stable `vX.Y.Z` | `flashcode-vX.Y.Z.apk` |
-| Dev | `ai.flashcode.android.dev` | rolling `dev-latest` | `flashcode-dev-<version>.apk` |
 
 GitHub Releases are the direct-download channel. Google Play uses the production package and the
 Play upload key. Because Play App Signing re-signs the published app, a GitHub APK and a Play
@@ -19,15 +18,9 @@ directly to a protected branch.
 
 ## Every pull request and push to dev
 
-`.github/workflows/ci.yml` runs `scripts/check.sh`: translations, debug assembly for both
-flavors, Android lint, and JVM tests. On a push to `dev`, CI also publishes the **dev debug**
-build to the rolling `dev-latest` pre-release:
-
-- source APK: `app/build/outputs/apk/dev/debug/app-dev-debug.apk`
-- asset: `flashcode-dev-0.1.<run_number>.apk`
-- versionName: `0.1.<run_number>-dev`
-
-The in-app dev updater reads that release and accepts only `flashcode-dev-*.apk`.
+`.github/workflows/ci.yml` runs `scripts/check.sh`: translations, debug assembly, Android lint,
+and JVM tests. It does not publish an APK. Debug builds use the DEV launcher icon and the
+`.debug` application id suffix; they still check the production update channel.
 
 ## Cutting a production release
 
@@ -40,10 +33,10 @@ gh workflow run release.yml --ref dev -f bump=patch   # or minor, major
 Each run:
 
 1. **plan** chooses `vX.Y.Z` and a monotonically increasing version code.
-2. **build** creates the unsigned production bundle and APK:
-   - `app/build/outputs/bundle/prodRelease/app-prod-release.aab`
-   - `app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk`
-   - R8 mapping from `app/build/outputs/mapping/prodRelease/mapping.txt`
+2. **build** creates the unsigned release bundle and APK:
+   - `app/build/outputs/bundle/release/app-release.aab`
+   - `app/build/outputs/apk/release/app-release-unsigned.apk`
+   - R8 mapping from `app/build/outputs/mapping/release/mapping.txt`
 3. **publish** verifies the build digest, signs both artifacts with the Play upload key, uploads
    the AAB to Google Play, and creates the GitHub release.
 4. The GitHub release carries exactly one update asset: `flashcode-vX.Y.Z.apk`.
@@ -56,7 +49,7 @@ installer.
 
 - Stable releases use Semantic Versioning tags: `v1.0.0`, `v1.1.0`, …
 - Production `versionName` comes from the tag; `versionCode` comes from the release workflow.
-- CI/dev builds use `0.1.<run_number>-dev`.
+- CI builds use `0.1.<run_number>`. There is no `-dev` version suffix.
 - Never lower a version code. Play rejects a code it has already seen.
 
 ## Credentials
@@ -86,9 +79,9 @@ the upload.
 If the automation is unavailable:
 
 ```powershell
-.\gradlew.bat :app:bundleProdRelease :app:assembleProdRelease
+.\gradlew.bat :app:bundleRelease :app:assembleRelease
 apksigner sign --ks my-release.jks --out flashcode-v1.0.0.apk ^
-  app\build\outputs\apk\prod\release\app-prod-release-unsigned.apk
+  app\build\outputs\apk\release\app-release-unsigned.apk
 ```
 
 Upload `flashcode-v1.0.0.apk` to the GitHub release and the AAB to Play. Record the SHA-256 of
