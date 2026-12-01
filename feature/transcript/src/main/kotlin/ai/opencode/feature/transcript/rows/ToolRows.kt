@@ -26,7 +26,6 @@ import ai.opencode.server.model.AgentDisplayName
 import ai.opencode.server.model.AgentFileChange
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
-import ai.opencode.server.model.fileChanges
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
 import ai.opencode.server.model.nonEmpty
@@ -473,7 +472,7 @@ private fun FileChangeCard(entry: TranscriptEntry, id: String, call: OpenCodeToo
 private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, headerDetail: String? = null) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
-    val change = call.fileChanges.firstOrNull()
+    val change = call.storedFileChanges?.firstOrNull()
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null
     val command = if (shellCommand == headerDetail) null else shellCommand
     val arguments = call.arguments.filter { (_, value) -> value != headerDetail }

@@ -20,6 +20,7 @@ import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.withStoredFileChanges
 import kotlin.time.Duration
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.TranscriptScan
@@ -927,7 +928,7 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
         is OpenCodeLiveContentEvent.ToolCalled ->
             upsertLiveTool(event.messageID, event.toolID, projection = projection) { call ->
                 if (call.status != OpenCodeToolCall.Status.Streaming) call
-                else call.copy(status = OpenCodeToolCall.Status.Running, input = event.input)
+                else call.copy(status = OpenCodeToolCall.Status.Running, input = event.input).withStoredFileChanges()
             }
         is OpenCodeLiveContentEvent.ToolProgress ->
             upsertLiveTool(event.messageID, event.toolID, projection = projection) { call ->
