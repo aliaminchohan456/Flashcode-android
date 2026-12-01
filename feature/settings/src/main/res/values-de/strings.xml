@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Benachrichtigungen aktivieren</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Öffnet eine Sitzung mit einer Bitte an FlashCode, das Plugin zu installieren. Sende die Nachricht und prüfe dann erneut.</string>
-    <string name="settings_notifications_plugin_needed_footer">Der Server benötigt das notify-Plugin von FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Der Server benötigt das OpenCode-Benachrichtigungs-Plugin.</string>
     <string name="settings_notifications_notify_plugin">Notify-Plugin</string>
     <string name="settings_notifications_plugin_installed">Installiert</string>
     <string name="settings_notifications_plugin_not_running">Läuft nicht</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Die Zwischenablage enthält keinen Kopplungslink. Kopiere den Link, den opencode pair ausgibt, und versuche es erneut.</string>
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
-    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in FlashCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
+    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung, oder führe %1$s in einem Terminal aus.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Gedanken</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Laufzeitumgebung</string>
+    <string name="settings_runtime_version">Version %1$s</string>
+    <string name="settings_runtime_check">Nach Updates suchen</string>
+    <string name="settings_runtime_download">Laufzeitumgebung herunterladen</string>
+    <string name="settings_runtime_apply">Übernehmen und neu starten</string>
+    <string name="settings_runtime_cancel">Download abbrechen</string>
+    <string name="settings_runtime_rollback">Mitgelieferte Laufzeitumgebung verwenden</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Ordner</string>
+    <string name="settings_folders_add">Ordner hinzufügen</string>
+    <string name="settings_folders_open">In Sitzung öffnen</string>
+    <string name="settings_folders_remove">Entfernen</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Entwicklungswerkzeuge</string>
+    <string name="settings_toolchain_version">Version %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Entwicklungswerkzeuge prüfen</string>
+    <string name="settings_toolchain_download">Entwicklungswerkzeuge herunterladen</string>
+    <string name="settings_toolchain_cancel">Download abbrechen</string>
+    <string name="settings_toolchain_remove">Entwicklungswerkzeuge entfernen</string>
 </resources>

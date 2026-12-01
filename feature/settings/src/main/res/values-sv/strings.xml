@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Slå på aviseringar</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Öppnar en session med en begäran till FlashCode att installera insticksprogrammet. Skicka den och kontrollera igen.</string>
-    <string name="settings_notifications_plugin_needed_footer">Servern behöver FlashCodes insticksprogram för aviseringar.</string>
+    <string name="settings_notifications_plugin_needed_footer">Servern behöver plugin-programmet OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">Insticksprogram för aviseringar</string>
     <string name="settings_notifications_plugin_installed">Installerat</string>
     <string name="settings_notifications_plugin_not_running">Körs inte</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Urklipp innehåller ingen parkopplingslänk. Kopiera länken som opencode pair skriver ut och försök igen.</string>
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
-    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i FlashCode på datorn, eller kör %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Öppna OpenCode på datorn och gå till Inställningar → Parkoppling, eller kör %1$s i en terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Tankar</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Körningsmiljö</string>
+    <string name="settings_runtime_version">Version %1$s</string>
+    <string name="settings_runtime_check">Sök efter uppdateringar</string>
+    <string name="settings_runtime_download">Ladda ned körningsmiljö</string>
+    <string name="settings_runtime_apply">Använd och starta om</string>
+    <string name="settings_runtime_cancel">Avbryt nedladdning</string>
+    <string name="settings_runtime_rollback">Använd medföljande körningsmiljö</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Mappar</string>
+    <string name="settings_folders_add">Lägg till mapp</string>
+    <string name="settings_folders_open">Öppna i session</string>
+    <string name="settings_folders_remove">Ta bort</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Verktygskedja</string>
+    <string name="settings_toolchain_version">Version %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Kontrollera verktygskedja</string>
+    <string name="settings_toolchain_download">Ladda ned verktygskedja</string>
+    <string name="settings_toolchain_cancel">Avbryt nedladdning</string>
+    <string name="settings_toolchain_remove">Ta bort verktygskedja</string>
 </resources>

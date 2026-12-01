@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skenēt pāra izveides kodu</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Datorā atver FlashCode un dodies uz Iestatījumi → Savienošana pārī vai terminālī izpildi opencode pair --remote. Tad skenē kodu ar šo %1$s.</string>
-    <string name="app_setup_install_title">Vēl nav FlashCode?</string>
+    <string name="app_setup_instructions">Datorā atveriet OpenCode un dodieties uz Iestatījumi → Savienošana pāros, vai terminālī palaidiet opencode pair --remote. Pēc tam noskenējiet kodu ar šo %1$s.</string>
+    <string name="app_setup_install_title">Vēl nav OpenCode?</string>
     <string name="app_setup_other_ways_to_install">Citi instalēšanas veidi</string>
     <string name="app_setup_terminal_title">Vai izpildi šo terminālī</string>
     <string name="app_setup_terminal_detail">Darbojas no jebkura tīkla.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
-    <string name="app_pairing_invalid_code">Tas nav FlashCode pāra izveides kods. Datorā palaid opencode pair --remote, tad skenē parādīto QR kodu vai ielīmē izvadīto saiti.</string>
+    <string name="app_pairing_invalid_code">Tas nav OpenCode savienošanas pāros kods. Datorā palaidiet opencode pair --remote, pēc tam noskenējiet tā QR kodu vai ielīmējiet saiti, ko tas izdrukā.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai localhost adresē, tāpēc no šī %1$s tam nevar piekļūt. Datorā palaid opencode pair --remote, kas ļauj pievienoties no jebkura tīkla.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">pēdējoreiz izmantots</string>
-    <string name="app_server_form_hint_new">Lai savienotu pārī, ielīmē saiti, ko izvada `opencode pair --remote`, vai izmanto sava FlashCode servera adresi un paroli. Lietotājvārds parasti ir opencode.</string>
+    <string name="app_server_form_hint_new">Ielīmējiet saiti, ko izdrukā `opencode pair --remote`, lai savienotu pāros, vai izmantojiet adresi un paroli, ar kuru darbojas jūsu OpenCode serveris. Lietotājvārds parasti ir opencode.</string>
     <string name="app_server_form_hint_edit_paired">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim. Šis serveris tika savienots pārī, tāpēc tā parole ir sesijas pilnvara; paroles maiņas vietā skenē jaunu pāra izveides kodu.</string>
     <string name="app_server_form_hint_edit">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim.</string>
 </resources>

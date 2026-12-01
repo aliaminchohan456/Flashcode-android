@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · retrying</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Couldn’t reach the FlashCode server</string>
+    <string name="server_error_unreachable">Couldn’t reach the OpenCode server</string>
     <string name="server_error_folder_gone">The folder is gone</string>
-    <string name="server_error_uploads_unsupported">This server doesn’t support file attachments. Update FlashCode on your computer.</string>
-    <string name="server_error_archiving_unsupported">This server doesn’t support archiving. Update FlashCode on your computer.</string>
+    <string name="server_error_uploads_unsupported">This server doesn’t support file attachments. Update OpenCode on your computer.</string>
+    <string name="server_error_archiving_unsupported">This server doesn’t support archiving. Update OpenCode on your computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode isn’t allowed to reach devices on your local network. Turn on Nearby devices for FlashCode in Settings, then try again.</string>
@@ -109,7 +109,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">This pairing code expired or was already used. Run `opencode pair --remote` again.</string>
-    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update FlashCode on your computer, or enter the server manually.</string>
+    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update OpenCode on your computer, or enter the server manually.</string>
     <string name="server_error_notification_previews_need_https">Encrypted notification previews need an HTTPS server connection.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

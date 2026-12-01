@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Meldingen inschakelen</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Opent een sessie met het verzoek aan FlashCode om de plug-in te installeren. Verzend het bericht en controleer opnieuw.</string>
-    <string name="settings_notifications_plugin_needed_footer">De server heeft de FlashCode notify-plug-in nodig.</string>
+    <string name="settings_notifications_plugin_needed_footer">De server heeft de OpenCode-notify-plugin nodig.</string>
     <string name="settings_notifications_notify_plugin">Notify-plug-in</string>
     <string name="settings_notifications_plugin_installed">Geïnstalleerd</string>
     <string name="settings_notifications_plugin_not_running">Niet actief</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Er staat geen koppellink op je klembord. Kopieer de link die opencode pair toont en probeer het opnieuw.</string>
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
-    <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in FlashCode, of voer %1$s uit in een terminal.</string>
+    <string name="settings_pairing_computer_hint">Open op je computer de Instellingen → Koppelen van OpenCode, of voer %1$s uit in een terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transcript</string>
     <string name="settings_sessions_thoughts_title">Gedachten</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Uitvoeringsomgeving</string>
+    <string name="settings_runtime_version">Versie %1$s</string>
+    <string name="settings_runtime_check">Controleren op updates</string>
+    <string name="settings_runtime_download">Uitvoeringsomgeving downloaden</string>
+    <string name="settings_runtime_apply">Toepassen en opnieuw starten</string>
+    <string name="settings_runtime_cancel">Download annuleren</string>
+    <string name="settings_runtime_rollback">Meegeleverde uitvoeringsomgeving gebruiken</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Mappen</string>
+    <string name="settings_folders_add">Map toevoegen</string>
+    <string name="settings_folders_open">Openen in sessie</string>
+    <string name="settings_folders_remove">Verwijderen</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Gereedschapsketen</string>
+    <string name="settings_toolchain_version">Versie %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Gereedschapsketen controleren</string>
+    <string name="settings_toolchain_download">Gereedschapsketen downloaden</string>
+    <string name="settings_toolchain_cancel">Download annuleren</string>
+    <string name="settings_toolchain_remove">Gereedschapsketen verwijderen</string>
 </resources>

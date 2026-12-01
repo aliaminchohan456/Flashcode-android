@@ -283,8 +283,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         fun errorReport(appVersion: String, build: String, generatedAt: java.time.Instant): String? {
             val message = errorMessage ?: return null
             val lines = mutableListOf(
-                "OpenCode connection error",
-                "App: OpenCode $appVersion ($build)",
+                "FlashCode connection error",
+                "App: FlashCode $appVersion ($build)",
                 "Report generated at: ${java.time.format.DateTimeFormatter.ISO_INSTANT.format(generatedAt.truncatedTo(java.time.temporal.ChronoUnit.SECONDS))}",
             )
             errorContext?.let { context ->
@@ -1217,7 +1217,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                send(Action.LocalRuntimeFailed(error.message?.take(1_000) ?: "Couldn’t start OpenCode on this phone."))
+                send(Action.LocalRuntimeFailed(error.message?.take(1_000) ?: "Couldn’t start FlashCode on this phone."))
             }
         }.cancellable(CancelID.LocalRuntime, cancelInFlight = true)
         return Reduced(

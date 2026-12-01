@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Bildirimleri aç</string>
     <string name="settings_notifications_server_header">Sunucu</string>
     <string name="settings_notifications_set_up_footer">FlashCode\'dan eklentiyi yüklemesini isteyen bir oturum açar. İstemi gönderin, ardından tekrar kontrol edin.</string>
-    <string name="settings_notifications_plugin_needed_footer">Sunucuda FlashCode notify eklentisi gerekiyor.</string>
+    <string name="settings_notifications_plugin_needed_footer">Sunucunun OpenCode notify eklentisine ihtiyacı var.</string>
     <string name="settings_notifications_notify_plugin">Bildirim eklentisi</string>
     <string name="settings_notifications_plugin_installed">Yüklü</string>
     <string name="settings_notifications_plugin_not_running">Çalışmıyor</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. opencode pair komutunun gösterdiği bağlantıyı kopyalayıp tekrar deneyin.</string>
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
-    <string name="settings_pairing_computer_hint">Bilgisayarınızda FlashCode\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
+    <string name="settings_pairing_computer_hint">Bilgisayarınızda OpenCode\'un Ayarlar → Eşleştirme bölümünü açın veya bir terminalde %1$s komutunu çalıştırın.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Yazışma</string>
     <string name="settings_sessions_thoughts_title">Düşünceler</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Çalışma zamanı</string>
+    <string name="settings_runtime_version">Sürüm %1$s</string>
+    <string name="settings_runtime_check">Güncellemeleri kontrol et</string>
+    <string name="settings_runtime_download">Çalışma zamanını indir</string>
+    <string name="settings_runtime_apply">Uygula ve yeniden başlat</string>
+    <string name="settings_runtime_cancel">İndirmeyi iptal et</string>
+    <string name="settings_runtime_rollback">Paketle gelen çalışma zamanını kullan</string>
+    <string name="settings_runtime_status">Durum: %1$s</string>
+    <string name="settings_folders_title">Klasörler</string>
+    <string name="settings_folders_add">Klasör ekle</string>
+    <string name="settings_folders_open">Oturumda aç</string>
+    <string name="settings_folders_remove">Kaldır</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Araç zinciri</string>
+    <string name="settings_toolchain_version">Sürüm %1$s</string>
+    <string name="settings_toolchain_status">Durum: %1$s</string>
+    <string name="settings_toolchain_check">Araç zincirini kontrol et</string>
+    <string name="settings_toolchain_download">Araç zincirini indir</string>
+    <string name="settings_toolchain_cancel">İndirmeyi iptal et</string>
+    <string name="settings_toolchain_remove">Araç zincirini kaldır</string>
 </resources>

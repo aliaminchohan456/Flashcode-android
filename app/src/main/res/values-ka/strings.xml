@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">დაწყვილების კოდის სკანირება</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">კომპიუტერზე გახსენით FlashCode და გადადით პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით opencode pair --remote. შემდეგ დაასკანირეთ კოდი ამ %1$s-ით.</string>
-    <string name="app_setup_install_title">ჯერ არ გაქვთ FlashCode?</string>
+    <string name="app_setup_instructions">კომპიუტერზე გახსენით OpenCode და გადადით პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით opencode pair --remote. შემდეგ დაასკანირეთ კოდი ამ %1$s-ით.</string>
+    <string name="app_setup_install_title">ჯერ არ გაქვთ OpenCode?</string>
     <string name="app_setup_other_ways_to_install">დაყენების სხვა გზები</string>
     <string name="app_setup_terminal_title">ან გაუშვით ეს ტერმინალში</string>
     <string name="app_setup_terminal_detail">მუშაობს ნებისმიერი ქსელიდან.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
-    <string name="app_pairing_invalid_code">ეს FlashCode-ის დაწყვილების კოდი არ არის. კომპიუტერზე გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ მისი QR კოდი ან ჩასვით მიღებული ბმული.</string>
+    <string name="app_pairing_invalid_code">ეს არ არის OpenCode-ის დაწყვილების კოდი. კომპიუტერზე გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ მისი QR კოდი ან ჩასვით ბმული, რომელსაც ის დაბეჭდავს.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
     <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე იღებს კავშირებს, ამიტომ ეს %1$s მას ვერ უკავშირდება. კომპიუტერზე გაუშვით opencode pair --remote — ის ნებისმიერი ქსელიდან მუშაობს.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ბოლოს გამოყენებული</string>
-    <string name="app_server_form_hint_new">დასაწყვილებლად ჩასვით `opencode pair --remote` ბრძანებით მიღებული ბმული, ან გამოიყენეთ თქვენი FlashCode სერვერის მისამართი და პაროლი. მომხმარებლის სახელი, ჩვეულებრივ, არის opencode.</string>
+    <string name="app_server_form_hint_new">ჩასვით ბმული, რომელსაც `opencode pair --remote` გამოიტანს დასაწყვილებლად, ან გამოიყენეთ მისამართი და პაროლი, რომლებითაც თქვენი OpenCode სერვერი მუშაობს. მომხმარებლის სახელი ჩვეულებრივ opencode-ია.</string>
     <string name="app_server_form_hint_edit_paired">ცვლილებები სერვერთან დაკავშირებისას შეინახება. ეს სერვერი დაწყვილებულია, ამიტომ მისი პაროლი სესიის ტოკენია; შეცვლის ნაცვლად დაასკანირეთ დაწყვილების ახალი კოდი.</string>
     <string name="app_server_form_hint_edit">ცვლილებები სერვერთან დაკავშირებისას შეინახება.</string>
 </resources>

@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Роҳнамоӣ</string>
     <string name="system_delivery_queue">Навбат</string>
     <string name="system_ask_title">Аз FlashCode пурсед</string>
-    <string name="system_ask_description">Бе кушодани барнома ба сессияи FlashCode паём мефиристад.</string>
+    <string name="system_ask_description">Паёмро ба сессияи FlashCode бе кушодани барнома мефиристад.</string>
     <string name="system_ask_message_title">Паём</string>
     <string name="system_ask_message_placeholder">FlashCode бояд чӣ кор кунад?</string>
     <string name="system_ask_session_title">Сессия</string>

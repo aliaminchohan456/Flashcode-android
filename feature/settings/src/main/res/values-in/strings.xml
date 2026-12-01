@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">Aktifkan notifikasi</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Membuka sesi untuk meminta FlashCode memasang plugin. Kirim pesannya, lalu periksa lagi.</string>
-    <string name="settings_notifications_plugin_needed_footer">Server memerlukan plugin FlashCode notify.</string>
+    <string name="settings_notifications_plugin_needed_footer">Server memerlukan plugin notify OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin notify</string>
     <string name="settings_notifications_plugin_installed">Terpasang</string>
     <string name="settings_notifications_plugin_not_running">Tidak berjalan</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin tautan yang ditampilkan opencode pair, lalu coba lagi.</string>
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di FlashCode, atau jalankan %1$s di terminal.</string>
+    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Setelan → Penyandingan OpenCode, atau jalankan %1$s di terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkrip</string>
     <string name="settings_sessions_thoughts_title">Pemikiran</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Runtime</string>
+    <string name="settings_runtime_version">Versi %1$s</string>
+    <string name="settings_runtime_check">Periksa pembaruan</string>
+    <string name="settings_runtime_download">Unduh runtime</string>
+    <string name="settings_runtime_apply">Terapkan dan mulai ulang</string>
+    <string name="settings_runtime_cancel">Batalkan unduhan</string>
+    <string name="settings_runtime_rollback">Gunakan runtime bawaan</string>
+    <string name="settings_runtime_status">Status: %1$s</string>
+    <string name="settings_folders_title">Folder</string>
+    <string name="settings_folders_add">Tambah folder</string>
+    <string name="settings_folders_open">Buka dalam sesi</string>
+    <string name="settings_folders_remove">Hapus</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Toolchain</string>
+    <string name="settings_toolchain_version">Versi %1$s</string>
+    <string name="settings_toolchain_status">Status: %1$s</string>
+    <string name="settings_toolchain_check">Periksa toolchain</string>
+    <string name="settings_toolchain_download">Unduh toolchain</string>
+    <string name="settings_toolchain_cancel">Batalkan unduhan</string>
+    <string name="settings_toolchain_remove">Hapus toolchain</string>
 </resources>

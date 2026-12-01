@@ -16,6 +16,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.withStoredFileChanges
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -342,6 +343,7 @@ class TranscriptCachePersistence(
                 runCatching {
                     storage.data()?.let { data ->
                         CachedTranscriptSnapshots.persistenceJson.decodeFromString(CachedTranscriptSnapshots.serializer(), data.decodeToString())
+                            .restoringFileChanges()
                     }
                 }.getOrNull()
             }
@@ -362,6 +364,40 @@ class TranscriptCachePersistence(
             )
         }
     }
+}
+
+/**
+ * The patch is not in the JSON. Fill it after a successful decode, on this read, which prefetch
+ * already runs off the main thread. A direct decoder is left alone.
+ */
+private fun CachedTranscriptSnapshots.restoringFileChanges(): CachedTranscriptSnapshots {
+    var changed = false
+    val restored = ArrayList<CachedTranscriptSnapshots.Entry>(entries.size)
+    for (entry in entries) {
+        var itemsChanged = false
+        val items = ArrayList<OpenCodeTranscriptItem>(entry.items.size)
+        for (item in entry.items) {
+            val tool = item as? OpenCodeTranscriptItem.Tool
+            if (tool == null) {
+                items += item
+                continue
+            }
+            val call = tool.call.withStoredFileChanges()
+            if (call === tool.call) {
+                items += item
+            } else {
+                itemsChanged = true
+                items += tool.copy(call = call)
+            }
+        }
+        if (itemsChanged) {
+            changed = true
+            restored += entry.copy(items = items)
+        } else {
+            restored += entry
+        }
+    }
+    return if (changed) copy(entries = restored) else this
 }
 
 /**

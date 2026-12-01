@@ -3,7 +3,9 @@ package ai.opencode.server
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.model.OpenCodeCompaction
 import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -88,6 +90,50 @@ class TranscriptCachePersistenceTests {
 
         assertEquals(second, persistence.load())
         assertEquals(second, decoder.decodeFromString(CachedTranscriptSnapshots.serializer(), requireNotNull(storage.data()).decodeToString()))
+    }
+
+    @Test
+    fun loadRestoresAWritePatchThatTheJsonLeavesUnset() {
+        val memory = TranscriptCachePersistence.Storage.Memory()
+        val storage = TranscriptCachePersistence.Storage.inMemory(memory)
+        val persistence = TranscriptCachePersistence.make(storage)
+        val call = OpenCodeToolCall(
+            callID = "c1",
+            name = "write",
+            status = OpenCodeToolCall.Status.Completed,
+            input = OpenCodeJSONValue.Object(
+                mapOf(
+                    "path" to OpenCodeJSONValue.Str("src/A.kt"),
+                    "content" to OpenCodeJSONValue.Str("alpha\nbeta"),
+                ),
+            ),
+            output = emptyList(),
+            metadata = emptyMap(),
+        )
+        val snapshot = CachedTranscriptSnapshots(
+            entries = listOf(
+                CachedTranscriptSnapshots.Entry(
+                    serverID = "server",
+                    sessionID = "ses",
+                    updatedAt = date(1),
+                    items = listOf(OpenCodeTranscriptItem.Tool(id = "t", call = call)),
+                ),
+            ),
+        )
+        persistence.schedule(snapshot)
+        persistence.flush()
+        val bytes = requireNotNull(storage.data())
+        val raw = CachedTranscriptSnapshots.persistenceJson.decodeFromString(
+            CachedTranscriptSnapshots.serializer(),
+            bytes.decodeToString(),
+        )
+        val rawCall = (raw.entries.single().items.single() as OpenCodeTranscriptItem.Tool).call
+        assertNull(rawCall.storedFileChanges)
+        val restored = requireNotNull(persistence.load())
+        val stored = (restored.entries.single().items.single() as OpenCodeTranscriptItem.Tool).call.storedFileChanges
+        val patch = requireNotNull(stored).single().patch
+        assertTrue(patch!!.startsWith("--- a/src/A.kt\n+++ b/src/A.kt\n"))
+        assertTrue(patch.lineSequence().drop(2).count() <= 24)
     }
 
     @Test

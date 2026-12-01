@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Stýra</string>
     <string name="system_delivery_queue">Setja í biðröð</string>
     <string name="system_ask_title">Spyrja FlashCode</string>
-    <string name="system_ask_description">Sendir skilaboð í FlashCode-setu án þess að opna forritið.</string>
+    <string name="system_ask_description">Sendir skilaboð í FlashCode-lotu án þess að opna appið.</string>
     <string name="system_ask_message_title">Skilaboð</string>
     <string name="system_ask_message_placeholder">Hvað á FlashCode að gera?</string>
     <string name="system_ask_session_title">Seta</string>

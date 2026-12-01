@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Bildirishnomalarni yoqish</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">FlashCode’dan plaginni o‘rnatishni so‘raydigan sessiya ochiladi. Xabarni yuboring, keyin yana tekshiring.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverga FlashCode notify plagini kerak.</string>
+    <string name="settings_notifications_plugin_needed_footer">Serverga OpenCode notify plagini kerak.</string>
     <string name="settings_notifications_notify_plugin">Bildirishnoma plagini</string>
     <string name="settings_notifications_plugin_installed">O‘rnatilgan</string>
     <string name="settings_notifications_plugin_not_running">Ishlamayapti</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Buferda juftlash havolasi yo‘q. opencode pair chiqargan havolani nusxalab, qayta urinib ko‘ring.</string>
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
-    <string name="settings_pairing_computer_hint">Kompyuteringizda FlashCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
+    <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode’ning Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini ishga tushiring.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Fikrlar</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Bajarilish muhiti</string>
+    <string name="settings_runtime_version">Versiya %1$s</string>
+    <string name="settings_runtime_check">Yangilanishlarni tekshirish</string>
+    <string name="settings_runtime_download">Bajarilish muhitini yuklab olish</string>
+    <string name="settings_runtime_apply">Qo\'llash va qayta ishga tushirish</string>
+    <string name="settings_runtime_cancel">Yuklab olishni bekor qilish</string>
+    <string name="settings_runtime_rollback">Birga kelgan bajarilish muhitidan foydalanish</string>
+    <string name="settings_runtime_status">Holat: %1$s</string>
+    <string name="settings_folders_title">Jildlar</string>
+    <string name="settings_folders_add">Jild qo\'shish</string>
+    <string name="settings_folders_open">Sessiyada ochish</string>
+    <string name="settings_folders_remove">Olib tashlash</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Asboblar to\'plami</string>
+    <string name="settings_toolchain_version">Versiya %1$s</string>
+    <string name="settings_toolchain_status">Holat: %1$s</string>
+    <string name="settings_toolchain_check">Asboblar to\'plamini tekshirish</string>
+    <string name="settings_toolchain_download">Asboblar to\'plamini yuklab olish</string>
+    <string name="settings_toolchain_cancel">Yuklab olishni bekor qilish</string>
+    <string name="settings_toolchain_remove">Asboblar to\'plamini olib tashlash</string>
 </resources>

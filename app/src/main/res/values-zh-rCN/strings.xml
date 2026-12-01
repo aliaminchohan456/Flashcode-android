@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">扫描配对码</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">在电脑上打开 FlashCode，前往设置 → 配对，或在终端运行 opencode pair --remote。然后用此%1$s扫码。</string>
-    <string name="app_setup_install_title">还没有 FlashCode？</string>
+    <string name="app_setup_instructions">在电脑上打开 OpenCode，前往“设置”→“配对”，或在终端中运行 opencode pair --remote。然后用此 %1$s 扫描二维码。</string>
+    <string name="app_setup_install_title">还没有 OpenCode？</string>
     <string name="app_setup_other_ways_to_install">其他安装方式</string>
     <string name="app_setup_terminal_title">也可在终端运行以下命令</string>
     <string name="app_setup_terminal_detail">任何网络下都能使用。</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
-    <string name="app_pairing_invalid_code">这不是 FlashCode 配对码。请在电脑上运行 opencode pair --remote，然后扫描生成的二维码或粘贴输出的链接。</string>
+    <string name="app_pairing_invalid_code">这不是 OpenCode 配对码。请在电脑上运行 opencode pair --remote，然后扫描其二维码或粘贴它输出的链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
     <string name="app_pairing_loopback">该服务器仅监听 localhost，因此这台 %1$s 无法访问。请改为在电脑上运行 opencode pair --remote，即可通过任意网络连接。</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">粘贴 `opencode pair --remote` 输出的链接进行配对，或使用 FlashCode 服务器运行时的地址和密码。用户名通常为 opencode。</string>
+    <string name="app_server_form_hint_new">粘贴 `opencode pair --remote` 输出的链接，或粘贴你的 OpenCode 服务器使用的地址和密码。地址为 opencode。</string>
     <string name="app_server_form_hint_edit_paired">连接此服务器后将保存更改。此服务器已通过配对连接，密码是会话令牌；请扫描新的配对码，不要修改密码。</string>
     <string name="app_server_form_hint_edit">连接此服务器后将保存更改。</string>
 </resources>

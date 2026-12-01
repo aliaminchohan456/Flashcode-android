@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Имлоро санҷед ё ҷустуҷӯи нав кунед.</string>
     <string name="composer_model_load_failed_title">Бор кардани моделҳо нашуд</string>
     <string name="composer_model_empty_title">Моделҳо нестанд</string>
-    <string name="composer_model_empty_message">Дар FlashCode дар компютери худ таъминкунандаро пайваст кунед ва аз нав кӯшиш кунед.</string>
+    <string name="composer_model_empty_message">Дар OpenCode дар компютери худ як провайдерро пайваст кунед, баъд аз нав кӯшиш кунед.</string>
     <string name="composer_model_unfavorite">Аз баргузидаҳо хориҷ кунед</string>
     <string name="composer_model_favorite">Ба баргузидаҳо илова кунед</string>
     <string name="composer_model_choose_description">Модели интихоб кунед</string>

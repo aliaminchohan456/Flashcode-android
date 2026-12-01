@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Értesítések bekapcsolása</string>
     <string name="settings_notifications_server_header">Kiszolgáló</string>
     <string name="settings_notifications_set_up_footer">Megnyit egy munkamenetet, amelyben megkéri az FlashCode-ot a beépülő modul telepítésére. Küldje el az utasítást, majd ellenőrizze újra.</string>
-    <string name="settings_notifications_plugin_needed_footer">A kiszolgálóhoz szükséges az FlashCode notify beépülő modul.</string>
+    <string name="settings_notifications_plugin_needed_footer">A kiszolgálónak szüksége van az OpenCode notify bővítményre.</string>
     <string name="settings_notifications_notify_plugin">Notify beépülő modul</string>
     <string name="settings_notifications_plugin_installed">Telepítve</string>
     <string name="settings_notifications_plugin_not_running">Nem fut</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki az opencode pair által kiírt linket, majd próbálja újra.</string>
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
-    <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az FlashCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
+    <string name="settings_pairing_computer_hint">A számítógépeden nyisd meg az OpenCode Beállítások → Párosítás menüpontját, vagy futtasd a terminálban: %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Átirat</string>
     <string name="settings_sessions_thoughts_title">Gondolatok</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Futtatókörnyezet</string>
+    <string name="settings_runtime_version">Verzió %1$s</string>
+    <string name="settings_runtime_check">Frissítések keresése</string>
+    <string name="settings_runtime_download">Futtatókörnyezet letöltése</string>
+    <string name="settings_runtime_apply">Alkalmazás és újraindítás</string>
+    <string name="settings_runtime_cancel">Letöltés megszakítása</string>
+    <string name="settings_runtime_rollback">Beépített futtatókörnyezet használata</string>
+    <string name="settings_runtime_status">Állapot: %1$s</string>
+    <string name="settings_folders_title">Mappák</string>
+    <string name="settings_folders_add">Mappa hozzáadása</string>
+    <string name="settings_folders_open">Megnyitás munkamenetben</string>
+    <string name="settings_folders_remove">Eltávolítás</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Eszközlánc</string>
+    <string name="settings_toolchain_version">Verzió %1$s</string>
+    <string name="settings_toolchain_status">Állapot: %1$s</string>
+    <string name="settings_toolchain_check">Eszközlánc ellenőrzése</string>
+    <string name="settings_toolchain_download">Eszközlánc letöltése</string>
+    <string name="settings_toolchain_cancel">Letöltés megszakítása</string>
+    <string name="settings_toolchain_remove">Eszközlánc eltávolítása</string>
 </resources>

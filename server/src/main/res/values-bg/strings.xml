@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · повторен опит</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Няма връзка със сървъра на FlashCode</string>
+    <string name="server_error_unreachable">Сървърът на OpenCode е недостъпен</string>
     <string name="server_error_folder_gone">Папката вече не съществува</string>
-    <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте FlashCode на компютъра си.</string>
-    <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте FlashCode на компютъра си.</string>
+    <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenCode на компютъра си.</string>
+    <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenCode на компютъра си.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode няма разрешение за достъп до устройства в локалната ви мрежа. Включете „Устройства в близост“ за FlashCode в настройките и опитайте отново.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Изпълнете `opencode pair --remote` отново.</string>
-    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте FlashCode на компютъра си или въведете сървъра ръчно.</string>
+    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenCode на компютъра си или въведете сървъра ръчно.</string>
     <string name="server_error_notification_previews_need_https">Шифрованите прегледи на известия изискват HTTPS връзка със сървъра.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

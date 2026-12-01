@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Bijsturen</string>
     <string name="system_delivery_queue">In wachtrij plaatsen</string>
     <string name="system_ask_title">Vraag FlashCode</string>
-    <string name="system_ask_description">Verzendt een bericht naar een FlashCode-sessie zonder de app te openen.</string>
+    <string name="system_ask_description">Stuurt een bericht naar een FlashCode-sessie zonder de app te openen.</string>
     <string name="system_ask_message_title">Bericht</string>
     <string name="system_ask_message_placeholder">Wat moet FlashCode doen?</string>
     <string name="system_ask_session_title">Sessie</string>

@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Điều hướng</string>
     <string name="system_delivery_queue">Xếp hàng</string>
     <string name="system_ask_title">Hỏi FlashCode</string>
-    <string name="system_ask_description">Gửi tin nhắn đến một phiên FlashCode mà không mở ứng dụng.</string>
+    <string name="system_ask_description">Gửi tin nhắn đến phiên FlashCode mà không cần mở ứng dụng.</string>
     <string name="system_ask_message_title">Tin nhắn</string>
     <string name="system_ask_message_placeholder">Bạn muốn FlashCode làm gì?</string>
     <string name="system_ask_session_title">Phiên</string>

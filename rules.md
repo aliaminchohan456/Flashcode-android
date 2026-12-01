@@ -1,4 +1,4 @@
-# Engineering Rules — OpenCode Android
+# Engineering Rules — FlashCode
 
 ## 1. Scope and source integrity
 

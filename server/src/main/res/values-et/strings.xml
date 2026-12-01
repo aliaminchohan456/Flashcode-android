@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · uuesti proovimine</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">FlashCode\'i serveriga ei saanud ühendust</string>
+    <string name="server_error_unreachable">OpenCode\'i serveriga ei õnnestunud ühendust saada</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
-    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis FlashCode\'i.</string>
-    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda FlashCode\'i oma arvutis.</string>
+    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Värskendage arvutis OpenCode\'i.</string>
+    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Värskendage arvutis OpenCode\'i.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode\'il pole luba kohaliku võrgu seadmetega ühendust luua. Luba seadetes FlashCode\'ile juurdepääs läheduses olevatele seadmetele ja proovi uuesti.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Käivita uuesti `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda arvutis FlashCode\'i või sisesta server käsitsi.</string>
+    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Värskendage arvutis OpenCode\'i või sisestage server käsitsi.</string>
     <string name="server_error_notification_previews_need_https">Krüpteeritud teavituste eelvaated vajavad HTTPS-ühendust serveriga.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

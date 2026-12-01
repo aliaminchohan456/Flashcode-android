@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Orientar</string>
     <string name="system_delivery_queue">Poner en cola</string>
     <string name="system_ask_title">Preguntar a FlashCode</string>
-    <string name="system_ask_description">Envía un mensaje a una sesión de FlashCode sin abrir la aplicación.</string>
+    <string name="system_ask_description">Envía un mensaje a una sesión de FlashCode sin abrir la app.</string>
     <string name="system_ask_message_title">Mensaje</string>
     <string name="system_ask_message_placeholder">¿Qué quieres que haga FlashCode?</string>
     <string name="system_ask_session_title">Sesión</string>

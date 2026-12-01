@@ -82,8 +82,10 @@ class LocalRuntimeService : Service() {
         updateWakeLock()
         scope.launch {
             lifecycleMutex.withLock {
-                if (intent?.action == ACTION_RESTART) dependency(LocalRuntimeClient).stop()
-                runCatching { dependency(LocalRuntimeClient).ensureStarted() }
+                runCatching {
+                    if (intent?.action == ACTION_RESTART) dependency(LocalRuntimeClient).restart()
+                    else dependency(LocalRuntimeClient).ensureStarted()
+                }
             }
             if (generation == startGeneration) starting = false
             updateWakeLock()

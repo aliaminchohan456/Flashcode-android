@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Usměrnit</string>
     <string name="system_delivery_queue">Zařadit do fronty</string>
     <string name="system_ask_title">Zeptat se FlashCode</string>
-    <string name="system_ask_description">Odešle zprávu do relace FlashCode bez otevření aplikace.</string>
+    <string name="system_ask_description">Odešle zprávu do relace FlashCode, aniž by otevřel aplikaci.</string>
     <string name="system_ask_message_title">Zpráva</string>
     <string name="system_ask_message_placeholder">Co má FlashCode udělat?</string>
     <string name="system_ask_session_title">Relace</string>

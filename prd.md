@@ -1,6 +1,6 @@
-# Product Requirements Document — OpenCode Android
+# Product Requirements Document — FlashCode
 
-**Product:** OpenCode Android (local-first fork)  
+**Product:** FlashCode (local-first fork of OpenCode Android)
 **Document status:** Approved for implementation  
 **Last updated:** 2026-11-29  
 **Primary device:** Android 15 / API 35, 1080 × 2400, 420 dpi, x86_64 emulator `QuickPastePremiumQA`  

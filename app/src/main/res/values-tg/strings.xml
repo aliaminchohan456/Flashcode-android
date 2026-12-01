@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Рамзи ҷуфткуниро скан кунед</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Дар компютер FlashCode-ро кушоед ва ба Танзимотҳо → Ҷуфткунӣ гузаред ё дар терминал opencode pair --remote-ро иҷро кунед. Сипас рамзро бо ин %1$s скан кунед.</string>
-    <string name="app_setup_install_title">Ҳанӯз FlashCode надоред?</string>
+    <string name="app_setup_instructions">Дар компютери худ OpenCode-ро кушоед ва ба Танзимот → Ҷуфтсозӣ равед, ё дар терминал `opencode pair --remote`-ро иҷро кунед. Сипас рамзро бо ин %1$s скан кунед.</string>
+    <string name="app_setup_install_title">Ҳанӯз OpenCode надоред?</string>
     <string name="app_setup_other_ways_to_install">Роҳҳои дигари насб</string>
     <string name="app_setup_terminal_title">Ё инро дар терминал иҷро кунед</string>
     <string name="app_setup_terminal_detail">Аз ҳар шабака кор мекунад.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ба %1$s пайваст шуд</string>
-    <string name="app_pairing_invalid_code">Ин рамзи ҷуфткунии FlashCode нест. Дар компютери худ opencode pair --remote-ро иҷро кунед, сипас рамзи QR-и онро скан кунед ё истиноди нишон додаашро часбонед.</string>
+    <string name="app_pairing_invalid_code">Ин рамзи ҷуфтсозии OpenCode нест. Дар компютери худ `opencode pair --remote`-ро иҷро кунед, баъд QR-коди онро скан кунед ё пайвандеро, ки он нишон медиҳад, часбонед.</string>
     <string name="app_pairing_unusable_address">Истифодаи «%1$s» аз ин рамзи ҷуфткунӣ нашуд: он %2$s.</string>
     <string name="app_pairing_loopback">Он сервер танҳо дар localhost пайваст қабул мекунад, бинобар ин ин %1$s ба он пайваст шуда наметавонад. Ба ҷояш дар компютери худ opencode pair --remote-ро иҷро кунед — он аз ҳар шабака кор мекунад.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">бори охир истифода шуд</string>
-    <string name="app_server_form_hint_new">Барои ҷуфткунӣ истинодеро, ки `opencode pair --remote` нишон медиҳад, часбонед ё суроға ва пароли сервери FlashCode-и худро истифода баред. Номи корбар одатан opencode аст.</string>
+    <string name="app_server_form_hint_new">Пайвандеро, ки `opencode pair --remote` барои ҷуфтсозӣ нишон медиҳад, часбонед, ё суроға ва паролеро, ки сервери OpenCode-и шумо бо он кор мекунад, истифода баред. Номи корбар одатан opencode аст.</string>
     <string name="app_server_form_hint_edit_paired">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд. Ин сервер ҷуфт шудааст ва паролаш токени сессия аст; ба ҷойи иваз кардани он рамзи нави ҷуфткуниро скан кунед.</string>
     <string name="app_server_form_hint_edit">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд.</string>
 </resources>

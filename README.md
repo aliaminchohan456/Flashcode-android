@@ -26,7 +26,7 @@
 
 ## What this is
 
-FlashCode is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It is **not** a web wrapper and **not** a mock chat UI: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on `127.0.0.1:4099`, and talks to it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with an Android-native UI.
+FlashCode is a native Android client for [OpenCode](https://github.com/anomalyco/opencode). It is **not** a web wrapper and **not** a mock chat UI: the APK bundles the official OpenCode V2 server as a JNI executable, starts it on an allocated loopback port, and talks to it through the real REST/SSE API. Sessions, tools, providers, models, permissions, goals, skills, MCP and subagents are the server's — rendered with an Android-native UI.
 
 It starts offline, including in airplane mode. No account, cloud relay or companion desktop is required.
 
@@ -42,7 +42,7 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 | **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning and tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
 | **Android-native UI** | Edge-to-edge Compose, adaptive/tablet layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
-| **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
+| **Release-ready** | R8-minified APK, baseline profiles, 56 configured locales, pinned runtime manifest and signed GitHub update channel. |
 
 ## Architecture
 
@@ -50,7 +50,7 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 flowchart LR
   UI["Compose UI<br/>sessions · transcript · composer · drawer"] --> Store["TCA-style Store<br/>Reducer / Effect / scoped children"]
   Store --> Client["OpenCodeClient<br/>REST + SSE + retry"]
-  Client --> Svc["Local server<br/>127.0.0.1:4099<br/>libopencode_server.so"]
+  Client --> Svc["Local server<br/>127.0.0.1:&lt;allocated port&gt;<br/>libopencode_server.so"]
   Svc --> Work["Workspace<br/>app-private or all-files"]
   Store --> Shared["Shared keys / DataStore<br/>settings · secrets"]
   Store --> Deps["Dependency clients<br/>Clock · Uuid · Haptics · AppLog"]
@@ -79,19 +79,27 @@ The first launch extracts and starts the local engine. App-private workspaces ne
 
 ## Build from source
 
-Requirements: **JDK 17**, **Android SDK 35+**, and **Bun 1.4.5** to rebuild the bundled runtime.
+Requirements: **JDK 17**, **Android SDK 37**, and **Bun 1.4.5** to rebuild the bundled runtime.
 
 ```powershell
-.\gradlew.bat :app:assembleDebug
-.\gradlew.bat :app:assembleRelease
+.\gradlew.bat :app:assembleDevDebug
+.\gradlew.bat :app:assembleProdDebug
+.\gradlew.bat :app:bundleProdRelease
 
 # Rebuild both bundled runtimes from the pinned upstream commit
 .\scripts\build-runtime.ps1
 ```
 
-Outputs: `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/apk/release/app-release-unsigned.apk`.
+Outputs are flavored:
 
-Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting.
+```text
+app/build/outputs/apk/dev/debug/app-dev-debug.apk
+app/build/outputs/apk/prod/debug/app-prod-debug.apk
+app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk
+app/build/outputs/bundle/prodRelease/app-prod-release.aab
+```
+
+Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_server.so` and are intentionally not committed. `server/src/main/assets/opencode-runtime.json` pins the version, ABI, size and SHA-256; startup verifies the binary and `/api/info` before connecting. The local server chooses a free loopback port per install and reuses it while available, so dev and production builds can run side by side.
 
 ## Verification
 
@@ -103,7 +111,7 @@ Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_s
 python3 scripts/verify-runtime.py
 ```
 
-Full verification passed with `BUILD SUCCESSFUL` (735 tasks). Focused tests cover unarchive, drawer reducers, voice call log, wire requests and the runtime manifest.
+Full verification passed with `BUILD SUCCESSFUL` (761 tasks, 35m 44s). Focused tests cover unarchive, drawer reducers, voice call log, wire requests, the runtime manifest, file hashing, toolchain ABI compatibility and SAF mirror names.
 
 On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 
@@ -115,11 +123,19 @@ On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 - TalkBack focus navigation, all clickable nodes ≥ 48 dp, landscape and 1.3× font-scale visual review.
 - Cold start `TotalTime 4784 ms`; idle CPU ~3.1% (software-rendered emulator).
 
+On the connected ARM64 phone:
+
+- The existing dev runtime stayed on `127.0.0.1:4099` while the production build allocated `127.0.0.1:44633`.
+- A staged `2.4.1-android` runtime was applied and launched through `/system/bin/linker64`; the child process path was under `files/runtime-updates`, and the app logged `Local OpenCode ready (arm64-v8a, 2.4.1-android)`.
+- The GitHub update sheet rendered release notes and date, showed `89 MB / 149 MB (59%)`, reached `Install update`, opened Android's installer, and advanced the package's `lastUpdateTime` to `2026-11-30 19:11:17`.
+
 Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.md).
 
 ## Dev and production variants
 
-One repository builds two independent Android apps from the same codebase: dev (`ai.flashcode.android.dev`, FlashCode Dev, DEV icon, dev-latest channel) and production (`ai.flashcode.android`, FlashCode, main icon, latest stable channel). Both apps can be installed side by side and only see their own updates. Build with `assembleDevDebug`, `assembleDevRelease`, `assembleProdDebug`, or `assembleProdRelease`.
+One repository builds two independent Android apps from the same codebase: dev (`ai.flashcode.android.dev`, FlashCode Dev, DEV icon, dev-latest channel) and production (`ai.flashcode.android`, FlashCode, main icon, latest stable channel). Both apps can be installed side by side and only see their own updates. Their local engines use separate allocated loopback ports. Build with `assembleDevDebug`, `assembleDevRelease`, `assembleProdDebug`, `bundleProdRelease`, or `assembleProdRelease`.
+
+The in-app updater checks GitHub Releases on launch, opens release notes for a newer build, downloads the APK atomically with size and SHA-256 verification, then hands it to Android's package installer. The **dev** channel follows the rolling `dev-latest` release and `flashcode-dev-*.apk`; production follows the latest stable release and `flashcode-v*.apk`.
 
 ### Published channels
 
@@ -131,16 +147,17 @@ One repository builds two independent Android apps from the same codebase: dev (
 [v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
 
 ```powershell
-apksigner sign --ks my-release.jks --out flashcode-signed.apk app-release-unsigned.apk
+apksigner sign --ks my-release.jks --out flashcode-signed.apk app\build\outputs\apk\prod\release\app-prod-release-unsigned.apk
 ```
 
 ## Known limitations
 
-- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented; The bundled runtime's shell and glob/grep fallbacks work.
-- SAF URI grants are not bridged into the native runtime. Private workspaces and optional all-files direct access are supported.
-- Runtime download/update/rollback is not implemented; runtimes are bundled and checksummed.
-- Frame-time and idle-power numbers are emulator-bound; real-device sign-off is pending.
-- Remote-server parity needs a real remote server.
+- There is no terminal emulator UI. The optional toolchain supplies git, ripgrep, Node, Python and util-linux/script for shell commands; the bundled runtime keeps its shell and glob/grep fallbacks.
+- SAF folders are mirrored into app-private storage as a snapshot. Agent edits stay in the mirror and do not write back to the original SAF tree.
+- Runtime and toolchain updates are verified and staged atomically. The local engine restarts after an update is applied; a staged runtime is launched through Android's linker on the target device (verified on the connected ARM64 phone).
+- Frame-time and idle-power numbers are emulator-bound; real-device sign-off varies by phone and OEM.
+- A full remote-server parity matrix still needs a real remote OpenCode server.
+- The GitHub APK and Google Play build are separate install channels because Play App Signing uses a different certificate.
 
 ## Contributing
 

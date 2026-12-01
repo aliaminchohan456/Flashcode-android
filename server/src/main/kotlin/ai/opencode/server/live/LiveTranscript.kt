@@ -34,6 +34,7 @@ import ai.opencode.server.model.bounded
 import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.model.trimmedWhitespace
+import ai.opencode.server.model.withStoredFileChanges
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
@@ -264,7 +265,7 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                             videos = toolVideos(state?.content, partID),
                             startedAt = (part.time?.ran ?: part.time?.created)?.let(::instantFromMillis),
                             completedAt = part.time?.completed?.let(::instantFromMillis),
-                        ),
+                        ).withStoredFileChanges(),
                     )
                 }
                 else -> null
@@ -295,7 +296,7 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                 error = if (message.status == "killed") localized(R.string.server_tool_shell_killed)
                 else message.exit?.let { if (it == 0) null else localized(R.string.server_tool_shell_exit_code, it) },
                 metadata = message.exit?.let { mapOf("exit" to OpenCodeJSONValue.Number(it.toDouble())) } ?: emptyMap(),
-            ),
+            ).withStoredFileChanges(),
         ),
     )
 
@@ -310,7 +311,7 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                 output = emptyList(),
                 error = null,
                 metadata = emptyMap(),
-            ),
+            ).withStoredFileChanges(),
         ),
     )
 

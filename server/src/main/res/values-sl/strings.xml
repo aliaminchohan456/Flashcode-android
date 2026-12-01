@@ -67,10 +67,10 @@
     <string name="server_run_retry_now">%1$s · ponovni poskus</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Povezava s strežnikom FlashCode ni mogoča</string>
+    <string name="server_error_unreachable">Strežnika OpenCode ni bilo mogoče doseči</string>
     <string name="server_error_folder_gone">Mapa ne obstaja več</string>
-    <string name="server_error_uploads_unsupported">Ta strežnik ne podpira datotečnih prilog. Posodobi FlashCode v računalniku.</string>
-    <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite FlashCode na svojem računalniku.</string>
+    <string name="server_error_uploads_unsupported">Ta strežnik ne podpira prilog datotek. Posodobite OpenCode na računalniku.</string>
+    <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite OpenCode na računalniku.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode nima dovoljenja za dostop do naprav v lokalnem omrežju. V nastavitvah za FlashCode omogoči Naprave v bližini in poskusi znova.</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je že uporabljena. Znova zaženite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ta strežnik ne podpira povezav za seznanjanje. Posodobite FlashCode v računalniku ali ročno vnesite strežnik.</string>
+    <string name="server_error_pairing_unsupported">Ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenCode na računalniku ali ročno vnesite strežnik.</string>
     <string name="server_error_notification_previews_need_https">Šifrirani predogledi obvestil zahtevajo povezavo HTTPS s strežnikom.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

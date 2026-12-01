@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Zapnúť upozornenia</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">Otvorí reláciu so žiadosťou, aby FlashCode nainštaloval zásuvný modul. Odošlite ju a potom stav znova skontrolujte.</string>
-    <string name="settings_notifications_plugin_needed_footer">Server potrebuje zásuvný modul FlashCode notify.</string>
+    <string name="settings_notifications_plugin_needed_footer">Server potrebuje plugin OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">Zásuvný modul notify</string>
     <string name="settings_notifications_plugin_installed">Nainštalovaný</string>
     <string name="settings_notifications_plugin_not_running">Nie je spustený</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">V schránke nie je odkaz na párovanie. Skopírujte odkaz, ktorý vypíše opencode pair, a skúste znova.</string>
     <string name="settings_pairing_point_camera">Namierte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Prilepiť odkaz na párovanie</string>
-    <string name="settings_pairing_computer_hint">Na počítači otvorte v FlashCode Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
+    <string name="settings_pairing_computer_hint">Na počítači otvorte v OpenCode Nastavenia → Párovanie alebo v termináli spustite %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Prepis</string>
     <string name="settings_sessions_thoughts_title">Úvahy</string>
@@ -312,4 +312,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Behové prostredie</string>
+    <string name="settings_runtime_version">Verzia %1$s</string>
+    <string name="settings_runtime_check">Skontrolovať aktualizácie</string>
+    <string name="settings_runtime_download">Stiahnuť behové prostredie</string>
+    <string name="settings_runtime_apply">Použiť a reštartovať</string>
+    <string name="settings_runtime_cancel">Zrušiť sťahovanie</string>
+    <string name="settings_runtime_rollback">Použiť pribalené behové prostredie</string>
+    <string name="settings_runtime_status">Stav: %1$s</string>
+    <string name="settings_folders_title">Priečinky</string>
+    <string name="settings_folders_add">Pridať priečinok</string>
+    <string name="settings_folders_open">Otvoriť v relácii</string>
+    <string name="settings_folders_remove">Odstrániť</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Vývojové nástroje</string>
+    <string name="settings_toolchain_version">Verzia %1$s</string>
+    <string name="settings_toolchain_status">Stav: %1$s</string>
+    <string name="settings_toolchain_check">Skontrolovať nástroje</string>
+    <string name="settings_toolchain_download">Stiahnuť nástroje</string>
+    <string name="settings_toolchain_cancel">Zrušiť sťahovanie</string>
+    <string name="settings_toolchain_remove">Odstrániť nástroje</string>
 </resources>

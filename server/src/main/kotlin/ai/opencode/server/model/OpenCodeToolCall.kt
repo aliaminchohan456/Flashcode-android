@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import java.time.Instant
 
 @Serializable
@@ -26,6 +27,11 @@ data class OpenCodeToolCall(
     @Serializable(with = InstantSerializer::class) val completedAt: Instant? = null,
     /** Blob-backed movies are separate from the image mosaic. */
     val videos: List<OpenCodeTranscriptFile>? = null,
+    /**
+     * Write/edit/delete card, filled once when input is an object.
+     * Later copies keep it, so composition does not diff again. Null while input is still a string.
+     */
+    @Transient val storedFileChanges: List<AgentFileChange>? = null,
 ) {
     @Serializable
     enum class Status(val rawValue: String) {

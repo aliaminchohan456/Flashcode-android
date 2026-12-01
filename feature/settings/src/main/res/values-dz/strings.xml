@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">བརྡ་བསྐུལ་ཨོན་འབད།</string>
     <string name="settings_notifications_server_header">སར་བར།</string>
     <string name="settings_notifications_set_up_footer">FlashCode ལུ་པ་ལག་ཨིན་བཙུགས་གནང་ཟེར་ཞུ་མི་ལཱ་ཡུན་ཅིག་ཁ་ཕྱེཝ་ཨིན། དེ་བཏང་སྟེ་ ལོག་ཞིབ་དཔྱད་འབད།</string>
-    <string name="settings_notifications_plugin_needed_footer">སར་བར་ལུ་ FlashCode notify པ་ལག་ཨིན་དགོཔ་ཨིན།</string>
+    <string name="settings_notifications_plugin_needed_footer">Server དེ་ལ་ OpenCode notify plugin དགོས།</string>
     <string name="settings_notifications_notify_plugin">བརྡ་བསྐུལ་པ་ལག་ཨིན།</string>
     <string name="settings_notifications_plugin_installed">བཙུགས་ཡོདཔ།</string>
     <string name="settings_notifications_plugin_not_running">གཡོག་མི་བཀོལ་བས།</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་འཛིན་པང་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། opencode pair གིས་སྟོན་པའི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ ལོག་ཚོད་ལྟ་འབད།</string>
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
-    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ FlashCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
+    <string name="settings_pairing_computer_hint">ཁྱེད་ཀྱི་གློག་ཀླད་ནང་ OpenCode གི་ སྒྲིག་བཀོད → Pairing ཁ་ཕྱེ་གིས་ཤིག་ ཡང་ན་ terminal ནང་ %1$s གཡོག་བཀོལ་གྱིས་ཤིག་</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">བརྒྱུད་ཡིག་</string>
     <string name="settings_sessions_thoughts_title">བསམ་བློ་</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">རཱན་ཊའིམ</string>
+    <string name="settings_runtime_version">ཐོན་རིམ %1$s</string>
+    <string name="settings_runtime_check">དུས་མཐུན་ལ་ཞིབ་བཤེར</string>
+    <string name="settings_runtime_download">རཱན་ཊའིམ་ཕབ་ལེན</string>
+    <string name="settings_runtime_apply">འཇུག་ནས་བསྐྱར་འགོ་བཙུགས</string>
+    <string name="settings_runtime_cancel">ཕབ་ལེན་མཚམས་འཇོག</string>
+    <string name="settings_runtime_rollback">ཚུད་སྒྲིག་རཱན་ཊའིམ་བེད་སྤྱོད</string>
+    <string name="settings_runtime_status">གནས་ཚུལ: %1$s</string>
+    <string name="settings_folders_title">སྣོད་ཁོངས</string>
+    <string name="settings_folders_add">སྣོད་ཁོངས་ཁ་སྣོན</string>
+    <string name="settings_folders_open">སྐབས་འཁོར་ནང་ཁ་ཕྱེ</string>
+    <string name="settings_folders_remove">བསུབ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ལག་ཆའི་རྒྱུད</string>
+    <string name="settings_toolchain_version">ཐོན་རིམ %1$s</string>
+    <string name="settings_toolchain_status">གནས་ཚུལ: %1$s</string>
+    <string name="settings_toolchain_check">ལག་ཆའི་རྒྱུད་ལ་ཞིབ་བཤེར</string>
+    <string name="settings_toolchain_download">ལག་ཆའི་རྒྱུད་ཕབ་ལེན</string>
+    <string name="settings_toolchain_cancel">ཕབ་ལེན་མཚམས་འཇོག</string>
+    <string name="settings_toolchain_remove">ལག་ཆའི་རྒྱུད་བསུབ</string>
 </resources>

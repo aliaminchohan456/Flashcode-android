@@ -23,9 +23,12 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.files.SafFolderBridge
 import ai.opencode.server.files.ToolchainClient
+import ai.opencode.server.runtime.LocalRuntimeClient
 import ai.opencode.server.runtime.RuntimeUpdater
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Home's connection, as Settings shows it. Home owns the stream and passes the status in
@@ -119,6 +122,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val runtimeProgress: Float = 0f,
         val runtimeError: String? = null,
         val safFolders: Set<String> = emptySet(),
+        val safError: String? = null,
         val toolchainVersion: String = "",
         val toolchainStatus: String = "idle",
         val toolchainProgress: Float = 0f,
@@ -178,23 +182,38 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
         data object RuntimeCheckTapped : Action
-        data class RuntimeChecked(val result: Result<RuntimeUpdater.Manifest?>) : Action
+        data class RuntimeChecked(
+            val result: Result<RuntimeUpdater.Manifest?>,
+            val activeVersion: String,
+            val bundledVersion: String,
+        ) : Action
         data object RuntimeDownloadTapped : Action
         data object RuntimeDownloadCancelled : Action
         data class RuntimeProgress(val fraction: Float) : Action
-        data class RuntimeDownloaded(val result: Result<Unit>) : Action
+        data class RuntimeDownloaded(val result: Result<Unit>, val version: String?) : Action
         data object RuntimeApplyTapped : Action
+        data class RuntimeApplied(val error: String?) : Action
         data object RuntimeRollbackTapped : Action
+        data class RuntimeRolledBack(val error: String?) : Action
         data object ToolchainCheckTapped : Action
         data class ToolchainChecked(val result: Result<ToolchainClient.Manifest?>) : Action
         data object ToolchainDownloadTapped : Action
         data class ToolchainProgress(val fraction: Float) : Action
-        data class ToolchainDownloaded(val result: Result<Unit>) : Action
+        data class ToolchainDownloaded(
+            val result: Result<Unit>,
+            val version: String?,
+            val restartError: String? = null,
+        ) : Action
         data object ToolchainRemoveTapped : Action
+        data class ToolchainRemoved(
+            val result: Result<Unit>,
+            val restartError: String? = null,
+        ) : Action
         data object ToolchainDownloadCancelled : Action
         data class SafFolderGranted(val uri: String) : Action
         data class SafFolderImported(val result: Result<String>) : Action
         data class SafFolderRemoved(val uri: String) : Action
+        data class SafFolderRemovalFinished(val uri: String, val result: Result<Unit>) : Action
         data class SafFolderOpened(val uri: String) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
@@ -339,17 +358,31 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val updater = dependency(RuntimeUpdater.Key)
             val context = dependency(AppContext)
             Reduced(
-                state.copy(runtimeVersion = RuntimeUpdater.activeVersion(context), runtimeError = null),
-                Effect.run { send -> send(Action.RuntimeChecked(updater.check(context))) },
+                state.copy(runtimeError = null, runtimeStatus = "checking"),
+                Effect.run<Action> { send ->
+                    withContext(Dispatchers.IO) {
+                        val active = RuntimeUpdater.activeVersion(context)
+                        val bundled = RuntimeUpdater.bundledVersion(context)
+                        send(Action.RuntimeChecked(updater.check(context), active, bundled))
+                    }
+                },
             )
         }
         is Action.RuntimeChecked -> {
             val manifest = action.result.getOrNull()
-            if (manifest == null) {
-                Reduced(state.copy(runtimeError = action.result.exceptionOrNull()?.message))
+            if (action.result.isFailure) {
+                Reduced(state.copy(runtimeStatus = "failed", runtimeError = action.result.exceptionOrNull()?.message))
             } else {
-                val bundled = RuntimeUpdater.bundledVersion(dependency(AppContext))
-                Reduced(state.copy(runtimeVersion = manifest.version, runtimeStatus = if (manifest.version == bundled) "current" else "available"))
+                Reduced(
+                    state.copy(
+                        runtimeVersion = manifest?.version ?: action.activeVersion,
+                        runtimeStatus = when {
+                            manifest == null -> "bundled"
+                            manifest.version == action.bundledVersion -> "current"
+                            else -> "available"
+                        },
+                    ),
+                )
             }
         }
         Action.RuntimeDownloadTapped -> {
@@ -359,12 +392,12 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             Reduced(
                 state.copy(runtimeStatus = "downloading", runtimeProgress = 0f, runtimeError = null),
                 Effect.run<Action> { send ->
-                    val fresh = dependency(RuntimeUpdater.Key).check(context).getOrNull()
+                    val fresh = updater.check(context).getOrNull()
                     if (fresh == null) {
-                        send(Action.RuntimeDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
+                        send(Action.RuntimeDownloaded(Result.failure(IllegalStateException("Runtime manifest unavailable")), null))
                     } else {
                         val result = updater.download(fresh) { send(Action.RuntimeProgress(it)) }.map { Unit }
-                        send(Action.RuntimeDownloaded(result))
+                        send(Action.RuntimeDownloaded(result, fresh.version))
                     }
                 }.cancellable(CancelID.RuntimeDownload, cancelInFlight = true),
             )
@@ -376,31 +409,87 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         is Action.RuntimeProgress -> Reduced(state.copy(runtimeProgress = action.fraction))
         is Action.RuntimeDownloaded -> Reduced(
             state.copy(
+                runtimeVersion = action.version ?: state.runtimeVersion,
                 runtimeStatus = if (action.result.isSuccess) "ready" else "failed",
                 runtimeError = action.result.exceptionOrNull()?.message,
             ),
         )
         Action.RuntimeApplyTapped -> {
-            val result = dependency(RuntimeUpdater.Key).apply(dependency(AppContext), state.runtimeVersion)
-            Reduced(state.copy(runtimeStatus = if (result.isSuccess) "installed" else "failed", runtimeError = result.exceptionOrNull()?.message))
+            val updater = dependency(RuntimeUpdater.Key)
+            val context = dependency(AppContext)
+            val version = state.runtimeVersion
+            val server = state.server
+            Reduced(
+                state.copy(runtimeStatus = "applying", runtimeError = null),
+                Effect.run<Action> { send ->
+                    val result = withContext(Dispatchers.IO) { updater.apply(context, version) }
+                    val restartError = if (result.isSuccess) restartLocalRuntime(server) else null
+                    send(Action.RuntimeApplied(result.exceptionOrNull()?.message ?: restartError))
+                },
+            )
         }
+        is Action.RuntimeApplied -> Reduced(
+            state.copy(
+                runtimeStatus = if (action.error == null) "installed" else "failed",
+                runtimeError = action.error,
+            ),
+        )
+        Action.RuntimeRollbackTapped -> {
+            val updater = dependency(RuntimeUpdater.Key)
+            val context = dependency(AppContext)
+            val server = state.server
+            Reduced(
+                state.copy(runtimeStatus = "applying", runtimeError = null),
+                Effect.run<Action> { send ->
+                    val result = withContext(Dispatchers.IO) {
+                        runCatching { updater.rollback(context) }
+                    }
+                    val restartError = if (result.isSuccess) restartLocalRuntime(server) else null
+                    send(Action.RuntimeRolledBack(result.exceptionOrNull()?.message ?: restartError))
+                },
+            )
+        }
+        is Action.RuntimeRolledBack -> Reduced(
+            state.copy(
+                runtimeStatus = if (action.error == null) "bundled" else "failed",
+                runtimeVersion = RuntimeUpdater.bundledVersion(dependency(AppContext)),
+                runtimeError = action.error,
+            ),
+        )
         is Action.SafFolderGranted -> {
             val bridge = dependency(SafFolderBridge.Key)
             val context = dependency(AppContext)
             Reduced(
-                state,
-                Effect.run { send -> send(Action.SafFolderImported(bridge.import(context, action.uri))) },
+                state.copy(safError = null),
+                Effect.run<Action> { send ->
+                    withContext(Dispatchers.IO) { bridge.import(context, action.uri) }
+                        .let { send(Action.SafFolderImported(it)) }
+                },
             )
         }
         is Action.SafFolderImported -> Reduced(
-            state.copy(safFolders = dependency(SafFolderBridge.Key).granted()),
-            action.result.exceptionOrNull()?.let { null } ?: Effect.none(),
+            state.copy(
+                safFolders = dependency(SafFolderBridge.Key).granted(),
+                safError = action.result.exceptionOrNull()?.message,
+            ),
         )
         is Action.SafFolderRemoved -> {
             val bridge = dependency(SafFolderBridge.Key)
-            bridge.remove(dependency(AppContext), action.uri)
-            Reduced(state.copy(safFolders = bridge.granted()))
+            val context = dependency(AppContext)
+            Reduced(
+                state.copy(safError = null),
+                Effect.run<Action> { send ->
+                    val result = withContext(Dispatchers.IO) { runCatching { bridge.remove(context, action.uri) } }
+                    send(Action.SafFolderRemovalFinished(action.uri, result))
+                },
+            )
         }
+        is Action.SafFolderRemovalFinished -> Reduced(
+            state.copy(
+                safFolders = dependency(SafFolderBridge.Key).granted(),
+                safError = action.result.exceptionOrNull()?.message,
+            ),
+        )
         is Action.SafFolderOpened -> {
             val bridge = dependency(SafFolderBridge.Key)
             val directory = bridge.mirrorDir(dependency(AppContext), action.uri).path
@@ -410,31 +499,45 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val context = dependency(AppContext)
             Reduced(
                 state.copy(toolchainVersion = ToolchainClient.installedVersion(context), toolchainError = null),
-                Effect.run { send -> send(Action.ToolchainChecked(dependency(ToolchainClient.Key).check())) },
+                Effect.run<Action> { send -> send(Action.ToolchainChecked(dependency(ToolchainClient.Key).check())) },
             )
         }
         is Action.ToolchainChecked -> {
             val manifest = action.result.getOrNull()
-            if (manifest == null) {
-                Reduced(state.copy(toolchainError = action.result.exceptionOrNull()?.message))
-            } else {
-                val installed = ToolchainClient.installedVersion(dependency(AppContext))
-                Reduced(state.copy(toolchainVersion = installed.ifBlank { manifest.version }, toolchainStatus = if (installed == manifest.version) "current" else "available"))
+            when {
+                manifest == null -> Reduced(state.copy(toolchainError = action.result.exceptionOrNull()?.message))
+                !ToolchainClient.compatible(manifest) -> Reduced(
+                    state.copy(
+                        toolchainStatus = "failed",
+                        toolchainError = "This toolchain is for ${manifest.abi}, not ${RuntimeUpdater.abi()}.",
+                    ),
+                )
+                else -> {
+                    val installed = ToolchainClient.installedVersion(dependency(AppContext))
+                    Reduced(
+                        state.copy(
+                            toolchainVersion = installed.ifBlank { manifest.version },
+                            toolchainStatus = if (installed == manifest.version) "current" else "available",
+                        ),
+                    )
+                }
             }
         }
         Action.ToolchainDownloadTapped -> {
             if (state.toolchainStatus == "downloading") return Reduced(state)
             val client = dependency(ToolchainClient.Key)
             val context = dependency(AppContext)
+            val server = state.server
             Reduced(
                 state.copy(toolchainStatus = "downloading", toolchainProgress = 0f, toolchainError = null),
                 Effect.run<Action> { send ->
                     val fresh = client.check().getOrNull()
                     if (fresh == null) {
-                        send(Action.ToolchainDownloaded(Result.failure(IllegalStateException("Manifest unavailable"))))
+                        send(Action.ToolchainDownloaded(Result.failure(IllegalStateException("Toolchain manifest unavailable")), null))
                     } else {
                         val result = client.download(fresh) { send(Action.ToolchainProgress(it)) }.map { Unit }
-                        send(Action.ToolchainDownloaded(result))
+                        val restartError = if (result.isSuccess) restartLocalRuntime(server) else null
+                        send(Action.ToolchainDownloaded(result, fresh.version, restartError))
                     }
                 }.cancellable(CancelID.ToolchainDownload, cancelInFlight = true),
             )
@@ -443,25 +546,46 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         is Action.ToolchainDownloaded -> Reduced(
             state.copy(
                 toolchainStatus = if (action.result.isSuccess) "installed" else "failed",
-                toolchainError = action.result.exceptionOrNull()?.message,
+                toolchainVersion = action.version ?: state.toolchainVersion,
+                toolchainError = action.result.exceptionOrNull()?.message ?: action.restartError,
             ),
         )
         Action.ToolchainRemoveTapped -> {
-            dependency(ToolchainClient.Key).remove(dependency(AppContext))
-            Reduced(state.copy(toolchainStatus = "idle", toolchainVersion = ""))
+            val client = dependency(ToolchainClient.Key)
+            val context = dependency(AppContext)
+            val server = state.server
+            Reduced(
+                state.copy(toolchainStatus = "removing", toolchainError = null),
+                Effect.run<Action> { send ->
+                    val result = withContext(Dispatchers.IO) { runCatching { client.remove(context) } }
+                    val restartError = if (result.isSuccess) restartLocalRuntime(server) else null
+                    send(Action.ToolchainRemoved(result, restartError))
+                },
+            )
         }
+        is Action.ToolchainRemoved -> Reduced(
+            state.copy(
+                toolchainStatus = if (action.result.isSuccess) "idle" else "failed",
+                toolchainVersion = if (action.result.isSuccess) "" else state.toolchainVersion,
+                toolchainError = action.result.exceptionOrNull()?.message ?: action.restartError,
+            ),
+        )
         Action.ToolchainDownloadCancelled -> Reduced(
             state.copy(toolchainStatus = "idle", toolchainProgress = 0f),
             Effect.cancel(CancelID.ToolchainDownload),
         )
-        Action.RuntimeRollbackTapped -> {
-            dependency(RuntimeUpdater.Key).rollback(dependency(AppContext))
-            Reduced(state.copy(runtimeStatus = "bundled", runtimeVersion = RuntimeUpdater.bundledVersion(dependency(AppContext))))
-        }
         is Action.OnboardingPlayground -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
+    }
+
+    /** Restarts the local engine after changing the runtime or toolchain, if this server is local. */
+    private suspend fun restartLocalRuntime(server: OpenCodeServer?): String? {
+        if (server == null) return null
+        val runtime = dependency(LocalRuntimeClient)
+        if (!runtime.isLocal(server)) return null
+        return runCatching { runtime.restart() }.exceptionOrNull()?.message
     }
 
     private fun close(state: State): Reduced<State, Action> =

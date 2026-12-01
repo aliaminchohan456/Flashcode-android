@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Vklopi obvestila</string>
     <string name="settings_notifications_server_header">Strežnik</string>
     <string name="settings_notifications_set_up_footer">Odpre sejo s pozivom, naj FlashCode namesti vtičnik. Pošlji ga in nato znova preveri.</string>
-    <string name="settings_notifications_plugin_needed_footer">Strežnik potrebuje vtičnik FlashCode notify.</string>
+    <string name="settings_notifications_plugin_needed_footer">Strežnik potrebuje vtičnik OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">Vtičnik za obvestila</string>
     <string name="settings_notifications_plugin_installed">Nameščen</string>
     <string name="settings_notifications_plugin_not_running">Ne deluje</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">V odložišču ni povezave za seznanjanje. Kopiraj povezavo, ki jo izpiše opencode pair, in poskusi znova.</string>
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
-    <string name="settings_pairing_computer_hint">Na računalniku v FlashCode odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
+    <string name="settings_pairing_computer_hint">Na računalniku odprite Nastavitve OpenCode → Seznanjanje ali v terminalu zaženite %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Prepis</string>
     <string name="settings_sessions_thoughts_title">Razmišljanja</string>
@@ -312,4 +312,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Izvajalno okolje</string>
+    <string name="settings_runtime_version">Različica %1$s</string>
+    <string name="settings_runtime_check">Preveri za posodobitve</string>
+    <string name="settings_runtime_download">Prenesi izvajalno okolje</string>
+    <string name="settings_runtime_apply">Uporabi in znova zaženi</string>
+    <string name="settings_runtime_cancel">Prekliči prenos</string>
+    <string name="settings_runtime_rollback">Uporabi priloženo izvajalno okolje</string>
+    <string name="settings_runtime_status">Stanje: %1$s</string>
+    <string name="settings_folders_title">Mape</string>
+    <string name="settings_folders_add">Dodaj mapo</string>
+    <string name="settings_folders_open">Odpri v seji</string>
+    <string name="settings_folders_remove">Odstrani</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Orodjarna</string>
+    <string name="settings_toolchain_version">Različica %1$s</string>
+    <string name="settings_toolchain_status">Stanje: %1$s</string>
+    <string name="settings_toolchain_check">Preveri orodjarno</string>
+    <string name="settings_toolchain_download">Prenesi orodjarno</string>
+    <string name="settings_toolchain_cancel">Prekliči prenos</string>
+    <string name="settings_toolchain_remove">Odstrani orodjarno</string>
 </resources>

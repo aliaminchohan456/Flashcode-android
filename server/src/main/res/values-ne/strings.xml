@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · पुन: प्रयास गर्दै</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">FlashCode सर्भरमा जडान गर्न सकिएन</string>
+    <string name="server_error_unreachable">OpenCode सर्भरमा पुग्न सकिएन</string>
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
-    <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा FlashCode अपडेट गर्नुहोस्।</string>
-    <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा FlashCode अपडेट गर्नुहोस्।</string>
+    <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नता समर्थन गर्दैन। तपाईंको कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
+    <string name="server_error_archiving_unsupported">यो सर्भरले आर्काइभ गर्न समर्थन गर्दैन। तपाईंको कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा FlashCode का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">यो जोडा बनाउने कोडको म्याद सकियो वा पहिले नै प्रयोग भयो। `opencode pair --remote` फेरि चलाउनुहोस्।</string>
-    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा FlashCode अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
+    <string name="server_error_pairing_unsupported">यो सर्भरले पेयरिङ लिङ्क समर्थन गर्दैन। तपाईंको कम्प्युटरमा OpenCode अपडेट गर्नुहोस्, वा सर्भर म्यानुअल रूपमा प्रविष्ट गर्नुहोस्।</string>
     <string name="server_error_notification_previews_need_https">इन्क्रिप्ट गरिएका सूचनाका पूर्वावलोकनका लागि HTTPS सर्भर जडान चाहिन्छ।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

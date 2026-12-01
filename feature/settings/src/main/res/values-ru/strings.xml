@@ -59,7 +59,7 @@
     <string name="settings_notifications_turn_on">Включить уведомления</string>
     <string name="settings_notifications_server_header">Сервер</string>
     <string name="settings_notifications_set_up_footer">Откроет сессию с просьбой к FlashCode установить плагин. Отправьте запрос, затем проверьте снова.</string>
-    <string name="settings_notifications_plugin_needed_footer">На сервере нужен плагин notify для FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Серверу требуется плагин уведомлений OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Плагин notify</string>
     <string name="settings_notifications_plugin_installed">Установлен</string>
     <string name="settings_notifications_plugin_not_running">Не запущен</string>
@@ -226,7 +226,7 @@
     <string name="settings_pairing_nothing_to_paste_message">В буфере обмена нет ссылки для сопряжения. Скопируйте ссылку, которую выводит opencode pair, и попробуйте снова.</string>
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
-    <string name="settings_pairing_computer_hint">На компьютере откройте настройки FlashCode → Сопряжение или выполните %1$s в терминале.</string>
+    <string name="settings_pairing_computer_hint">На компьютере откройте Настройки → Сопряжение в OpenCode или выполните %1$s в терминале.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Транскрипция</string>
     <string name="settings_sessions_thoughts_title">Рассуждения</string>
@@ -312,4 +312,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Среда выполнения</string>
+    <string name="settings_runtime_version">Версия %1$s</string>
+    <string name="settings_runtime_check">Проверить обновления</string>
+    <string name="settings_runtime_download">Скачать среду выполнения</string>
+    <string name="settings_runtime_apply">Применить и перезапустить</string>
+    <string name="settings_runtime_cancel">Отменить загрузку</string>
+    <string name="settings_runtime_rollback">Использовать встроенную среду выполнения</string>
+    <string name="settings_runtime_status">Статус: %1$s</string>
+    <string name="settings_folders_title">Папки</string>
+    <string name="settings_folders_add">Добавить папку</string>
+    <string name="settings_folders_open">Открыть в сессии</string>
+    <string name="settings_folders_remove">Удалить</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Инструментарий</string>
+    <string name="settings_toolchain_version">Версия %1$s</string>
+    <string name="settings_toolchain_status">Статус: %1$s</string>
+    <string name="settings_toolchain_check">Проверить инструментарий</string>
+    <string name="settings_toolchain_download">Скачать инструментарий</string>
+    <string name="settings_toolchain_cancel">Отменить загрузку</string>
+    <string name="settings_toolchain_remove">Удалить инструментарий</string>
 </resources>

@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">အကြောင်းကြားချက်များကို ဖွင့်ပါ</string>
     <string name="settings_notifications_server_header">ဆာဗာ</string>
     <string name="settings_notifications_set_up_footer">ပလပ်အင်ထည့်သွင်းဖို့ FlashCode ကို တောင်းဆိုမယ့် စက်ရှင်တစ်ခု ဖွင့်ပေးမည်။ မက်ဆေ့ဂျ်ကို ပို့ပြီး ပြန်စစ်ပါ။</string>
-    <string name="settings_notifications_plugin_needed_footer">ဆာဗာမှာ FlashCode အကြောင်းကြားပလပ်အင် လိုအပ်ပါတယ်။</string>
+    <string name="settings_notifications_plugin_needed_footer">ဆာဗာတွင် OpenCode notify ပလပ်ဂင် လိုအပ်ပါသည်။</string>
     <string name="settings_notifications_notify_plugin">အကြောင်းကြားပလပ်အင်</string>
     <string name="settings_notifications_plugin_installed">ထည့်သွင်းထားသည်</string>
     <string name="settings_notifications_plugin_not_running">အလုပ်မလုပ်နေပါ</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ကလစ်ဘုတ်တွင် တွဲချိတ်လင့်ခ် မရှိပါ။ opencode pair က ပြသသော လင့်ခ်ကို ကူးယူပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
-    <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် FlashCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
+    <string name="settings_pairing_computer_hint">သင့်ကွန်ပျူတာတွင် OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်း ကိုဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို run လုပ်ပါ။</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">စာတမ်း</string>
     <string name="settings_sessions_thoughts_title">အတွေးအခေါ်</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">လည်ပတ်မှုပတ်ဝန်းကျင်</string>
+    <string name="settings_runtime_version">ဗားရှင်း %1$s</string>
+    <string name="settings_runtime_check">အပ်ဒိတ်များကို စစ်ဆေးပါ</string>
+    <string name="settings_runtime_download">လည်ပတ်မှုပတ်ဝန်းကျင်ကို ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="settings_runtime_apply">အသုံးချပြီး ပြန်စတင်ပါ</string>
+    <string name="settings_runtime_cancel">ဒေါင်းလုဒ်ကို ပယ်ဖျက်ပါ</string>
+    <string name="settings_runtime_rollback">ပါဝင်သော လည်ပတ်မှုပတ်ဝန်းကျင်ကို အသုံးပြုပါ</string>
+    <string name="settings_runtime_status">အခြေအနေ: %1$s</string>
+    <string name="settings_folders_title">ဖိုလ်ဒါများ</string>
+    <string name="settings_folders_add">ဖိုလ်ဒါ ထည့်ပါ</string>
+    <string name="settings_folders_open">ဆက်ရှင်တွင် ဖွင့်ပါ</string>
+    <string name="settings_folders_remove">ဖယ်ရှားပါ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ကိရိယာကွင်းဆက်</string>
+    <string name="settings_toolchain_version">ဗားရှင်း %1$s</string>
+    <string name="settings_toolchain_status">အခြေအနေ: %1$s</string>
+    <string name="settings_toolchain_check">ကိရိယာကွင်းဆက်ကို စစ်ဆေးပါ</string>
+    <string name="settings_toolchain_download">ကိရိယာကွင်းဆက်ကို ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="settings_toolchain_cancel">ဒေါင်းလုဒ်ကို ပယ်ဖျက်ပါ</string>
+    <string name="settings_toolchain_remove">ကိရိယာကွင်းဆက်ကို ဖယ်ရှားပါ</string>
 </resources>

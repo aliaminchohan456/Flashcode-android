@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Bildirişləri aktivləşdir</string>
     <string name="settings_notifications_server_header">Server</string>
     <string name="settings_notifications_set_up_footer">FlashCode-dan plagini quraşdırmağı istəyən sessiya açır. Sorğunu göndərin, sonra yenidən yoxlayın.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serverə FlashCode notify plagini lazımdır.</string>
+    <string name="settings_notifications_plugin_needed_footer">Server üçün OpenCode notify plagin tələb olunur.</string>
     <string name="settings_notifications_notify_plugin">Bildiriş plagini</string>
     <string name="settings_notifications_plugin_installed">Quraşdırılıb</string>
     <string name="settings_notifications_plugin_not_running">İşləmir</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Buferdə cütləşdirmə linki yoxdur. opencode pair əmrinin göstərdiyi linki kopyalayıb yenidən cəhd edin.</string>
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
-    <string name="settings_pairing_computer_hint">Kompüterinizdə FlashCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
+    <string name="settings_pairing_computer_hint">Kompüterinizdə OpenCode-un Parametrlər → Cütləşmə bölməsini açın və ya terminalda %1$s əmrini işə salın.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Transkript</string>
     <string name="settings_sessions_thoughts_title">Düşüncələr</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">İşləmə mühiti</string>
+    <string name="settings_runtime_version">Versiya %1$s</string>
+    <string name="settings_runtime_check">Yeniləmələri yoxla</string>
+    <string name="settings_runtime_download">İşləmə mühitini endir</string>
+    <string name="settings_runtime_apply">Tətbiq et və yenidən başlat</string>
+    <string name="settings_runtime_cancel">Endirməni ləğv et</string>
+    <string name="settings_runtime_rollback">Daxili işləmə mühitindən istifadə et</string>
+    <string name="settings_runtime_status">Vəziyyət: %1$s</string>
+    <string name="settings_folders_title">Qovluqlar</string>
+    <string name="settings_folders_add">Qovluq əlavə et</string>
+    <string name="settings_folders_open">Sessiyada aç</string>
+    <string name="settings_folders_remove">Sil</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Alətlər dəsti</string>
+    <string name="settings_toolchain_version">Versiya %1$s</string>
+    <string name="settings_toolchain_status">Vəziyyət: %1$s</string>
+    <string name="settings_toolchain_check">Alətlər dəstini yoxla</string>
+    <string name="settings_toolchain_download">Alətlər dəstini endir</string>
+    <string name="settings_toolchain_cancel">Endirməni ləğv et</string>
+    <string name="settings_toolchain_remove">Alətlər dəstini sil</string>
 </resources>

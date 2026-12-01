@@ -353,6 +353,7 @@ private fun LazyListScope.safFoldersSection(
 ) {
     item(key = "saf-folders", contentType = "saf-folders") {
         val folders by store.observe { it.safFolders }
+        val error by store.observe { it.safError }
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(stringResource(R.string.settings_folders_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
             folders.forEach { uri ->
@@ -375,6 +376,7 @@ private fun LazyListScope.safFoldersSection(
                 }
             }
             SettingsButtonRow(stringResource(R.string.settings_folders_add), onClick = { launcher.launch(null) })
+            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
         }
     }
 }

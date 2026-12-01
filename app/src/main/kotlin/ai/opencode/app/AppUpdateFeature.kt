@@ -6,6 +6,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.feature.media.OpenURLClient
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -22,16 +23,19 @@ import java.security.MessageDigest
 
 /**
  * Checks the project's latest GitHub release once per process. When it is newer than the running
- * app, the user can download the APK in the app with progress and then hand it to Android's
- * installer. Nothing is fetched unless the check runs, and nothing is installed without a tap.
+ * app, the update bar opens the release notes; downloading stages and verifies the APK before the
+ * user hands it to Android's package installer.
  */
 class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action> {
     data class Release(
         val tag: String,
         val version: String,
         val apkURL: String,
-        val size: Long?,
-        val digest: String?,
+        val pageURL: String,
+        val notes: String?,
+        val size: Long,
+        val digest: String,
+        val publishedAt: String?,
     )
 
     data class State(
@@ -41,13 +45,18 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         val downloaded: File? = null,
         val downloadedTag: String? = null,
         val progress: Float = 0f,
+        val downloadedBytes: Long = 0L,
+        val totalBytes: Long = 0L,
         val error: String? = null,
         val dismissedTag: String? = null,
+        /** The release-notes sheet opened from the bar. */
+        val isPresented: Boolean = false,
     ) {
-        enum class Status { Idle, Checking, Available, Downloading, Ready, Failed }
+        enum class Status { Idle, Checking, Available, Downloading, Ready, Installing, Failed }
 
         val showsBar: Boolean get() = when (status) {
-            Status.Available, Status.Downloading, Status.Ready, Status.Failed -> release != null && dismissedTag != release!!.tag
+            Status.Available, Status.Downloading, Status.Ready, Status.Installing, Status.Failed ->
+                release != null && dismissedTag != release.tag
             else -> false
         }
     }
@@ -55,63 +64,108 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
     sealed interface Action {
         data object Check : Action
         data class Checked(val result: Result<Release?>) : Action
+        data object DetailsTapped : Action
+        data object DetailsDismissed : Action
         data object DownloadTapped : Action
-        data class Progress(val fraction: Float) : Action
+        data class Progress(val fraction: Float, val downloadedBytes: Long, val totalBytes: Long) : Action
         data class Downloaded(val result: Result<File>) : Action
         data object InstallTapped : Action
+        data class InstallFinished(val error: String?) : Action
+        data object ReleasePageTapped : Action
         data object Dismissed : Action
     }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Check -> {
-            if (state.checked) return Reduced(state)
+            if (state.checked && state.status != State.Status.Failed) return Reduced(state)
             val context = dependency(AppContext)
             Reduced(
-                state.copy(checked = true, status = State.Status.Checking),
+                state.copy(checked = true, status = State.Status.Checking, error = null),
                 Effect.run { send -> send(Action.Checked(withContext(Dispatchers.IO) { checkLatest(context) })) },
             )
         }
         is Action.Checked -> {
             val release = action.result.getOrNull()
             when {
-                action.result.isFailure -> Reduced(state.copy(status = State.Status.Idle, error = action.result.exceptionOrNull()?.message))
-                release == null -> Reduced(state.copy(status = State.Status.Idle))
-                !isNewer(release.version, BuildConfig.VERSION_NAME) -> Reduced(state.copy(status = State.Status.Idle, release = null))
+                action.result.isFailure -> Reduced(
+                    state.copy(
+                        status = State.Status.Failed,
+                        error = action.result.exceptionOrNull()?.message,
+                    ),
+                )
+                release == null || !isNewerAppVersion(release.version, BuildConfig.VERSION_NAME) ->
+                    Reduced(state.copy(status = State.Status.Idle, release = null, isPresented = false))
                 else -> {
                     AppLog.app.info { "update available: version length=${release.version.length}" }
                     Reduced(
-                        state.copy(release = release, status = if (state.downloadedTag == release.tag) State.Status.Ready else State.Status.Available, error = null),
+                        state.copy(
+                            release = release,
+                            status = if (state.downloadedTag == release.tag) State.Status.Ready else State.Status.Available,
+                            error = null,
+                        ),
                     )
                 }
             }
         }
+        Action.DetailsTapped -> Reduced(state.copy(isPresented = state.release != null))
+        Action.DetailsDismissed -> Reduced(state.copy(isPresented = false))
         Action.DownloadTapped -> {
             val release = state.release ?: return Reduced(state)
             Reduced(
-                state.copy(status = State.Status.Downloading, progress = 0f, error = null),
-                Effect.run { send -> withContext(Dispatchers.IO) { download(release) { send(Action.Progress(it)) } }.fold(
-                    onSuccess = { send(Action.Downloaded(Result.success(it))) },
-                    onFailure = { send(Action.Downloaded(Result.failure(it))) },
-                ) },
+                state.copy(status = State.Status.Downloading, progress = 0f, downloadedBytes = 0L, totalBytes = 0L, error = null),
+                Effect.run { send ->
+                    withContext(Dispatchers.IO) { download(release) { fraction, done, total -> send(Action.Progress(fraction, done, total)) } }.fold(
+                        onSuccess = { send(Action.Downloaded(Result.success(it))) },
+                        onFailure = { send(Action.Downloaded(Result.failure(it))) },
+                    )
+                },
             )
         }
-        is Action.Progress -> Reduced(state.copy(progress = action.fraction))
+        is Action.Progress -> Reduced(state.copy(progress = action.fraction.coerceIn(0f, 1f), downloadedBytes = action.downloadedBytes, totalBytes = action.totalBytes))
         is Action.Downloaded -> {
             val file = action.result.getOrNull()
-            if (file != null) Reduced(state.copy(status = State.Status.Ready, downloaded = file, downloadedTag = state.release?.tag, progress = 1f))
-            else Reduced(
-                state.copy(
-                    status = State.Status.Failed,
-                    error = action.result.exceptionOrNull()?.message ?: "Download failed",
-                ),
-            )
+            if (file != null) {
+                Reduced(
+                    state.copy(
+                        status = State.Status.Ready,
+                        downloaded = file,
+                        downloadedTag = state.release?.tag,
+                        progress = 1f,
+                        downloadedBytes = state.release?.size ?: 0L,
+                        totalBytes = state.release?.size ?: 0L,
+                    ),
+                )
+            } else {
+                Reduced(
+                    state.copy(
+                        status = State.Status.Failed,
+                        error = action.result.exceptionOrNull()?.message ?: "Download failed",
+                    ),
+                )
+            }
         }
         Action.InstallTapped -> {
             val file = state.downloaded ?: return Reduced(state)
-            install(file)
-            Reduced(state.copy(status = State.Status.Idle))
+            Reduced(
+                state.copy(status = State.Status.Installing, error = null),
+                Effect.run { send ->
+                    val error = runCatching { install(file) }.exceptionOrNull()?.message
+                    send(Action.InstallFinished(error))
+                },
+            )
         }
-        Action.Dismissed -> Reduced(state.copy(dismissedTag = state.release?.tag, status = State.Status.Idle))
+        is Action.InstallFinished -> Reduced(
+            state.copy(
+                status = if (action.error == null) State.Status.Ready else State.Status.Failed,
+                error = action.error,
+                isPresented = action.error != null,
+            ),
+        )
+        Action.ReleasePageTapped -> {
+            val page = state.release?.pageURL ?: return Reduced(state)
+            Reduced(state, Effect.run { dependency(OpenURLClient).open(page) })
+        }
+        Action.Dismissed -> Reduced(state.copy(dismissedTag = state.release?.tag, status = State.Status.Idle, isPresented = false))
     }
 
     private fun checkLatest(context: android.content.Context): Result<Release?> = runCatching {
@@ -130,68 +184,97 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             .header("User-Agent", "flashcode-android")
             .build()
         client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) return@runCatching null
-            val body = response.body?.string() ?: return@runCatching null
+            if (!response.isSuccessful) {
+                val detail = response.body.string().let { body ->
+                    runCatching { Json.parseToJsonElement(body).jsonObject["message"]?.jsonPrimitive?.content }.getOrNull()
+                }
+                throw IllegalStateException("GitHub update check failed (HTTP ${response.code})${detail?.let { ": $it" }.orEmpty()}")
+            }
+            val body = response.body.string()
             val json = Json.parseToJsonElement(body).jsonObject
-            val tag = json.string("tag_name") ?: return@runCatching null
-            val apk = (json["assets"]?.jsonArray ?: return@runCatching null)
+            val tag = json.string("tag_name") ?: error("Update response has no tag")
+            val apk = (json["assets"]?.jsonArray ?: error("Update release has no assets"))
                 .mapNotNull { it as? JsonObject }
-                .firstOrNull { name ->
-                    name.string("name")?.let { it.startsWith(prefix) && it.endsWith(".apk") } == true
-                } ?: return@runCatching null
-            val url = apk.string("browser_download_url") ?: return@runCatching null
+                .firstOrNull { asset ->
+                    asset.string("name")?.let { it.startsWith(prefix) && it.endsWith(".apk") } == true
+                } ?: error("Update release has no FlashCode APK")
+            val url = apk.string("browser_download_url") ?: error("Update asset has no download URL")
             val assetName = apk.string("name").orEmpty()
+            val size = apk["size"]?.jsonPrimitive?.longOrNull ?: error("Update asset has no size")
+            val digest = apk.string("digest")?.removePrefix("sha256:")?.lowercase()
+                ?: error("Update asset has no SHA-256 digest")
             val version = Regex("v?\\d+\\.\\d+\\.\\d+").find(assetName)?.value?.removePrefix("v")
                 ?: tag.removePrefix("v")
             Release(
                 tag = tag,
                 version = version,
                 apkURL = url,
-                size = apk["size"]?.jsonPrimitive?.longOrNull,
-                digest = apk.string("digest"),
+                pageURL = json.string("html_url") ?: "https://github.com/aliaminchohan456/Flashcode-android/releases/tag/$tag",
+                notes = json.string("body")?.take(20_000),
+                size = size,
+                digest = digest,
+                publishedAt = json.string("published_at"),
             )
         }
     }
 
-    private suspend fun download(release: Release, onProgress: suspend (Float) -> Unit): Result<File> = runCatching {
+    private suspend fun download(release: Release, onProgress: suspend (Float, Long, Long) -> Unit): Result<File> = runCatching {
         val context = dependency(AppContext)
-        val directory = File(context.cacheDir, "updates")
-        val file = File(directory, "opencode-update-${release.tag}.apk")
+        val directory = File(context.cacheDir, "updates").apply { mkdirs() }
+        val target = File(directory, "flashcode-update-" + safeUpdateFileName(release.tag) + ".apk")
+        val part = File(directory, "${target.name}.part")
+        part.delete()
+        val digest = MessageDigest.getInstance("SHA-256")
         val client = OkHttpClient()
-        val request = Request.Builder().url(release.apkURL).header("User-Agent", "opencode-android").build()
-        client.newCall(request).execute().use { response ->
-            check(response.isSuccessful) { "Update download failed with HTTP ${response.code}" }
-            val body = response.body ?: error("Empty update response")
-            val total = body.contentLength()
-            directory.mkdirs()
-            body.byteStream().use { input ->
-                file.outputStream().use { output ->
-                    val buffer = ByteArray(64 * 1024)
-                    var downloaded = 0L
-                    var lastReport = 0L
-                    while (true) {
-                        val read = input.read(buffer)
-                        if (read < 0) break
-                        output.write(buffer, 0, read)
-                        downloaded += read
-                        if (downloaded - lastReport >= 256 * 1024 || (total > 0 && downloaded == total)) {
-                            lastReport = downloaded
-                            onProgress(if (total > 0) (downloaded.toFloat() / total).coerceAtMost(1f) else 0f)
+        val request = Request.Builder().url(release.apkURL).header("User-Agent", "flashcode-android").build()
+        try {
+            client.newCall(request).execute().use { response ->
+                check(response.isSuccessful) { "Update download failed with HTTP ${response.code}" }
+                val body = response.body
+                val total = body.contentLength()
+                body.byteStream().use { input ->
+                    part.outputStream().use { output ->
+                        val buffer = ByteArray(128 * 1024)
+                        var downloaded = 0L
+                        var lastReport = 0L
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            output.write(buffer, 0, read)
+                            digest.update(buffer, 0, read)
+                            downloaded += read
+                            if (downloaded - lastReport >= 256 * 1024 || (total > 0 && downloaded == total)) {
+                                lastReport = downloaded
+                                onProgress(
+                                    if (total > 0) (downloaded.toFloat() / total).coerceAtMost(1f) else 0f,
+                                    downloaded,
+                                    if (total > 0) total else release.size,
+                                )
+                            }
                         }
+                        check(downloaded == release.size) { "Update size did not match" }
                     }
                 }
             }
-            val expected = release.digest?.removePrefix("sha256:")?.lowercase()
-            if (expected != null) {
-                val actual = MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
-                check(actual == expected) { "Update checksum did not match" }
+            val actual = digest.digest().joinToString("") { "%02x".format(it) }
+            check(actual == release.digest) { "Update checksum did not match" }
+            if (!part.renameTo(target)) {
+                target.delete()
+                check(part.renameTo(target)) { "Couldn’t finish the update download" }
             }
-            AppLog.app.info { "update downloaded: bytes=${file.length()}" }
-            file
+            directory.listFiles()
+                ?.filter { it != target && it.name.startsWith("flashcode-update-") }
+                ?.forEach { it.delete() }
+            AppLog.app.info { "update downloaded: bytes=${target.length()}" }
+            target
+        } catch (error: Throwable) {
+            part.delete()
+            throw error
         }
     }
 
     private fun install(file: File) {
+        check(file.isFile && file.length() > 0) { "The downloaded update is missing. Download it again." }
         val context = dependency(AppContext)
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.devtools.files", file)
         val intent = android.content.Intent(android.content.Intent.ACTION_VIEW).apply {
@@ -202,21 +285,24 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
     }
 
     private fun JsonObject.string(key: String): String? = this[key]?.jsonPrimitive?.content
+}
 
-    private fun isNewer(remote: String, current: String): Boolean {
-        fun parse(value: String) = value.trim().removePrefix("v").split('.').mapNotNull { it.toIntOrNull() }
-        val r = parse(remote)
-        val c = parse(current)
-        for (i in 0 until maxOf(r.size, c.size)) {
-            val rv = r.getOrNull(i) ?: 0
-            val cv = c.getOrNull(i) ?: 0
-            if (rv != cv) return rv > cv
-        }
-        return false
-    }
+internal fun safeUpdateFileName(value: String): String =
+    value.replace(Regex("[^A-Za-z0-9._-]"), "-")
+        .replace("..", "-")
+        .trim('.', '-')
+        .take(80)
+        .ifEmpty { "latest" }
 
-    companion object {
-        /** The check and the download both run off the main thread. */
-        suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) { block() }
+internal fun isNewerAppVersion(remote: String, current: String): Boolean {
+    fun parse(value: String) = value.trim().removePrefix("v").substringBefore('-')
+        .split('.').mapNotNull { it.toIntOrNull() }
+    val remoteParts = parse(remote)
+    val currentParts = parse(current)
+    for (index in 0 until maxOf(remoteParts.size, currentParts.size)) {
+        val next = remoteParts.getOrNull(index) ?: 0
+        val installed = currentParts.getOrNull(index) ?: 0
+        if (next != installed) return next > installed
     }
+    return false
 }

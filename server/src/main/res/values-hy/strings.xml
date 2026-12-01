@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · կրկին փորձում</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Չհաջողվեց կապվել FlashCode սերվերին</string>
+    <string name="server_error_unreachable">Չհաջողվեց կապվել OpenCode սերվերի հետ</string>
     <string name="server_error_folder_gone">Թղթապանակն այլևս չկա</string>
-    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլեր կցելուն։ Թարմացրեք FlashCode-ը ձեր համակարգչում։</string>
-    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացմանը։ Թարմացրեք FlashCode-ը ձեր համակարգչում։</string>
+    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլերի կցումներ։ Թարմացրեք OpenCode-ը ձեր համակարգչում։</string>
+    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացմանը։ Թարմացրեք OpenCode-ը ձեր համակարգչում։</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode-ին թույլատրված չէ կապվել ձեր տեղական ցանցի սարքերին։ Կարգավորումներում FlashCode-ի համար միացրեք «Մոտակա սարքեր» թույլտվությունը և կրկին փորձեք։</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Զույգագրման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Կրկին գործարկեք `opencode pair --remote`։</string>
-    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զույգագրման հղումներին։ Թարմացրեք FlashCode-ը համակարգչում կամ ձեռքով մուտքագրեք սերվերը։</string>
+    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զուգավորման հղումներին։ Թարմացրեք OpenCode-ը ձեր համակարգչում կամ սերվերը մուտքագրեք ձեռքով։</string>
     <string name="server_error_notification_previews_need_https">Ծանուցումների գաղտնագրված նախադիտումների համար պետք է HTTPS կապ սերվերի հետ։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Насочи</string>
     <string name="system_delivery_queue">Постави на опашка</string>
     <string name="system_ask_title">Попитайте FlashCode</string>
-    <string name="system_ask_description">Изпраща съобщение до сесия в FlashCode, без да отваря приложението.</string>
+    <string name="system_ask_description">Изпраща съобщение до сесия на FlashCode, без да отваря приложението.</string>
     <string name="system_ask_message_title">Съобщение</string>
     <string name="system_ask_message_placeholder">Какво да направи FlashCode?</string>
     <string name="system_ask_session_title">Сесия</string>

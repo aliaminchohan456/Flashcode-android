@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Usmjeri</string>
     <string name="system_delivery_queue">Stavi u red čekanja</string>
     <string name="system_ask_title">Pitaj FlashCode</string>
-    <string name="system_ask_description">Šalje poruku u FlashCode sesiju bez otvaranja aplikacije.</string>
+    <string name="system_ask_description">Šalje poruku FlashCode sesiji bez otvaranja aplikacije.</string>
     <string name="system_ask_message_title">Poruka</string>
     <string name="system_ask_message_placeholder">Šta FlashCode treba uraditi?</string>
     <string name="system_ask_session_title">Sesija</string>

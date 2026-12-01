@@ -178,8 +178,6 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     LaunchedEffect(store) {
         store.send(AppFeature.Action.Task)
         store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
-        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
-        store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
         // The system action inbox is started by `AppWideWork`, in the window that owns it.
         store.send(AppFeature.Action.PendingSharesRequested)
     }
@@ -258,6 +256,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isEditingServer) ServerFormSheet(store)
             if (isScanning) PairingScannerPresenter(store)
             AppAlerts(store)
+            UpdateSheet(store)
             }
             }
             }
@@ -289,6 +288,158 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>) {
 }
 
 @Composable
+private fun UpdateSheet(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    val update by store.observe { it.update }
+    if (!update.isPresented) return
+    val release = update.release ?: return
+    val colors = OpenCodeTheme.colors
+    val notes = remember(release.notes) {
+        cleanUpdateNotes(release.notes?.trim().orEmpty())
+    }.ifEmpty {
+        stringResource(R.string.app_update_available_message, release.version)
+    }
+    val status = update.status
+    OpenCodeAlertDialog(
+        onDismissRequest = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DetailsDismissed)) },
+        title = {
+            Column {
+                Text(stringResource(R.string.app_update_available_title))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("v" + release.version, style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
+                    release.publishedAt?.take(10)?.let { date ->
+                        Text(" · " + date, style = OpenCodeTextStyles.footnote, color = colors.tertiaryText)
+                    }
+                }
+            }
+        },
+        text = {
+            Column(
+                modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                when (status) {
+                    AppUpdateFeature.State.Status.Downloading -> {
+                        Text("v" + release.version, style = OpenCodeTextStyles.headline, color = colors.text)
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            formatUpdateBytes(update.downloadedBytes) + " / " +
+                                formatUpdateBytes(update.totalBytes) + " (" + (update.progress * 100).toInt() + "%)",
+                            style = OpenCodeTextStyles.footnote,
+                            color = colors.secondaryText,
+                        )
+                        Spacer(Modifier.height(14.dp))
+                        LinearProgressIndicator(
+                            progress = { update.progress },
+                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                            color = colors.text,
+                            trackColor = colors.border,
+                        )
+                    }
+                    AppUpdateFeature.State.Status.Installing -> {
+                        Image(
+                            painter = painterResource(R.drawable.flashcode_logo),
+                            contentDescription = null,
+                            modifier = Modifier.size(84.dp),
+                        )
+                        Spacer(Modifier.height(18.dp))
+                        Text("v" + release.version, style = OpenCodeTextStyles.headline, color = colors.text)
+                        Spacer(Modifier.height(12.dp))
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(32.dp),
+                            color = colors.text,
+                            strokeWidth = 2.dp,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            stringResource(R.string.app_update_install),
+                            style = OpenCodeTextStyles.footnote,
+                            color = colors.secondaryText,
+                        )
+                    }
+                    else -> {
+                        Text(
+                            notes,
+                            modifier = Modifier.fillMaxWidth(),
+                            style = OpenCodeTextStyles.subheadline,
+                            color = colors.text,
+                        )
+                        update.error?.let { error ->
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                stringResource(R.string.app_update_failed, error),
+                                modifier = Modifier.fillMaxWidth(),
+                                style = OpenCodeTextStyles.footnote,
+                                color = colors.destructive,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        TextButton(onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.ReleasePageTapped)) }) {
+                            Text("GitHub")
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            when (status) {
+                AppUpdateFeature.State.Status.Available ->
+                    TextButton(onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped)) }) {
+                        Text(stringResource(R.string.app_update_download))
+                    }
+                AppUpdateFeature.State.Status.Ready ->
+                    TextButton(onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped)) }) {
+                        Text(stringResource(R.string.app_update_install))
+                    }
+                AppUpdateFeature.State.Status.Failed ->
+                    TextButton(onClick = {
+                        val action = if (update.downloaded == null) AppUpdateFeature.Action.DownloadTapped
+                        else AppUpdateFeature.Action.InstallTapped
+                        store.send(AppFeature.Action.Update(action))
+                    }) {
+                        Text(stringResource(if (update.downloaded == null) R.string.app_update_retry else R.string.app_update_install))
+                    }
+                else ->
+                    TextButton(onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DetailsDismissed)) }) {
+                        Text(stringResource(CoreR.string.common_close))
+                    }
+            }
+        },
+        dismissButton = if (status == AppUpdateFeature.State.Status.Downloading ||
+            status == AppUpdateFeature.State.Status.Installing
+        ) null else {
+            {
+                TextButton(onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DetailsDismissed)) }) {
+                    Text(stringResource(CoreR.string.common_close))
+                }
+            }
+        },
+    )
+}
+
+private fun cleanUpdateNotes(raw: String): String = raw.lines()
+    .map { line ->
+        val trimmed = line.trim()
+        when {
+            trimmed.startsWith("### ") -> trimmed.removePrefix("### ").trim()
+            trimmed.startsWith("## ") -> trimmed.removePrefix("## ").trim()
+            trimmed.startsWith("# ") -> trimmed.removePrefix("# ").trim()
+            trimmed.startsWith("- ") -> "• " + trimmed.removePrefix("- ")
+            trimmed.startsWith("* ") -> "• " + trimmed.removePrefix("* ")
+            else -> trimmed
+        }
+    }
+    .filter { it.isNotEmpty() }
+    .joinToString("\n")
+    .replace("**", "")
+    .replace("`", "")
+
+private fun formatUpdateBytes(bytes: Long): String = when {
+    bytes >= 1024L * 1024L -> (bytes / (1024L * 1024L)).toString() + " MB"
+    bytes >= 1024L -> (bytes / 1024L).toString() + " KB"
+    else -> bytes.toString() + " B"
+}
+
+@Composable
 private fun UpdateBar(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val update by store.observe { it.update }
     if (!update.showsBar) return
@@ -299,7 +450,9 @@ private fun UpdateBar(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     Surface(color = colors.canvas) {
         Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .clickable { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DetailsTapped)) }
+                    .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
@@ -446,7 +599,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                 ) {
                     Image(
                         painter = painterResource(R.drawable.flashcode_logo),
-                        contentDescription = "OpenCode",
+                        contentDescription = "FlashCode",
                         modifier = Modifier.size(width = 200.dp, height = 36.dp),
                         alignment = Alignment.CenterStart,
                     )
@@ -899,7 +1052,7 @@ private fun ConnectionErrorCard(store: StoreOf<AppFeature.State, AppFeature.Acti
                             Text(stringResource(R.string.app_error_server, it.serverLabel), style = OpenCodeTextStyles.footnote, color = secondary)
                             Text(stringResource(R.string.app_error_attempt, it.attempt), style = OpenCodeTextStyles.footnote, color = secondary)
                         }
-                        Text("OpenCode ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = OpenCodeTextStyles.footnote, color = secondary)
+                        Text("FlashCode ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = OpenCodeTextStyles.footnote, color = secondary)
                     }
                 }
             }

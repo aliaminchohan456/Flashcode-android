@@ -260,7 +260,7 @@ class AppIconBadgeTests {
         assertNull(blocked)
         // The same fallback is delivered on timeout; the app can retry the box later.
         val fallback = NotificationContent.content(original, blocked)
-        assertEquals("OpenCode", fallback.title)
+        assertEquals("FlashCode", fallback.title)
         assertEquals("New activity", fallback.body)
         assertNull(fallback.thread)
         val envelope = requireNotNull(fallback.envelope)

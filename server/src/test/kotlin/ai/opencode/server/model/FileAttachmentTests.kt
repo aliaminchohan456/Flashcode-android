@@ -229,3 +229,44 @@ class AgentFileChangeTests {
     }
 }
 
+/** Host timings for the bounded diff. The old full table was one ~(n+1) by (m+1) IntArray. */
+class AgentFileDiffTimingTests {
+    @Test
+    fun fewHundredLinesAndEightThousandShortLinesFinishUnderASecond() {
+        val hundredMs = assertBounded("400 lines", lines(400, "v"), lines(400, "w"))
+        val short = oneCharacterLines(8_000, 0)
+        val shifted = oneCharacterLines(8_000, 1)
+        val eightThousandMs = assertBounded("8000 one-character lines", short, shifted)
+        println("bounded diff 400 lines: ${hundredMs}ms; 8000 one-character lines: ${eightThousandMs}ms")
+    }
+
+    private fun assertBounded(label: String, before: String, after: String): Long {
+        val started = System.nanoTime()
+        val patch = agentFileDiff("src/A.kt", before, after)
+        val elapsedMs = (System.nanoTime() - started) / 1_000_000
+        assertNotNull(patch)
+        val bodyLines = patch!!.lineSequence().drop(2).count()
+        assertTrue("$label took ${elapsedMs}ms and emitted $bodyLines body lines", elapsedMs < 1_000 && bodyLines <= 24)
+        assertTrue(patch.startsWith("--- a/src/A.kt\n+++ b/src/A.kt\n"))
+        return elapsedMs
+    }
+
+    private fun lines(count: Int, prefix: String): String {
+        val out = StringBuilder(count * (prefix.length + 6))
+        for (i in 0 until count) {
+            if (i > 0) out.append('\n')
+            out.append(prefix).append(i)
+        }
+        return out.toString()
+    }
+
+    private fun oneCharacterLines(count: Int, shift: Int): String {
+        val out = StringBuilder(count * 2)
+        for (i in 0 until count) {
+            if (i > 0) out.append('\n')
+            out.append('a' + ((i + shift) % 26))
+        }
+        return out.toString()
+    }
+}
+

@@ -61,10 +61,10 @@
     <string name="server_run_retry_now">%1$s · nuovo tentativo in corso</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Impossibile raggiungere il server FlashCode</string>
+    <string name="server_error_unreachable">Impossibile raggiungere il server OpenCode</string>
     <string name="server_error_folder_gone">La cartella non esiste più</string>
-    <string name="server_error_uploads_unsupported">Questo server non supporta i file allegati. Aggiorna FlashCode sul computer.</string>
-    <string name="server_error_archiving_unsupported">Questo server non supporta l’archiviazione. Aggiorna FlashCode sul tuo computer.</string>
+    <string name="server_error_uploads_unsupported">Questo server non supporta gli allegati. Aggiorna OpenCode sul tuo computer.</string>
+    <string name="server_error_archiving_unsupported">Questo server non supporta l\'archiviazione. Aggiorna OpenCode sul tuo computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode non ha il permesso di raggiungere i dispositivi sulla rete locale. Attiva Dispositivi nelle vicinanze per FlashCode nelle Impostazioni, poi riprova.</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Questo codice di associazione è scaduto o è già stato usato. Esegui di nuovo `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Questo server non supporta i link di associazione. Aggiorna FlashCode sul computer o inserisci il server manualmente.</string>
+    <string name="server_error_pairing_unsupported">Questo server non supporta i link di abbinamento. Aggiorna OpenCode sul tuo computer oppure inserisci il server manualmente.</string>
     <string name="server_error_notification_previews_need_https">Le anteprime crittografate delle notifiche richiedono una connessione HTTPS al server.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

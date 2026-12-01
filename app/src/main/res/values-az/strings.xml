@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Cütləşdirmə kodunu skan et</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Kompüterinizdə FlashCode açıb Tənzimləmələr → Cütləşdirmə bölməsinə keçin və ya terminalda opencode pair --remote əmrini işlədin. Sonra bu %1$s ilə kodu skan edin.</string>
-    <string name="app_setup_install_title">Hələ FlashCode yoxdur?</string>
+    <string name="app_setup_instructions">Kompüterinizdə OpenCode-u açın və Parametrlər → Cütləşmə bölməsinə keçin və ya terminalda opencode pair --remote əmrini işə salın. Sonra kodu bu %1$s ilə skan edin.</string>
+    <string name="app_setup_install_title">Hələ OpenCode tətbiqiniz yoxdur?</string>
     <string name="app_setup_other_ways_to_install">Digər quraşdırma yolları</string>
     <string name="app_setup_terminal_title">Və ya bunu terminalda işlədin</string>
     <string name="app_setup_terminal_detail">İstənilən şəbəkədə işləyir.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
-    <string name="app_pairing_invalid_code">Bu, FlashCode cütləşdirmə kodu deyil. Kompüterinizdə opencode pair --remote əmrini işlədin, sonra QR kodunu skan edin və ya göstərilən linki yapışdırın.</string>
+    <string name="app_pairing_invalid_code">Bu, OpenCode cütləşmə kodu deyil. Kompüterinizdə opencode pair --remote əmrini işə salın, sonra onun QR kodunu skan edin və ya göstərdiyi linki yapışdırın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
     <string name="app_pairing_loopback">Bu server yalnız localhost üzərindən bağlantı qəbul edir, ona görə də bu %1$s ona qoşula bilmir. Əvəzində kompüterinizdə opencode pair --remote əmrini işlədin. Bu üsul istənilən şəbəkədən işləyir.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">son istifadə</string>
-    <string name="app_server_form_hint_new">Cütləşdirmək üçün `opencode pair --remote` əmrinin göstərdiyi linki yapışdırın və ya FlashCode serverinizin ünvanını və parolunu daxil edin. İstifadəçi adı adətən opencode olur.</string>
+    <string name="app_server_form_hint_new">Cütləşmək üçün `opencode pair --remote` əmrinin göstərdiyi linki yapışdırın və ya OpenCode serverinizin istifadə etdiyi ünvan və paroldan istifadə edin. İstifadəçi adı adətən opencode olur.</string>
     <string name="app_server_form_hint_edit_paired">Dəyişikliklər serverə qoşulduqda saxlanılır. Bu server cütləşdirilib, ona görə də parolu sessiya tokenidir; onu dəyişmək əvəzinə yeni cütləşdirmə kodunu skan edin.</string>
     <string name="app_server_form_hint_edit">Dəyişikliklər serverə qoşulduqda saxlanılır.</string>
 </resources>

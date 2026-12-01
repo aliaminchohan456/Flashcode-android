@@ -1,7 +1,7 @@
-# Tasks and Milestones — OpenCode Android
+# Tasks and Milestones — FlashCode
 
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
-**Last updated:** 2026-11-29
+**Last updated:** 2026-11-30
 
 ## Milestone 10 — In-app GitHub update flow
 
@@ -22,7 +22,7 @@
 
 - [x] Runtime update manifest published on GitHub; app reads the latest version from `main` at runtime.
 - [x] Staged download for the device ABI with progress, size and SHA-256 verification; apply selects the staged runtime, rollback restores the bundled one.
-- [x] Phone QA: check reported 2.4.1-android, download completed and verified (142,156,264 bytes), apply showed Status: installed, rollback showed Status: bundled.
+- [x] Phone QA: check reported 2.4.1-android, download completed and verified (142,156,264 bytes), apply restarted the engine through `/system/bin/linker64`, and rollback restored the bundled runtime. Verified evidence: upgraded process `linker64 …/runtime-updates/2.4.1-android/arm64-v8a/libopencode_server.so`, listener `127.0.0.1:44633`, and `Local OpenCode ready (arm64-v8a, 2.4.1-android)`.
 
 ## Milestone 13 — SAF folder bridge (2026-11-30)
 
@@ -33,7 +33,7 @@
 ## Milestone 14 — Dev and production variants (2026-11-30)
 
 - [x] Android product flavors `dev` and `prod`: separate applicationIds, labels, launcher marks, version suffix and signing identities from one codebase.
-- [x] Update checks are channel-specific: dev reads the `dev-latest` release and `flashcode-dev-` assets; production reads the latest release and `flashcode-` assets. Runtime manifests are also per channel.
+- [x] Update checks are channel-specific: dev reads the `dev-latest` release and `flashcode-dev-` assets; production reads the latest stable release and `flashcode-v*` assets. Runtime manifests are also per channel.
 - [x] Verified devDebug package `ai.flashcode.android.dev.debug` / FlashCode Dev and prodDebug package `ai.flashcode.android.debug` / FlashCode.
 
 ## Milestone 15 — Toolchain and splash branding (2026-11-30)
@@ -74,7 +74,7 @@
 - [x] Add local runtime code under `:server/runtime`.
 - [x] Build OpenCode `2.4.1-android` for x86_64 and ARM64.
 - [x] Package extracted JNI executables as `libopencode_server.so`.
-- [x] Bind to `127.0.0.1:4099` with a Keystore-backed random password.
+- [x] Bind to an allocated loopback port with a Keystore-backed random password.
 - [x] Implement process coordination, foreground service, watchdog, Stop/Restart, and retry UI.
 - [x] Add runtime manifest with version, commit, Bun version, ABI, size, and SHA-256.
 - [x] Verify bundled runtime size/hash and `/api/info` version before connecting.
@@ -195,12 +195,12 @@
 
 ## Current blockers / risks
 
-- Shared-storage and ARM64 runtime behavior are proven on the physical phone; the x86_64 emulator cannot execute ARM64.
-- Translation generation cannot use the external provider (payment_required); missing strings were filled from the local repository dictionary with English fallback and validation now exits 0 with warnings only.
-- Persistent PTY and a full third-party toolchain are not implemented; shell fallback is real.
-- SAF is not yet a native-runtime filesystem bridge. All-files direct mode and private workspaces are the implemented paths.
-- No Git remote is configured, so a PR cannot be opened from this checkout.
-- No physical phone is currently connected to ADB. Earlier physical-phone QA remains the acceptance evidence; the x86_64 emulator emulator-5554 is now used for supplementary QA.
+- ARM64 execution is proven on the physical phone; the x86_64 emulator cannot execute the ARM64 runtime.
+- The optional toolchain is ARM64-only. The app now rejects a manifest whose ABI does not match the device.
+- SAF folders are a one-way snapshot mirror. Agent edits stay in app-private storage and do not write back to the SAF source.
+- Runtime/toolchain updates are staged and verified, but the updated runtime must still be launched on a real device after apply; QA must inspect the new port and process rather than only the Settings status.
+- The full remote-server parity matrix needs a real remote OpenCode server.
+- Translation validation passes with English fallback warnings; the external translation provider remains unavailable.
 - Every exposed control/action must reach a real server API or real local mechanism; dead UI and dead actions are rejected.
 
 ## Emulator QA matrix (emulator-5554)
@@ -241,10 +241,18 @@
 - [x] Focused model tests and transcript compile pass; translations validate with English fallback.
 - [x] Emulator smoke QA on the final debug build: free model created `QA.txt`; the card showed Created, +1, the unified diff, Show change, and the file open action.
 
+## Milestone 17 — Release, runtime and update hardening (2026-11-30)
+
+- [x] CI builds the dev-flavored APK and publishes `flashcode-dev-0.1.<run>.apk` with a rising version; the release workflow builds, signs and publishes both the prod AAB and `flashcode-v<version>.apk`.
+- [x] The in-app updater opens a release-notes sheet with version and date, shows byte and percent progress, verifies the GitHub asset digest, and installs through the platform installer.
+- [x] Runtime downloads stream into `.part` files with size and SHA-256 checks; staged runtimes launch through `/system/bin/linker64` and restart the engine after apply or rollback.
+- [x] Toolchain and SAF imports stage first, enforce ABI/file/byte limits, reject unsafe paths and names, and clean abandoned staging data.
+- [x] Settings runs runtime, toolchain and folder work on `Dispatchers.IO` and reports failures back to the UI.
+- [x] Twenty missing Settings strings added across all 56 locales; product copy restored so the Android app is FlashCode and desktop/server/engine references are OpenCode.
+- [x] Canonical `scripts/check.sh` on the branch: BUILD SUCCESSFUL in 35m44s, 761 actionable tasks (132 executed, 1 from cache, 628 up-to-date).
+
 ## Next actions / final state
 
-1. Final `scripts/check.sh` green run is complete (BUILD SUCCESSFUL, 26m58s).
-2. Rebuild the unsigned release APK and record its SHA-256 after the file-card change.
-3. Physical-phone smoke QA is blocked: the phone is not connected to ADB in this session; emulator QA and the earlier phone QA stand as evidence.
-4. QA cleanup is complete: reverse mappings and the host MCP server were already removed.
-5. Update evidence in `memory.md` and commit on `feature/local-first-runtime`.
+1. Open the PR from `fix/release-runtime-hardening`; CI publishes the dev-latest asset.
+2. Cut the next production release with `release.yml` and confirm the GitHub asset is `flashcode-vX.Y.Z.apk`.
+3. Remaining device QA stays scoped in the milestones above (accessibility/IME audit, measured performance/idle power, fault injection, remaining journey items).

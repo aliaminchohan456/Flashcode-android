@@ -9,7 +9,7 @@
 . "$(dirname "$0")/lib.sh"
 
 [ $# -eq 2 ] || die "Usage: ship-play.sh <bundle> <mapping>"
-package=ai.opencode.mobilecode
+package=ai.flashcode.android
 name="$OC_VERSION ($OC_VERSION_CODE)"
 promote="$(dirname "$0")/play-promote.sh"
 

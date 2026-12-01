@@ -83,8 +83,8 @@ class ConnectionErrorReportTests {
         )
         assertEquals(
             """
-            OpenCode connection error
-            App: OpenCode 1.2.3 (45)
+            FlashCode connection error
+            App: FlashCode 1.2.3 (45)
             Report generated at: 1970-01-01T00:00:00Z
             Phase: Load sessions
             Server: box.example:4096

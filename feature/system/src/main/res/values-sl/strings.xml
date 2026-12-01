@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Usmeri</string>
     <string name="system_delivery_queue">Dodaj v čakalno vrsto</string>
     <string name="system_ask_title">Vprašaj FlashCode</string>
-    <string name="system_ask_description">Pošlje sporočilo v sejo FlashCode, ne da bi odprl aplikacijo.</string>
+    <string name="system_ask_description">Pošlje sporočilo seji FlashCode, ne da bi odprli aplikacijo.</string>
     <string name="system_ask_message_title">Sporočilo</string>
     <string name="system_ask_message_placeholder">Kaj naj FlashCode naredi?</string>
     <string name="system_ask_session_title">Seja</string>

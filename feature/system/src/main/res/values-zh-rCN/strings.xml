@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">引导</string>
     <string name="system_delivery_queue">加入队列</string>
     <string name="system_ask_title">询问 FlashCode</string>
-    <string name="system_ask_description">无需打开应用，即可向 FlashCode 会话发送消息。</string>
+    <string name="system_ask_description">无需打开应用即可向 FlashCode 会话发送消息。</string>
     <string name="system_ask_message_title">消息</string>
     <string name="system_ask_message_placeholder">想让 FlashCode 做什么？</string>
     <string name="system_ask_session_title">会话</string>

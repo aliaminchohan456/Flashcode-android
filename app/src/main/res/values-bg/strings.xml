@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Сканиране на код за сдвояване</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">На компютъра отворете FlashCode и отидете в Настройки → Сдвояване или изпълнете opencode pair --remote в терминал. След това сканирайте кода с този %1$s.</string>
-    <string name="app_setup_install_title">Още нямате FlashCode?</string>
+    <string name="app_setup_instructions">На компютъра си отворете OpenCode и отидете на Настройки → Сдвояване или изпълнете opencode pair --remote в терминал. След това сканирайте кода с това приложение %1$s.</string>
+    <string name="app_setup_install_title">Все още нямате OpenCode?</string>
     <string name="app_setup_other_ways_to_install">Други начини за инсталиране</string>
     <string name="app_setup_terminal_title">Или изпълнете това в терминал</string>
     <string name="app_setup_terminal_detail">Работи от всяка мрежа.</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
-    <string name="app_pairing_invalid_code">Това не е код за сдвояване с FlashCode. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода или поставете изведената връзка.</string>
+    <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenCode. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода му или поставете връзката, която показва.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
     <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова това устройство (%1$s) няма достъп до него. Вместо това изпълнете opencode pair --remote на компютъра си — така ще имате достъп от всяка мрежа.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последно използван</string>
-    <string name="app_server_form_hint_new">За сдвояване поставете връзката, изведена от `opencode pair --remote`, или използвайте адреса и паролата на вашия FlashCode сървър. Потребителското име обикновено е opencode.</string>
+    <string name="app_server_form_hint_new">Поставете връзката, която отпечатва `opencode pair --remote`, за да се сдвоите, или използвайте адреса и паролата, с които работи вашият OpenCode сървър. Потребителското име обикновено е opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промените се запазват при свързване със сървъра. Този сървър е сдвоен, затова паролата му е токен за сесията. Вместо да я променяте, сканирайте нов код за сдвояване.</string>
     <string name="app_server_form_hint_edit">Промените се запазват при свързване със сървъра.</string>
 </resources>

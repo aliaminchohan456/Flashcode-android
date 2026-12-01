@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Καθοδήγηση</string>
     <string name="system_delivery_queue">Ουρά</string>
     <string name="system_ask_title">Ρωτήστε το FlashCode</string>
-    <string name="system_ask_description">Στέλνει μήνυμα σε μια συνεδρία FlashCode χωρίς να ανοίξει η εφαρμογή.</string>
+    <string name="system_ask_description">Στέλνει ένα μήνυμα σε μια συνεδρία FlashCode χωρίς να ανοίξει την εφαρμογή.</string>
     <string name="system_ask_message_title">Μήνυμα</string>
     <string name="system_ask_message_placeholder">Τι θέλετε να κάνει το FlashCode;</string>
     <string name="system_ask_session_title">Συνεδρία</string>

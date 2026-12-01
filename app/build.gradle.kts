@@ -38,7 +38,7 @@ android {
             resValue("string", "app_name", "FlashCode")
             resValue("string", "runtime_manifest_url", "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest.json")
             resValue("string", "update_release_url", "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest")
-            resValue("string", "update_asset_prefix", "flashcode-")
+            resValue("string", "update_asset_prefix", "flashcode-v")
         }
     }
     // The release bundle is built unsigned; release.yml signs it with the Play upload key.

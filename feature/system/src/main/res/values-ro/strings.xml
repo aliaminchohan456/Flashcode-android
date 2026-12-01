@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Ghidează</string>
     <string name="system_delivery_queue">Pune în coadă</string>
     <string name="system_ask_title">Întreabă FlashCode</string>
-    <string name="system_ask_description">Trimite un mesaj într-o sesiune FlashCode fără a deschide aplicația.</string>
+    <string name="system_ask_description">Trimite un mesaj către o sesiune FlashCode fără a deschide aplicația.</string>
     <string name="system_ask_message_title">Mesaj</string>
     <string name="system_ask_message_placeholder">Ce să facă FlashCode?</string>
     <string name="system_ask_session_title">Sesiune</string>

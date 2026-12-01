@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">Stýr</string>
     <string name="system_delivery_queue">Set í bíðirøð</string>
     <string name="system_ask_title">Spyr FlashCode</string>
-    <string name="system_ask_description">Sendir boð til eina FlashCode-setu uttan at opna forritið.</string>
+    <string name="system_ask_description">Sendir eitt boð til eina FlashCode-sessión uttan at opna appina.</string>
     <string name="system_ask_message_title">Boð</string>
     <string name="system_ask_message_placeholder">Hvat skal FlashCode gera?</string>
     <string name="system_ask_session_title">Seta</string>

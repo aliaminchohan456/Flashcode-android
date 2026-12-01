@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Սկանավորել զուգակցման կոդը</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Համակարգչում բացեք FlashCode-ը և անցեք Կարգավորումներ → Զուգակցում կամ տերմինալում գործարկեք opencode pair --remote։ Ապա սկանավորեք կոդը այս %1$s-ով։</string>
-    <string name="app_setup_install_title">Դեռ չունե՞ք FlashCode։</string>
+    <string name="app_setup_instructions">Ձեր համակարգչում բացեք OpenCode-ը և անցեք Կարգավորումներ → Զուգավորում, կամ տերմինալում գործարկեք opencode pair --remote։ Այնուհետև սկանավորեք կոդը այս %1$s-ով։</string>
+    <string name="app_setup_install_title">Դեռ չունե՞ք OpenCode։</string>
     <string name="app_setup_other_ways_to_install">Տեղադրման այլ եղանակներ</string>
     <string name="app_setup_terminal_title">Կամ գործարկեք սա տերմինալում</string>
     <string name="app_setup_terminal_detail">Աշխատում է ցանկացած ցանցից։</string>
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
-    <string name="app_pairing_invalid_code">Սա FlashCode-ի զուգակցման կոդ չէ։ Համակարգչում գործարկեք opencode pair --remote, ապա սկանավորեք դրա QR կոդը կամ տեղադրեք ստացված հղումը։</string>
+    <string name="app_pairing_invalid_code">Սա OpenCode-ի զուգավորման կոդ չէ։ Ձեր համակարգչում գործարկեք opencode pair --remote, ապա սկանավորեք դրա QR կոդը կամ տեղադրեք դրա տպած հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
     <string name="app_pairing_loopback">Այդ սերվերը կապեր է ընդունում միայն localhost-ով, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը համակարգչում գործարկեք opencode pair --remote, որն աշխատում է ցանկացած ցանցից։</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">վերջին օգտագործումը</string>
-    <string name="app_server_form_hint_new">Զուգակցելու համար տեղադրեք `opencode pair --remote` հրամանի տված հղումը կամ օգտագործեք ձեր FlashCode սերվերի հասցեն ու գաղտնաբառը։ Օգտանունը սովորաբար opencode է։</string>
+    <string name="app_server_form_hint_new">Տեղադրեք `opencode pair --remote`-ի տպած հղումը զուգավորվելու համար, կամ օգտագործեք այն հասցեն և գաղտնաբառը, որոնցով աշխատում է ձեր OpenCode սերվերը։ Օգտանունը սովորաբար opencode է։</string>
     <string name="app_server_form_hint_edit_paired">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։ Այս սերվերը զուգակցված է, ուստի դրա գաղտնաբառը նիստի թոքեն է․ այն փոխելու փոխարեն սկանավորեք նոր զուգակցման կոդ։</string>
     <string name="app_server_form_hint_edit">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։</string>
 </resources>

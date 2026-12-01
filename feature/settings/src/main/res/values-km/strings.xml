@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">បើកការជូនដំណឹង</string>
     <string name="settings_notifications_server_header">ម៉ាស៊ីនមេ</string>
     <string name="settings_notifications_set_up_footer">បើកសម័យដែលស្នើឱ្យ FlashCode ដំឡើងកម្មវិធីជំនួយ។ ផ្ញើសំណើ រួចពិនិត្យម្តងទៀត។</string>
-    <string name="settings_notifications_plugin_needed_footer">ម៉ាស៊ីនមេត្រូវការកម្មវិធីជំនួយជូនដំណឹងរបស់ FlashCode។</string>
+    <string name="settings_notifications_plugin_needed_footer">ម៉ាស៊ីនមេត្រូវការកម្មវិធីបន្ថែម notify របស់ OpenCode។</string>
     <string name="settings_notifications_notify_plugin">កម្មវិធីជំនួយជូនដំណឹង</string>
     <string name="settings_notifications_plugin_installed">បានដំឡើង</string>
     <string name="settings_notifications_plugin_not_running">មិនកំពុងដំណើរការ</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ក្ដារតម្បៀតខ្ទាស់របស់អ្នកគ្មានតំណផ្គូផ្គងទេ។ ចម្លងតំណដែល opencode pair បង្ហាញ រួចព្យាយាមម្តងទៀត។</string>
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
-    <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ FlashCode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
+    <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័ររបស់អ្នក សូមបើក ការកំណត់ → ការផ្គូផ្គង នៅក្នុង OpenCode ឬដំណើរការ %1$s នៅក្នុង terminal។</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">កំណត់ហេតុ</string>
     <string name="settings_sessions_thoughts_title">គំនិត</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">ម៉ាស៊ីនដំណើរការ</string>
+    <string name="settings_runtime_version">កំណែ %1$s</string>
+    <string name="settings_runtime_check">ពិនិត្យរកបច្ចុប្បន្នភាព</string>
+    <string name="settings_runtime_download">ទាញយកម៉ាស៊ីនដំណើរការ</string>
+    <string name="settings_runtime_apply">អនុវត្ត និងចាប់ផ្ដើមឡើងវិញ</string>
+    <string name="settings_runtime_cancel">បោះបង់ការទាញយក</string>
+    <string name="settings_runtime_rollback">ប្រើម៉ាស៊ីនដំណើរការដែលបានបង្កប់</string>
+    <string name="settings_runtime_status">ស្ថានភាព៖ %1$s</string>
+    <string name="settings_folders_title">ថតឯកសារ</string>
+    <string name="settings_folders_add">បន្ថែមថតឯកសារ</string>
+    <string name="settings_folders_open">បើកក្នុងសម័យ</string>
+    <string name="settings_folders_remove">ដកចេញ</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ខ្សែសង្វាក់ឧបករណ៍</string>
+    <string name="settings_toolchain_version">កំណែ %1$s</string>
+    <string name="settings_toolchain_status">ស្ថានភាព៖ %1$s</string>
+    <string name="settings_toolchain_check">ពិនិត្យខ្សែសង្វាក់ឧបករណ៍</string>
+    <string name="settings_toolchain_download">ទាញយកខ្សែសង្វាក់ឧបករណ៍</string>
+    <string name="settings_toolchain_cancel">បោះបង់ការទាញយក</string>
+    <string name="settings_toolchain_remove">ដកខ្សែសង្វាក់ឧបករណ៍ចេញ</string>
 </resources>

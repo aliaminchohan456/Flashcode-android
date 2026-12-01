@@ -55,10 +55,10 @@
     <string name="server_run_retry_now">%1$s · försöker igen</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Kunde inte nå FlashCode-servern</string>
+    <string name="server_error_unreachable">Det gick inte att nå OpenCode-servern</string>
     <string name="server_error_folder_gone">Mappen finns inte längre</string>
-    <string name="server_error_uploads_unsupported">Servern stöder inte filbilagor. Uppdatera FlashCode på datorn.</string>
-    <string name="server_error_archiving_unsupported">Servern stöder inte arkivering. Uppdatera FlashCode på din dator.</string>
+    <string name="server_error_uploads_unsupported">Den här servern har inte stöd för filbilagor. Uppdatera OpenCode på datorn.</string>
+    <string name="server_error_archiving_unsupported">Den här servern har inte stöd för arkivering. Uppdatera OpenCode på datorn.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode får inte nå enheter i ditt lokala nätverk. Aktivera Enheter i närheten för FlashCode i Inställningar och försök igen.</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Parkopplingskoden har gått ut eller har redan använts. Kör `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Servern stöder inte parkopplingslänkar. Uppdatera FlashCode på datorn eller ange servern manuellt.</string>
+    <string name="server_error_pairing_unsupported">Den här servern har inte stöd för parkopplingslänkar. Uppdatera OpenCode på datorn eller ange servern manuellt.</string>
     <string name="server_error_notification_previews_need_https">Krypterade aviseringsförhandsvisningar kräver en HTTPS-anslutning till servern.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">Ενεργοποίηση ειδοποιήσεων</string>
     <string name="settings_notifications_server_header">Διακομιστής</string>
     <string name="settings_notifications_set_up_footer">Ανοίγει μια συνεδρία που ζητά από το FlashCode να εγκαταστήσει την προσθήκη. Στείλτε το μήνυμα και ελέγξτε ξανά.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ο διακομιστής χρειάζεται την προσθήκη ειδοποιήσεων του FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Ο διακομιστής χρειάζεται το πρόσθετο OpenCode notify.</string>
     <string name="settings_notifications_notify_plugin">Προσθήκη ειδοποιήσεων</string>
     <string name="settings_notifications_plugin_installed">Εγκατεστημένη</string>
     <string name="settings_notifications_plugin_not_running">Δεν εκτελείται</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Το πρόχειρο δεν περιέχει σύνδεσμο ζευγοποίησης. Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή opencode pair και δοκιμάστε ξανά.</string>
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του FlashCode ή εκτελέστε %1$s σε ένα τερματικό.</string>
+    <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις του OpenCode → Αντιστοίχιση ή εκτελέστε την εντολή %1$s σε τερματικό.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Μεταγραφή</string>
     <string name="settings_sessions_thoughts_title">Σκέψεις</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Περιβάλλον εκτέλεσης</string>
+    <string name="settings_runtime_version">Έκδοση %1$s</string>
+    <string name="settings_runtime_check">Έλεγχος για ενημερώσεις</string>
+    <string name="settings_runtime_download">Λήψη περιβάλλοντος εκτέλεσης</string>
+    <string name="settings_runtime_apply">Εφαρμογή και επανεκκίνηση</string>
+    <string name="settings_runtime_cancel">Ακύρωση λήψης</string>
+    <string name="settings_runtime_rollback">Χρήση ενσωματωμένου περιβάλλοντος εκτέλεσης</string>
+    <string name="settings_runtime_status">Κατάσταση: %1$s</string>
+    <string name="settings_folders_title">Φάκελοι</string>
+    <string name="settings_folders_add">Προσθήκη φακέλου</string>
+    <string name="settings_folders_open">Άνοιγμα σε συνεδρία</string>
+    <string name="settings_folders_remove">Αφαίρεση</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Εργαλειοθήκη</string>
+    <string name="settings_toolchain_version">Έκδοση %1$s</string>
+    <string name="settings_toolchain_status">Κατάσταση: %1$s</string>
+    <string name="settings_toolchain_check">Έλεγχος εργαλειοθήκης</string>
+    <string name="settings_toolchain_download">Λήψη εργαλειοθήκης</string>
+    <string name="settings_toolchain_cancel">Ακύρωση λήψης</string>
+    <string name="settings_toolchain_remove">Αφαίρεση εργαλειοθήκης</string>
 </resources>

@@ -29,7 +29,7 @@
     <string name="system_delivery_steer">引導</string>
     <string name="system_delivery_queue">排入佇列</string>
     <string name="system_ask_title">詢問 FlashCode</string>
-    <string name="system_ask_description">不開啟應用程式，直接傳送訊息至 FlashCode 工作階段。</string>
+    <string name="system_ask_description">不必開啟應用程式，即可傳送訊息至 FlashCode 工作階段。</string>
     <string name="system_ask_message_title">訊息</string>
     <string name="system_ask_message_placeholder">想讓 FlashCode 做什麼？</string>
     <string name="system_ask_session_title">工作階段</string>

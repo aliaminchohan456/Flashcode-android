@@ -56,7 +56,7 @@
     <string name="settings_notifications_turn_on">Bật thông báo</string>
     <string name="settings_notifications_server_header">Máy chủ</string>
     <string name="settings_notifications_set_up_footer">Mở một phiên với yêu cầu FlashCode cài plugin. Hãy gửi yêu cầu rồi kiểm tra lại.</string>
-    <string name="settings_notifications_plugin_needed_footer">Máy chủ cần plugin thông báo của FlashCode.</string>
+    <string name="settings_notifications_plugin_needed_footer">Máy chủ cần plugin thông báo OpenCode.</string>
     <string name="settings_notifications_notify_plugin">Plugin thông báo</string>
     <string name="settings_notifications_plugin_installed">Đã cài đặt</string>
     <string name="settings_notifications_plugin_not_running">Không chạy</string>
@@ -217,7 +217,7 @@
     <string name="settings_pairing_nothing_to_paste_message">Bảng tạm không có liên kết ghép cặp. Sao chép liên kết mà opencode pair hiển thị, rồi thử lại.</string>
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
-    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong FlashCode, hoặc chạy %1$s trong terminal.</string>
+    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép nối của OpenCode, hoặc chạy %1$s trong terminal.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">Bản ghi</string>
     <string name="settings_sessions_thoughts_title">Suy luận</string>
@@ -303,4 +303,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">Môi trường chạy</string>
+    <string name="settings_runtime_version">Phiên bản %1$s</string>
+    <string name="settings_runtime_check">Kiểm tra cập nhật</string>
+    <string name="settings_runtime_download">Tải xuống môi trường chạy</string>
+    <string name="settings_runtime_apply">Áp dụng và khởi động lại</string>
+    <string name="settings_runtime_cancel">Hủy tải xuống</string>
+    <string name="settings_runtime_rollback">Dùng môi trường chạy đi kèm</string>
+    <string name="settings_runtime_status">Trạng thái: %1$s</string>
+    <string name="settings_folders_title">Thư mục</string>
+    <string name="settings_folders_add">Thêm thư mục</string>
+    <string name="settings_folders_open">Mở trong phiên</string>
+    <string name="settings_folders_remove">Xóa</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">Bộ công cụ</string>
+    <string name="settings_toolchain_version">Phiên bản %1$s</string>
+    <string name="settings_toolchain_status">Trạng thái: %1$s</string>
+    <string name="settings_toolchain_check">Kiểm tra bộ công cụ</string>
+    <string name="settings_toolchain_download">Tải xuống bộ công cụ</string>
+    <string name="settings_toolchain_cancel">Hủy tải xuống</string>
+    <string name="settings_toolchain_remove">Gỡ bỏ bộ công cụ</string>
 </resources>

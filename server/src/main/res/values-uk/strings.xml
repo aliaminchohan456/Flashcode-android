@@ -67,10 +67,10 @@
     <string name="server_run_retry_now">%1$s · повторна спроба</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Не вдалося з’єднатися із сервером FlashCode</string>
+    <string name="server_error_unreachable">Не вдалося зв’язатися із сервером OpenCode</string>
     <string name="server_error_folder_gone">Папки більше немає</string>
-    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть FlashCode на комп’ютері.</string>
-    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть FlashCode на комп’ютері.</string>
+    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть OpenCode на комп’ютері.</string>
+    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть OpenCode на комп’ютері.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">FlashCode не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для FlashCode дозвіл «Пристрої поблизу» й повторіть спробу.</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Цей код сполучення прострочений або вже використаний. Запустіть `opencode pair --remote` ще раз.</string>
-    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть FlashCode на комп’ютері або додайте сервер вручну.</string>
+    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для спарювання. Оновіть OpenCode на комп’ютері або введіть сервер вручну.</string>
     <string name="server_error_notification_previews_need_https">Для зашифрованого попереднього перегляду сповіщень потрібне підключення до сервера через HTTPS.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

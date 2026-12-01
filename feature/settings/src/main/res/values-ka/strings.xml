@@ -57,7 +57,7 @@
     <string name="settings_notifications_turn_on">შეტყობინებების ჩართვა</string>
     <string name="settings_notifications_server_header">სერვერი</string>
     <string name="settings_notifications_set_up_footer">ხსნის სესიას მოთხოვნით, რომ FlashCode-მა დანამატი დააყენოს. გაგზავნეთ მოთხოვნა, შემდეგ ხელახლა შეამოწმეთ.</string>
-    <string name="settings_notifications_plugin_needed_footer">სერვერს FlashCode-ის notify დანამატი სჭირდება.</string>
+    <string name="settings_notifications_plugin_needed_footer">სერვერს სჭირდება OpenCode notify დანამატი.</string>
     <string name="settings_notifications_notify_plugin">შეტყობინებების დანამატი</string>
     <string name="settings_notifications_plugin_installed">დაყენებულია</string>
     <string name="settings_notifications_plugin_not_running">არ მუშაობს</string>
@@ -220,7 +220,7 @@
     <string name="settings_pairing_nothing_to_paste_message">ბუფერში დაწყვილების ბმული არ არის. დააკოპირეთ ბმული, რომელსაც opencode pair აჩვენებს, შემდეგ ხელახლა სცადეთ.</string>
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
-    <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით FlashCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
+    <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
     <!-- PC parity -->
     <string name="settings_sessions_transcript_header">ტრანსკრიპტი</string>
     <string name="settings_sessions_thoughts_title">ჭვირვრები</string>
@@ -306,4 +306,24 @@
     <string name="settings_skill_create_description">Description</string>
     <string name="settings_skill_create_body">Instructions (SKILL.md)</string>
     <string name="settings_skill_create_note">Saved to the global FlashCode skills folder, available in every project.</string>
+    <string name="settings_runtime_title">რუნთაიმი</string>
+    <string name="settings_runtime_version">ვერსია %1$s</string>
+    <string name="settings_runtime_check">განახლებების შემოწმება</string>
+    <string name="settings_runtime_download">რუნთაიმის ჩამოტვირთვა</string>
+    <string name="settings_runtime_apply">გამოყენება და გადატვირთვა</string>
+    <string name="settings_runtime_cancel">ჩამოტვირთვის გაუქმება</string>
+    <string name="settings_runtime_rollback">ჩაშენებული რუნთაიმის გამოყენება</string>
+    <string name="settings_runtime_status">სტატუსი: %1$s</string>
+    <string name="settings_folders_title">საქაღალდეები</string>
+    <string name="settings_folders_add">საქაღალდის დამატება</string>
+    <string name="settings_folders_open">სესიაში გახსნა</string>
+    <string name="settings_folders_remove">წაშლა</string>
+    <string name="settings_folders_name">%1$s</string>
+    <string name="settings_toolchain_title">ინსტრუმენტების ნაკრები</string>
+    <string name="settings_toolchain_version">ვერსია %1$s</string>
+    <string name="settings_toolchain_status">სტატუსი: %1$s</string>
+    <string name="settings_toolchain_check">ინსტრუმენტების ნაკრების შემოწმება</string>
+    <string name="settings_toolchain_download">ინსტრუმენტების ნაკრების ჩამოტვირთვა</string>
+    <string name="settings_toolchain_cancel">ჩამოტვირთვის გაუქმება</string>
+    <string name="settings_toolchain_remove">ინსტრუმენტების ნაკრების წაშლა</string>
 </resources>
