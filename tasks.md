@@ -13,7 +13,7 @@
 - [x] Tests: `:feature:transcript:testDebugUnitTest`, `:feature:session:testDebugUnitTest`, `:feature:settings:testDebugUnitTest`, `:app:testDebugUnitTest` all green; release build with R8/lint passed.
 - [x] Visual QA on WSA: deterministic High transcript showed expanded Thoughts, folded `3 edits, 1 write, 1 shell, 3 searches` and `1 read, 2 searches` lines, row expansion and image under the Read row; Settings root shows Connections then MCP Servers/Skills with no Providers; removing On this phone showed the new Use on This Phone button and tapping it returned to On this phone Home.
 - [x] Built and verified signed production `flashcode-v1.1.2.apk`: 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`, versionCode `103`, versionName `1.1.2`, v3 signature by `CN=FlashCode Production` (SHA-256 `ab6aa5c6a14afe4b4664ee42bcf93bd1941f73589ff45fd6c47fd2a976350986`), zipalign passed, portrait manifest verified. Installed signed APK on WSA and positioned its 416×810 window at `(1108,33)-(1524,843)`.
-- [ ] Commit/push `v1.1.2`, publish latest GitHub release, and record the release URL.
+- [x] Pushed `main` and `feat/upstream-sync-2026-12` (`82255e9d`), tagged `v1.1.2`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.2`: asset `flashcode-v1.1.2.apk`, 159,220,884 bytes, GitHub digest `sha256:078b9985c52e987d25e8c352f5fef343abc404f1d4fd44b090826ba9b0aadcc8` (matches local APK; verified from API metadata without downloading).
 
 ## Milestone 19 — Settings cleanup and v1.1.1 (2026-12-24)
 
