@@ -875,7 +875,7 @@ fun ComposerTextInput(
             override fun onControllableInsetsChanged(controller: WindowInsetsController, types: Int) {
                 if (asked || types and android.view.WindowInsets.Type.ime() == 0) return
                 asked = true
-                if (hasFocus && !held) keyboard?.show()
+                if ((hasFocus || currentIsFocused) && !held) keyboard?.show()
             }
         }
         controller?.addOnControllableInsetsChangedListener(listener)
