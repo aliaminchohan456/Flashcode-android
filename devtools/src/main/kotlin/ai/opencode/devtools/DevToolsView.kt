@@ -78,6 +78,7 @@ fun DevToolsView(
     onClose: (() -> Unit)? = null,
     onOpenPlaygrounds: (() -> Unit)? = null,
     onOpenServerDetails: (() -> Unit)? = null,
+    onOpenLocalEngine: (() -> Unit)? = null,
     localRuntime: LocalRuntimeClient.State? = null,
     localStorageAccessGranted: Boolean = false,
 ) {
@@ -108,7 +109,7 @@ fun DevToolsView(
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (state.route) {
-                DevToolsFeature.Route.Main -> MainPage(state, send, onOpenPlaygrounds, onOpenServerDetails, localRuntime, localStorageAccessGranted)
+                DevToolsFeature.Route.Main -> MainPage(state, send, onOpenPlaygrounds, onOpenServerDetails, onOpenLocalEngine, localRuntime, localStorageAccessGranted)
                 DevToolsFeature.Route.Troubleshooting -> TroubleshootingPage(state)
                 DevToolsFeature.Route.Logs -> LogsPage(state, send)
                 DevToolsFeature.Route.Network -> NetworkPage(state, send)
@@ -164,6 +165,7 @@ private fun MainPage(
     send: (DevToolsFeature.Action) -> Unit,
     onOpenPlaygrounds: (() -> Unit)?,
     onOpenServerDetails: (() -> Unit)?,
+    onOpenLocalEngine: (() -> Unit)?,
     localRuntime: LocalRuntimeClient.State?,
     localStorageAccessGranted: Boolean,
 ) {
@@ -171,7 +173,10 @@ private fun MainPage(
         if (localRuntime != null) {
             section("Local OpenCode Runtime")
             item { LocalRuntimeRow(localRuntime, localStorageAccessGranted) }
-            footer("The engine runs on this phone and listens only on loopback. Startup verifies its ABI, SHA-256, and server version.")
+            if (onOpenLocalEngine != null) {
+                item { NavigationRow("Runtime & tools", SFSymbol.Gearshape, onClick = onOpenLocalEngine) }
+            }
+            footer("The engine runs on this phone and listens only on loopback. Runtime updates, command-line tools and shared folders live under Runtime & tools.")
         }
         section("Recording and Diagnostics")
         item {

@@ -57,11 +57,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
@@ -167,6 +165,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         is SettingsPage.ServerDetails -> ServerDetailsPage(store)
         is SettingsPage.Experimental -> ExperimentalSettingsView(store, focus = page.focus?.let(ExperimentalFeature::fromRawValue))
         SettingsPage.Developer -> DeveloperSettingsView(store)
+        SettingsPage.LocalEngine -> LocalEngineSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
     }
@@ -291,96 +290,6 @@ private fun SettingsUpdateBar() {
     HorizontalDivider(color = OpenCodeTheme.colors.border)
 }
 
-private fun LazyListScope.runtimeSettingsSection(store: SettingsStore) {
-    item(key = "runtime", contentType = "runtime") {
-        val version by store.observe { it.runtimeVersion }
-        val status by store.observe { it.runtimeStatus }
-        val progress by store.observe { it.runtimeProgress }
-        val error by store.observe { it.runtimeError }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text(stringResource(R.string.settings_runtime_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
-            Text(stringResource(R.string.settings_runtime_version, version.ifBlank { "-" }), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
-            Text(stringResource(R.string.settings_runtime_status, status), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
-            if (status == "downloading") {
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-            }
-            SettingsButtonRow(stringResource(R.string.settings_runtime_check), onClick = { store.send(SettingsFeature.Action.RuntimeCheckTapped) })
-            if (status == "downloading") {
-                SettingsButtonRow(stringResource(R.string.settings_runtime_cancel), onClick = { store.send(SettingsFeature.Action.RuntimeDownloadCancelled) })
-            } else if (status == "available" || status == "current") {
-                SettingsButtonRow(stringResource(R.string.settings_runtime_download), onClick = { store.send(SettingsFeature.Action.RuntimeDownloadTapped) })
-            }
-            if (status == "ready") {
-                SettingsButtonRow(stringResource(R.string.settings_runtime_apply), onClick = { store.send(SettingsFeature.Action.RuntimeApplyTapped) })
-            }
-            if (status == "installed" || status == "bundled" || status == "current") {
-                SettingsButtonRow(stringResource(R.string.settings_runtime_rollback), onClick = { store.send(SettingsFeature.Action.RuntimeRollbackTapped) })
-            }
-            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
-        }
-    }
-}
-
-private fun LazyListScope.safFoldersSection(
-    store: SettingsStore,
-    launcher: androidx.activity.result.ActivityResultLauncher<android.net.Uri?>,
-) {
-    item(key = "saf-folders", contentType = "saf-folders") {
-        val folders by store.observe { it.safFolders }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text(stringResource(R.string.settings_folders_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
-            folders.forEach { uri ->
-                SettingsRowFrame {
-                    Column {
-                        Text(
-                            stringResource(R.string.settings_folders_name, uri.substringAfterLast('/')),
-                            style = OpenCodeTextStyles.body,
-                            color = OpenCodeTheme.colors.text,
-                        )
-                        Row {
-                            TextButton(onClick = { store.send(SettingsFeature.Action.SafFolderOpened(uri)) }) {
-                                Text(stringResource(R.string.settings_folders_open))
-                            }
-                            TextButton(onClick = { store.send(SettingsFeature.Action.SafFolderRemoved(uri)) }) {
-                                Text(stringResource(R.string.settings_folders_remove))
-                            }
-                        }
-                    }
-                }
-            }
-            SettingsButtonRow(stringResource(R.string.settings_folders_add), onClick = { launcher.launch(null) })
-        }
-    }
-}
-
-private fun LazyListScope.toolchainSection(store: SettingsStore) {
-    item(key = "toolchain", contentType = "toolchain") {
-        val version by store.observe { it.toolchainVersion }
-        val status by store.observe { it.toolchainStatus }
-        val progress by store.observe { it.toolchainProgress }
-        val error by store.observe { it.toolchainError }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text(stringResource(R.string.settings_toolchain_title), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
-            Text(stringResource(R.string.settings_toolchain_version, version.ifBlank { "-" }), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
-            Text(stringResource(R.string.settings_toolchain_status, status), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
-            if (status == "downloading") {
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-            }
-            if (status == "downloading") {
-                SettingsButtonRow(stringResource(R.string.settings_toolchain_cancel), onClick = { store.send(SettingsFeature.Action.ToolchainDownloadCancelled) })
-            } else if (status == "available" || status == "current") {
-                SettingsButtonRow(stringResource(R.string.settings_toolchain_download), onClick = { store.send(SettingsFeature.Action.ToolchainDownloadTapped) })
-            }
-            if (status == "installed" || status == "current") {
-                SettingsButtonRow(stringResource(R.string.settings_toolchain_remove), onClick = { store.send(SettingsFeature.Action.ToolchainRemoveTapped) })
-            } else {
-                SettingsButtonRow(stringResource(R.string.settings_toolchain_check), onClick = { store.send(SettingsFeature.Action.ToolchainCheckTapped) })
-            }
-            error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive) }
-        }
-    }
-}
-
 @Composable
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
@@ -389,9 +298,6 @@ private fun SettingsRootPage(store: SettingsStore) {
     val notificationPermission by store.observe { it.notifications.permission }
     val server by store.observe { it.server }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
-    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) store.send(SettingsFeature.Action.SafFolderGranted(uri.toString()))
-    }
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
         store.send(SettingsFeature.Action.PagePushed(page))
@@ -400,9 +306,6 @@ private fun SettingsRootPage(store: SettingsStore) {
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
             item(key = "update", contentType = "update") { SettingsUpdateBar() }
-            runtimeSettingsSection(store)
-            toolchainSection(store)
-            safFoldersSection(store, folderLauncher)
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,

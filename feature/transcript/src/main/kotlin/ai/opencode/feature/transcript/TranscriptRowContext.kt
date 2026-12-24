@@ -128,6 +128,9 @@ class TranscriptRowContext(
     val imagePreviews: Boolean = true,
     val reasoningDisplay: ReasoningDisplayMode = ReasoningDisplayMode.Collapsed,
     val toolGroupsDefaultOpen: Boolean = false,
+    val shellCommandsExpanded: Boolean = true,
+    val editsExpanded: Boolean = true,
+    val thoughtsExpanded: Boolean = true,
 )
 
 val LocalTranscriptRowContext = staticCompositionLocalOf {

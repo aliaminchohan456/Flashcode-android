@@ -304,6 +304,9 @@ class InlineRowsTests {
             tool("t6", call("edit", mapOf("oldString" to str("a"), "newString" to str("b")))),
         ))
         assertEquals(listOf(true, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High) })
+        assertEquals(listOf(true, false, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High, shellCommandsExpanded = false) })
+        assertEquals(listOf(true, true, false, false, false, false, false, false), rows.map { it.startsOpen(TranscriptVerbosity.High, editsExpanded = false) })
+        assertEquals(listOf(false, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High, thoughtsExpanded = false) })
         assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
         assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
     }

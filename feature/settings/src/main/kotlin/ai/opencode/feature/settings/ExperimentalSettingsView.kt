@@ -196,6 +196,7 @@ fun DeveloperSettingsView(store: SettingsStore) {
         onClose = { store.send(SettingsFeature.Action.BackTapped) },
         onOpenPlaygrounds = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.Playgrounds)) },
         onOpenServerDetails = if (hasServer) ({ store.send(SettingsFeature.Action.PagePushed(SettingsPage.ServerDetails())) }) else null,
+        onOpenLocalEngine = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.LocalEngine)) },
         localRuntime = runtime,
         localStorageAccessGranted = runtimeClient.hasAllFilesAccess,
     )

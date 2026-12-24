@@ -325,6 +325,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val returnKeySends: Shared<Boolean> = shared(SharedKeys.returnKeySends),
         val reasoningDisplayMode: Shared<ReasoningDisplayMode> = shared(SharedKeys.reasoningDisplayMode),
         val toolGroupsDefaultOpen: Shared<Boolean> = shared(SharedKeys.toolGroupsDefaultOpen),
+        val transcriptShellCommandsExpanded: Shared<Boolean> = shared(SharedKeys.transcriptShellCommandsExpanded),
+        val transcriptEditsExpanded: Shared<Boolean> = shared(SharedKeys.transcriptEditsExpanded),
+        val transcriptThoughtsExpanded: Shared<Boolean> = shared(SharedKeys.transcriptThoughtsExpanded),
         val sendVoiceAsAudio: Shared<Boolean> = shared(SharedKeys.sendVoiceAsAudio),
         /**
          * Plain optional, not `@Presents`: the Session sheet's state outlives the sheet so the

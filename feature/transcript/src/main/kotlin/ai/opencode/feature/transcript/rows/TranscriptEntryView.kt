@@ -16,7 +16,7 @@ import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.rememberMarkdownBlocks
 import ai.opencode.feature.transcript.markdown.ui.DisclosedContent
 import ai.opencode.feature.transcript.markdown.ui.LocalQuoteTextHandler
-import ai.opencode.core.sharing.ReasoningDisplayMode
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.feature.transcript.markdown.ui.LocalSessionLinks
 import ai.opencode.feature.transcript.markdown.ui.LocalMarkdownSecondary
 import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
@@ -150,10 +150,9 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
 @Composable
 private fun ReasoningView(item: OpenCodeTranscriptItem.Reasoning) {
     val context = LocalTranscriptRowContext.current
-    if (context.reasoningDisplay == ReasoningDisplayMode.Hidden) return
     val disclosure = context.disclosure
     val kind = TranscriptDisclosureState.Kind.Reasoning
-    val defaultOpen = context.reasoningDisplay == ReasoningDisplayMode.Expanded
+    val defaultOpen = context.thoughtsExpanded && disclosure.verbosity == TranscriptVerbosity.High
     val isExpanded = disclosure.isOpen(kind, item.id, defaultOpen)
     val title = stringResource(if (item.inProgress) R.string.transcript_thoughts_streaming else R.string.transcript_thoughts_title)
     val expandedLabel = stringResource(R.string.transcript_expanded)

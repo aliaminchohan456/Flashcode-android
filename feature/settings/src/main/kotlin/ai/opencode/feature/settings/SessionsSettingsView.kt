@@ -4,7 +4,6 @@ import ai.opencode.core.R as CoreR
 import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.NewSessionStart
-import ai.opencode.core.sharing.ReasoningDisplayMode
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
@@ -37,14 +36,15 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun SessionsSettingsView(store: SettingsStore) {
     val returnKeySends by remember { shared(SharedKeys.returnKeySends).flow }.collectAsState()
-    val reasoningDisplay by remember { shared(SharedKeys.reasoningDisplayMode).flow }.collectAsState()
-    val toolGroupsDefaultOpen by remember { shared(SharedKeys.toolGroupsDefaultOpen).flow }.collectAsState()
     val agentSelection by remember { shared(SharedKeys.agentSelection).flow }.collectAsState()
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
     val sendVoiceAsAudio by remember { shared(SharedKeys.sendVoiceAsAudio).flow }.collectAsState()
     val audioFooter = stringResource(R.string.settings_sessions_audio_footer)
     val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
+    val shellCommandsExpanded by remember { shared(SharedKeys.transcriptShellCommandsExpanded).flow }.collectAsState()
+    val editsExpanded by remember { shared(SharedKeys.transcriptEditsExpanded).flow }.collectAsState()
+    val thoughtsExpanded by remember { shared(SharedKeys.transcriptThoughtsExpanded).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val newSessionStart by remember { shared(SharedKeys.newSessionStart).flow }.collectAsState()
     val defaultDirectory by store.observe { it.defaultDirectory }
@@ -105,29 +105,28 @@ fun SessionsSettingsView(store: SettingsStore) {
         }
         settingsSection(key = "transcript", header = transcriptHeader) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
+            if (verbosity == TranscriptVerbosity.High) {
+                SettingsDivider()
+                TranscriptDetailExpansionRow(
+                    title = stringResource(R.string.settings_sessions_shell_commands_title),
+                    expanded = shellCommandsExpanded,
+                ) { send(HomeSettingsFeature.Action.ShellCommandsExpandedChanged(it)) }
+                SettingsDivider()
+                TranscriptDetailExpansionRow(
+                    title = stringResource(R.string.settings_sessions_edits_title),
+                    expanded = editsExpanded,
+                ) { send(HomeSettingsFeature.Action.EditsExpandedChanged(it)) }
+                SettingsDivider()
+                TranscriptDetailExpansionRow(
+                    title = stringResource(R.string.settings_sessions_thoughts_title),
+                    expanded = thoughtsExpanded,
+                ) { send(HomeSettingsFeature.Action.ThoughtsExpandedChanged(it)) }
+            }
             SettingsDivider()
             SettingsToggleRow(
                 stringResource(R.string.settings_sessions_show_thinking),
                 checked = showThinking,
                 onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
-            )
-            SettingsDivider()
-            val reasoningOptions = listOf(
-                SettingsMenuOption(ReasoningDisplayMode.Hidden, stringResource(R.string.settings_sessions_thoughts_hidden)),
-                SettingsMenuOption(ReasoningDisplayMode.Collapsed, stringResource(R.string.settings_sessions_thoughts_collapsed)),
-                SettingsMenuOption(ReasoningDisplayMode.Expanded, stringResource(R.string.settings_sessions_thoughts_expanded)),
-            )
-            SettingsMenuRow(
-                title = stringResource(R.string.settings_sessions_thoughts_title),
-                value = reasoningOptions.first { it.value == reasoningDisplay }.title,
-                selection = reasoningDisplay,
-                options = reasoningOptions,
-                onSelect = { send(HomeSettingsFeature.Action.ReasoningDisplayModeChanged(it)) },
-            )
-            SettingsToggleRow(
-                stringResource(R.string.settings_sessions_tool_groups_title),
-                checked = toolGroupsDefaultOpen,
-                onCheckedChange = { send(HomeSettingsFeature.Action.ToolGroupsDefaultOpenChanged(it)) },
             )
         }
         if (ExperimentalFeature.sessionList.isActive(sessionList)) {
@@ -196,6 +195,23 @@ fun SessionsSettingsView(store: SettingsStore) {
 }
 
 private const val FOLDED_SERVER_ROWS = 5
+
+/** High verbosity: whether one kind of transcript detail starts Expanded or Collapsed. */
+@Composable
+private fun TranscriptDetailExpansionRow(title: String, expanded: Boolean, onSelect: (Boolean) -> Unit) {
+    val expandedLabel = stringResource(R.string.settings_sessions_thoughts_expanded)
+    val collapsedLabel = stringResource(R.string.settings_sessions_thoughts_collapsed)
+    SettingsMenuRow(
+        title = title,
+        value = if (expanded) expandedLabel else collapsedLabel,
+        selection = expanded,
+        options = listOf(
+            SettingsMenuOption(true, expandedLabel),
+            SettingsMenuOption(false, collapsedLabel),
+        ),
+        onSelect = onSelect,
+    )
+}
 
 @Composable
 private fun VerbosityRow(verbosity: TranscriptVerbosity, onSelect: (TranscriptVerbosity) -> Unit) {

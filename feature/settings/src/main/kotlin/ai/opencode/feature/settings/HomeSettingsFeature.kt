@@ -93,6 +93,9 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class SendVoiceAsAudioChanged(val on: Boolean) : Action
         data class ShowThinkingChanged(val on: Boolean) : Action
         data class TranscriptVerbosityChanged(val verbosity: TranscriptVerbosity) : Action
+        data class ShellCommandsExpandedChanged(val expanded: Boolean) : Action
+        data class EditsExpandedChanged(val expanded: Boolean) : Action
+        data class ThoughtsExpandedChanged(val expanded: Boolean) : Action
         data class AgentSelectionChanged(val on: Boolean) : Action
         data class DictationChanged(val on: Boolean) : Action
         /** Agent Selection: the agent new sessions start with ("" is the server's). */
@@ -234,6 +237,9 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SendVoiceAsAudioChanged -> setShared(SharedKeys.sendVoiceAsAudio, action.on)
             is Action.ShowThinkingChanged -> setShared(SharedKeys.showThinking, action.on)
             is Action.TranscriptVerbosityChanged -> setShared(SharedKeys.transcriptVerbosity, action.verbosity)
+            is Action.ShellCommandsExpandedChanged -> setShared(SharedKeys.transcriptShellCommandsExpanded, action.expanded)
+            is Action.EditsExpandedChanged -> setShared(SharedKeys.transcriptEditsExpanded, action.expanded)
+            is Action.ThoughtsExpandedChanged -> setShared(SharedKeys.transcriptThoughtsExpanded, action.expanded)
             is Action.AgentSelectionChanged -> setShared(SharedKeys.agentSelection, action.on)
             is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)
             is Action.DefaultAgentChanged -> setShared(SharedKeys.defaultAgentID, action.id)

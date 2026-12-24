@@ -78,6 +78,8 @@ sealed interface SettingsPage {
     data class Experimental(val focus: String? = null) : SettingsPage
     /** Settings › Developer. */
     data object Developer : SettingsPage
+    /** Settings › Developer › Local Engine: runtime updates, command-line tools and shared folders. */
+    data object LocalEngine : SettingsPage
     data object Playgrounds : SettingsPage
     /** Settings › Playgrounds › Motion. */
     data object MotionPlayground : SettingsPage

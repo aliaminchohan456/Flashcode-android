@@ -582,6 +582,9 @@ private fun TranscriptListContent(
         configuration.directory,
         configuration.reasoningDisplay,
         configuration.toolGroupsDefaultOpen,
+        configuration.shellCommandsExpanded,
+        configuration.editsExpanded,
+        configuration.thoughtsExpanded,
     ) {
         TranscriptRowContext(
             server = configuration.server,
@@ -591,6 +594,9 @@ private fun TranscriptListContent(
             send = { currentSend(it) },
             reasoningDisplay = configuration.reasoningDisplay,
             toolGroupsDefaultOpen = configuration.toolGroupsDefaultOpen,
+            shellCommandsExpanded = configuration.shellCommandsExpanded,
+            editsExpanded = configuration.editsExpanded,
+            thoughtsExpanded = configuration.thoughtsExpanded,
         )
     }
     val textReveal = remember { TranscriptTextReveal() }

@@ -108,6 +108,9 @@ data class TranscriptConfiguration(
     val isRunning: Boolean = false,
     val reasoningDisplay: ReasoningDisplayMode = ReasoningDisplayMode.Collapsed,
     val toolGroupsDefaultOpen: Boolean = false,
+    val shellCommandsExpanded: Boolean = true,
+    val editsExpanded: Boolean = true,
+    val thoughtsExpanded: Boolean = true,
     /**
      * iOS `configuration.working?.handsOffToCopy`: the Working line is ending in the reply's copy
      * button, so the reply end that replaces it is already drawn and doesn't fade in.
@@ -167,7 +170,10 @@ data class TranscriptConfiguration(
             server != other.server ||
             directory != other.directory ||
             reasoningDisplay != other.reasoningDisplay ||
-            toolGroupsDefaultOpen != other.toolGroupsDefaultOpen
+            toolGroupsDefaultOpen != other.toolGroupsDefaultOpen ||
+            shellCommandsExpanded != other.shellCommandsExpanded ||
+            editsExpanded != other.editsExpanded ||
+            thoughtsExpanded != other.thoughtsExpanded
         ) {
             return false
         }

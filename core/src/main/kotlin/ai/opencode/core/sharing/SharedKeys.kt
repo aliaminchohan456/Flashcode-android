@@ -44,6 +44,15 @@ object SharedKeys {
     /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
     val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)
 
+    /** High verbosity: shell command output starts expanded. */
+    val transcriptShellCommandsExpanded = SharedKey.appStorage("transcript-shell-commands-expanded", true)
+
+    /** High verbosity: file edit diffs start expanded. */
+    val transcriptEditsExpanded = SharedKey.appStorage("transcript-edits-expanded", true)
+
+    /** High verbosity: model thoughts start expanded. */
+    val transcriptThoughtsExpanded = SharedKey.appStorage("transcript-thoughts-expanded", true)
+
     /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)
 
