@@ -344,10 +344,6 @@ private fun SettingsRootPage(store: SettingsStore) {
             }
             if (server != null) {
                 settingsSection(key = "server-tools") {
-                    SettingsRow(stringResource(R.string.settings_providers_title), "person.crop.circle", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.ServerDetails("providers"))) {
-                        push(SettingsPage.ServerDetails("providers"))
-                    }
-                    SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_mcp_title), "server.rack", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.ServerDetails("mcp"))) {
                         push(SettingsPage.ServerDetails("mcp"))
                     }
