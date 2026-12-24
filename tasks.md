@@ -3,6 +3,15 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-25
 
+## Milestone 23 — This Phone name, aligned Phone tab and v1.1.5 (2026-12-25)
+
+- [x] Renamed the bundled runtime server from **On this phone** to **This Phone** (`LOCAL_RUNTIME_SERVER_NAME`), including DevTools. Added launch migration for previously saved default-named local entries; custom local names and remote servers are untouched.
+- [x] Aligned Phone mode with Desktop/CLI: title, segmented tabs and three steps share the same Y positions; Phone steps shortened to single lines; primary **Use on This Phone** sits at the same position as Scan Code and the Add Server Manually quiet row stays beneath it.
+- [x] Verified on WSA with a v1.1.4 → v1.1.5 in-place update: saved entry migrated to **This Phone** in the drawer and Servers page. Measured both tabs via UI dump: title y574–612, tabs y621–681, steps y713/751/789, primary y874, quiet row y944 identical.
+- [x] Tests passed: `:app:testDebugUnitTest`, `:feature:settings:testDebugUnitTest` including migration regression.
+- [x] Built and verified signed production `flashcode-v1.1.5.apk`: 159,224,980 bytes, SHA-256 `8375339EAE2EA03A1D6E9E2F696F1AF434F3C7FCB4A314C98605FD760F557413`, versionCode `106`, versionName `1.1.5`, v3 signed by `CN=FlashCode Production`, zipalign passed.
+- [ ] Commit/push `v1.1.5`, publish latest GitHub release, confirm CI green, and record the release URL.
+
 ## Milestone 22 — Update rechecks and v1.1.4 (2026-12-25)
 
 - [x] Diagnosed missing update bar on v1.1.2: a fresh cold launch of signed v1.1.2 on WSA correctly showed **Update available (1.1.3)**, but `AppUpdateFeature.Action.Check` stayed locked by `checked = true` for the whole process, so an app already open before the release was published never checked again.

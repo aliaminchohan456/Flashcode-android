@@ -70,10 +70,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.4), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.5), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.4.apk
+adb install -r flashcode-v1.1.5.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -127,7 +127,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.4** - `flashcode-v1.1.4.apk`, 159,224,980 bytes, SHA-256 `C705871465CAC1F2F9D71379084B41380263E55E2547CA6F1CF3730E9C653DF2`. It is signed and directly installable (versionCode `105`, versionName `1.1.4`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch fixes the app updater: a finished check can run again whenever the app returns to the foreground, so a process opened before a new GitHub release no longer stays stuck without an update bar, and Settings now has a **Check for Updates** row.
+**FlashCode v1.1.5** - `flashcode-v1.1.5.apk`, 159,224,980 bytes, SHA-256 `8375339EAE2EA03A1D6E9E2F696F1AF434F3C7FCB4A314C98605FD760F557413`. It is signed and directly installable (versionCode `106`, versionName `1.1.5`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch renames the bundled server to **This Phone** (migrating the old saved "On this phone" entry) and aligns the Phone tab’s title, segmented control, steps, primary button and Add Server Manually row with Desktop and CLI at the same positions.
+
+**v1.1.4** - `flashcode-v1.1.4.apk`, 159,224,980 bytes, SHA-256 `C705871465CAC1F2F9D71379084B41380263E55E2547CA6F1CF3730E9C653DF2` (updater rechecks on foreground and Settings **Check for Updates** row).
 
 **v1.1.3** - `flashcode-v1.1.3.apk`, 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4` (Desktop/CLI/**Phone** source picker with Phone steps and action; composer keyboard listener reliability).
 
