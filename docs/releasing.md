@@ -16,9 +16,9 @@ handing it to Android's package installer.
 
 ## Branches and CI
 
-`main` is the stable branch. `.github/workflows/ci.yml` runs `scripts/check.sh` (translations,
-debug assembly, Android lint and unit tests) on pull requests and pushes to `main`. CI does not
-publish an APK.
+`main` is the stable branch. `.github/workflows/ci.yml` verifies the pinned native runtimes,
+assembles the debug app and runs the JVM unit tests for every module on pull requests and pushes
+to `main`. CI does not run the translation audit or Android lint and does not publish an APK.
 
 ## Cutting a production release
 

@@ -4,10 +4,10 @@
 
 FlashCode is a single production Android app. Work goes on a feature branch and lands through
 `main`, the stable default branch.
-CI (`.github/workflows/ci.yml`) runs `scripts/check.sh` on pull requests and pushes to `main`.
-It only checks the project and never publishes an APK. There is no dev or beta flavor, no DEV
-launcher icon and no `dev-latest` release; releases are production-only (see
-[docs/releasing.md](docs/releasing.md)).
+CI (`.github/workflows/ci.yml`) verifies the pinned runtimes, assembles the debug app and runs
+the JVM unit tests on pull requests and pushes to `main`. It only checks the project and never
+publishes an APK. There is no dev or beta flavor, no DEV launcher icon and no `dev-latest`
+release; releases are production-only (see [docs/releasing.md](docs/releasing.md)).
 
 ## The iOS app is a reference
 

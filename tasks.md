@@ -10,7 +10,7 @@
 - [x] Removed the dev update channel, `flashcode-dev-*` asset prefix, `runtime-manifest-dev.json`, `dev-latest` publishing job and legacy release automation. Updates read only the latest stable GitHub release and `flashcode-v*.apk`; runtime updates read only `runtime-manifest.json`.
 - [x] Deleted the old `dev-latest` GitHub pre-release.
 - [x] Built and verified the signed production `flashcode-v1.1.0.apk`: 159,229,076 bytes, SHA-256 `E4315325445E93879D9A282E283CD59643D2FBC993B2A7FE799EA0FFEA4BA04B`, versionCode `101`, versionName `1.1.0`; both bundled runtimes match the pinned manifest hashes.
-- [ ] Push `main` and tag `v1.1.0`, publish the GitHub release and verify the downloaded asset digest.
+- [x] Pushed `main` (`4bb137d1`) and tag `v1.1.0`, published the GitHub release and verified the downloaded asset: 159,229,076 bytes, SHA-256 `E4315325445E93879D9A282E283CD59643D2FBC993B2A7FE799EA0FFEA4BA04B`. Deleted the old `dev-latest` pre-release and tag. CI workflow fixed to assemble and unit-test on `main` without publishing APKs.
 
 ## Milestone 17 — Upstream sync from opencode-mobile dev/android (2026-12-24)
 
