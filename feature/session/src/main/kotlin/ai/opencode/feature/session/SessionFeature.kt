@@ -961,6 +961,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
         val goal: OpenCodeGoal? = null,
         val sideQuestions: List<SideQuestion> = emptyList(),
+        /** Simply's update history and unread count, kept while another session is on screen. */
+        val simply: SimplyState = SimplyState(),
         val permissions: List<ai.opencode.server.model.OpenCodePermissionRequest>,
         val forms: List<ai.opencode.server.model.OpenCodeFormRequest>,
         val formAnswers: Map<String, Map<String, OpenCodeFormValue>>,

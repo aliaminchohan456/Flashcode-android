@@ -19,6 +19,8 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveBounded
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.session.SimplyState
+import ai.opencode.feature.session.SimplyUpdate
 import ai.opencode.feature.session.activeSubagents
 import ai.opencode.feature.session.answerDrafts
 import ai.opencode.feature.session.backgroundShells
@@ -588,6 +590,28 @@ class SessionSwitchTests {
         assertEquals(0.8, store.state.sessionDetail?.contextFraction)
         assertEquals(false, store.state.sessionDetail?.readsOnView)
         h.skipInFlightEffects()
+    }
+
+    @Test
+    fun simplyHistoryTravelsInTheSessionSnapshot() = homeTest { h ->
+        h.state {
+            val updates = listOf(SimplyUpdate("u1", "Pehla Simply update."), SimplyUpdate("u2", "Dusra Simply update."))
+            var home = h.homeState().updatingDetail { detail ->
+                detail.copy(simply = SimplyState(started = true, isOpen = true, updates = updates, unread = 0, lastSignature = "sig-simply"))
+            }
+            home = home.rememberingSession()
+            val snap = requireNotNull(home.sessionSnapshots["root"]?.simply)
+            assertEquals(updates, snap.updates)
+            assertEquals("sig-simply", snap.lastSignature)
+            assertFalse(snap.isOpen)
+            val reopened = home.seedingSessionSnapshot(
+                SessionFeature.State.session(home.server, session("root"), cachedItems = emptyList()),
+            )
+            assertEquals(updates, reopened.simply.updates)
+            assertEquals("sig-simply", reopened.simply.lastSignature)
+            assertTrue(reopened.simply.started)
+            assertFalse(reopened.simply.isOpen)
+        }
     }
 
     @Test

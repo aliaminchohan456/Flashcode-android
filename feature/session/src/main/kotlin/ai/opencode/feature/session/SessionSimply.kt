@@ -142,6 +142,7 @@ private fun SessionFeature.simplyUpdateEffect(state: State, session: OpenCodeSes
         val result: Result<String> = try {
             val recent = client.transcript(server, session.id, historyWindow)
             val prompt = simplyPrompt(simplyDigest(recent, includeEarlierRequests = firstUpdate), previous)
+            // No model override: the server resolves the session's own selected model and agent for this transient call.
             Result.success(client.generate(server, session.id, OpenCodeGeneration(text = prompt)))
         } catch (cancelled: CancellationException) {
             throw cancelled

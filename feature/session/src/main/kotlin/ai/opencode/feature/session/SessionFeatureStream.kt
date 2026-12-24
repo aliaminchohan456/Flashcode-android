@@ -706,6 +706,7 @@ private fun SessionFeature.resyncDelayElapsed(state: SessionFeature.State, refre
 private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {
     // Failed sends, and sends still on their way, outlive the screen that sent them.
     var s = restorePersistedComposer(state)
+    s = restorePersistedSimply(s)
     s = restoreFailedSends(s)
     val outbox = restoreOutbox(s)
     s = outbox.state

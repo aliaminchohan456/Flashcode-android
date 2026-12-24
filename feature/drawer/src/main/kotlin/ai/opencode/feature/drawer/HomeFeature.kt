@@ -1404,8 +1404,11 @@ fun HomeFeature.State.poppingSubagents(toDepth: Int, reason: String? = null): Ho
 /** Shared by the selected detail and Catch Up's inert next-card preview. */
 fun HomeFeature.State.seedingSessionSnapshot(detail: SessionFeature.State): SessionFeature.State {
     val session = detail.session ?: return detail
-    val snapshot = sessionSnapshots[session.id] ?: return detail
-    if (snapshot.session.directory != session.directory) return detail
+    val snapshot = sessionSnapshots[session.id]
+    if (snapshot == null || snapshot.session.directory != session.directory) {
+        // A rebuilt screen has no in-memory Simply state; the saved history comes back with it.
+        return detail.restoringPersistedSimply(dependency(ComposerPersistence))
+    }
     // Home receives run events even while this session is off screen.
     val restored = snapshot.restore(detail).copy(activeFamilySessionIDs = activeSessionIDs)
     return if (!isConnected) restored.copy(familyReadAt = null) else restored

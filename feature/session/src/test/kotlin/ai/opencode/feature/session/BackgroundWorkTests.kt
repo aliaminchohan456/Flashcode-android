@@ -2,6 +2,7 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
+import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
@@ -17,6 +18,10 @@ import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.session.agentactivity.SideQuestionMark
+import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.composer.PersistedSessionState
+import ai.opencode.feature.composer.PersistedSimplyState
+import ai.opencode.feature.composer.PersistedSimplyUpdate
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.OpenCodeClientError
@@ -1112,8 +1117,10 @@ class BackgroundWorkTests {
         val limits = LockIsolated(listOf<Int>())
         val prompts = LockIsolated(listOf<String>())
         val generated = LockIsolated(0)
+        val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)
         val store = h.store(h.state(cachedItems = firstItems)) {
             this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = persistence
             this[OpenCodeClient] = this[OpenCodeClient].copy(
                 transcript = { _, id, limit ->
                     assertEquals(session.id, id)
@@ -1143,6 +1150,9 @@ class BackgroundWorkTests {
         assertEquals(listOf(80), limits.value)
         assertTrue(prompts.value.single().contains("Pehla kaam Hinglish mein karo."))
         assertEquals(simplySignature(store.state), store.state.simply.lastSignature)
+        val savedAfterFirst = persistence.loadSessionState(server.persistenceID, session.id)?.simply
+        assertNotNull("A settled Simply update is saved for this session", savedAfterFirst)
+        assertEquals("Update 1: kaam chal raha hai.", savedAfterFirst?.updates?.single()?.text)
 
         store.send(Action.SimplyWake)
         store.send(Action.SimplyTick(1))
@@ -1165,11 +1175,124 @@ class BackgroundWorkTests {
         assertTrue(prompts.value[1].contains("Previous Simply updates:") && prompts.value[1].contains("Update 1"))
         assertTrue(prompts.value[1].contains("Dusra kaam ho gaya."))
         assertEquals(simplySignature(store.state), store.state.simply.lastSignature)
+        val savedAfterSecond = persistence.loadSessionState(server.persistenceID, session.id)?.simply
+        assertEquals(listOf("Update 1: kaam chal raha hai.", "Update 2: kaam chal raha hai."), savedAfterSecond?.updates?.map { it.text })
+        assertEquals("Unread history is saved while the page is closed", 1, savedAfterSecond?.unread)
 
         store.send(Action.SimplyWake)
         store.send(Action.SimplyTick(1))
         assertEquals("A finished idle session stays silent", 2, generated.value)
         assertFalse(store.state.simply.isUpdating)
+    }
+
+    @Test fun simplyHistorySurvivesSwitchingSessionsAndRelaunch() = sessionTest { h ->
+        val firstItems: List<OpenCodeTranscriptItem> = listOf(OpenCodeTranscriptItem.UserText("u1", "Purana kaam Hinglish mein karo."))
+        val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)
+        val store = h.store(h.state(cachedItems = firstItems)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> firstItems },
+                generate = { _, _, _ -> "Saved update: kaam ho gaya." },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.SimplyTapped) {
+            assertTrue(it.simply.isUpdating)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class)
+        val original = store.state.simply
+        assertEquals(1, original.updates.size)
+        assertEquals("Saved update: kaam ho gaya.", original.updates.single().text)
+        val saved = persistence.loadSessionState(server.persistenceID, session.id)?.simply
+        assertEquals(original.updates.map { it.text }, saved?.updates?.map { it.text })
+
+        val snapshot = SessionFeature.SwitchSnapshot.from(store.state)
+        assertNotNull("Leaving a session keeps its Simply history in the switch snapshot", snapshot)
+        val switched = snapshot!!.restore(h.state(cachedItems = firstItems))
+        assertEquals(original.updates, switched.simply.updates)
+        assertEquals(original.lastSignature, switched.simply.lastSignature)
+        assertTrue(switched.simply.started)
+        assertFalse(switched.simply.isOpen)
+
+        val interrupted = store.state.copy(simply = original.copy(isOpen = true, isUpdating = true, lastSignature = "interrupted"))
+        val interruptedSnapshot = SessionFeature.SwitchSnapshot.from(interrupted)!!
+        assertFalse(interruptedSnapshot.simply.isUpdating)
+        assertFalse(interruptedSnapshot.simply.isOpen)
+        assertNull("An interrupted update has no signature and is regenerated on return", interruptedSnapshot.simply.lastSignature)
+
+        val relaunched = h.state(cachedItems = firstItems)
+        val restoredFromDisk = DependencyValues.withValues(store.dependencies) {
+            SessionFeature().restorePersistedSimply(relaunched)
+        }
+        assertEquals(original.updates, restoredFromDisk.simply.updates)
+        assertEquals(original.lastSignature, restoredFromDisk.simply.lastSignature)
+        assertTrue(restoredFromDisk.simply.started)
+        assertFalse(restoredFromDisk.simply.isOpen)
+
+        val calls = LockIsolated(0)
+        val reopened = h.store(restoredFromDisk) {
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> firstItems },
+                generate = { _, _, _ -> "Unexpected ${calls.increment()}" },
+            )
+        }
+        reopened.exhaustive = false
+        reopened.send(Action.SimplyTapped) {
+            assertTrue(it.simply.isOpen)
+            assertFalse(it.simply.isUpdating)
+            assertEquals(1, it.simply.updates.size)
+            it
+        }
+        reopened.send(Action.SimplyWake)
+        assertEquals("Reopening a restored Simply page keeps its history without another model call", 0, calls.value)
+        assertEquals(original.updates, reopened.state.simply.updates)
+    }
+
+    @Test fun switchingFamilyMemberUsesThatSessionsSimplyHistory() = sessionTest { h ->
+        val other = session.copy(id = "ses_other", serverTitle = "Other")
+        val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)
+        persistence.scheduleSessionState(
+            server.persistenceID,
+            other.id,
+            PersistedSessionState.Update(
+                simply = PersistedSimplyState(
+                    updates = listOf(PersistedSimplyUpdate("old", "Dusri session ki purani update.")),
+                    lastSignature = "other-sig",
+                    unread = 2,
+                ),
+            ),
+        )
+        val state = h.state(cachedItems = listOf(OpenCodeTranscriptItem.UserText("u1", "Main session."))).copy(
+            familySessions = listOf(session, other),
+            simply = SimplyState(started = true, updates = listOf(SimplyUpdate("mine", "Main session ki update."))),
+        )
+        val store = h.store(state) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                getSession = { _, id -> if (id == other.id) other else session },
+                transcript = { _, _, _ -> awaitCancellation() },
+                sessionFamily = { _, root -> OpenCodeSessionFamily(sessions = listOf(root, other), activeSessionIDs = emptySet()) },
+                runningShells = { _, _ -> emptyList() },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(models = emptyList(), defaultModel = null) },
+                familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList()) },
+                pendingInputs = { _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.FamilyPicked(other.id)) {
+            assertEquals(other.id, it.session?.id)
+            assertEquals(listOf("Dusri session ki purani update."), it.simply.updates.map { update -> update.text })
+            assertEquals("other-sig", it.simply.lastSignature)
+            assertEquals(2, it.simply.unread)
+            assertTrue(it.simply.started)
+            assertFalse(it.simply.isOpen)
+            it
+        }
+        h.skipInFlightEffects()
     }
 
     @Test fun simplyReportsProgressWhileBusyAndSettlingCountsAsNewContent() = sessionTest { h ->

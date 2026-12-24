@@ -46,6 +46,30 @@ class SessionStatePersistenceTests {
         }
     }
 
+    @Test fun simplyHistorySurvivesARelaunchAlongsideTheOtherSessionState() = runBlocking {
+        val directory = Files.createTempDirectory("session-simply-").toFile()
+        try {
+            val first = ComposerPersistence.make(ComposerPersistenceStorage.live(directory), debounce = 60.seconds)
+            val simply = PersistedSimplyState(
+                updates = listOf(PersistedSimplyUpdate(id = "u1", text = "Pehla update Hinglish mein.")),
+                lastSignature = "sig-1",
+                unread = 2,
+            )
+            first.scheduleSessionState(server.persistenceID, sessionID, PersistedSessionState.Update(pendingModel = pick, requests = answers(), simply = simply))
+            // A later write that knows nothing new about Simply keeps the saved history.
+            first.scheduleSessionState(server.persistenceID, sessionID, PersistedSessionState.Update(pendingModel = pick, requests = null, simply = null))
+            first.flush()
+
+            val relaunched = ComposerPersistence.make(ComposerPersistenceStorage.live(directory), debounce = 60.seconds)
+            assertEquals(
+                PersistedSessionState(pendingModel = pick, requests = answers(), simply = simply),
+                relaunched.loadSessionState(server.persistenceID, sessionID),
+            )
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
     @Test fun nothingLeftToKeepDropsTheRecord() {
         var persisted = PersistedComposerState()
         val at = Instant.ofEpochSecond(1)

@@ -32,6 +32,14 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
     } else {
         seenItemIDs = SessionFeature.SwitchSnapshot.seenTail(state.items)
     }
+    val simply = state.simply.let { current ->
+        if (current.isUpdating) {
+            // Its effect ends with this screen; the next visit regenerates the interrupted update.
+            current.copy(isOpen = false, isUpdating = false, failure = null, lastSignature = null)
+        } else {
+            current.copy(isOpen = false, isUpdating = false)
+        }
+    }
     return SessionFeature.SwitchSnapshot(
         session = session,
         family = state.familySessions,
@@ -40,6 +48,7 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
         jobs = state.jobs,
         goal = state.goal,
         sideQuestions = state.sideQuestions,
+        simply = simply,
         permissions = state.permissionRequests,
         forms = state.formRequests,
         formAnswers = state.formAnswers,
@@ -147,6 +156,7 @@ fun SessionFeature.SwitchSnapshot.restoreSessionData(state: State): State {
     val positions = positions.filterKeys { it !in promoted && it !in localIDs } +
         state.pendingPromptPositions.filterKeys { it in localIDs }
     var next = state.copy(
+        simply = simply.copy(isOpen = false, isUpdating = false),
         shells = shells,
         restoredShellIDs = shells.map { it.id }.toSet(),
         jobs = jobs,

@@ -17,6 +17,8 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.PersistedSessionWatch
 import ai.opencode.feature.composer.PersistedSessionState
+import ai.opencode.feature.composer.PersistedSimplyState
+import ai.opencode.feature.composer.PersistedSimplyUpdate
 import ai.opencode.feature.composer.reconcilePersistedSession
 import ai.opencode.feature.composer.restorePersistedAnswers
 import ai.opencode.feature.composer.RequestDockFeature
@@ -61,14 +63,45 @@ val State.persistedSessionWatch: PersistedSessionWatch
                 } else {
                     null
                 },
+                simply = simply.persistedHistoryOrNull(),
             ),
         )
     }
+
+/** Only settled updates are written; an in-flight or failed attempt keeps the previous saved history. */
+private fun SimplyState.persistedHistoryOrNull(): PersistedSimplyState? {
+    if (isUpdating || failure != null) return null
+    if (updates.isEmpty() && lastSignature == null) return null
+    return PersistedSimplyState(
+        updates = updates.map { PersistedSimplyUpdate(it.id, it.text) },
+        lastSignature = lastSignature,
+        unread = unread,
+    )
+}
 
 /** The same screen's pick or answers changed. */
 internal fun SessionFeature.reconcilePersistedSession(old: PersistedSessionWatch, state: State): Reduced<State, Action> {
     composerPersistence.reconcilePersistedSession(old, state.persistedSessionWatch)
     return Reduced(state)
+}
+
+/** Brings back a session's Simply history when no in-memory switch snapshot supplied it (after a relaunch). */
+internal fun SessionFeature.restorePersistedSimply(state: State): State =
+    state.restoringPersistedSimply(composerPersistence)
+
+fun SessionFeature.State.restoringPersistedSimply(persistence: ComposerPersistence): SessionFeature.State {
+    val session = session ?: return this
+    if (simply.started || simply.updates.isNotEmpty() || simply.isUpdating) return this
+    val saved = persistence.loadSessionState(server.persistenceID, session.id)?.simply ?: return this
+    if (saved.updates.isEmpty() && saved.lastSignature == null) return this
+    return copy(
+        simply = SimplyState(
+            started = true,
+            updates = saved.updates.map { SimplyUpdate(it.id, it.text) },
+            unread = saved.unread.coerceAtLeast(0),
+            lastSignature = saved.lastSignature,
+        ),
+    )
 }
 
 /** Requests that just arrived take back the answers saved before a relaunch. */

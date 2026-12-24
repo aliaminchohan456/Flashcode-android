@@ -17,6 +17,8 @@ data class PersistedSessionState(
     val pendingModel: OpenCodeModelRef? = null,
     // These keys are required: decoding ignores property defaults.
     @Required val requests: RequestAnswers = RequestAnswers(),
+    /** Simply's updates for this session, kept across relaunches. Optional for older records. */
+    val simply: PersistedSimplyState? = null,
 ) {
     @Serializable
     data class RequestAnswers(
@@ -30,15 +32,27 @@ data class PersistedSessionState(
 
     /**
      * A write: [requests] is null while the screen knows of no pending request (not loaded
-     * yet, or all answered), which keeps what was saved.
+     * yet, or all answered), which keeps what was saved. [simply] is null while nothing new
+     * should replace its saved history.
      */
     data class Update(
         val pendingModel: OpenCodeModelRef? = null,
         val requests: RequestAnswers? = null,
+        val simply: PersistedSimplyState? = null,
     )
 
-    val isEmpty: Boolean get() = pendingModel == null && requests.isEmpty
+    val isEmpty: Boolean get() = pendingModel == null && requests.isEmpty && simply == null
 }
+
+@Serializable
+data class PersistedSimplyState(
+    val updates: List<PersistedSimplyUpdate> = emptyList(),
+    val lastSignature: String? = null,
+    val unread: Int = 0,
+)
+
+@Serializable
+data class PersistedSimplyUpdate(val id: String, val text: String)
 
 @Serializable
 data class SessionStateRecord(
@@ -61,7 +75,11 @@ fun PersistedComposerState.applySessionState(
     val records = sessionStates.orEmpty().toMutableList()
     val index = records.indexOfFirst { it.serverID == serverID && it.sessionID == sessionID }.takeIf { it >= 0 }
     val old = index?.let { records[it].state } ?: PersistedSessionState()
-    val new = PersistedSessionState(pendingModel = update.pendingModel, requests = update.requests ?: old.requests)
+    val new = PersistedSessionState(
+        pendingModel = update.pendingModel,
+        requests = update.requests ?: old.requests,
+        simply = update.simply ?: old.simply,
+    )
     if (new == old) return null
     if (index != null) {
         if (new.isEmpty) records.removeAt(index) else records[index] = records[index].copy(state = new, updatedAt = at)
