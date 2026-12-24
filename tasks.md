@@ -10,7 +10,7 @@
 - [x] Verified on WSA with a v1.1.4 → v1.1.5 in-place update: saved entry migrated to **This Phone** in the drawer and Servers page. Measured both tabs via UI dump: title y574–612, tabs y621–681, steps y713/751/789, primary y874, quiet row y944 identical.
 - [x] Tests passed: `:app:testDebugUnitTest`, `:feature:settings:testDebugUnitTest` including migration regression.
 - [x] Built and verified signed production `flashcode-v1.1.5.apk`: 159,224,980 bytes, SHA-256 `8375339EAE2EA03A1D6E9E2F696F1AF434F3C7FCB4A314C98605FD760F557413`, versionCode `106`, versionName `1.1.5`, v3 signed by `CN=FlashCode Production`, zipalign passed.
-- [ ] Commit/push `v1.1.5`, publish latest GitHub release, confirm CI green, and record the release URL.
+- [x] Pushed `main` and `feat/upstream-sync-2026-12` (`7ce2595b`), tagged `v1.1.5`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.5`: asset `flashcode-v1.1.5.apk`, 159,224,980 bytes, GitHub digest `sha256:8375339eae2ea03a1d6e9e2f696f1af434f3c7fcb4a314c98605fd760f557413` (matches local signed APK, verified from API metadata without downloading).
 
 ## Milestone 22 — Update rechecks and v1.1.4 (2026-12-25)
 
