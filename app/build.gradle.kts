@@ -22,31 +22,13 @@ android {
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        resValue("string", "app_name", "FlashCode")
+        resValue("string", "runtime_manifest_url", "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest.json")
+        resValue("string", "update_release_url", "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest")
+        resValue("string", "update_asset_prefix", "flashcode-v")
     }
-    flavorDimensions += "environment"
-    productFlavors {
-        create("dev") {
-            dimension = "environment"
-            applicationIdSuffix = ".dev"
-            versionNameSuffix = "-dev"
-            resValue("string", "app_name", "FlashCode Dev")
-            resValue("string", "runtime_manifest_url", "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest-dev.json")
-            resValue("string", "update_release_url", "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/tags/dev-latest")
-            resValue("string", "update_asset_prefix", "flashcode-dev-")
-        }
-        create("prod") {
-            dimension = "environment"
-            resValue("string", "app_name", "FlashCode")
-            resValue("string", "runtime_manifest_url", "https://raw.githubusercontent.com/aliaminchohan456/Flashcode-android/main/runtime-manifest.json")
-            resValue("string", "update_release_url", "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest")
-            resValue("string", "update_asset_prefix", "flashcode-")
-        }
-    }
-    // The release bundle is built unsigned; release.yml signs it with the Play upload key.
+    // The release bundle is built unsigned; sign the APK with the production release key.
     buildTypes {
-        debug {
-            applicationIdSuffix = ".debug"
-        }
         release {
             // R8 is what makes Compose fast in release: it strips the debug-only paths, inlines
             // and devirtualises the runtime. Libraries ship their own keep rules;

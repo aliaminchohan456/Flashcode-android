@@ -2,7 +2,7 @@
 <!-- Launcher shortcuts, App Actions and direct-share targets (iOS: the static New Session quick
      action in Info.plist, OpenCodeShortcuts' App Shortcuts, and the share extension's
      IntentsSupported). targetPackage is the application ID, so the debug build has its own copy
-     in src/debug/res/xml/shortcuts.xml. -->
+     Introduced when debug builds had their own application ID. Debug now uses the same production ID. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- iOS UIApplicationShortcutItems: New Session, shown before first launch. -->
     <shortcut

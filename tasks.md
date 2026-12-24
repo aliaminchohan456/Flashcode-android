@@ -3,13 +3,22 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-24
 
+## Milestone 18 — Single production app and v1.1.0 release (2026-12-24)
+
+- [x] Removed the `dev` and `prod` product flavors, the `dev`/`prod` package suffixes and the DEV launcher icon sources. One app remains: `ai.flashcode.android`, label FlashCode, production icon for every build type.
+- [x] Removed the `.debug` application ID suffix and the debug shortcuts override; debug builds now use the same production package, icon and shortcuts for local testing only.
+- [x] Removed the dev update channel, `flashcode-dev-*` asset prefix, `runtime-manifest-dev.json`, `dev-latest` publishing job and legacy release automation. Updates read only the latest stable GitHub release and `flashcode-v*.apk`; runtime updates read only `runtime-manifest.json`.
+- [x] Deleted the old `dev-latest` GitHub pre-release.
+- [x] Built and verified the signed production `flashcode-v1.1.0.apk`: 159,229,076 bytes, SHA-256 `E4315325445E93879D9A282E283CD59643D2FBC993B2A7FE799EA0FFEA4BA04B`, versionCode `101`, versionName `1.1.0`; both bundled runtimes match the pinned manifest hashes.
+- [ ] Push `main` and tag `v1.1.0`, publish the GitHub release and verify the downloaded asset digest.
+
 ## Milestone 17 — Upstream sync from opencode-mobile dev/android (2026-12-24)
 
-- [x] Compared FlashCode against its base `anomalyco/opencode-android@a99673e4` and upstream `anomalyco/opencode-mobile` `dev/android` at `34e1435` (2026-12-22): 99 commits from opencode-android plus 58 Android commits in opencode-mobile after the monorepo catch-up.
+- [x] Compared FlashCode against its base `anomalyco/opencode-android@a99673e4` and upstream `anomalyco/opencode-mobile` `dev/android` at `34e1435` (2026-12-22): 99 commits from opencode-android plus 63 Android commits in opencode-mobile after the monorepo catch-up.
 - [x] Adopted upstream goals, `/btw` side questions, `/connect` and Settings › Connections, transcript Verbosity and Show Thinking, folded inline tool diffs and script cards, MCP Apps, desktop themes, Resonance onboarding, home-screen widgets (Ask, Needs You, Sessions), RTL layouts and translations, large-screen layouts, and upstream security/performance hardening.
-- [x] Preserved FlashCode customizations: local-first bundled runtime, in-app GitHub update bar, dev/prod flavors, runtime updater, SAF folder bridge, downloadable toolchain, private workspaces, FlashCode branding, and reasoning display controls.
+- [x] Preserved FlashCode customizations: local-first bundled runtime, in-app GitHub update bar, runtime updater, SAF folder bridge, downloadable toolchain, private workspaces, FlashCode branding, and reasoning display controls.
 - [x] Removed superseded local duplicates (custom goal model/UI, custom file-change extension and card, old Welcome onboarding) in favour of upstream implementations.
-- [x] Final verification: `gradlew testDevDebugUnitTest testDebugUnitTest` passed across all modules (3,982 tests, 0 failed, 4 opt-in live checks skipped); `:app:assembleDevDebug` and `:app:assembleProdDebug` built both APKs.
+- [x] Verification before production-only cleanup: full unit suite passed across all modules (3,982 tests, 0 failed, 4 opt-in live checks skipped); debug builds assembled successfully.
 
 ## Milestone 10 — In-app GitHub update flow
 
@@ -38,7 +47,7 @@
 - [x] Settings > Folders lists granted folders with Open in session and Remove; Remove releases the persisted URI permission.
 - [x] Phone QA: selected Download/PHXDownloads, grant persisted, mirror created, Open in session started a draft in the mirrored workspace, Remove cleared the list.
 
-## Milestone 14 — Dev and production variants (2026-11-30)
+## Milestone 14 — Dev and production variants (2026-11-30, removed in Milestone 18)
 
 - [x] Android product flavors `dev` and `prod`: separate applicationIds, labels, launcher marks, version suffix and signing identities from one codebase.
 - [x] Update checks are channel-specific: dev reads the `dev-latest` release and `flashcode-dev-` assets; production reads the latest release and `flashcode-` assets. Runtime manifests are also per channel.

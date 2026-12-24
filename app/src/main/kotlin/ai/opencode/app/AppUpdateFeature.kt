@@ -124,7 +124,7 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             "update_release_url",
             "https://api.github.com/repos/aliaminchohan456/Flashcode-android/releases/latest",
         )
-        val prefix = resource("update_asset_prefix", "flashcode-")
+        val prefix = resource("update_asset_prefix", "flashcode-v")
         val request = Request.Builder()
             .url(releaseUrl)
             .header("User-Agent", "flashcode-android")
@@ -156,9 +156,9 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
     private suspend fun download(release: Release, onProgress: suspend (Float) -> Unit): Result<File> = runCatching {
         val context = dependency(AppContext)
         val directory = File(context.cacheDir, "updates")
-        val file = File(directory, "opencode-update-${release.tag}.apk")
+        val file = File(directory, "flashcode-update-${release.tag}.apk")
         val client = OkHttpClient()
-        val request = Request.Builder().url(release.apkURL).header("User-Agent", "opencode-android").build()
+        val request = Request.Builder().url(release.apkURL).header("User-Agent", "flashcode-android").build()
         client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "Update download failed with HTTP ${response.code}" }
             val body = response.body ?: error("Empty update response")

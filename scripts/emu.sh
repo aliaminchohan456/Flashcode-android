@@ -20,7 +20,7 @@ fi
 ADB="$ANDROID_HOME/platform-tools/adb"
 EMULATOR="$ANDROID_HOME/emulator/emulator"
 AVD=OpenCode_API_36
-APP_ID=ai.flashcode.android.debug
+APP_ID=ai.flashcode.android
 
 command=${1:-}
 case "$command" in

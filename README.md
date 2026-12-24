@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -69,10 +69,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.0.0), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.0), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.0.0.apk
+adb install -r flashcode-v1.1.0.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -80,7 +80,7 @@ The first launch extracts and starts the local engine. App-private workspaces ne
 
 ## Build from source
 
-Requirements: **JDK 17**, **Android SDK 35+**, and **Bun 1.4.5** to rebuild the bundled runtime.
+Requirements: **JDK 17**, **Android SDK 37**, and **Bun 1.4.5** to rebuild the bundled runtime.
 
 ```powershell
 .\gradlew.bat :app:assembleDebug
@@ -104,7 +104,7 @@ Runtime binaries are generated into `server/src/main/jniLibs/<abi>/libopencode_s
 python3 scripts/verify-runtime.py
 ```
 
-Full verification passed with `BUILD SUCCESSFUL` (735 tasks). Focused tests cover unarchive, drawer reducers, voice call log, wire requests and the runtime manifest.
+All modules pass the JVM unit suite with `gradlew.bat testDebugUnitTest` (3,982 tests: 0 failures, 4 opt-in live-server checks skipped). Device evidence for the original local-first build is recorded below; the upstream-sync release is verified by unit tests and APK builds.
 
 On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 
@@ -118,30 +118,29 @@ On-device evidence on `emulator-5554` (Android 35, 1080×2400, 420 dpi):
 
 Full evidence and decisions live in [tasks.md](tasks.md) and [memory.md](memory.md).
 
-## Dev and production variants
+## One production app
 
-One repository builds two independent Android apps from the same codebase: dev (`ai.flashcode.android.dev`, FlashCode Dev, DEV icon, dev-latest channel) and production (`ai.flashcode.android`, FlashCode, main icon, latest stable channel). Both apps can be installed side by side and only see their own updates. Build with `assembleDevDebug`, `assembleDevRelease`, `assembleProdDebug`, or `assembleProdRelease`.
+FlashCode ships as a single Android app: package `ai.flashcode.android`, label FlashCode, and the production launcher icon. There is no dev/beta flavor, no separate dev package, no DEV launcher icon and no rolling pre-release. Debug builds for local development use the same production application ID, icon and update channel; CI does not publish them.
 
-### Published channels
-
-- Production: `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`.
-- Dev: `flashcode-dev-v1.0.0.apk`, 156,824,792 bytes, SHA-256 `3E381957F67E38144C7AE7A131917D614C70A1F5A1E41596D76578C1DF675B47`.
+The in-app updater checks the latest stable GitHub release on launch and accepts only a `flashcode-v*.apk` asset with a SHA-256 digest. Runtime updates read the single production `runtime-manifest.json`.
 
 ## Release artifact
 
-[v1.0.0](../../releases/tag/v1.0.0) — `flashcode-v1.0.0.apk`, 156,808,408 bytes, SHA-256 `0D5D1CB6C885E0FA48BDF73A4F7FC461DE569976086934667BFE9478FCA6F567`. It is signed and directly installable (versionCode `100`, versionName `1.0.0`); both ABI runtime entries match the pinned manifest. To sign your own build instead:
+**FlashCode v1.1.0** ? `flashcode-v1.1.0.apk`, 159,229,076 bytes, SHA-256 `E4315325445E93879D9A282E283CD59643D2FBC993B2A7FE799EA0FFEA4BA04B`. It is signed and directly installable (versionCode `101`, versionName `1.1.0`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`.
+
+> **Signing key notice:** v1.0.0 was signed with the original local-first key, which is no longer available on the build machine. v1.1.0 is signed with a new FlashCode production key. Uninstall FlashCode v1.0.0 once before installing v1.1.0 or newer; future updates signed with the new key install in place.
+
+To sign your own build instead:
 
 ```powershell
-apksigner sign --ks my-release.jks --out flashcode-signed.apk app-release-unsigned.apk
+apksigner sign --ks my-release.jks --out flashcode-signed.apk app\build\outputs\apk\release\app-release-unsigned.apk
 ```
 
 ## Known limitations
 
-- Native PTY and a bundled git/ripgrep/Node/Python toolchain are not implemented; The bundled runtime's shell and glob/grep fallbacks work.
-- SAF URI grants are not bridged into the native runtime. Private workspaces and optional all-files direct access are supported.
-- Runtime download/update/rollback is not implemented; runtimes are bundled and checksummed.
-- Frame-time and idle-power numbers are emulator-bound; real-device sign-off is pending.
+- The full upstream-sync build is verified by unit tests and APK assembly; physical-device QA of the new features is still pending.
 - Remote-server parity needs a real remote server.
+- Frame-time and idle-power numbers from earlier builds are emulator-bound.
 
 ## Contributing
 

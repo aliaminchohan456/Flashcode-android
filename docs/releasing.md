@@ -1,96 +1,74 @@
 # Releasing
 
-Releases ship `dev` to Google Play. `.github/workflows/release.yml` and `.github/release/` are
-the release boundary: changes there need Dax's review (`.github/CODEOWNERS` and a ruleset).
+FlashCode ships as one Android application:
 
-## Branches
+| Channel | Package | Launcher | GitHub release | APK asset |
+| --- | --- | --- | --- | --- |
+| Production | `ai.flashcode.android` | FlashCode (production icon) | latest stable `vX.Y.Z` | `flashcode-vX.Y.Z.apk` |
 
-`main` is the always-clean, always-runnable stable branch; never push experimental or untested code to it. The Play release automation below still targets `dev`; both are protected and neither takes direct commits. Work lands through reviewed feature branches and green CI.
+There is no dev or beta flavor, no separate dev package, no DEV launcher icon and no rolling
+pre-release. Debug and release builds use the same production application ID and icon; debug
+builds are only for local development and tests and are never published.
 
+GitHub Releases are the direct-download channel. The in-app updater reads the latest stable GitHub
+release, accepts only a `flashcode-vX.Y.Z.apk` asset, and verifies its SHA-256 digest before
+handing it to Android's package installer.
 
-Feature branch → squash-merged PR into `dev`, the default branch. CI (`ci.yml`) must pass to
-merge. `production` only moves by fast-forward (`git push origin dev:production`) and releases
-nothing; both branches block deletion and force pushes.
+## Branches and CI
 
-## Cutting a release
+`main` is the stable branch. `.github/workflows/ci.yml` runs `scripts/check.sh` (translations,
+debug assembly, Android lint and unit tests) on pull requests and pushes to `main`. CI does not
+publish an APK.
 
-`release.yml` runs from `dev` at noon and 6 p.m. Central with a patch bump. It skips when `dev`
-hasn't moved since the last release or `ci.yml` hasn't passed on its commit yet (a run still
-going waits for the next release time). To release now, or with a bigger bump:
+## Cutting a production release
 
-```sh
-gh workflow run release.yml --ref dev -f bump=patch   # or minor, major
+Release builds are R8-minified and built unsigned by Gradle, then aligned and signed outside the
+repository with the production keystore.
+
+```powershell
+$env:OC_VERSION_NAME = "1.1.0"
+$env:OC_VERSION_CODE = "101"   # always higher than every published version code
+.\gradlew.bat :app:assembleRelease
 ```
 
-A dispatch fails instead of skipping. Each run:
+The unsigned output is `app/build/outputs/apk/release/app-release-unsigned.apk`. Align and sign it:
 
-1. **plan** picks the version: the latest `vX.Y.Z` tag bumped by `bump`.
-2. **build** builds the unsigned `:app:bundleRelease` with no secrets and reports the digest of
-   its `SHA256SUMS`.
-3. **publish** (environment `release`, allowed only on `dev`) checks out only `.github/release/`,
-   verifies the bundle against that digest, signs it with the Play upload key
-   (`sign-bundle.sh`), uploads it to Google Play internal testing and, when the
-   `PLAY_OPEN_TESTING` variable of the `release` environment is `true`, puts the same build on open testing (`beta`)
-   (`ship-play.sh`). Only then does it tag `v<version>` and create the GitHub release, so a
-   failed run spends no version.
+```powershell
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk flashcode-v1.1.0-aligned.apk
+apksigner sign --ks <production-keystore> --out flashcode-v1.1.0.apk flashcode-v1.1.0-aligned.apk
+apksigner verify --verbose --print-certs flashcode-v1.1.0.apk
+```
 
-Both Play uploads refuse to commit while Google is reviewing earlier changes (Play's default
-would cancel that review and start it again): the step fails and the track stays as it was. Once
-Publishing overview shows no changes in review, re-run the failed jobs.
+Never put the keystore or its password inside the repository. Upload only the signed APK, named
+`flashcode-vX.Y.Z.apk`, to the GitHub release `vX.Y.Z` marked as latest. Record its byte size and
+SHA-256 in the release notes and README.
 
-Report the tag, the workflow run and the Play version code.
+```powershell
+git tag -a v1.1.0 -m "FlashCode v1.1.0"
+git push origin main v1.1.0
+gh release create v1.1.0 flashcode-v1.1.0.apk --repo aliaminchohan456/Flashcode-android `
+  --title "FlashCode v1.1.0" --notes-file release-notes.md --latest
+```
 
-## What a push to dev does
+## Versions and update assets
 
-Runs `scripts/check.sh` and publishes the debug APK (`ai.flashcode.android.debug`, installs
-beside the Play build) as the rolling `dev-latest` GitHub pre-release for sideloading. Nothing
-goes to Play.
+- Stable releases use Semantic Versioning tags: `v1.0.0`, `v1.1.0`, ...
+- Pass the tag without `v` as `OC_VERSION_NAME` and a strictly increasing integer as
+  `OC_VERSION_CODE`.
+- The GitHub APK asset is always `flashcode-v<version>.apk`; the updater ignores any other name.
+- `runtime-manifest.json` is the only runtime update manifest. It follows the bundled runtime
+  version and points at the runtime assets in a production release.
 
-## Versions
+## Signing key
 
-A release build's `versionName` is its version, from the latest tag and the bump. Other builds
-are `0.1.0-<short sha>`. `versionCode` is `release.yml`'s run number plus 1000, so it only goes
-up (Play rejects a code it has seen). Never bump either by hand. Re-running failed jobs keeps
-the run number, so if Play already took that code, start a new run instead.
-
-## Credentials
-
-Nothing is stored in GitHub secrets. The `publish` job assumes
-`arn:aws:iam::604439173067:role/github/opencode-android-release` over GitHub OIDC; the role
-trusts only `release.yml` on `refs/heads/dev` in environment `release` (`anomalyco/secrets`).
-It reads `opencode-android/release/*` from AWS Secrets Manager, step by step
-(`with-secrets.sh`):
-
-- `ANDROID_UPLOAD_KEYSTORE_BASE64` and `ANDROID_UPLOAD_KEYSTORE_PASSWORD`: the Play upload key
-  (PKCS12), alias from the `release` environment's `ANDROID_UPLOAD_KEY_ALIAS` variable.
-- `PLAY_SERVICE_ACCOUNT_JSON`: the Play publishing service account.
-
-## Google Play
-
-- Account Anomaly Innovations, Inc. (`5599481792709483137`), app **OpenCode**
-  `ai.flashcode.android` (same ID as iOS), Play Console app id `4973267939382667246`.
-- Play App Signing holds the app signing key. CI signs uploads with the **upload key** (see
-  Credentials). If it's lost or leaks, request an upload key reset in Play Console
-  (App integrity → App signing) with a new key's certificate; nothing else changes.
-- The Play upload uses `PLAY_SERVICE_ACCOUNT_JSON`: a key for
-  `play-publisher@opencode-android-play.iam.gserviceaccount.com` (Google Cloud project
-  `opencode-android-play` in the anoma.ly org), invited in Play Console with only *View app
-  information* and *Release apps to testing tracks* on OpenCode, so it can't publish to
-  production. Rotate it with `gcloud iam service-accounts keys create` and `put-secret-value` on
-  `opencode-android/release/PLAY_SERVICE_ACCOUNT_JSON`, then delete the old key.
-- Internal testing: email list **Anomaly team** (everyone on Anomaly's Slack, up to 100).
-  Testers opt in once at https://play.google.com/apps/internaltest/4698009188042349382, then
-  install OpenCode from Play. Add people by editing that list in Play Console (Testing →
-  Internal testing → Testers).
-- Internal testing has no Google review. Closed or open testing (like iOS's External group)
-  needs the store listing, content rating, data safety form and privacy policy first.
-- Open testing: in Play Console (Testing → Open testing) choose the countries and set up the
-  testers page, finish the items above, then `gh variable set PLAY_OPEN_TESTING -e release --body true`.
-  Unset it (`gh variable delete PLAY_OPEN_TESTING -e release`) to stop. Google reviews open testing
-  releases, so a build can take a while to reach testers; a newer release replaces one still in
-  review. Anyone opts in at https://play.google.com/apps/testing/ai.flashcode.android.
-- Until Google has reviewed the app once, Play only accepts draft releases outside internal
-  testing ("Only releases with status draft may be created on draft app"). `play-promote.sh`
-  then leaves the build as the open testing track's draft and the job warns: send it for review
-  in Play Console (Publishing overview → Send changes for review). v0.2.2 (33) was the first,
-  sent for review on 2026-11-08.
+- v1.0.0 was signed with the original local-first production key (`CN=OpenCode Android`, certificate
+  SHA-256 `bd2432fba229d33bc7d087069d51987c1cd1cb1564ef137b7b74da2cec1c4e4d`). That keystore was
+  kept only in the temporary directory and is no longer present on the build machine.
+- Starting with v1.1.0 the production release is signed with a new FlashCode production key
+  (`CN=FlashCode Production`, certificate SHA-256 `ab6aa5c6a14afe4b4664ee42bcf93bd1941f73589ff45fd6c47fd2a976350986`).
+  The local keystore and password are kept outside the repository under the approved temp
+  directory. Because Android requires the same signing certificate for in-place updates, users
+  who installed the old v1.0.0 APK must uninstall it once before installing v1.1.0 or newer. New
+  installs and future updates signed with the new key work normally.
+- Back up the new production keystore and its password in a secure location outside this
+  repository. Losing it again would require another key rotation.
