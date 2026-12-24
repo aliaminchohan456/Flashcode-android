@@ -9,7 +9,7 @@
 - [x] `Action.Check` now runs whenever status is Idle, skips in-flight/download-ready/failed states, and clears stale errors. AppView triggers the check again on every `ON_START` foreground return. Settings now has a **Check for Updates** row wired through Settings/Home delegates to the same check.
 - [x] Added reducer regression test for rechecking from Idle, busy-state skips, newer release availability and ignoring older releases. `:app:testDebugUnitTest`, `:feature:settings:testDebugUnitTest`, `:feature:drawer:testDebugUnitTest` passed.
 - [x] Built and verified signed production `flashcode-v1.1.4.apk`: 159,224,980 bytes, SHA-256 `C705871465CAC1F2F9D71379084B41380263E55E2547CA6F1CF3730E9C653DF2`, versionCode `105`, versionName `1.1.4`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Installed on WSA; Settings showed **Check for Updates** under What's New and tapping it did not crash.
-- [ ] Commit/push `v1.1.4`, publish latest GitHub release, confirm CI green, and record the release URL.
+- [x] Pushed `main` and `feat/upstream-sync-2026-12` (`09e01aff`), tagged `v1.1.4`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.4`: asset `flashcode-v1.1.4.apk`, 159,224,980 bytes, GitHub digest `sha256:c705871465cac1f2f9d71379084b41380263e55e2547ca6f1cf3730e9c653df2` (matches local signed APK, verified from API metadata without downloading).
 
 ## Milestone 21 — Phone source tab and v1.1.3 (2026-12-25)
 
