@@ -12,7 +12,7 @@
 - [x] Live WSA debug QA: generated two Hinglish updates during/following `sleep 25`; closed Simply, opened a new session, returned to the session and opened Simply: both old updates appeared immediately with no Reading row and no additional model call. After force-stop and cold relaunch, opening Simply showed the saved update with no auto-generated duplicate; a new Hinglish message then produced one unread update that appended to the old card rather than replacing it.
 - [x] Targeted tests passed: `:feature:composer:testDebugUnitTest --tests SessionStatePersistenceTests`; `:feature:session:testDebugUnitTest` Simply and family-switch tests; `:feature:drawer:testDebugUnitTest --tests SessionSwitchTests`.
 - [x] Built and verified signed production `flashcode-v1.1.7.apk`: 159,261,844 bytes, SHA-256 `D546F96D148181239E2DCCF9DBB4AC4A0220699A253A4AA43963D4E462FE243A`, versionCode `108`, versionName `1.1.7`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Signed release installed on WSA and launched on fresh app data (`versionName=1.1.7`, `versionCode=108`).
-- [ ] Publish `v1.1.7` (main, tag, GitHub latest), verify API digest/size and CI green.
+- [x] Pushed `main`, `feat/upstream-sync-2026-12` and `fix/simply-history` (`d857847d`), tagged `v1.1.7`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.7`: asset `flashcode-v1.1.7.apk`, 159,261,844 bytes, GitHub API digest `sha256:d546f96d148181239e2dccf9dbb4ac4a0220699a253a4aa43963d4e462fe243a` (matches local signed APK, verified from API metadata without downloading). CI run `51685954605` (`check`) completed with `success`.
 
 ## Milestone 24 — Simply observer, live auto-follow and v1.1.6 (2026-12-25)
 
