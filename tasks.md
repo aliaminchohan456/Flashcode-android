@@ -10,7 +10,8 @@
 - [x] Sessions › Transcript: when Verbosity is **High**, show separate Expanded/Collapsed selectors for **Shell commands**, **Edits** and **Thoughts**; each one independently controls whether that kind of detail starts expanded. Removed the overlapping old Thoughts dropdown, Open Tool Groups switch and the Show Thinking switch. Thoughts are always decoded now; visibility and expansion are controlled by the Transcript controls (Thoughts selector at High).
 - [x] Locked the main activity to phone portrait orientation so the app always opens in portrait.
 - [x] Verified on the WSA device: Settings is clean, Sessions shows the three independent selectors under High, and Local Engine opens from Developer with Runtime/Toolchain/Folders cards.
-- [ ] Build, sign, push and publish production `v1.1.1` with the Settings and verbosity fixes.
+- [x] Built and verified signed production `flashcode-v1.1.1.apk`: 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC`, versionCode `102`, versionName `1.1.1`; signed with the FlashCode production key, portrait manifest verified, both bundled runtimes match the pinned manifest hashes.
+- [ ] Push `main` and tag `v1.1.1`, publish the GitHub release and install the signed production APK on the right-side portrait WSA window for review.
 
 ## Milestone 18 — Single production app and v1.1.0 release (2026-12-24)
 

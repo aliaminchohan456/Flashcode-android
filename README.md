@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.1.1"><img src="https://img.shields.io/badge/release-v1.1.1-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -39,9 +39,9 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 | **Real engine** | OpenCode V2 (`2.4.1-android`) bundled for `arm64-v8a` and `x86_64`; SHA-256 verified at startup. |
 | **Local-first** | Works in airplane mode. No sign-in, no relay, no telemetry from the agent loop. |
 | **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, inline diffs and file previews, question forms, todos, skills, MCP and MCP Apps, goals, and real `rpc.opencode.goal` APIs. |
-| **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity, Show Thinking, and inline tool disclosure. |
+| **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity with per-detail Expanded/Collapsed choices at High, and inline tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
-| **Android-native UI** | Edge-to-edge Compose, adaptive/tablet layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
+| **Android-native UI** | Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
 | **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
 
 ## Architecture
@@ -61,18 +61,18 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 ## Feature tour
 
 - **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
-- **Transcript** — bottom-anchored streaming, reasoning and tool disclosure, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels, and RTL layouts.
+- **Transcript** - bottom-anchored streaming, reasoning and tool disclosure, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels (Low, Medium, High with separate Expanded/Collapsed selectors for Shell commands, Edits and Thoughts), and RTL layouts.
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
-- **Settings** — providers and Connections, custom providers, MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New.
+- **Settings** - providers and Connections, custom providers, MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
 - **Surfaces** — Resonance onboarding (scan, paste link or add manually), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
 - **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss, video first-frame previews.
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.0), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.1), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.0.apk
+adb install -r flashcode-v1.1.1.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -126,9 +126,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.0** ? `flashcode-v1.1.0.apk`, 159,229,076 bytes, SHA-256 `E4315325445E93879D9A282E283CD59643D2FBC993B2A7FE799EA0FFEA4BA04B`. It is signed and directly installable (versionCode `101`, versionName `1.1.0`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`.
+**FlashCode v1.1.1** ? `flashcode-v1.1.1.apk`, 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC`. It is signed and directly installable (versionCode `102`, versionName `1.1.1`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch moves Runtime, Toolchain and Folders into Developer ? Runtime & tools ? Local Engine, adds independent High-verbosity Expanded/Collapsed selectors for Shell commands, Edits and Thoughts (and removes the Show Thinking switch), and locks the app to phone portrait.
 
-> **Signing key notice:** v1.0.0 was signed with the original local-first key, which is no longer available on the build machine. v1.1.0 is signed with a new FlashCode production key. Uninstall FlashCode v1.0.0 once before installing v1.1.0 or newer; future updates signed with the new key install in place.
+> **Signing key notice:** v1.0.0 was signed with the original local-first key, which is no longer available on the build machine. v1.1.1 is signed with a new FlashCode production key. Uninstall FlashCode v1.0.0 once before installing v1.1.1 or newer; future updates signed with the new key install in place.
 
 To sign your own build instead:
 
