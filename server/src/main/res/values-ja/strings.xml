@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">レート制限に達しました</string>
     <string name="server_run_error_quota">使用制限に達しました</string>
     <string name="server_run_error_auth">プロバイダーがAPIキーを拒否しました</string>
-    <string name="server_run_error_context_overflow">このモデルにはセッションが長すぎます</string>
     <string name="server_run_error_invalid_request">プロバイダーがリクエストを拒否しました</string>
     <string name="server_run_error_overloaded">モデルが混み合っています</string>
     <string name="server_run_error_internal">プロバイダーで問題が発生しました</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">サーバーの詳細を読み込めませんでした</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">このペアリングコードは期限切れか、使用済みです。`opencode pair --remote`をもう一度実行してください。</string>
-    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。パソコンのFlashCodeを更新するか、サーバーを手動で入力してください。</string>
-    <string name="server_error_notification_previews_need_https">暗号化された通知プレビューには、サーバーへのHTTPS接続が必要です。</string>
+    <string name="server_error_pairing_expired">このペアリングコードは有効期限が切れているか、すでに使用されています。ペアリングリンクは1回限りで有効期限も短いため、メッセージやSlackのリンクプレビューで使われてしまうことがあります。OpenCodeデスクトップの「設定 › ペアリング」から新しいコードを取得するか、`opencode pair --remote` を実行してください。</string>
+    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していないため、ペアリングできませんでした。パソコンのFlashCodeデスクトップまたはCLIを更新するか、サーバーを手動で入力してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">プロジェクトとセッションを読み込めませんでした</string>
     <string name="server_error_load_session_family">セッションの親子関係を読み込めませんでした</string>
-    <string name="server_error_update_session">セッションを更新できませんでした</string>
     <string name="server_error_load_session_ancestry">アクティブなセッションの上位セッションを読み込めませんでした</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">最大</string>
     <string name="server_delivery_steering">方向修正</string>
     <string name="server_delivery_queued">待機中</string>
+
+    <string name="server_run_error_free_limit">今日の無料メッセージを使い切りました。</string>
+    <string name="server_run_error_free_limit_reset">今日の無料メッセージを使い切りました。%1$sにリセットされます。</string>
+    <string name="server_run_error_go_limit">OpenCode Goの使用制限に達しました。</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Goの使用制限に達しました。%1$sにリセットされます。</string>
+    <string name="server_run_error_budget_limit">ワークスペースの予算に達しました · 有料モデルはリセットまで一時停止中 · 無料モデルは引き続き使えます</string>
+    <string name="server_run_error_budget_limit_reset">ワークスペースの予算に達しました · 有料モデルは%1$sまで一時停止中 · 無料モデルは引き続き使えます</string>
+    <string name="server_run_error_model_budget_limit">モデルの予算に達しました · このモデルはリセットまで一時停止中</string>
+    <string name="server_run_error_model_budget_limit_reset">モデルの予算に達しました · このモデルは%1$sまで一時停止中</string>
+    <string name="server_friendly_name_opentunnel">OpenCodeサーバー</string>
+    <string name="server_error_response_too_large">サーバーからの応答がこのデバイスには大きすぎます。</string>
+    <string name="server_error_message_too_large">このメッセージは大きすぎるため、このデバイスから送信できません。</string>
+    <string name="server_project_home">ホーム</string>
+    <string name="server_model_variant_minimal">最小</string>
+    <string name="server_model_variant_low">低</string>
+    <string name="server_model_variant_medium">中</string>
+    <string name="server_model_variant_high">高</string>
+    <string name="server_model_variant_ultra">ウルトラ</string>
+    <string name="server_model_variant_thinking">思考オン</string>
 </resources>

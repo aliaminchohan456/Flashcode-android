@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">लाइनहरू बेर्नुहोस्</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">यिनका लागि फेरि सोधिने छैन</string>
     <string name="composer_request_always_allow">सधैं अनुमति दिनुहोस्</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">विवरण लुकाउनुहोस्</string>
     <string name="composer_request_summary_show_command_action">पूरा आदेश देखाउनुहोस्</string>
     <string name="composer_request_summary_show_details_action">पूरा विवरण देखाउनुहोस्</string>
-    <string name="composer_request_show_scope_action">केका लागि फेरि सोधिने छैन देखाउनुहोस्</string>
     <string name="composer_request_allow_once">एक पटक अनुमति दिनुहोस्</string>
     <string name="composer_request_sending_description">पठाउँदै</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">सीप</string>
     <string name="composer_autocomplete_subagent">उप-एजेन्ट</string>
     <string name="composer_autocomplete_command">आदेश</string>
+    <string name="composer_autocomplete_btw">छुट्टै प्रश्न सोध्नुहोस्</string>
+    <string name="composer_autocomplete_connect">प्रदायक जडान गर्नुहोस्</string>
     <string name="composer_autocomplete_no_matches">“%1$s” सँग कुनै मिलान छैन</string>
     <string name="composer_autocomplete_skill_description">सीप, %1$s</string>
     <string name="composer_autocomplete_subagent_description">उप-एजेन्ट, %1$s</string>
     <string name="composer_autocomplete_file_description">फाइल, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">फोल्डर, %1$s</string>
     <string name="composer_autocomplete_session_description">सत्र, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">आदेश, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">आदेश, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड गर्दै, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">थपियो: %1$s</string>
-    <string name="composer_diff_removed_description">हटाइयो: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध खारेज गर्न सकिएन</string>
     <string name="composer_request_answer_failed">उत्तर पठाउन सकिएन</string>

@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">ถึงขีดจำกัดอัตราคำขอแล้ว</string>
     <string name="server_run_error_quota">ถึงขีดจำกัดการใช้งานแล้ว</string>
     <string name="server_run_error_auth">ผู้ให้บริการปฏิเสธคีย์ API</string>
-    <string name="server_run_error_context_overflow">เซสชันยาวเกินไปสำหรับโมเดลนี้</string>
     <string name="server_run_error_invalid_request">ผู้ให้บริการปฏิเสธคำขอ</string>
     <string name="server_run_error_overloaded">โมเดลมีภาระงานมากเกินไป</string>
     <string name="server_run_error_internal">ผู้ให้บริการมีปัญหา</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">โหลดรายละเอียดเซิร์ฟเวอร์ไม่ได้</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือใช้ไปแล้ว เรียกใช้ `opencode pair --remote` อีกครั้ง</string>
-    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต FlashCode บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
-    <string name="server_error_notification_previews_need_https">ตัวอย่างการแจ้งเตือนที่เข้ารหัสต้องเชื่อมต่อเซิร์ฟเวอร์ผ่าน HTTPS</string>
+    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว ลิงก์จับคู่ใช้ได้ครั้งเดียวและหมดอายุเร็ว ตัวอย่างลิงก์ใน Messages หรือ Slack อาจทำให้ลิงก์ถูกใช้ไปก่อนได้ รับรหัสใหม่ได้จาก การตั้งค่า › การจับคู่ ใน OpenCode Desktop หรือเรียกใช้ `opencode pair --remote`</string>
+    <string name="server_error_pairing_unsupported">จับคู่ไม่ได้เพราะเซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต FlashCode Desktop หรือ CLI บนคอมพิวเตอร์ของคุณ หรือป้อนข้อมูลเซิร์ฟเวอร์ด้วยตนเอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">โหลดโปรเจกต์และเซสชันไม่ได้</string>
     <string name="server_error_load_session_family">โหลดกลุ่มเซสชันไม่ได้</string>
-    <string name="server_error_update_session">อัปเดตเซสชันไม่ได้</string>
     <string name="server_error_load_session_ancestry">โหลดลำดับเซสชันต้นทางของเซสชันที่ใช้งานอยู่ไม่ได้</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">สูงสุด</string>
     <string name="server_delivery_steering">ปรับทิศทาง</string>
     <string name="server_delivery_queued">อยู่ในคิว</string>
+
+    <string name="server_run_error_free_limit">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว</string>
+    <string name="server_run_error_free_limit_reset">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว จะรีเซ็ตตอน %1$s</string>
+    <string name="server_run_error_go_limit">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว</string>
+    <string name="server_run_error_go_limit_reset">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว จะรีเซ็ตตอน %1$s</string>
+    <string name="server_run_error_budget_limit">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนกว่าจะรีเซ็ต · โมเดลฟรียังใช้งานได้</string>
+    <string name="server_run_error_budget_limit_reset">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนถึง %1$s · โมเดลฟรียังใช้งานได้</string>
+    <string name="server_run_error_model_budget_limit">ถึงงบประมาณโมเดลแล้ว · หยุดใช้โมเดลนี้ชั่วคราวจนกว่าจะรีเซ็ต</string>
+    <string name="server_run_error_model_budget_limit_reset">ถึงงบประมาณโมเดลแล้ว · หยุดใช้โมเดลนี้ชั่วคราวจนถึง %1$s</string>
+    <string name="server_friendly_name_opentunnel">เซิร์ฟเวอร์ OpenCode</string>
+    <string name="server_error_response_too_large">การตอบกลับจากเซิร์ฟเวอร์ใหญ่เกินไปสำหรับอุปกรณ์นี้</string>
+    <string name="server_error_message_too_large">ข้อความนี้ใหญ่เกินกว่าจะส่งจากอุปกรณ์นี้</string>
+    <string name="server_project_home">โฮม</string>
+    <string name="server_model_variant_minimal">ต่ำสุด</string>
+    <string name="server_model_variant_low">ต่ำ</string>
+    <string name="server_model_variant_medium">ปานกลาง</string>
+    <string name="server_model_variant_high">สูง</string>
+    <string name="server_model_variant_ultra">สูงสุด</string>
+    <string name="server_model_variant_thinking">เปิดการคิด</string>
 </resources>

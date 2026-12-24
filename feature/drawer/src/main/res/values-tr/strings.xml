@@ -38,7 +38,6 @@
     <string name="drawer_mark_as_unread">Okunmadı olarak işaretle</string>
     <string name="drawer_mute">Sessize al</string>
     <string name="drawer_unmute">Sessizden çıkar</string>
-    <string name="drawer_hide">Gizle</string>
     <string name="drawer_unhide">Göster</string>
     <string name="drawer_move_up">Yukarı taşı</string>
     <string name="drawer_move_down">Aşağı taşı</string>
@@ -129,8 +128,6 @@
     <string name="drawer_row_unsent_sending_state">Gönderiliyor</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">İzin istenemedi. Tekrar deneyin.</string>
-    <string name="drawer_notifications_open_settings_error">Ayarlar açılamadı. Android Ayarlarını açıp Bildirimler → FlashCode seçeneğini seçin.</string>
     <string name="drawer_delete_session_error">“%1$s” silinemedi</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d oturum silinemedi</item>
@@ -169,4 +166,22 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Oturum ekranını iyileştirmeme yardım et. Bulduklarını göster ve değişiklikleri açıkla.</string>
     <string name="drawer_appearance_preview_assistant_text">Yerleşim sorununu `SessionView.swift` dosyasında buldum. Konuşma dökümü ve mesaj yazma alanı mevcut yüksekliği paylaşıyor, bu yüzden klavye iyi bir zorlayıcı test oluyor.</string>
+
+    <string name="drawer_shortcuts_title">Oturumlar</string>
+    <string name="drawer_shortcut_search">Oturum ara</string>
+    <string name="drawer_shortcut_previous">Önceki oturum</string>
+    <string name="drawer_shortcut_next">Sonraki oturum</string>
+    <string name="drawer_section_open">Açık</string>
+    <string name="drawer_section_today">Bugün</string>
+    <string name="drawer_section_older">Daha eski</string>
+    <string name="drawer_show_all">Tümünü göster</string>
+    <string name="drawer_all_projects">Tüm projeler</string>
+    <string name="drawer_new_session_in_project">%1$s projesinde yeni oturum</string>
+    <string name="drawer_button_hide_sidebar_description">Yan paneli gizle</string>
+    <string name="drawer_button_show_sidebar_description">Yan paneli göster</string>
+    <string name="drawer_appearance_preview_changes_heading">Neleri değiştirirdim</string>
+    <string name="drawer_appearance_preview_change_composer">Mesaj yazma alanını klavyenin üzerinde tut.</string>
+    <string name="drawer_appearance_preview_change_scroll">Metin geldikçe kaydırma konumunu koru.</string>
+    <string name="drawer_appearance_preview_change_tools">**Araç ilerlemesini** kolayca taranabilir yap.</string>
+    <string name="drawer_notifications_change_error">Bildirimler değiştirilemedi. Tekrar deneyin.</string>
 </resources>

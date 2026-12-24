@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Հարցումների հաճախության սահմանաչափը լրացել է</string>
     <string name="server_run_error_quota">Օգտագործման սահմանաչափը լրացել է</string>
     <string name="server_run_error_auth">Մատակարարը մերժել է իր բանալին</string>
-    <string name="server_run_error_context_overflow">Նիստը չափազանց երկար է այս մոդելի համար</string>
     <string name="server_run_error_invalid_request">Մատակարարը մերժել է հարցումը</string>
     <string name="server_run_error_overloaded">Մոդելը գերբեռնված է</string>
     <string name="server_run_error_internal">Մատակարարի մոտ խնդիր է առաջացել</string>
@@ -105,9 +104,8 @@
     <string name="server_error_load_server_details">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Զույգագրման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Կրկին գործարկեք `opencode pair --remote`։</string>
-    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զույգագրման հղումներին։ Թարմացրեք FlashCode-ը համակարգչում կամ ձեռքով մուտքագրեք սերվերը։</string>
-    <string name="server_error_notification_previews_need_https">Ծանուցումների գաղտնագրված նախադիտումների համար պետք է HTTPS կապ սերվերի հետ։</string>
+    <string name="server_error_pairing_expired">Զուգակցման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Զուգակցման հղումները գործում են մեկ անգամ և արագ են ժամկետանց դառնում — Messages-ում կամ Slack-ում հղումների նախադիտումը կարող է սպառել դրանք։ Ստացեք նոր կոդ OpenCode Դեսքթոփի «Կարգավորումներ › Զուգակցում» բաժնից կամ գործարկեք `opencode pair --remote`։</string>
+    <string name="server_error_pairing_unsupported">Չհաջողվեց զուգակցել, քանի որ այս սերվերը չի աջակցում զուգակցման հղումներին։ Ձեր համակարգչում թարմացրեք FlashCode Դեսքթոփը կամ CLI-ն, կամ մուտքագրեք սերվերը ձեռքով։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>
@@ -123,7 +121,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Չհաջողվեց բեռնել նախագծերն ու նիստերը</string>
     <string name="server_error_load_session_family">Չհաջողվեց բեռնել փոխկապակցված նիստերը</string>
-    <string name="server_error_update_session">Չհաջողվեց թարմացնել նիստը</string>
     <string name="server_error_load_session_ancestry">Չհաջողվեց բեռնել ակտիվ նիստի վերադաս նիստերը</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -198,4 +195,23 @@
     <string name="server_model_variant_max">Առավելագույն</string>
     <string name="server_delivery_steering">Ուղղորդում</string>
     <string name="server_delivery_queued">Հերթում</string>
+
+    <string name="server_run_error_free_limit">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։</string>
+    <string name="server_run_error_free_limit_reset">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։ Դրանք վերակայվում են %1$s-ին։</string>
+    <string name="server_run_error_go_limit">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։ Այն վերակայվում է %1$s-ին։</string>
+    <string name="server_run_error_budget_limit">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև վերակայվելը · անվճար մոդելները դեռ աշխատում են</string>
+    <string name="server_run_error_budget_limit_reset">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև %1$s · անվճար մոդելները դեռ աշխատում են</string>
+    <string name="server_run_error_model_budget_limit">Մոդելի բյուջեն սպառված է · այս մոդելը դադարեցված է մինչև վերակայվելը</string>
+    <string name="server_run_error_model_budget_limit_reset">Մոդելի բյուջեն սպառված է · այս մոդելը դադարեցված է մինչև %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode սերվեր</string>
+    <string name="server_error_response_too_large">Սերվերի պատասխանը չափազանց մեծ է այս սարքի համար։</string>
+    <string name="server_error_message_too_large">Այս հաղորդագրությունը չափազանց մեծ է այս սարքից ուղարկելու համար։</string>
+    <string name="server_project_home">Տուն</string>
+    <string name="server_model_variant_minimal">Նվազագույն</string>
+    <string name="server_model_variant_low">Ցածր</string>
+    <string name="server_model_variant_medium">Միջին</string>
+    <string name="server_model_variant_high">Բարձր</string>
+    <string name="server_model_variant_ultra">Գերբարձր</string>
+    <string name="server_model_variant_thinking">Մտածում</string>
 </resources>

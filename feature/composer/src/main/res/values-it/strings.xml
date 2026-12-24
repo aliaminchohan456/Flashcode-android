@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Vai a capo</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Non verrà più chiesto per</string>
     <string name="composer_request_always_allow">Consenti sempre</string>
 
     <!-- Queued messages -->
@@ -82,7 +81,6 @@
     <string name="composer_request_summary_hide_action">Nascondi i dettagli</string>
     <string name="composer_request_summary_show_command_action">Mostra il comando completo</string>
     <string name="composer_request_summary_show_details_action">Mostra tutti i dettagli</string>
-    <string name="composer_request_show_scope_action">Mostra per cosa non verrà più chiesto</string>
     <string name="composer_request_allow_once">Consenti una volta</string>
     <string name="composer_request_sending_description">Invio</string>
 
@@ -166,10 +164,13 @@
     <string name="composer_autocomplete_skill">Competenza</string>
     <string name="composer_autocomplete_subagent">Subagente</string>
     <string name="composer_autocomplete_command">Comando</string>
+    <string name="composer_autocomplete_btw">Fai una domanda a parte</string>
+    <string name="composer_autocomplete_connect">Connetti un provider</string>
     <string name="composer_autocomplete_no_matches">Nessuna corrispondenza per “%1$s”</string>
     <string name="composer_autocomplete_skill_description">Competenza, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagente, %1$s</string>
     <string name="composer_autocomplete_file_description">File, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Cartella, %1$s</string>
     <string name="composer_autocomplete_session_description">Sessione, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comando, %1$s, %2$s</string>
@@ -190,8 +191,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Caricamento, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Aggiunto: %1$s</string>
-    <string name="composer_diff_removed_description">Rimosso: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Impossibile ignorare la richiesta</string>
     <string name="composer_request_answer_failed">Impossibile inviare la risposta</string>

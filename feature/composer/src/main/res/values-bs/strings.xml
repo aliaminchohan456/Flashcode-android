@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Prelamaj redove</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Neće ponovo pitati za</string>
     <string name="composer_request_always_allow">Uvijek dozvoli</string>
 
     <!-- Queued messages -->
@@ -82,7 +81,6 @@
     <string name="composer_request_summary_hide_action">Sakrij detalje</string>
     <string name="composer_request_summary_show_command_action">Prikaži cijelu komandu</string>
     <string name="composer_request_summary_show_details_action">Prikaži sve detalje</string>
-    <string name="composer_request_show_scope_action">Prikaži za šta neće ponovo pitati</string>
     <string name="composer_request_allow_once">Dozvoli jednom</string>
     <string name="composer_request_sending_description">Slanje</string>
 
@@ -166,10 +164,13 @@
     <string name="composer_autocomplete_skill">Vještina</string>
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Komanda</string>
+    <string name="composer_autocomplete_btw">Postavi usputno pitanje</string>
+    <string name="composer_autocomplete_connect">Poveži provajdera</string>
     <string name="composer_autocomplete_no_matches">Nema podudaranja za „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Vještina, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Datoteka, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Fascikla, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesija, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komanda, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komanda, %1$s, %2$s</string>
@@ -190,8 +191,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Otpremanje, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Dodano: %1$s</string>
-    <string name="composer_diff_removed_description">Uklonjeno: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nije moguće odbaciti zahtjev</string>
     <string name="composer_request_answer_failed">Nije moguće poslati odgovor</string>

@@ -10,20 +10,11 @@
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Tilbake til %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_new">Fortsett kodearbeidet fra din %1$s.</string>
     <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen datamaskin.</string>
     <string name="app_connection_enter_manually">Legg inn en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Skann sammenkoblingskode</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Åpne FlashCode på datamaskinen og gå til Innstillinger → Sammenkobling, eller kjør opencode pair --remote i en terminal. Skann deretter koden med denne %1$s.</string>
-    <string name="app_setup_install_title">Har du ikke FlashCode ennå?</string>
-    <string name="app_setup_other_ways_to_install">Andre måter å installere på</string>
-    <string name="app_setup_terminal_title">Eller kjør dette i en terminal</string>
-    <string name="app_setup_terminal_detail">Det fungerer fra alle nettverk.</string>
-    <string name="app_setup_paste_prompt">Eller kopier lenken som vises, og velg</string>
-    <string name="app_setup_paste">Lim inn</string>
-    <string name="app_setup_copy_command_description">Kopier %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Kobler til</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for FlashCode. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en sammenkoblingskode for FlashCode. Åpne Innstillinger › Sammenkobling i FlashCode-skrivebordsappen eller kjør opencode pair --remote, og skann så QR-koden eller lim inn lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
-    <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
+    <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så den kan ikke nås fra %1$s. Åpne Innstillinger › Sammenkobling i OpenCode-skrivebordsappen eller kjør opencode pair --remote for å koble til fra alle nettverk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren du delte til, er ikke lenger lagret på denne enheten. Koble til den igjen, og del på nytt.</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til FlashCode-serveren. Brukernavnet er vanligvis opencode.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
+
+    <string name="app_resonance_title_connect">Kunne ikke koble til %1$s</string>
+    <string name="app_resonance_server_fallback_name">serveren</string>
+    <string name="app_resonance_name_prompt">Navn</string>
 </resources>

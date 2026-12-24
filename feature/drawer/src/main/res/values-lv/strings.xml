@@ -39,7 +39,6 @@
     <string name="drawer_mark_as_unread">Atzīmēt kā nelasītu</string>
     <string name="drawer_mute">Apklusināt</string>
     <string name="drawer_unmute">Ieslēgt paziņojumus</string>
-    <string name="drawer_hide">Slēpt</string>
     <string name="drawer_unhide">Rādīt</string>
     <string name="drawer_move_up">Pārvietot augšup</string>
     <string name="drawer_move_down">Pārvietot lejup</string>
@@ -133,8 +132,6 @@
     <string name="drawer_row_unsent_sending_state">Notiek sūtīšana</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Neizdevās pieprasīt atļauju. Mēģini vēlreiz.</string>
-    <string name="drawer_notifications_open_settings_error">Neizdevās atvērt iestatījumus. Atver Android iestatījumus un izvēlies Paziņojumi → FlashCode.</string>
     <string name="drawer_delete_session_error">Neizdevās dzēst “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="zero">Neizdevās dzēst %1$d sesiju</item>
@@ -179,4 +176,22 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Palīdzi uzlabot sesijas ekrānu. Parādi, ko atradi, un paskaidro izmaiņas.</string>
     <string name="drawer_appearance_preview_assistant_text">Atradu izkārtojuma problēmu failā `SessionView.swift`. Sarunas pieraksts un ziņas ievade dala pieejamo augstumu, tāpēc tastatūra labi palīdz pārbaudīt izkārtojumu.</string>
+
+    <string name="drawer_shortcuts_title">Sesijas</string>
+    <string name="drawer_shortcut_search">Meklēt sesijas</string>
+    <string name="drawer_shortcut_previous">Iepriekšējā sesija</string>
+    <string name="drawer_shortcut_next">Nākamā sesija</string>
+    <string name="drawer_section_open">Atvērtās</string>
+    <string name="drawer_section_today">Šodien</string>
+    <string name="drawer_section_older">Vecākas</string>
+    <string name="drawer_show_all">Rādīt visas</string>
+    <string name="drawer_all_projects">Visi projekti</string>
+    <string name="drawer_new_session_in_project">Jauna sesija projektā %1$s</string>
+    <string name="drawer_button_hide_sidebar_description">Slēpt sānjoslu</string>
+    <string name="drawer_button_show_sidebar_description">Rādīt sānjoslu</string>
+    <string name="drawer_appearance_preview_changes_heading">Ko es mainītu</string>
+    <string name="drawer_appearance_preview_change_composer">Turēt ziņas ievadi virs tastatūras.</string>
+    <string name="drawer_appearance_preview_change_scroll">Saglabāt ritināšanas pozīciju, ienākot tekstam.</string>
+    <string name="drawer_appearance_preview_change_tools">Padarīt **instrumentu progresu** viegli pārskatāmu.</string>
+    <string name="drawer_notifications_change_error">Neizdevās mainīt paziņojumus. Mēģini vēlreiz.</string>
 </resources>

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">መስመሮችን አጥፍ</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">ለእነዚህ ዳግም አይጠይቅም</string>
     <string name="composer_request_always_allow">ሁልጊዜ ፍቀድ</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">ዝርዝሮቹን ደብቅ</string>
     <string name="composer_request_summary_show_command_action">ሙሉ ትዕዛዙን አሳይ</string>
     <string name="composer_request_summary_show_details_action">ሙሉ ዝርዝሮቹን አሳይ</string>
-    <string name="composer_request_show_scope_action">ዳግም የማይጠይቅባቸውን አሳይ</string>
     <string name="composer_request_allow_once">አንድ ጊዜ ፍቀድ</string>
     <string name="composer_request_sending_description">በመላክ ላይ</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">ክህሎት</string>
     <string name="composer_autocomplete_subagent">ንዑስ ወኪል</string>
     <string name="composer_autocomplete_command">ትዕዛዝ</string>
+    <string name="composer_autocomplete_btw">የጎን ጥያቄ ጠይቅ</string>
+    <string name="composer_autocomplete_connect">አቅራቢን አገናኝ</string>
     <string name="composer_autocomplete_no_matches">ለ“%1$s” ምንም ተዛማጅ የለም</string>
     <string name="composer_autocomplete_skill_description">ክህሎት፣ %1$s</string>
     <string name="composer_autocomplete_subagent_description">ንዑስ ወኪል፣ %1$s</string>
     <string name="composer_autocomplete_file_description">ፋይል፣ %1$s፣ %2$s</string>
+    <string name="composer_autocomplete_folder_description">አቃፊ፣ %1$s</string>
     <string name="composer_autocomplete_session_description">ክፍለ ጊዜ፣ %1$s፣ %2$s</string>
     <string name="composer_autocomplete_command_description">ትዕዛዝ፣ %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">ትዕዛዝ፣ %1$s፣ %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">በመስቀል ላይ፣ %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">ተጨማሪ፦ %1$s</string>
-    <string name="composer_diff_removed_description">ተወግዷል፦ %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ጥያቄውን ማሰናበት አልተቻለም</string>
     <string name="composer_request_answer_failed">መልሱን መላክ አልተቻለም</string>

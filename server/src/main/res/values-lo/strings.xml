@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">ຮອດຂີດຈຳກັດຄວາມຖີ່ການຮ້ອງຂໍແລ້ວ</string>
     <string name="server_run_error_quota">ຮອດຂີດຈຳກັດການໃຊ້ງານແລ້ວ</string>
     <string name="server_run_error_auth">ຜູ້ໃຫ້ບໍລິການປະຕິເສດລະຫັດ API</string>
-    <string name="server_run_error_context_overflow">ເຊດຊັນຍາວເກີນໄປສຳລັບຕົວແບບນີ້</string>
     <string name="server_run_error_invalid_request">ຜູ້ໃຫ້ບໍລິການປະຕິເສດຄຳຮ້ອງຂໍ</string>
     <string name="server_run_error_overloaded">ຕົວແບບມີພາລະເກີນກຳລັງ</string>
     <string name="server_run_error_internal">ຜູ້ໃຫ້ບໍລິການມີບັນຫາ</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">ໂຫຼດລາຍລະອຽດເຊີບເວີບໍ່ໄດ້</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸ ຫຼືຖືກໃຊ້ແລ້ວ. ແລ່ນ `opencode pair --remote` ອີກຄັ້ງ.</string>
-    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ FlashCode ໃນຄອມພິວເຕີ ຫຼືປ້ອນເຊີບເວີເອງ.</string>
-    <string name="server_error_notification_previews_need_https">ຕົວຢ່າງການແຈ້ງເຕືອນທີ່ເຂົ້າລະຫັດຕ້ອງເຊື່ອມຕໍ່ເຊີບເວີຜ່ານ HTTPS.</string>
+    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸແລ້ວ ຫຼື ຖືກໃຊ້ໄປແລ້ວ. ລິ້ງຈັບຄູ່ໃຊ້ໄດ້ຄັ້ງດຽວ ແລະ ໝົດອາຍຸໄວ—ຕົວຢ່າງລິ້ງໃນ Messages ຫຼື Slack ອາດໃຊ້ລິ້ງໄປກ່ອນໄດ້. ຮັບລະຫັດໃໝ່ຈາກ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ OpenCode ເດັສທັອບ ຫຼື ແລ່ນ `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">ຈັບຄູ່ບໍ່ໄດ້ເພາະເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ FlashCode ເດັສທັອບ ຫຼື CLI ໃນຄອມພິວເຕີຂອງເຈົ້າ ຫຼື ໃສ່ເຊີບເວີດ້ວຍຕົນເອງ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ໂຫຼດໂຄງການ ແລະເຊດຊັນບໍ່ໄດ້</string>
     <string name="server_error_load_session_family">ໂຫຼດກຸ່ມເຊດຊັນທີ່ກ່ຽວຂ້ອງບໍ່ໄດ້</string>
-    <string name="server_error_update_session">ອັບເດດເຊດຊັນບໍ່ໄດ້</string>
     <string name="server_error_load_session_ancestry">ໂຫຼດລຳດັບເຊດຊັນຕົ້ນທາງຂອງເຊດຊັນທີ່ໃຊ້ຢູ່ບໍ່ໄດ້</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">ສູງສຸດ</string>
     <string name="server_delivery_steering">ປັບທິດທາງ</string>
     <string name="server_delivery_queued">ຄິວ</string>
+
+    <string name="server_run_error_free_limit">ເຈົ້າໃຊ້ຂໍ້ຄວາມຟຣີຂອງມື້ນີ້ໝົດແລ້ວ.</string>
+    <string name="server_run_error_free_limit_reset">ເຈົ້າໃຊ້ຂໍ້ຄວາມຟຣີຂອງມື້ນີ້ໝົດແລ້ວ. ຈະຣີເຊັດຕອນ %1$s.</string>
+    <string name="server_run_error_go_limit">ຮອດຂີດຈຳກັດການໃຊ້ງານ OpenCode Go ຂອງເຈົ້າແລ້ວ.</string>
+    <string name="server_run_error_go_limit_reset">ຮອດຂີດຈຳກັດການໃຊ້ງານ OpenCode Go ຂອງເຈົ້າແລ້ວ. ຈະຣີເຊັດຕອນ %1$s.</string>
+    <string name="server_run_error_budget_limit">ຮອດງົບປະມານພື້ນທີ່ເຮັດວຽກແລ້ວ · ຕົວແບບເສຍເງິນຢຸດຊົ່ວຄາວຈົນກວ່າຈະຣີເຊັດ · ຕົວແບບຟຣີຍັງໃຊ້ໄດ້</string>
+    <string name="server_run_error_budget_limit_reset">ຮອດງົບປະມານພື້ນທີ່ເຮັດວຽກແລ້ວ · ຕົວແບບເສຍເງິນຢຸດຊົ່ວຄາວຈົນຮອດ %1$s · ຕົວແບບຟຣີຍັງໃຊ້ໄດ້</string>
+    <string name="server_run_error_model_budget_limit">ຮອດງົບປະມານຕົວແບບແລ້ວ · ຕົວແບບນີ້ຢຸດຊົ່ວຄາວຈົນກວ່າຈະຣີເຊັດ</string>
+    <string name="server_run_error_model_budget_limit_reset">ຮອດງົບປະມານຕົວແບບແລ້ວ · ຕົວແບບນີ້ຢຸດຊົ່ວຄາວຈົນຮອດ %1$s</string>
+    <string name="server_friendly_name_opentunnel">ເຊີບເວີ OpenCode</string>
+    <string name="server_error_response_too_large">ການຕອບສະໜອງຂອງເຊີບເວີໃຫຍ່ເກີນໄປສຳລັບອຸປະກອນນີ້.</string>
+    <string name="server_error_message_too_large">ຂໍ້ຄວາມນີ້ໃຫຍ່ເກີນໄປທີ່ຈະສົ່ງຈາກອຸປະກອນນີ້.</string>
+    <string name="server_project_home">ໂຟນເດີຫຼັກ</string>
+    <string name="server_model_variant_minimal">ຕ່ຳສຸດ</string>
+    <string name="server_model_variant_low">ຕ່ຳ</string>
+    <string name="server_model_variant_medium">ປານກາງ</string>
+    <string name="server_model_variant_high">ສູງ</string>
+    <string name="server_model_variant_ultra">ສູງສຸດ</string>
+    <string name="server_model_variant_thinking">ຄິດ</string>
 </resources>

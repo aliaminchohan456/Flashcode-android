@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Zalamovat řádky</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Příště se už neptat na</string>
     <string name="composer_request_always_allow">Vždy povolit</string>
 
     <!-- Queued messages -->
@@ -84,7 +83,6 @@
     <string name="composer_request_summary_hide_action">Skrýt podrobnosti</string>
     <string name="composer_request_summary_show_command_action">Zobrazit celý příkaz</string>
     <string name="composer_request_summary_show_details_action">Zobrazit všechny podrobnosti</string>
-    <string name="composer_request_show_scope_action">Zobrazit, na co se už nebude ptát</string>
     <string name="composer_request_allow_once">Povolit jednou</string>
     <string name="composer_request_sending_description">Odesílání</string>
 
@@ -169,10 +167,13 @@
     <string name="composer_autocomplete_skill">Dovednost</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Příkaz</string>
+    <string name="composer_autocomplete_btw">Položit vedlejší otázku</string>
+    <string name="composer_autocomplete_connect">Připojit poskytovatele</string>
     <string name="composer_autocomplete_no_matches">Žádné shody pro „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Dovednost, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Soubor, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Složka, %1$s</string>
     <string name="composer_autocomplete_session_description">Relace, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Příkaz, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Příkaz, %1$s, %2$s</string>
@@ -193,8 +194,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nahrávání, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Přidáno: %1$s</string>
-    <string name="composer_diff_removed_description">Odebráno: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepodařilo se odmítnout požadavek</string>
     <string name="composer_request_answer_failed">Nepodařilo se odeslat odpověď</string>

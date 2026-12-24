@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Laiendatud</string>
     <string name="session_background_work_open_subagent_label">Ava alamagendi seanss</string>
     <string name="session_background_work_show_shell_label">Näita shelli väljundit</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Näita eesmärki</string>
+    <string name="session_goal_following">Eesmärgi järgimine</string>
+    <string name="session_goal_paused">Eesmärk peatatud</string>
+    <string name="session_goal_reached">Eesmärk saavutatud</string>
+    <string name="session_goal_pause">Peata</string>
+    <string name="session_goal_resume">Jätka</string>
+    <string name="session_goal_clear">Tühjenda</string>
+    <string name="session_goal_command_failed">Eesmärgi uuendamine ebaõnnestus</string>
+    <string name="session_btw_show_label">Näita kõrvalküsimusi</string>
+    <string name="session_btw_summary">Kõrvalküsimused</string>
+    <string name="session_btw_summary_answering">Kõrvalküsimusele vastamine</string>
+    <string name="session_btw_summary_unread">Uus vastus kõrvalküsimusele</string>
+    <string name="session_btw_summary_failed">Kõrvalküsimusele ei õnnestunud vastata</string>
+    <string name="session_btw_show_answer">Näita vastust</string>
+    <string name="session_btw_answering">Vastamine</string>
+    <string name="session_btw_failed">Sellele küsimusele ei õnnestunud vastata</string>
+    <string name="session_btw_empty">Mudel vastas ilma tekstita.</string>
+    <string name="session_btw_copy">Kopeeri vastus</string>
+    <string name="session_btw_forget">Unusta see küsimus</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Lisatud pilt</string>
     <string name="session_visual_tool_image">Tööriista pilt</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Kulu</string>
     <string name="session_sheet_media">Meedia</string>
     <string name="session_sheet_media_value">Failid ja lingid</string>
-    <string name="session_always_notify">Teavita alati</string>
-    <string name="session_always_notify_message_phone">Teavita selles telefonis iga vastuse valmimisest, ka siis, kui päring saadeti mujalt.</string>
-    <string name="session_always_notify_message_tablet">Teavita selles tahvelarvutis iga vastuse valmimisest, ka siis, kui päring saadeti mujalt.</string>
     <string name="session_delete_session">Kustuta seanss</string>
     <string name="session_rename_placeholder">Pealkiri</string>
     <string name="session_auto_rename">Nimeta automaatselt ümber</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Ava foto täisekraanil</string>
     <string name="session_attachment_image_description">Pildimanus %1$d</string>
     <string name="session_attachment_video_description">Videomanus %1$d</string>
+    <string name="session_attachment_video_file_description">Videomanus %1$s</string>
+    <string name="session_attachment_open_video_label">Esita video täisekraanil</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Sinu enda vastus</string>
     <string name="session_answer_own_type_label">Kirjuta või dikteeri oma vastus</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">Sõnum</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tagasi põhiseanssi</string>
+    <string name="session_subagent_main_session">Põhiseanss</string>
     <string name="session_header_open_from_catch_up_label">Ava seanss ja välju ülevaatest</string>
     <string name="session_header_show_details_label">Näita seansi üksikasju</string>
     <string name="session_header_idle_description">Ootel</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Laadi varasem</string>
     <string name="session_shell_output_unavailable_title">Väljund pole saadaval</string>
     <string name="session_shell_output_unavailable_message">Serveris pole enam selle shelli väljundit.</string>
-    <string name="session_shell_no_output_yet_title">Väljundit veel pole</string>
     <string name="session_shell_no_output_title">Väljund puudub</string>
-    <string name="session_shell_no_output_yet_message">Väljund ilmub siia käsu töötamise ajal.</string>
+    <string name="session_shell_waiting_for_output">Väljundi ootel…</string>
     <string name="session_shell_status_stopping">Peatamine…</string>
     <string name="session_shell_status_unavailable">Pole saadaval</string>
     <string name="session_shell_status_interrupted">Katkestatud</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Eesmärk</string>
     <string name="session_goal_open_description">Ava eesmärk</string>
     <string name="session_goal_active_description">Eesmärk on aktiivne</string>
-    <string name="session_goal_following">Eesmärk aktiivne</string>
-    <string name="session_goal_paused">Eesmärk peatatud</string>
     <string name="session_goal_complete">Eesmärk täidetud</string>
     <string name="session_goal_pause_click_label">Peata eesmärk</string>
     <string name="session_goal_resume_click_label">Jätka eesmärki</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Eesmärk</string>
     <string name="session_goal_objective_placeholder">Mida peaks FlashCode saavutama?</string>
     <string name="session_goal_start">Alusta eesmärki</string>
-    <string name="session_goal_pause">Peata</string>
-    <string name="session_goal_resume">Jätka</string>
-    <string name="session_goal_clear">Kustuta eesmärk</string>
     <string name="session_goal_rounds">Kord %1$d / %2$d</string>
     <string name="session_goal_stalls">Seisakud: %1$d</string>
     <string name="session_goal_reason">Põhjus</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Sisesta eesmärk.</string>
     <string name="session_goal_objective_too_long">Eesmärk võib sisaldada kuni %1$d märki.</string>
     <string name="session_goal_load_failed">Eesmärgi laadimine ebaõnnestus: %1$s</string>
-    <string name="session_goal_command_failed">Eesmärgi uuendamine ebaõnnestus: %1$s</string>
     <string name="session_goal_clear_title">Kustutada eesmärk?</string>
     <string name="session_goal_clear_message">See peatab praeguse eesmärgi. Sessioon ja selle sõnumid jäävad alles.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Seansi hargnemine ebaõnnestus</string>
     <string name="session_sheet_save_export_failed">Ekspordi salvestamine ebaõnnestus</string>
     <string name="session_sheet_export_failed_title">Seansi eksportimine ebaõnnestus</string>
-    <string name="session_sheet_notifications_off_message">Lülita esmalt seadetes teavitused sisse.</string>
-    <string name="session_sheet_always_notify_on_failed_title">„Teavita alati“ sisselülitamine ebaõnnestus</string>
-    <string name="session_sheet_always_notify_off_failed_title">„Teavita alati“ väljalülitamine ebaõnnestus</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server ei toeta faile</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">Mida see projekt teeb?</string>
     <string name="session_starter_code_tour">Anna mulle koodist lühiülevaade</string>
     <string name="session_starter_recent_changes">Mis siin hiljuti muutus?</string>
+    <string name="session_starter_get_set_up">Aita mul OpenCode seadistada</string>
+    <string name="session_starter_what_can_you_do">Millega saad mind aidata?</string>
+    <string name="session_starter_organize_plan">Aita mul nimekirja või plaani korrastada</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Väljundi värskendamine ebaõnnestus</string>

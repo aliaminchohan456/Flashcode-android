@@ -30,7 +30,7 @@ FlashCode is a native Android client for [OpenCode](https://github.com/anomalyco
 
 It starts offline, including in airplane mode. No account, cloud relay or companion desktop is required.
 
-> This is an independent local-first build based on the open-source [`anomalyco/opencode-android`](https://github.com/anomalyco/opencode-android) client. It is not an official upstream release.
+> This is an independent local-first build based on the open-source [`anomalyco/opencode-mobile`](https://github.com/anomalyco/opencode-mobile) Android client. It is not an official upstream release.
 
 ## Highlights
 
@@ -38,8 +38,8 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 |---|---|
 | **Real engine** | OpenCode V2 (`2.4.1-android`) bundled for `arm64-v8a` and `x86_64`; SHA-256 verified at startup. |
 | **Local-first** | Works in airplane mode. No sign-in, no relay, no telemetry from the agent loop. |
-| **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, file-change cards with diffs, question forms, todos, skills, MCP and real `rpc.opencode.goal` APIs. |
-| **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning and tool disclosure. |
+| **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, inline diffs and file previews, question forms, todos, skills, MCP and MCP Apps, goals, and real `rpc.opencode.goal` APIs. |
+| **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity, Show Thinking, and inline tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
 | **Android-native UI** | Edge-to-edge Compose, adaptive/tablet layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
 | **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
@@ -61,10 +61,11 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 ## Feature tour
 
 - **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
-- **Transcript** — bottom-anchored streaming, reasoning disclosure, tool rows, file-change cards (`Created` / `Edited` / `Deleted`, `+added` / `−removed`, compact diff), question forms with selectable options.
+- **Transcript** — bottom-anchored streaming, reasoning and tool disclosure, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels, and RTL layouts.
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
-- **Settings** — providers, custom providers, MCP servers, skills CRUD, global skills, appearance, language, experimental flags, What's New.
-- **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss.
+- **Settings** — providers and Connections, custom providers, MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New.
+- **Surfaces** — Resonance onboarding (scan, paste link or add manually), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
+- **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss, video first-frame previews.
 
 ## Quick start
 

@@ -1,14 +1,19 @@
 package ai.opencode.feature.composer
 
 import ai.opencode.core.ui.OpenCodeAppTheme
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Insets
 import android.graphics.Point
+import android.os.DeadObjectException
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.SurfaceControl
+import android.view.accessibility.AccessibilityNodeProvider
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,14 +29,20 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,6 +51,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowClipboardManager
 
 /**
  * Android-only: after an app-controlled IME animation, Compose can keep `imeAnimationSource` at the
@@ -166,5 +180,65 @@ class ComposerKeyboardProgressTests {
             event.recycle()
             shadowOf(Looper.getMainLooper()).idle()
         }
+    }
+
+    @Test
+    @Config(shadows = [DeadClipboardService::class])
+    fun pastingWhileTheClipboardServiceIsDeadDoesNothing() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view)
+        var text = ""
+        view.setContent {
+            OpenCodeAppTheme {
+                ComposerTextInput(text = text, onTextChange = { text = it }, isFocused = true, onFocusedChange = {}, expanded = false, onImagePaste = {})
+            }
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        val paste = (view.getChildAt(0) as RootForTest).semanticsOwner
+            .getAllSemanticsNodes(mergingEnabled = false)
+            .first { SemanticsActions.PasteText in it.config }
+            .config[SemanticsActions.PasteText]
+        var uncaught: Throwable? = null
+        val handler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught = e }
+        try {
+            paste.action!!.invoke()
+            shadowOf(Looper.getMainLooper()).idle()
+        } finally {
+            Thread.setDefaultUncaughtExceptionHandler(handler)
+        }
+        assertNull(uncaught)
+        assertEquals("", text)
+    }
+
+    @Test
+    @Config(shadows = [DeadClipboardService::class])
+    fun readingTheFocusedFieldWhileTheClipboardServiceIsDeadDoesNotCrash() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view)
+        view.setContent {
+            OpenCodeAppTheme {
+                ComposerTextInput(text = "", onTextChange = {}, isFocused = true, onFocusedChange = {}, expanded = false, onImagePaste = {})
+            }
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        val root = view.getChildAt(0)
+        val field = (root as RootForTest).semanticsOwner
+            .getAllSemanticsNodes(mergingEnabled = false)
+            .first { SemanticsActions.PasteText in it.config }
+        assertTrue(field.config[SemanticsProperties.Focused])
+        root.forceAccessibilityForTesting(true)
+        assertNull(root.accessibilityNodeProvider.createAccessibilityNodeInfo(field.id))
+        assertNotNull(root.accessibilityNodeProvider.createAccessibilityNodeInfo(AccessibilityNodeProvider.HOST_VIEW_ID))
+    }
+    @Implements(ClipboardManager::class)
+    class DeadClipboardService : ShadowClipboardManager() {
+        @Implementation
+        override fun getPrimaryClip(): ClipData? = throw DeadObjectException().rethrowFromSystemServer()
+
+        @Implementation
+        override fun getPrimaryClipDescription(): ClipDescription? = throw DeadObjectException().rethrowFromSystemServer()
     }
 }

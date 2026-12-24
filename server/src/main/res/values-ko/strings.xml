@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">요청 횟수 한도에 도달했어요</string>
     <string name="server_run_error_quota">사용량 한도에 도달했어요</string>
     <string name="server_run_error_auth">공급자가 API 키를 거부했어요</string>
-    <string name="server_run_error_context_overflow">이 모델이 처리하기에는 세션이 너무 길어요</string>
     <string name="server_run_error_invalid_request">공급자가 요청을 거부했어요</string>
     <string name="server_run_error_overloaded">모델이 과부하 상태예요</string>
     <string name="server_run_error_internal">공급자에 문제가 생겼어요</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">서버 세부 정보를 불러올 수 없어요</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. `opencode pair --remote`를 다시 실행해 주세요.</string>
-    <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아요. 컴퓨터의 FlashCode를 업데이트하거나 서버를 직접 입력해 주세요.</string>
-    <string name="server_error_notification_previews_need_https">암호화된 알림 미리보기에는 HTTPS 서버 연결이 필요해요.</string>
+    <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. 페어링 링크는 한 번만 사용할 수 있고 금방 만료돼요. 메시지나 Slack의 링크 미리보기만으로도 사용될 수 있어요. OpenCode 데스크톱의 설정 › 페어링에서 새 코드를 받거나 `opencode pair --remote`를 실행하세요.</string>
+    <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아 페어링할 수 없어요. 컴퓨터에서 FlashCode 데스크톱이나 CLI를 업데이트하거나 서버를 직접 입력해 주세요.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">올바른 HTTP 또는 HTTPS 서버 URL을 입력해 주세요.</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">프로젝트와 세션을 불러올 수 없어요</string>
     <string name="server_error_load_session_family">세션 그룹을 불러올 수 없어요</string>
-    <string name="server_error_update_session">세션을 업데이트할 수 없어요</string>
     <string name="server_error_load_session_ancestry">활성 세션의 상위 세션을 불러올 수 없어요</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">최대</string>
     <string name="server_delivery_steering">방향 조정</string>
     <string name="server_delivery_queued">대기열에 추가됨</string>
+
+    <string name="server_run_error_free_limit">오늘의 무료 메시지를 모두 사용했어요.</string>
+    <string name="server_run_error_free_limit_reset">오늘의 무료 메시지를 모두 사용했어요. %1$s에 초기화돼요.</string>
+    <string name="server_run_error_go_limit">OpenCode Go 사용량 한도에 도달했어요.</string>
+    <string name="server_run_error_go_limit_reset">OpenCode Go 사용량 한도에 도달했어요. %1$s에 초기화돼요.</string>
+    <string name="server_run_error_budget_limit">워크스페이스 예산 소진 · 초기화될 때까지 유료 모델 일시 정지 · 무료 모델은 계속 사용 가능</string>
+    <string name="server_run_error_budget_limit_reset">워크스페이스 예산 소진 · %1$s까지 유료 모델 일시 정지 · 무료 모델은 계속 사용 가능</string>
+    <string name="server_run_error_model_budget_limit">모델 예산 소진 · 초기화될 때까지 이 모델 일시 정지</string>
+    <string name="server_run_error_model_budget_limit_reset">모델 예산 소진 · %1$s까지 이 모델 일시 정지</string>
+    <string name="server_friendly_name_opentunnel">OpenCode 서버</string>
+    <string name="server_error_response_too_large">서버 응답이 이 기기에는 너무 커요.</string>
+    <string name="server_error_message_too_large">이 메시지는 너무 커서 이 기기에서 보낼 수 없어요.</string>
+    <string name="server_project_home">홈</string>
+    <string name="server_model_variant_minimal">최소</string>
+    <string name="server_model_variant_low">낮음</string>
+    <string name="server_model_variant_medium">보통</string>
+    <string name="server_model_variant_high">높음</string>
+    <string name="server_model_variant_ultra">최고</string>
+    <string name="server_model_variant_thinking">생각</string>
 </resources>

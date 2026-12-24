@@ -2,12 +2,33 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Running</string>
+    <string name="session_subagent_main_session">Main session</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
     <string name="session_background_work_expanded_description">Expanded</string>
     <string name="session_background_work_open_subagent_label">Open the subagent’s session</string>
     <string name="session_background_work_show_shell_label">Show the shell’s output</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Show the goal</string>
+    <string name="session_goal_following">Following goal</string>
+    <string name="session_goal_paused">Goal paused</string>
+    <string name="session_goal_reached">Goal reached</string>
+    <string name="session_goal_pause">Pause</string>
+    <string name="session_goal_resume">Resume</string>
+    <string name="session_goal_clear">Clear</string>
+    <string name="session_goal_command_failed">Couldn’t update the goal</string>
+    <string name="session_btw_show_label">Show side questions</string>
+    <string name="session_btw_summary">Side questions</string>
+    <string name="session_btw_summary_answering">Answering a side question</string>
+    <string name="session_btw_summary_unread">New answer to a side question</string>
+    <string name="session_btw_summary_failed">Couldn’t answer a side question</string>
+    <string name="session_btw_show_answer">Show the answer</string>
+    <string name="session_btw_answering">Answering</string>
+    <string name="session_btw_failed">Couldn’t answer that question</string>
+    <string name="session_btw_empty">The model replied without any text.</string>
+    <string name="session_btw_copy">Copy answer</string>
+    <string name="session_btw_forget">Forget this question</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Attached image</string>
     <string name="session_visual_tool_image">Tool image</string>
@@ -76,9 +97,6 @@
     <string name="session_sheet_cost">Cost</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Files and Links</string>
-    <string name="session_always_notify">Always Notify</string>
-    <string name="session_always_notify_message_phone">Notify this phone whenever a reply finishes, even ones you didn’t send from here.</string>
-    <string name="session_always_notify_message_tablet">Notify this tablet whenever a reply finishes, even ones you didn’t send from here.</string>
     <string name="session_delete_session">Delete Session</string>
     <string name="session_rename_placeholder">Title</string>
     <string name="session_auto_rename">Auto Rename</string>
@@ -97,6 +115,8 @@
     <string name="session_attachment_open_photo_label">Open the photo full screen</string>
     <string name="session_attachment_image_description">Image attachment %1$d</string>
     <string name="session_attachment_video_description">Video attachment %1$d</string>
+    <string name="session_attachment_video_file_description">Video attachment %1$s</string>
+    <string name="session_attachment_open_video_label">Play the video full screen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Your own answer</string>
     <string name="session_answer_own_type_label">Type or dictate your own answer</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Load Earlier</string>
     <string name="session_shell_output_unavailable_title">Output Unavailable</string>
     <string name="session_shell_output_unavailable_message">The server no longer has this shell’s output.</string>
-    <string name="session_shell_no_output_yet_title">No Output Yet</string>
     <string name="session_shell_no_output_title">No Output</string>
-    <string name="session_shell_no_output_yet_message">Output appears here as the command writes it.</string>
+    <string name="session_shell_waiting_for_output">Waiting for output…</string>
     <string name="session_shell_status_stopping">Stopping…</string>
     <string name="session_shell_status_unavailable">Unavailable</string>
     <string name="session_shell_status_interrupted">Interrupted</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Goal</string>
     <string name="session_goal_open_description">Open Goal</string>
     <string name="session_goal_active_description">Goal active</string>
-    <string name="session_goal_following">Following Goal</string>
-    <string name="session_goal_paused">Goal Paused</string>
     <string name="session_goal_complete">Goal Complete</string>
     <string name="session_goal_pause_click_label">Pause Goal</string>
     <string name="session_goal_resume_click_label">Resume Goal</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Objective</string>
     <string name="session_goal_objective_placeholder">What should FlashCode accomplish?</string>
     <string name="session_goal_start">Start Goal</string>
-    <string name="session_goal_pause">Pause</string>
-    <string name="session_goal_resume">Resume</string>
-    <string name="session_goal_clear">Clear Goal</string>
     <string name="session_goal_rounds">Round %1$d of %2$d</string>
     <string name="session_goal_stalls">Stalls: %1$d</string>
     <string name="session_goal_reason">Reason</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Enter an objective.</string>
     <string name="session_goal_objective_too_long">Keep the objective to %1$d characters or fewer.</string>
     <string name="session_goal_load_failed">Couldn’t load the goal: %1$s</string>
-    <string name="session_goal_command_failed">Couldn’t update the goal: %1$s</string>
     <string name="session_goal_clear_title">Clear Goal?</string>
     <string name="session_goal_clear_message">This stops the current goal. The session and its messages stay.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Couldn’t Fork Session</string>
     <string name="session_sheet_save_export_failed">Couldn’t save export</string>
     <string name="session_sheet_export_failed_title">Couldn’t Export Session</string>
-    <string name="session_sheet_notifications_off_message">Turn on notifications in Settings first.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Couldn’t Turn On Always Notify</string>
-    <string name="session_sheet_always_notify_off_failed_title">Couldn’t Turn Off Always Notify</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server doesn’t support files</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">What does this project do?</string>
     <string name="session_starter_code_tour">Give me a quick tour of the code</string>
     <string name="session_starter_recent_changes">What changed here recently?</string>
+    <string name="session_starter_get_set_up">Help me get set up with OpenCode</string>
+    <string name="session_starter_what_can_you_do">What can you help me with?</string>
+    <string name="session_starter_organize_plan">Help me organize a list or plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Couldn’t refresh output</string>

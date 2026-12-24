@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">Had kadar dicapai</string>
     <string name="server_run_error_quota">Had penggunaan dicapai</string>
     <string name="server_run_error_auth">Penyedia menolak kuncinya</string>
-    <string name="server_run_error_context_overflow">Sesi terlalu panjang untuk model ini</string>
     <string name="server_run_error_invalid_request">Penyedia menolak permintaan</string>
     <string name="server_run_error_overloaded">Model terlebih beban</string>
     <string name="server_run_error_internal">Penyedia mengalami masalah</string>
@@ -49,7 +48,7 @@
     <string name="server_run_retry_now">%1$s · cuba semula</string>
 
     <!-- FlashCodeClientError.kt -->
-    <string name="server_error_unreachable">Tidak dapat menghubungi pelayan FlashCode</string>
+    <string name="server_error_unreachable">Tidak dapat menghubungi pelaya FlashCode</string>
     <string name="server_error_folder_gone">Folder sudah tiada</string>
     <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini FlashCode pada komputer anda.</string>
     <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini FlashCode pada komputer anda.</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">Tidak dapat memuatkan butiran pelayan</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Jalankan `opencode pair --remote` sekali lagi.</string>
-    <string name="server_error_pairing_unsupported">Pelayan ini tidak menyokong pautan pemasangan. Kemas kini FlashCode pada komputer anda, atau masukkan pelayan secara manual.</string>
-    <string name="server_error_notification_previews_need_https">Pratonton notifikasi tersulit memerlukan sambungan pelayan HTTPS.</string>
+    <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Pautan pasangan hanya sah sekali dan cepat tamat tempoh—pratonton pautan dalam Messages atau Slack boleh menggunakannya terlebih dahulu. Dapatkan kod baharu dari Tetapan › Memasangkan dalam OpenCode Desktop atau jalankan `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Tidak dapat berpasangan kerana pelayan ini tidak menyokong pautan pasangan. Kemas kini FlashCode Desktop atau CLI pada komputer anda, atau masukkan pelayan secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL pelayan HTTP atau HTTPS yang sah.</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Tidak dapat memuatkan projek dan sesi</string>
     <string name="server_error_load_session_family">Tidak dapat memuatkan kumpulan sesi berkaitan</string>
-    <string name="server_error_update_session">Tidak dapat mengemas kini sesi</string>
     <string name="server_error_load_session_ancestry">Tidak dapat memuatkan rantaian induk sesi aktif</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">Maksimum</string>
     <string name="server_delivery_steering">Mengarah</string>
     <string name="server_delivery_queued">Dalam giliran</string>
+
+    <string name="server_run_error_free_limit">Anda telah menggunakan mesej percuma hari ini.</string>
+    <string name="server_run_error_free_limit_reset">Anda telah menggunakan mesej percuma hari ini. Ia ditetapkan semula pada %1$s.</string>
+    <string name="server_run_error_go_limit">Anda telah mencapai had penggunaan OpenCode Go anda.</string>
+    <string name="server_run_error_go_limit_reset">Anda telah mencapai had penggunaan OpenCode Go anda. Ia ditetapkan semula pada %1$s.</string>
+    <string name="server_run_error_budget_limit">Bajet ruang kerja dicapai · model berbayar dijeda sehingga ditetapkan semula · model percuma masih berfungsi</string>
+    <string name="server_run_error_budget_limit_reset">Bajet ruang kerja dicapai · model berbayar dijeda sehingga %1$s · model percuma masih berfungsi</string>
+    <string name="server_run_error_model_budget_limit">Bajet model dicapai · model ini dijeda sehingga ditetapkan semula</string>
+    <string name="server_run_error_model_budget_limit_reset">Bajet model dicapai · model ini dijeda sehingga %1$s</string>
+    <string name="server_friendly_name_opentunnel">Pelayan OpenCode</string>
+    <string name="server_error_response_too_large">Respons pelayan terlalu besar untuk peranti ini.</string>
+    <string name="server_error_message_too_large">Mesej ini terlalu besar untuk dihantar dari peranti ini.</string>
+    <string name="server_project_home">Utama</string>
+    <string name="server_model_variant_minimal">Minimum</string>
+    <string name="server_model_variant_low">Rendah</string>
+    <string name="server_model_variant_medium">Sederhana</string>
+    <string name="server_model_variant_high">Tinggi</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Berfikir</string>
 </resources>

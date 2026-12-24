@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- RunNotices.kt: background shell and subagent notices -->
-    <string name="server_notice_source_shell">Vỏ bọc</string>
-    <string name="server_notice_source_subagent">Chất phụ</string>
+    <string name="server_notice_source_shell">Shell</string>
+    <string name="server_notice_source_subagent">Tác nhân phụ</string>
     <string name="server_notice_heading_finished">%1$s đã hoàn tất</string>
     <string name="server_notice_heading_failed">%1$s thất bại</string>
     <string name="server_notice_heading_interrupted">%1$s bị gián đoạn</string>
     <plurals name="server_notice_count_shell_finished">
-        <item quantity="other">%1$d vỏ bọc đã hoàn tất</item>
+        <item quantity="other">%1$d shell đã hoàn tất</item>
     </plurals>
     <plurals name="server_notice_count_shell_failed">
-        <item quantity="other">%1$d vỏ bọc thất bại</item>
+        <item quantity="other">%1$d shell thất bại</item>
     </plurals>
     <plurals name="server_notice_count_shell_interrupted">
-        <item quantity="other">%1$d vỏ bọc bị gián đoạn</item>
+        <item quantity="other">%1$d shell bị gián đoạn</item>
     </plurals>
     <plurals name="server_notice_count_subagent_finished">
-        <item quantity="other">%1$d chất phụ đã hoàn tất</item>
+        <item quantity="other">%1$d tác nhân phụ đã hoàn tất</item>
     </plurals>
     <plurals name="server_notice_count_subagent_failed">
-        <item quantity="other">%1$d chất phụ thất bại</item>
+        <item quantity="other">%1$d tác nhân phụ thất bại</item>
     </plurals>
     <plurals name="server_notice_count_subagent_interrupted">
-        <item quantity="other">%1$d chất phụ bị gián đoạn</item>
+        <item quantity="other">%1$d tác nhân phụ bị gián đoạn</item>
     </plurals>
 
     <!-- RunNotices.kt: a run that ended early -->
@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">Đã đạt giới hạn tần suất</string>
     <string name="server_run_error_quota">Đã đạt giới hạn sử dụng</string>
     <string name="server_run_error_auth">Nhà cung cấp đã từ chối khóa API</string>
-    <string name="server_run_error_context_overflow">Phiên quá dài với mô hình này</string>
     <string name="server_run_error_invalid_request">Nhà cung cấp đã từ chối yêu cầu</string>
     <string name="server_run_error_overloaded">Mô hình đang quá tải</string>
     <string name="server_run_error_internal">Nhà cung cấp gặp sự cố</string>
@@ -61,8 +60,8 @@
     <string name="server_session_title_untitled">Phiên chưa đặt tên</string>
 
     <!-- FlashCodeToolCall.kt, LiveTranscript.kt -->
-    <string name="server_tool_shell">Vỏ bọc</string>
-    <string name="server_tool_shell_killed">Vỏ bọc đã bị buộc dừng</string>
+    <string name="server_tool_shell">Shell</string>
+    <string name="server_tool_shell_killed">Shell đã bị buộc dừng</string>
     <string name="server_tool_shell_exit_code">Lệnh đã thoát với mã %1$d</string>
     <string name="server_notice_session_update">Cập nhật phiên</string>
 
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">Không thể tải thông tin máy chủ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Chạy lại `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Máy chủ này không hỗ trợ liên kết ghép cặp. Hãy cập nhật FlashCode trên máy tính hoặc nhập máy chủ thủ công.</string>
-    <string name="server_error_notification_previews_need_https">Bản xem trước thông báo được mã hóa cần kết nối HTTPS tới máy chủ.</string>
+    <string name="server_error_pairing_expired">Mã ghép cặp này đã hết hạn hoặc đã được dùng. Liên kết ghép cặp chỉ dùng được một lần và nhanh hết hạn—bản xem trước liên kết trong Tin nhắn hoặc Slack có thể dùng mất lượt. Lấy mã mới từ Cài đặt › Ghép cặp trong OpenCode Desktop hoặc chạy `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Không thể ghép cặp vì máy chủ này không hỗ trợ liên kết ghép cặp. Cập nhật FlashCode Desktop hoặc CLI trên máy tính của bạn, hoặc nhập máy chủ thủ công.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Nhập URL máy chủ HTTP hoặc HTTPS hợp lệ.</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Không thể tải dự án và phiên</string>
     <string name="server_error_load_session_family">Không thể tải nhóm phiên liên quan</string>
-    <string name="server_error_update_session">Không thể cập nhật phiên</string>
     <string name="server_error_load_session_ancestry">Không thể tải các phiên cha của phiên đang hoạt động</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">Tối đa</string>
     <string name="server_delivery_steering">Định hướng</string>
     <string name="server_delivery_queued">Đã xếp hàng</string>
+
+    <string name="server_run_error_free_limit">Bạn đã dùng hết tin nhắn miễn phí hôm nay.</string>
+    <string name="server_run_error_free_limit_reset">Bạn đã dùng hết tin nhắn miễn phí hôm nay. Đặt lại vào %1$s.</string>
+    <string name="server_run_error_go_limit">Bạn đã đạt giới hạn sử dụng OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Bạn đã đạt giới hạn sử dụng OpenCode Go. Đặt lại vào %1$s.</string>
+    <string name="server_run_error_budget_limit">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến khi được đặt lại · mô hình miễn phí vẫn hoạt động</string>
+    <string name="server_run_error_budget_limit_reset">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến %1$s · mô hình miễn phí vẫn hoạt động</string>
+    <string name="server_run_error_model_budget_limit">Đã đạt ngân sách mô hình · mô hình này tạm dừng đến khi được đặt lại</string>
+    <string name="server_run_error_model_budget_limit_reset">Đã đạt ngân sách mô hình · mô hình này tạm dừng đến %1$s</string>
+    <string name="server_friendly_name_opentunnel">Máy chủ OpenCode</string>
+    <string name="server_error_response_too_large">Phản hồi của máy chủ quá lớn đối với thiết bị này.</string>
+    <string name="server_error_message_too_large">Tin nhắn này quá lớn để gửi từ thiết bị này.</string>
+    <string name="server_project_home">Thư mục chính</string>
+    <string name="server_model_variant_minimal">Tối thiểu</string>
+    <string name="server_model_variant_low">Thấp</string>
+    <string name="server_model_variant_medium">Trung bình</string>
+    <string name="server_model_variant_high">Cao</string>
+    <string name="server_model_variant_ultra">Cực cao</string>
+    <string name="server_model_variant_thinking">Suy luận</string>
 </resources>

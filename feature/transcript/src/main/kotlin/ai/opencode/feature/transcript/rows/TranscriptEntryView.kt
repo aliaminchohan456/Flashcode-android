@@ -116,7 +116,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
             }
         }
 
-        is OpenCodeTranscriptItem.AssistantReasoning -> ReasoningView(item)
+        is OpenCodeTranscriptItem.Reasoning -> ReasoningView(item)
 
         is OpenCodeTranscriptItem.Tool -> ToolView(entry, item.id, item.call, props.subagents)
 
@@ -148,7 +148,7 @@ private fun ItemView(entry: TranscriptEntry, item: OpenCodeTranscriptItem, rowID
 }
 
 @Composable
-private fun ReasoningView(item: OpenCodeTranscriptItem.AssistantReasoning) {
+private fun ReasoningView(item: OpenCodeTranscriptItem.Reasoning) {
     val context = LocalTranscriptRowContext.current
     if (context.reasoningDisplay == ReasoningDisplayMode.Hidden) return
     val disclosure = context.disclosure
@@ -159,7 +159,7 @@ private fun ReasoningView(item: OpenCodeTranscriptItem.AssistantReasoning) {
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     val clickLabel = stringResource(if (isExpanded) R.string.transcript_thoughts_hide_click_label else R.string.transcript_thoughts_show_click_label)
-    val toggle = { disclosure.toggle(kind, item.id, item.id, defaultOpen = defaultOpen) }
+    val toggle = { disclosure.toggle(kind, item.id, item.id, startsOpen = defaultOpen) }
     Column {
         TranscriptRule(
             Modifier

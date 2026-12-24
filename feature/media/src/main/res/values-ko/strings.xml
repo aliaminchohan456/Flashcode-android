@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">미리보기 표시</string>
     <string name="media_file_show_source_description">소스 보기</string>
+    <string name="media_file_markdown_too_large">소스 표시 중 — 이 파일은 너무 크거나 복잡해서 미리 볼 수 없어요</string>
     <string name="media_file_unwrap_lines_description">자동 줄바꿈 끄기</string>
     <string name="media_file_wrap_lines_description">자동 줄바꿈</string>
     <string name="media_file_start_pip_description">화면 속 화면 시작</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">공유할 파일 다운로드 중</string>
     <string name="media_file_confirm_large_message">파일 크기는 %1$s예요. 다운로드해서 이 기기에서 볼까요?</string>
     <string name="media_file_download">다운로드</string>
+    <string name="media_file_save_to_downloads">다운로드에 저장</string>
+    <string name="media_file_saved_to_downloads">다운로드에 저장됨</string>
+    <string name="media_file_save_failed">파일을 다운로드에 저장할 수 없어요.</string>
     <string name="media_file_open_in_another_app">다른 앱에서 열기</string>
     <string name="media_file_no_app_message">이 기기에 파일을 열 수 있는 앱이 없어요. 공유해서 저장하거나 다른 곳으로 보내세요.</string>
     <string name="media_file_pdf_page_description">%2$d페이지 중 %1$d페이지</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">방사형 차트</string>
     <string name="media_mermaid_type_treemap">트리맵</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">추가됨: %1$s</string>
+    <string name="media_diff_removed_description">삭제됨: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s 앱</string>
+    <string name="media_mcp_app_loading">앱 로딩 중</string>
+    <string name="media_mcp_app_failed">%1$s 앱을 표시할 수 없어요</string>
 </resources>

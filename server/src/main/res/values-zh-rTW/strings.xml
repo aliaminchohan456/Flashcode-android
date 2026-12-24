@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">已達請求頻率上限</string>
     <string name="server_run_error_quota">已達使用額度上限</string>
     <string name="server_run_error_auth">提供者拒絕了 API 金鑰</string>
-    <string name="server_run_error_context_overflow">工作階段過長，此模型無法處理</string>
     <string name="server_run_error_invalid_request">提供者拒絕了要求</string>
     <string name="server_run_error_overloaded">模型負載過高</string>
     <string name="server_run_error_internal">提供者發生問題</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">無法載入伺服器詳細資訊</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 FlashCode，或手動輸入伺服器資訊。</string>
-    <string name="server_error_notification_previews_need_https">加密通知預覽需要 HTTPS 伺服器連線。</string>
+    <string name="server_error_pairing_expired">此配對碼已過期或已被使用。配對連結只能使用一次且很快就會過期，「訊息」或 Slack 的連結預覽可能會先把它用掉。請在 OpenCode 桌面版的「設定 › 配對」取得新的配對碼，或執行 `opencode pair --remote`。</string>
+    <string name="server_error_pairing_unsupported">無法配對，因為此伺服器不支援配對連結。請更新電腦上的 FlashCode 桌面版或 CLI，或手動輸入伺服器資訊。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">無法載入專案與工作階段</string>
     <string name="server_error_load_session_family">無法載入工作階段家族</string>
-    <string name="server_error_update_session">無法更新工作階段</string>
     <string name="server_error_load_session_ancestry">無法載入目前工作階段的上層關係</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">最高</string>
     <string name="server_delivery_steering">引導</string>
     <string name="server_delivery_queued">已加入佇列</string>
+
+    <string name="server_run_error_free_limit">今天的免費訊息已用完。</string>
+    <string name="server_run_error_free_limit_reset">今天的免費訊息已用完，將於 %1$s 重設。</string>
+    <string name="server_run_error_go_limit">已達 OpenCode Go 使用額度上限。</string>
+    <string name="server_run_error_go_limit_reset">已達 OpenCode Go 使用額度上限，將於 %1$s 重設。</string>
+    <string name="server_run_error_budget_limit">已達工作區預算上限 · 付費模型暫停至預算重設 · 免費模型仍可使用</string>
+    <string name="server_run_error_budget_limit_reset">已達工作區預算上限 · 付費模型暫停至 %1$s · 免費模型仍可使用</string>
+    <string name="server_run_error_model_budget_limit">已達模型預算上限 · 此模型暫停至預算重設</string>
+    <string name="server_run_error_model_budget_limit_reset">已達模型預算上限 · 此模型暫停至 %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode 伺服器</string>
+    <string name="server_error_response_too_large">伺服器的回應太大，這台裝置無法處理。</string>
+    <string name="server_error_message_too_large">這則訊息太大，無法從此裝置傳送。</string>
+    <string name="server_project_home">家目錄</string>
+    <string name="server_model_variant_minimal">極低</string>
+    <string name="server_model_variant_low">低</string>
+    <string name="server_model_variant_medium">中</string>
+    <string name="server_model_variant_high">高</string>
+    <string name="server_model_variant_ultra">超高</string>
+    <string name="server_model_variant_thinking">思考</string>
 </resources>

@@ -43,7 +43,6 @@ import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.PageReaderClient
 import ai.opencode.feature.system.SceneWindowClient
 import ai.opencode.feature.transcript.SessionLinkTarget
-import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.feature.composer.SharedLocation
@@ -64,12 +63,10 @@ import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
-import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeContextUsage
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeFormValue
-import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
@@ -82,6 +79,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
@@ -156,12 +154,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val viewedIdle: Map<String, Long> = emptyMap(),
         /** Null while drafting a new session; set once the first message creates it. */
         val session: OpenCodeSession? = null,
-        val goal: OpenCodeGoal? = null,
-        val goalSessionID: String? = null,
-        val goalError: String? = null,
-        val goalIsLoading: Boolean = false,
-        val goalCommand: String? = null,
-        val goalReadGeneration: Int = 0,
         val draftProject: OpenCodeProject? = null,
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
@@ -333,6 +325,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val returnKeySends: Shared<Boolean> = shared(SharedKeys.returnKeySends),
         val reasoningDisplayMode: Shared<ReasoningDisplayMode> = shared(SharedKeys.reasoningDisplayMode),
         val toolGroupsDefaultOpen: Shared<Boolean> = shared(SharedKeys.toolGroupsDefaultOpen),
+        val sendVoiceAsAudio: Shared<Boolean> = shared(SharedKeys.sendVoiceAsAudio),
         /**
          * Plain optional, not `@Presents`: the Session sheet's state outlives the sheet so the
          * header's `…` menu can run its actions without opening it, and in-flight fork/export work
@@ -359,6 +352,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
         /** Jobs that started (the job) or settled (null) since the latest jobs read began. */
         val jobChangesDuringRefresh: Map<String, OpenCodeJob?> = emptyMap(),
+        /** What `/goal` set for the session, kept by `rpc.opencode.goal.changed`. */
+        val goal: OpenCodeGoal? = null,
+        /** Pause, Resume or Clear is on its way. */
+        val isSendingGoalCommand: Boolean = false,
+        /** The session's `/btw` questions, oldest first. */
+        val sideQuestions: List<SideQuestion> = emptyList(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
@@ -446,7 +445,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class BrowserPeek(val text: String?)
 
         enum class ActivePicker(val rawValue: String) {
-            model("model"), project("project"), requests("requests"), session("session"), goal("goal");
+            model("model"), project("project"), requests("requests"), session("session");
 
             val id: String get() = rawValue
         }
@@ -620,7 +619,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Home: what's on screen changed; a link tap still waiting here opens nothing. */
         data object VisibleScreenChanged : Action
         /** A send asked for earlier, once its last words or uploads landed. */
-        data class DeferredSendReady(val delivery: OpenCodeDelivery) : Action
+        data class DeferredSendReady(val delivery: OpenCodeDelivery, val voice: OpenCodeOutgoingAttachment? = null) : Action
         data object InterruptTapped : Action
         /** The server took Stop: [interrupted] is false when nothing was running. */
         data class InterruptAcknowledged(val sessionID: String, val generation: Int, val interrupted: Boolean) : Action
@@ -711,6 +710,17 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ShellOutputTapped(val shellID: String) : Action
         data class JobsResponse(val sessionID: String, val jobs: List<OpenCodeJob>) : Action
         data class JobUpdated(val job: OpenCodeJob) : Action
+        data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : Action
+        data class GoalCommandTapped(val command: GoalCommand) : Action
+        data class GoalCommandFinished(val sessionID: String, val failed: Boolean) : Action
+        /** A side question's answer, or [failure] when there is none. */
+        data class SideQuestionFinished(val id: String, val answer: String?, val failure: String?) : Action
+        /** The panel showed the question's answer or failure. */
+        data class SideQuestionRead(val id: String) : Action
+        data class SideQuestionRetryTapped(val id: String) : Action
+        data class SideQuestionCopyTapped(val id: String) : Action
+        /** Forgets the question, stopping it if it is still being answered. */
+        data class SideQuestionForgetTapped(val id: String) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */
@@ -794,13 +804,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object RequestsChanged : Action
         data class RequestDock(val action: RequestDockFeature.Action) : Action
         data object SessionInfoTapped : Action
-        data object GoalTapped : Action
-        data object GoalRefreshRequested : Action
-        data class GoalResponse(val sessionID: String, val generation: Int, val result: Result<OpenCodeGoal?>) : Action
-        data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : Action
-        data class GoalCreateTapped(val objective: String) : Action
-        data class GoalCommandTapped(val command: String) : Action
-        data class GoalCommandFinished(val sessionID: String, val command: String, val result: Result<Unit>) : Action
         data object ReportProblemTapped : Action
         /** The header menu's Session Media: what the session shared, opening on Media. */
         data object SessionMediaTapped : Action
@@ -883,6 +886,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
 
     /** List-level changes Home owns. */
     sealed interface Delegate {
+        /** Home keeps the request alive across session switches. */
+        data class AnswerSideQuestion(val sessionID: String, val question: SideQuestion) : Delegate
+        data class CancelSideQuestion(val id: String) : Delegate
         /** [toolID]: a voice open (`android_voice_open_session`) App authorized; Home navigates only for it. */
         data class OpenSession(val session: OpenCodeSession, val toolID: String? = null) : Delegate
         /** Push a subagent of this session's family over this screen. */
@@ -904,6 +910,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A recording's words for another session's composer, unsent. */
         data class KeepDraft(val target: SharedDraftTarget, val draft: SharedComposerDraft) : Delegate
         data object ReportProblem : Delegate
+        /** The composer's `/connect`: Home opens Settings › Connections. */
+        data object OpenConnections : Delegate
     }
 
     /** One authoritative read's result. */
@@ -938,6 +946,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shells: List<OpenCodeShell>,
         /** Running jobs in the tree, kept by `experimental.job.updated` while away. */
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
+        val goal: OpenCodeGoal? = null,
+        val sideQuestions: List<SideQuestion> = emptyList(),
         val permissions: List<ai.opencode.server.model.OpenCodePermissionRequest>,
         val forms: List<ai.opencode.server.model.OpenCodeFormRequest>,
         val formAnswers: Map<String, Map<String, OpenCodeFormValue>>,
@@ -975,7 +985,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     sealed interface CancelID {
         data object UniversalLink : CancelID
         data object Models : CancelID
-        data object Goals : CancelID
         data object Requests : CancelID
         data object Inbox : CancelID
         data object InboxFetch : CancelID
@@ -988,6 +997,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object FamilyRefresh : CancelID
         data object Shells : CancelID
         data object Jobs : CancelID
+        data object Goal : CancelID
+        data class SideQuestion(val id: String) : CancelID
         data object Revert : CancelID
         data object MissingFolderMove : CancelID
         data class Interrupt(val generation: Int) : CancelID
@@ -1038,10 +1049,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceSending,
             SessionFeature::reduceDictation,
             SessionFeature::reduceRunLifecycle,
-            SessionFeature::reduceGoals,
             SessionFeature::reduceModelsAndFamily,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
+            SessionFeature::reduceGoal,
+            SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
             SessionFeature::reduceHistory,
@@ -1059,7 +1071,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     internal val composerPersistence by Dependency(ComposerPersistence)
     internal val undeliveredPrompts by Dependency(UndeliveredPrompts)
     internal val promptOutbox by Dependency(PromptOutbox)
-    internal val sessionNotifications by Dependency(SessionNotificationsClient)
     internal val haptics by Dependency(HapticsClient)
     internal val soundEffects by Dependency(SoundEffectsClient)
     internal val mediaReferences by Dependency(MediaReferenceClient)

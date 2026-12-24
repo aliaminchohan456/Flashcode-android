@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">প্রসারিত</string>
     <string name="session_background_work_open_subagent_label">সাবএজেন্টের সেশন খুলুন</string>
     <string name="session_background_work_show_shell_label">শেলের আউটপুট দেখান</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">লক্ষ্যটি দেখান</string>
+    <string name="session_goal_following">লক্ষ্য অনুসরণ করা হচ্ছে</string>
+    <string name="session_goal_paused">লক্ষ্য বিরতিতে</string>
+    <string name="session_goal_reached">লক্ষ্যে পৌঁছেছে</string>
+    <string name="session_goal_pause">বিরতি দিন</string>
+    <string name="session_goal_resume">চালিয়ে যান</string>
+    <string name="session_goal_clear">পরিষ্কার করুন</string>
+    <string name="session_goal_command_failed">লক্ষ্য আপডেট করা যায়নি</string>
+    <string name="session_btw_show_label">পাশাপাশি প্রশ্ন দেখান</string>
+    <string name="session_btw_summary">পাশাপাশি প্রশ্ন</string>
+    <string name="session_btw_summary_answering">পাশাপাশি একটি প্রশ্নের উত্তর দেওয়া হচ্ছে</string>
+    <string name="session_btw_summary_unread">পাশাপাশি একটি প্রশ্নের নতুন উত্তর</string>
+    <string name="session_btw_summary_failed">পাশাপাশি একটি প্রশ্নের উত্তর দেওয়া যায়নি</string>
+    <string name="session_btw_show_answer">উত্তরটি দেখান</string>
+    <string name="session_btw_answering">উত্তর দেওয়া হচ্ছে</string>
+    <string name="session_btw_failed">ওই প্রশ্নের উত্তর দেওয়া যায়নি</string>
+    <string name="session_btw_empty">মডেল কোনো পাঠ্য ছাড়াই উত্তর দিয়েছে।</string>
+    <string name="session_btw_copy">উত্তর কপি করুন</string>
+    <string name="session_btw_forget">এই প্রশ্নটি ভুলে যান</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">সংযুক্ত ছবি</string>
     <string name="session_visual_tool_image">টুলের ছবি</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">খরচ</string>
     <string name="session_sheet_media">মিডিয়া</string>
     <string name="session_sheet_media_value">ফাইল ও লিঙ্ক</string>
-    <string name="session_always_notify">সবসময় জানান</string>
-    <string name="session_always_notify_message_phone">প্রতিটি জবাব শেষ হলে এই ফোনে জানান, এমনকি বার্তা এখান থেকে না পাঠালেও।</string>
-    <string name="session_always_notify_message_tablet">প্রতিটি জবাব শেষ হলে এই ট্যাবলেটে জানান, এমনকি বার্তা এখান থেকে না পাঠালেও।</string>
     <string name="session_delete_session">সেশন মুছুন</string>
     <string name="session_rename_placeholder">শিরোনাম</string>
     <string name="session_auto_rename">স্বয়ংক্রিয় নাম পরিবর্তন</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">ছবিটি পুরো পর্দায় খুলুন</string>
     <string name="session_attachment_image_description">ছবির সংযুক্তি %1$d</string>
     <string name="session_attachment_video_description">ভিডিও সংযুক্তি %1$d</string>
+    <string name="session_attachment_video_file_description">ভিডিও সংযুক্তি %1$s</string>
+    <string name="session_attachment_open_video_label">ভিডিওটি পুরো স্ক্রিনে চালান</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">আপনার নিজের উত্তর</string>
     <string name="session_answer_own_type_label">নিজের উত্তর লিখুন বা মুখে বলুন</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">বার্তা</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">মূল সেশনে ফিরে যান</string>
+    <string name="session_subagent_main_session">মূল সেশন</string>
     <string name="session_header_open_from_catch_up_label">সেশন খুলে আপডেট দেখা থেকে বের হন</string>
     <string name="session_header_show_details_label">সেশনের বিস্তারিত দেখান</string>
     <string name="session_header_idle_description">নিষ্ক্রিয়</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">আগের আউটপুট লোড করুন</string>
     <string name="session_shell_output_unavailable_title">আউটপুট পাওয়া যাচ্ছে না</string>
     <string name="session_shell_output_unavailable_message">এই শেলের আউটপুট সার্ভারে আর নেই।</string>
-    <string name="session_shell_no_output_yet_title">এখনও আউটপুট নেই</string>
     <string name="session_shell_no_output_title">আউটপুট নেই</string>
-    <string name="session_shell_no_output_yet_message">কমান্ড আউটপুট লিখলে তা এখানে দেখা যাবে।</string>
+    <string name="session_shell_waiting_for_output">আউটপুটের অপেক্ষায়…</string>
     <string name="session_shell_status_stopping">থামানো হচ্ছে…</string>
     <string name="session_shell_status_unavailable">উপলব্ধ নয়</string>
     <string name="session_shell_status_interrupted">বাধাপ্রাপ্ত</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">লক্ষ্য</string>
     <string name="session_goal_open_description">লক্ষ্য খুলুন</string>
     <string name="session_goal_active_description">লক্ষ্য সক্রিয় আছে</string>
-    <string name="session_goal_following">লক্ষ্য অনুসরণ চলছে</string>
-    <string name="session_goal_paused">লক্ষ্য বিরত</string>
     <string name="session_goal_complete">লক্ষ্য সম্পন্ন</string>
     <string name="session_goal_pause_click_label">লক্ষ্য বিরত দিন</string>
     <string name="session_goal_resume_click_label">লক্ষ্য আবার চালু করুন</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">উদ্দেশ্য</string>
     <string name="session_goal_objective_placeholder">FlashCode কী করবে?</string>
     <string name="session_goal_start">লক্ষ্য শুরু করুন</string>
-    <string name="session_goal_pause">থামান</string>
-    <string name="session_goal_resume">আবার শুরু করুন</string>
-    <string name="session_goal_clear">লক্ষ্য মুছুন</string>
     <string name="session_goal_rounds">চক্র %1$d / %2$d</string>
     <string name="session_goal_stalls">আটকে থাকা: %1$d</string>
     <string name="session_goal_reason">কারণ</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">একটি উদ্দেশ্য লিখুন।</string>
     <string name="session_goal_objective_too_long">উদ্দেশ্যটি %1$d অক্ষরের মধ্যে রাখুন।</string>
     <string name="session_goal_load_failed">লক্ষ্য লোড করা যায়নি: %1$s</string>
-    <string name="session_goal_command_failed">লক্ষ্য আপডেট করা যায়নি: %1$s</string>
     <string name="session_goal_clear_title">লক্ষ্য মুছবেন?</string>
     <string name="session_goal_clear_message">এতে বর্তমান লক্ষ্যটি বন্ধ হবে। সেশন ও বার্তাগুলো থাকবে।</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">সেশন ফর্ক করা যায়নি</string>
     <string name="session_sheet_save_export_failed">রপ্তানি সংরক্ষণ করা যায়নি</string>
     <string name="session_sheet_export_failed_title">সেশন রপ্তানি করা যায়নি</string>
-    <string name="session_sheet_notifications_off_message">আগে সেটিংসে বিজ্ঞপ্তি চালু করুন।</string>
-    <string name="session_sheet_always_notify_on_failed_title">‘সবসময় জানান’ চালু করা যায়নি</string>
-    <string name="session_sheet_always_notify_off_failed_title">‘সবসময় জানান’ বন্ধ করা যায়নি</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">সার্ভার ফাইল সমর্থন করে না</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">এই প্রকল্প কী কাজ করে?</string>
     <string name="session_starter_code_tour">কোডটা সংক্ষেপে বুঝিয়ে দিন</string>
     <string name="session_starter_recent_changes">এখানে সম্প্রতি কী বদলেছে?</string>
+    <string name="session_starter_get_set_up">OpenCode সেট আপ করতে আমাকে সাহায্য করুন</string>
+    <string name="session_starter_what_can_you_do">আপনি আমাকে কী কাজে সাহায্য করতে পারেন?</string>
+    <string name="session_starter_organize_plan">তালিকা বা পরিকল্পনা গুছিয়ে নিতে আমাকে সাহায্য করুন</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">আউটপুট রিফ্রেশ করা যায়নি</string>

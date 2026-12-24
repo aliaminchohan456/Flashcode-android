@@ -186,7 +186,7 @@ internal fun SessionFeature.Companion.messageID(item: OpenCodeTranscriptItem): S
             item.call.messageID ?: item.id.indexOf("-tool-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
         is OpenCodeTranscriptItem.AssistantMarkdown ->
             item.id.lastIndexOf("-text-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
-        is OpenCodeTranscriptItem.AssistantReasoning ->
+        is OpenCodeTranscriptItem.Reasoning ->
             item.id.lastIndexOf("-reasoning-").takeIf { it >= 0 }?.let { item.id.substring(0, it) } ?: item.id
         // An assistant message's error carries its ID with `-error`; an idle message's is its own.
         is OpenCodeTranscriptItem.RunError -> if (item.error.beforeReply) item.id else item.id.dropLast("-error".length)
@@ -286,6 +286,7 @@ private fun SessionFeature.eventStreamConnected(
     action: Action.EventStreamConnected,
 ): Reduced<SessionFeature.State, Action> {
     var s = state.copy(server = action.server, streamIsHealthy = true)
+    startOutboxIfNeeded(s)
     val support = s.voice?.serverVoiceSupport
     if (support != null && support != ServerVoiceSupport.unknown) {
         s = s.copy(voice = s.voice?.copy(serverVoiceSupport = ServerVoiceSupport.unknown))
@@ -339,10 +340,15 @@ private fun SessionFeature.contentBatch(
     )
     val retune = retunePendingWork(s)
     s = retune.state
-    // Streaming text and reasoning survive a refresh through `liveText`; replaying their deltas
-    // afterwards would append them a second time.
+    // Streaming text and thoughts survive a refresh through `liveText`; replaying their deltas
+    // afterwards would append them a second time. A thought's start projects no transcript item.
     s.refresh?.let { refresh ->
-        var raced = refresh.racedEvents + events.filter { it !is OpenCodeLiveContentEvent.TextDelta }
+        var raced = refresh.racedEvents + events.filter {
+            it !is OpenCodeLiveContentEvent.TextDelta &&
+                it !is OpenCodeLiveContentEvent.ReasoningStarted &&
+                it !is OpenCodeLiveContentEvent.ReasoningDelta &&
+                (it !is OpenCodeLiveContentEvent.ReasoningEnded || it.text == null)
+        }
         if (raced.size > 512) raced = raced.drop(raced.size - 512)
         s = s.copy(refresh = refresh.copy(racedEvents = raced))
     }
@@ -620,6 +626,7 @@ private fun SessionFeature.sceneActiveChanged(state: SessionFeature.State, isAct
     if (isActive) s = s.copy(isBackgrounded = false)
     if (s.watchesTranscript) s = s.absorbFittingNewMessages()
     if (!returning) return Reduced(s)
+    startOutboxIfNeeded(s)
     // Polls stopped for the background, not for a glance at the notification shade.
     var polls: Effect<Action> = Effect.none()
     if (wasBackgrounded) {
@@ -656,6 +663,7 @@ private fun SessionFeature.visibilityChanged(state: SessionFeature.State, visibl
                 Effect.cancel(CancelID.FamilyRefresh),
                 Effect.cancel(CancelID.Shells),
                 Effect.cancel(CancelID.Jobs),
+                Effect.cancel(CancelID.Goal),
                 abandoned.effect,
             ),
         )
@@ -720,9 +728,9 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
         } else {
             Effect.cancel(
                 listOf(
-                    CancelID.Models, CancelID.Goals, CancelID.Requests, CancelID.Inbox, CancelID.InboxFetch, CancelID.PromptEcho,
+                    CancelID.Models, CancelID.Requests, CancelID.Inbox, CancelID.InboxFetch, CancelID.PromptEcho,
                     CancelID.RequestsRetry, CancelID.RequestsChanged, CancelID.Freshness, CancelID.Watchdog,
-                    CancelID.EarlierHistory, CancelID.FamilyRefresh, CancelID.Shells, CancelID.Jobs, CancelID.Revert,
+                    CancelID.EarlierHistory, CancelID.FamilyRefresh, CancelID.Shells, CancelID.Jobs, CancelID.Goal, CancelID.Revert,
                     CancelID.BackgroundHint, CancelID.ViewReceipt, CancelID.ResyncDelay, CancelID.ResyncMinimum,
                     CancelID.AutocompleteCatalog, CancelID.AutocompleteCommands,
                     CancelID.AutocompleteFiles, CancelID.AutocompleteSessions, CancelID.AutocompleteAutoRun,
@@ -741,12 +749,14 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
     val dictation = dictation
     if (s.session == null) {
         val loadModels = loadModelsIfNeeded(s)
+        val commands = loadCommands(loadModels.state)
         return Reduced(
-            loadModels.state,
+            commands.state,
             Effect.merge(
                 stopSessionWork,
                 loadModels.effect,
                 Effect.send(Action.AgentsRequested),
+                commands.effect,
                 outbox.effect,
                 Effect.run<Action> { dictation.prepare() },
             ),
@@ -791,6 +801,8 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     s = shells.state
     val jobs = refreshJobs(s)
     s = jobs.state
+    val commands = loadCommands(s)
+    s = commands.state
     val dictation = dictation
     return Reduced(
         s,
@@ -799,6 +811,7 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
             family.effect,
             shells.effect,
             jobs.effect,
+            commands.effect,
             backgroundHint.effect,
             loadModels.effect,
             if (s.initialTranscriptIsFresh || s.loadError != null) Effect.none() else Effect.send(Action.RefreshRequested(RefreshReason.Open)),
@@ -858,55 +871,15 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
             projection.liveText[id] = projection.liveText[id] ?: ""
             null
         }
-        is OpenCodeLiveContentEvent.TextDelta -> {
-            val id = "${event.messageID}-text-${event.ordinal}"
-            // A row with no accumulator streamed before a gap (a reconnect, or a stream that shed
-            // this part's deltas): the deltas it missed are gone, so appending would lose text from
-            // its middle and starting from "" would shrink it to its tail. It stays as it is until
-            // its text ends with the whole text.
-            val accumulated = projection.liveText[id]
-            val text = when {
-                // The socket may have streamed for a while before this screen opened.
-                event.accumulatedText != null -> event.accumulatedText
-                accumulated != null -> accumulated + event.delta
-                projection.items.none { it.id == id } -> event.delta
-                else -> null
+        is OpenCodeLiveContentEvent.TextDelta ->
+            applyLiveDelta("${event.messageID}-text-${event.ordinal}", event.delta, event.accumulatedText, projection)
+        is OpenCodeLiveContentEvent.ReasoningDelta ->
+            event.delta?.let {
+                applyLiveDelta("${event.messageID}-reasoning-${event.ordinal}", it, event.accumulatedText, projection)
             }
-            if (text == null) {
-                null
-            } else {
-                projection.liveText[id] = text
-                projection.upsertText(upsertLiveTextChange(id, text, streaming = true, items = projection.items), id)
-            }
-        }
         is OpenCodeLiveContentEvent.TextEnded -> {
             val id = "${event.messageID}-text-${event.ordinal}"
             val insertedID = projection.upsertText(upsertLiveTextChange(id, event.text, items = projection.items), id)
-            projection.liveText.remove(id)
-            insertedID
-        }
-        is OpenCodeLiveContentEvent.ReasoningStarted -> {
-            val id = "${event.messageID}-reasoning-${event.ordinal}"
-            projection.liveText[id] = projection.liveText[id] ?: ""
-            null
-        }
-        is OpenCodeLiveContentEvent.ReasoningDelta -> {
-            val id = "${event.messageID}-reasoning-${event.ordinal}"
-            val accumulated = projection.liveText[id]
-            val text = when {
-                event.accumulatedText != null -> event.accumulatedText
-                accumulated != null -> accumulated + event.delta
-                projection.items.none { it.id == id } -> event.delta
-                else -> null
-            }
-            if (text.isNullOrBlank()) null else {
-                projection.liveText[id] = text
-                projection.upsertText(upsertLiveReasoningChange(id, text, streaming = true, items = projection.items), id)
-            }
-        }
-        is OpenCodeLiveContentEvent.ReasoningEnded -> {
-            val id = "${event.messageID}-reasoning-${event.ordinal}"
-            val insertedID = projection.upsertText(upsertLiveReasoningChange(id, event.text, items = projection.items), id)
             projection.liveText.remove(id)
             insertedID
         }
@@ -948,8 +921,34 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
                     metadata = event.metadata,
                 )
             }
-        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded -> null
+        is OpenCodeLiveContentEvent.ReasoningEnded ->
+            event.text?.let { text ->
+                val id = "${event.messageID}-reasoning-${event.ordinal}"
+                val insertedID = projection.upsertText(upsertLiveTextChange(id, text, items = projection.items), id)
+                projection.liveText.remove(id)
+                insertedID
+            }
+        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded,
+        is OpenCodeLiveContentEvent.ReasoningStarted,
+        -> null
     }
+
+private fun SessionFeature.applyLiveDelta(id: String, delta: String, accumulatedText: String?, projection: LiveProjection): String? {
+    // A row with no accumulator streamed before a gap (a reconnect, or a stream that shed
+    // this part's deltas): the deltas it missed are gone, so appending would lose text from
+    // its middle and starting from "" would shrink it to its tail. It stays as it is until
+    // its text ends with the whole text.
+    val accumulated = projection.liveText[id]
+    val text = when {
+        // The socket may have streamed for a while before this screen opened.
+        accumulatedText != null -> accumulatedText
+        accumulated != null -> accumulated + delta
+        projection.items.none { it.id == id } -> delta
+        else -> return null
+    }
+    projection.liveText[id] = text
+    return projection.upsertText(upsertLiveTextChange(id, text, streaming = true, items = projection.items), id)
+}
 
 /** Marks [items][LiveProjection.items] changed for [change]; the ID when it inserted the row. */
 private fun LiveProjection.upsertText(change: LiveUpsert, id: String): String? {
@@ -982,25 +981,11 @@ internal fun SessionFeature.upsertLiveTextChange(
     val shown = if (streaming) OpenCodeMarkdownBlock.holdingPendingMarker(text) else text
     if (shown.isBlank()) return LiveUpsert.Unchanged
     val index = items.indexOfLast { it.id == id }
-    val item = OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = shown, inProgress = streaming)
-    if (index >= 0) {
-        if (items[index] == item) return LiveUpsert.Unchanged
-        items[index] = item
-        return LiveUpsert.Replaced
+    val item = if ("-reasoning-" in id) {
+        OpenCodeTranscriptItem.Reasoning(id, shown.trim(), inProgress = streaming)
+    } else {
+        OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = shown, inProgress = streaming)
     }
-    items.add(liveInsertionIndex(SessionFeature.messageID(item), items), item)
-    return LiveUpsert.Inserted
-}
-
-internal fun SessionFeature.upsertLiveReasoningChange(
-    id: String,
-    text: String,
-    streaming: Boolean = false,
-    items: MutableList<OpenCodeTranscriptItem>,
-): LiveUpsert {
-    if (text.isBlank()) return LiveUpsert.Unchanged
-    val index = items.indexOfLast { it.id == id }
-    val item = OpenCodeTranscriptItem.AssistantReasoning(id = id, text = text, inProgress = streaming)
     if (index >= 0) {
         if (items[index] == item) return LiveUpsert.Unchanged
         items[index] = item

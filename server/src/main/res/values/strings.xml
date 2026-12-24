@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Rate limit reached</string>
     <string name="server_run_error_quota">Usage limit reached</string>
     <string name="server_run_error_auth">The provider rejected its key</string>
-    <string name="server_run_error_context_overflow">Session too long for this model</string>
     <string name="server_run_error_invalid_request">The provider rejected the request</string>
     <string name="server_run_error_overloaded">The model is overloaded</string>
     <string name="server_run_error_internal">The provider had a problem</string>
@@ -108,9 +107,8 @@
     <string name="server_error_skill_name_invalid">Use a name with letters, numbers, dots, hyphens, or underscores.</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">This pairing code expired or was already used. Run `opencode pair --remote` again.</string>
-    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update FlashCode on your computer, or enter the server manually.</string>
-    <string name="server_error_notification_previews_need_https">Encrypted notification previews need an HTTPS server connection.</string>
+    <string name="server_error_pairing_expired">This pairing code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Get a new code from Settings › Pairing in OpenCode Desktop or run `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Couldn’t pair because this server doesn’t support pairing links. Update FlashCode Desktop or CLI on your computer, or enter the server manually.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Enter a valid HTTP or HTTPS server URL.</string>
@@ -126,7 +124,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Couldn’t load projects and sessions</string>
     <string name="server_error_load_session_family">Couldn’t load the session family</string>
-    <string name="server_error_update_session">Couldn’t update the session</string>
     <string name="server_error_load_session_ancestry">Couldn’t load active session ancestry</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -201,4 +198,23 @@
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Steering</string>
     <string name="server_delivery_queued">Queued</string>
+
+    <string name="server_run_error_free_limit">You’ve used today’s free messages.</string>
+    <string name="server_run_error_free_limit_reset">You’ve used today’s free messages. They reset at %1$s.</string>
+    <string name="server_run_error_go_limit">You’ve reached your OpenCode Go usage limit.</string>
+    <string name="server_run_error_go_limit_reset">You’ve reached your OpenCode Go usage limit. It resets at %1$s.</string>
+    <string name="server_run_error_budget_limit">Workspace budget reached · paid models paused until it resets · free models still work</string>
+    <string name="server_run_error_budget_limit_reset">Workspace budget reached · paid models paused until %1$s · free models still work</string>
+    <string name="server_run_error_model_budget_limit">Model budget reached · this model is paused until it resets</string>
+    <string name="server_run_error_model_budget_limit_reset">Model budget reached · this model is paused until %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode Server</string>
+    <string name="server_error_response_too_large">The server’s response is too large for this device.</string>
+    <string name="server_error_message_too_large">This message is too large to send from this device.</string>
+    <string name="server_project_home">Home</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Low</string>
+    <string name="server_model_variant_medium">Medium</string>
+    <string name="server_model_variant_high">High</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Thinking</string>
 </resources>

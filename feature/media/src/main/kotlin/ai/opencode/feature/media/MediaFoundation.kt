@@ -48,6 +48,9 @@ object TranscriptMetrics {
     /** The widest the transcript and composer grow, gutters included (tablets centre at it). */
     val readableColumnWidth: Dp = 720.dp
 
+    /** From this content width on, tables and a run error's action hug their content instead of spanning it. */
+    val wideColumnWidth: Dp = 600.dp
+
     /** Within a reply, paragraphs, Used N, notices and Working are 16 apart (`transcript.row.flowHalf`). */
     val flowHalf: Dp = 8.dp
     /** A user message is 20 from the reply around it (`transcript.row.turnHalf`). */
@@ -102,6 +105,8 @@ data class TranscriptImagePreview(val id: String, val pages: List<Page>, val ser
             name = file.reference.name,
             isVideo = file.reference.kind == AgentFileReference.Kind.Video,
             file = file,
+            // A link to a line opens a Markdown file's source at that line.
+            showsSource = file.reference.line != null,
         )
 
         val usesFileViewer: Boolean get() = file != null || videoURL != null
@@ -145,7 +150,11 @@ data class TranscriptImagePreview(val id: String, val pages: List<Page>, val ser
                 selectedID,
                 items.mapIndexed { index, (attachment, image) ->
                     val bytes = MediaReferenceResolver.resolvedData(attachment)
-                    val thumbnail = if (image == null && bytes != null) CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash) else null
+                    // A mosaic tile's smaller thumbnail still opens the viewer at once, until the original decodes.
+                    val thumbnail = if (image == null && bytes != null) {
+                        CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash)
+                            ?: CachedImage.cachedThumbnail(attachment.id, attachment.mediaHash, mosaic = true)
+                    } else null
                     Page(
                         id = attachment.id,
                         image = image ?: thumbnail,

@@ -27,11 +27,13 @@ import kotlinx.coroutines.launch
 
 /**
  * Port of the wide-window metrics `SessionDrawerContainer` uses: a window at least
- * [minimumWindowWidth] wide lists the sessions in a [width]-wide sidebar beside the session instead
- * of a drawer under it.
+ * [minimumWindowWidth] wide and [minimumWindowHeight] tall lists the sessions in a [width]-wide
+ * sidebar beside the session instead of a drawer under it.
  */
 object SidebarMetrics {
-    val minimumWindowWidth: Dp = 700.dp
+    /** Material's expanded width, so the session beside the sidebar stays wider than a phone. */
+    val minimumWindowWidth: Dp = 840.dp
+    val minimumWindowHeight: Dp = 480.dp
     val width: Dp = 320.dp
 }
 
@@ -310,6 +312,8 @@ class SessionDrawerController internal constructor(
         val wasSidebar = sidebarInitialized && sidebarShown != null
         sidebarInitialized = true
         sidebarShown = shown
+        // A drag under way belonged to the previous layout mode.
+        cancelPanInFlight()
         // A return to the drawer still landing hands over to the sidebar.
         finishModeTransition()
         motion.recedes = shown == null

@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Víðkað</string>
     <string name="session_background_work_open_subagent_label">Opna setuna hjá undirumboðinum</string>
     <string name="session_background_work_show_shell_label">Vís úttakið frá shellinum</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Vís málið</string>
+    <string name="session_goal_following">Fylgir málinum</string>
+    <string name="session_goal_paused">Málið er steðgað fyribils</string>
+    <string name="session_goal_reached">Málið er nátt</string>
+    <string name="session_goal_pause">Steðga fyribils</string>
+    <string name="session_goal_resume">Halt fram</string>
+    <string name="session_goal_clear">Rudda</string>
+    <string name="session_goal_command_failed">Kundi ikki dagføra málið</string>
+    <string name="session_btw_show_label">Vís síðuspurningar</string>
+    <string name="session_btw_summary">Síðuspurningar</string>
+    <string name="session_btw_summary_answering">Svarar einum síðuspurningi</string>
+    <string name="session_btw_summary_unread">Nýtt svar upp á ein síðuspurning</string>
+    <string name="session_btw_summary_failed">Kundi ikki svara einum síðuspurningi</string>
+    <string name="session_btw_show_answer">Vís svarið</string>
+    <string name="session_btw_answering">Svarar</string>
+    <string name="session_btw_failed">Kundi ikki svara tí spurninginum</string>
+    <string name="session_btw_empty">Modellið svaraði uttan nakran tekst.</string>
+    <string name="session_btw_copy">Avrita svar</string>
+    <string name="session_btw_forget">Gloym hendan spurningin</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Viðfest mynd</string>
     <string name="session_visual_tool_image">Mynd frá tóli</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Kostnaður</string>
     <string name="session_sheet_media">Miðlar</string>
     <string name="session_sheet_media_value">Fílur og leinkjur</string>
-    <string name="session_always_notify">Boða altíð frá</string>
-    <string name="session_always_notify_message_phone">Boða frá á hesi telefonini, tá ið eitt svar er liðugt, eisini tá ið boðini ikki vórðu send hiðani.</string>
-    <string name="session_always_notify_message_tablet">Boða frá á hesum teldlinum, tá ið eitt svar er liðugt, eisini tá ið boðini ikki vórðu send hiðani.</string>
     <string name="session_delete_session">Strika setu</string>
     <string name="session_rename_placeholder">Heiti</string>
     <string name="session_auto_rename">Umnevna sjálvvirkandi</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Opna myndina á fullum skíggja</string>
     <string name="session_attachment_image_description">Viðheft mynd %1$d</string>
     <string name="session_attachment_video_description">Viðheft sjónband %1$d</string>
+    <string name="session_attachment_video_file_description">Viðheft sjónband %1$s</string>
+    <string name="session_attachment_open_video_label">Spæl sjónbandið á heilum skíggja</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Títt egna svar</string>
     <string name="session_answer_own_type_label">Skriva ella tala títt egna svar inn</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">Boð</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Aftur til høvuðssetuna</string>
+    <string name="session_subagent_main_session">Høvuðsseta</string>
     <string name="session_header_open_from_catch_up_label">Opna setuna og far úr yvirlitinum</string>
     <string name="session_header_show_details_label">Vís smálutir um setuna</string>
     <string name="session_header_idle_description">Óvirkin</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Heinta eldra</string>
     <string name="session_shell_output_unavailable_title">Úttak er ikki tøkt</string>
     <string name="session_shell_output_unavailable_message">Ambætarin hevur ikki longur úttakið frá hesum shellinum.</string>
-    <string name="session_shell_no_output_yet_title">Einki úttak enn</string>
     <string name="session_shell_no_output_title">Einki úttak</string>
-    <string name="session_shell_no_output_yet_message">Úttakið sæst her, so hvørt sum skipanin skrivar tað.</string>
+    <string name="session_shell_waiting_for_output">Bíðar eftir úttaki…</string>
     <string name="session_shell_status_stopping">Steðgar…</string>
     <string name="session_shell_status_unavailable">Ikki tøkt</string>
     <string name="session_shell_status_interrupted">Avbrotið</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Mál</string>
     <string name="session_goal_open_description">Lat mál upp</string>
     <string name="session_goal_active_description">Mál er virkið</string>
-    <string name="session_goal_following">Fylgir máli</string>
-    <string name="session_goal_paused">Mál er steðgað</string>
     <string name="session_goal_complete">Mál er fullført</string>
     <string name="session_goal_pause_click_label">Steðga mál</string>
     <string name="session_goal_resume_click_label">Tak upp aftur mál</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Endamál</string>
     <string name="session_goal_objective_placeholder">Hvat skal FlashCode gera?</string>
     <string name="session_goal_start">Byrja mál</string>
-    <string name="session_goal_pause">Steðga</string>
-    <string name="session_goal_resume">Halt fram</string>
-    <string name="session_goal_clear">Strika mál</string>
     <string name="session_goal_rounds">Umfar %1$d av %2$d</string>
     <string name="session_goal_stalls">Utan framstig: %1$d</string>
     <string name="session_goal_reason">Orsök</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Skriva eitt endamál.</string>
     <string name="session_goal_objective_too_long">Halt endamálið til %1$d stavir ella færri.</string>
     <string name="session_goal_load_failed">Kundi ikki lesa málið: %1$s</string>
-    <string name="session_goal_command_failed">Kundi ikki dagføra málið: %1$s</string>
     <string name="session_goal_clear_title">Strika málið?</string>
     <string name="session_goal_clear_message">Hetta stoppar núverandi mál. Samtalan og boðini verða verandi.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Kundi ikki greina setuna</string>
     <string name="session_sheet_save_export_failed">Kundi ikki goyma útflutningin</string>
     <string name="session_sheet_export_failed_title">Kundi ikki útflyta setuna</string>
-    <string name="session_sheet_notifications_off_message">Tendra fyrst fráboðanir í innstillingum.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Kundi ikki tendra „Boða altíð frá“</string>
-    <string name="session_sheet_always_notify_off_failed_title">Kundi ikki sløkkja „Boða altíð frá“</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Ambætarin stuðlar ikki fílum</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">Hvat ger henda verkætlanin?</string>
     <string name="session_starter_code_tour">Gev mær eitt skjótt yvirlit yvir koduna</string>
     <string name="session_starter_recent_changes">Hvat er broytt her í seinastuni?</string>
+    <string name="session_starter_get_set_up">Hjálp mær at seta OpenCode upp</string>
+    <string name="session_starter_what_can_you_do">Hvat kanst tú hjálpa mær við?</string>
+    <string name="session_starter_organize_plan">Hjálp mær at skipa ein lista ella eina ætlan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kundi ikki dagføra úttakið</string>

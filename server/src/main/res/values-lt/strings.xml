@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Pasiektas užklausų dažnio limitas</string>
     <string name="server_run_error_quota">Pasiektas naudojimo limitas</string>
     <string name="server_run_error_auth">Teikėjas atmetė API raktą</string>
-    <string name="server_run_error_context_overflow">Seansas per ilgas šiam modeliui</string>
     <string name="server_run_error_invalid_request">Teikėjas atmetė užklausą</string>
     <string name="server_run_error_overloaded">Modelis perkrautas</string>
     <string name="server_run_error_internal">Teikėjo pusėje įvyko klaida</string>
@@ -117,9 +116,8 @@
     <string name="server_error_load_server_details">Nepavyko įkelti serverio informacijos</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau panaudotas. Dar kartą paleiskite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite FlashCode kompiuteryje arba įveskite serverį rankiniu būdu.</string>
-    <string name="server_error_notification_previews_need_https">Šifruotoms pranešimų peržiūroms reikia HTTPS ryšio su serveriu.</string>
+    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau buvo panaudotas. Susiejimo nuorodos veikia vieną kartą ir greitai nustoja galioti – jas gali išnaudoti nuorodų peržiūros „Messages“ ar „Slack“ programėlėse. Gaukite naują kodą OpenCode Desktop skiltyje Nustatymai › Susiejimas arba paleiskite `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Nepavyko susieti, nes šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite FlashCode Desktop ar CLI savo kompiuteryje arba įveskite serverį rankiniu būdu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>
@@ -135,7 +133,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nepavyko įkelti projektų ir seansų</string>
     <string name="server_error_load_session_family">Nepavyko įkelti susijusių seansų</string>
-    <string name="server_error_update_session">Nepavyko atnaujinti seanso</string>
     <string name="server_error_load_session_ancestry">Nepavyko įkelti aktyvaus seanso pirminių seansų</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -224,4 +221,23 @@
     <string name="server_model_variant_max">Maksimalus</string>
     <string name="server_delivery_steering">Nukreipimas</string>
     <string name="server_delivery_queued">Eilėje</string>
+
+    <string name="server_run_error_free_limit">Išnaudojote šios dienos nemokamas žinutes.</string>
+    <string name="server_run_error_free_limit_reset">Išnaudojote šios dienos nemokamas žinutes. Jos atsinaujins %1$s.</string>
+    <string name="server_run_error_go_limit">Pasiekėte savo OpenCode Go naudojimo limitą.</string>
+    <string name="server_run_error_go_limit_reset">Pasiekėte savo OpenCode Go naudojimo limitą. Jis atsinaujins %1$s.</string>
+    <string name="server_run_error_budget_limit">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti, kol jis atsinaujins · nemokami modeliai vis dar veikia</string>
+    <string name="server_run_error_budget_limit_reset">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti iki %1$s · nemokami modeliai vis dar veikia</string>
+    <string name="server_run_error_model_budget_limit">Modelio biudžetas išnaudotas · šis modelis pristabdytas, kol biudžetas atsinaujins</string>
+    <string name="server_run_error_model_budget_limit_reset">Modelio biudžetas išnaudotas · šis modelis pristabdytas iki %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode serveris</string>
+    <string name="server_error_response_too_large">Serverio atsakymas per didelis šiam įrenginiui.</string>
+    <string name="server_error_message_too_large">Ši žinutė per didelė, kad ją būtų galima išsiųsti iš šio įrenginio.</string>
+    <string name="server_project_home">Namai</string>
+    <string name="server_model_variant_minimal">Minimalus</string>
+    <string name="server_model_variant_low">Žemas</string>
+    <string name="server_model_variant_medium">Vidutinis</string>
+    <string name="server_model_variant_high">Aukštas</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Mąstymas</string>
 </resources>

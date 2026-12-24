@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">စာကြောင်း ချိုးပါ</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">ထပ်မမေးတော့မည့် အရာများ</string>
     <string name="composer_request_always_allow">အမြဲခွင့်ပြုပါ။</string>
 
     <!-- Queued messages -->
@@ -78,7 +77,6 @@
     <string name="composer_request_summary_hide_action">အသေးစိတ်ကို ဖျောက်ပါ</string>
     <string name="composer_request_summary_show_command_action">အမိန့်အပြည့်အစုံကို ပြပါ</string>
     <string name="composer_request_summary_show_details_action">အသေးစိတ် အပြည့်အစုံကို ပြပါ</string>
-    <string name="composer_request_show_scope_action">ထပ်မမေးတော့မည့် အရာများကို ပြပါ</string>
     <string name="composer_request_allow_once">တစ်ကြိမ်ခွင့်ပြုပါ။</string>
     <string name="composer_request_sending_description">ပို့နေသည်</string>
 
@@ -160,10 +158,13 @@
     <string name="composer_autocomplete_skill">ကျွမ်းကျင်မှု</string>
     <string name="composer_autocomplete_subagent">အေးဂျင့်ခွဲ</string>
     <string name="composer_autocomplete_command">အမိန့်</string>
+    <string name="composer_autocomplete_btw">သီးခြားမေးခွန်း မေးပါ</string>
+    <string name="composer_autocomplete_connect">ဝန်ဆောင်မှုပေးသူ ချိတ်ဆက်ပါ</string>
     <string name="composer_autocomplete_no_matches">“%1$s” နှင့် တိုက်ဆိုင်မှု မရှိပါ။</string>
     <string name="composer_autocomplete_skill_description">ကျွမ်းကျင်မှု၊ %1$s</string>
     <string name="composer_autocomplete_subagent_description">အေးဂျင့်ခွဲ၊ %1$s</string>
     <string name="composer_autocomplete_file_description">ဖိုင်၊ %1$s၊ %2$s</string>
+    <string name="composer_autocomplete_folder_description">ဖိုင်တွဲ၊ %1$s</string>
     <string name="composer_autocomplete_session_description">စက်ရှင်၊ %1$s၊ %2$s</string>
     <string name="composer_autocomplete_command_description">အမိန့်၊ %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">အမိန့်၊ %1$s၊ %2$s</string>
@@ -184,8 +185,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">အပ်လုဒ်လုပ်နေသည်၊ %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">ထည့်ထားသည်: %1$s</string>
-    <string name="composer_diff_removed_description">ဖယ်ရှားခဲ့သည်: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">တောင်းဆိုမှုကို မပယ်နိုင်ပါ</string>
     <string name="composer_request_answer_failed">အဖြေ မပို့နိုင်ပါ</string>

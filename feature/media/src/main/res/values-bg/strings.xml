@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Показване на визуализация</string>
     <string name="media_file_show_source_description">Показване на изходния код</string>
+    <string name="media_file_markdown_too_large">Показва се изходният код – този файл е твърде голям или сложен за визуализация</string>
     <string name="media_file_unwrap_lines_description">Без пренасяне на редовете</string>
     <string name="media_file_wrap_lines_description">Пренасяне на редовете</string>
     <string name="media_file_start_pip_description">Включване на картина в картината</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Изтегляне за споделяне</string>
     <string name="media_file_confirm_large_message">Размерът на файла е %1$s. Да се изтегли ли за преглед на това устройство?</string>
     <string name="media_file_download">Изтегляне</string>
+    <string name="media_file_save_to_downloads">Запазване в Изтегляния</string>
+    <string name="media_file_saved_to_downloads">Запазено в Изтегляния</string>
+    <string name="media_file_save_failed">Неуспешно запазване на файла в Изтегляния.</string>
     <string name="media_file_open_in_another_app">Отворете в друго приложение</string>
     <string name="media_file_no_app_message">Няма приложение на това устройство, което да отвори файла. Споделете го, за да го запазите или изпратите другаде.</string>
     <string name="media_file_pdf_page_description">Страница %1$d от %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Радарна диаграма</string>
     <string name="media_mermaid_type_treemap">Дървовидна карта</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Добавено: %1$s</string>
+    <string name="media_diff_removed_description">Премахнато: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Приложение %1$s</string>
+    <string name="media_mcp_app_loading">Зареждане на приложението</string>
+    <string name="media_mcp_app_failed">Неуспешно показване на приложението %1$s</string>
 </resources>

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Rivitä</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Näistä ei kysytä uudelleen</string>
     <string name="composer_request_always_allow">Salli aina</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Piilota tiedot</string>
     <string name="composer_request_summary_show_command_action">Näytä koko komento</string>
     <string name="composer_request_summary_show_details_action">Näytä kaikki tiedot</string>
-    <string name="composer_request_show_scope_action">Näytä, mistä ei kysytä uudelleen</string>
     <string name="composer_request_allow_once">Salli kerran</string>
     <string name="composer_request_sending_description">Lähetetään</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Taito</string>
     <string name="composer_autocomplete_subagent">Aliagentti</string>
     <string name="composer_autocomplete_command">Komento</string>
+    <string name="composer_autocomplete_btw">Esitä sivukysymys</string>
+    <string name="composer_autocomplete_connect">Yhdistä palveluntarjoaja</string>
     <string name="composer_autocomplete_no_matches">Ei osumia haulle ”%1$s”</string>
     <string name="composer_autocomplete_skill_description">Taito, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Aliagentti, %1$s</string>
     <string name="composer_autocomplete_file_description">Tiedosto, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Kansio, %1$s</string>
     <string name="composer_autocomplete_session_description">Istunto, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komento, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komento, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Lähetetään, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Lisätty: %1$s</string>
-    <string name="composer_diff_removed_description">Poistettu: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Pyynnön hylkääminen epäonnistui</string>
     <string name="composer_request_answer_failed">Vastauksen lähetys epäonnistui</string>

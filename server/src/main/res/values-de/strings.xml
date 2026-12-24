@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Anfragelimit erreicht</string>
     <string name="server_run_error_quota">Nutzungslimit erreicht</string>
     <string name="server_run_error_auth">Der Anbieter hat den API-Schlüssel abgelehnt</string>
-    <string name="server_run_error_context_overflow">Sitzung zu lang für dieses Modell</string>
     <string name="server_run_error_invalid_request">Der Anbieter hat die Anfrage abgelehnt</string>
     <string name="server_run_error_overloaded">Das Modell ist überlastet</string>
     <string name="server_run_error_internal">Beim Anbieter ist ein Problem aufgetreten</string>
@@ -105,9 +104,8 @@
     <string name="server_error_load_server_details">Serverdetails konnten nicht geladen werden</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Führe `opencode pair --remote` erneut aus.</string>
-    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere FlashCode auf deinem Computer oder gib den Server manuell ein.</string>
-    <string name="server_error_notification_previews_need_https">Verschlüsselte Benachrichtigungsvorschauen benötigen eine HTTPS-Verbindung zum Server.</string>
+    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Kopplungslinks gelten nur einmal und laufen schnell ab – Linkvorschauen in Nachrichten oder Slack können sie schon verbrauchen. Hol dir einen neuen Code unter Einstellungen › Kopplung in OpenCode Desktop oder führe `opencode pair --remote` aus.</string>
+    <string name="server_error_pairing_unsupported">Kopplung fehlgeschlagen, da dieser Server keine Kopplungslinks unterstützt. Aktualisiere FlashCode Desktop oder die CLI auf deinem Computer oder gib den Server manuell ein.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>
@@ -123,7 +121,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projekte und Sitzungen konnten nicht geladen werden</string>
     <string name="server_error_load_session_family">Die Sitzungsfamilie konnte nicht geladen werden</string>
-    <string name="server_error_update_session">Die Sitzung konnte nicht aktualisiert werden</string>
     <string name="server_error_load_session_ancestry">Übergeordnete Sitzungen der aktiven Sitzung konnten nicht geladen werden</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -198,4 +195,23 @@
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Nachsteuern</string>
     <string name="server_delivery_queued">In der Warteschlange</string>
+
+    <string name="server_run_error_free_limit">Du hast deine kostenlosen Nachrichten für heute aufgebraucht.</string>
+    <string name="server_run_error_free_limit_reset">Du hast deine kostenlosen Nachrichten für heute aufgebraucht. Sie werden um %1$s zurückgesetzt.</string>
+    <string name="server_run_error_go_limit">Du hast dein Nutzungslimit für OpenCode Go erreicht.</string>
+    <string name="server_run_error_go_limit_reset">Du hast dein Nutzungslimit für OpenCode Go erreicht. Es wird um %1$s zurückgesetzt.</string>
+    <string name="server_run_error_budget_limit">Arbeitsbereichsbudget erreicht · kostenpflichtige Modelle bis zur Zurücksetzung pausiert · kostenlose Modelle funktionieren weiterhin</string>
+    <string name="server_run_error_budget_limit_reset">Arbeitsbereichsbudget erreicht · kostenpflichtige Modelle bis %1$s pausiert · kostenlose Modelle funktionieren weiterhin</string>
+    <string name="server_run_error_model_budget_limit">Modellbudget erreicht · dieses Modell ist bis zur Zurücksetzung pausiert</string>
+    <string name="server_run_error_model_budget_limit_reset">Modellbudget erreicht · dieses Modell ist bis %1$s pausiert</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-Server</string>
+    <string name="server_error_response_too_large">Die Antwort des Servers ist zu groß für dieses Gerät.</string>
+    <string name="server_error_message_too_large">Diese Nachricht ist zu groß, um von diesem Gerät gesendet zu werden.</string>
+    <string name="server_project_home">Home-Ordner</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Niedrig</string>
+    <string name="server_model_variant_medium">Mittel</string>
+    <string name="server_model_variant_high">Hoch</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Nachdenken</string>
 </resources>

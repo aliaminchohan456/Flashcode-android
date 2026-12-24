@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">ཞུ་བའི་མགྱོགས་ཚད་ཀྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
     <string name="server_run_error_quota">ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
     <string name="server_run_error_auth">བྱིན་མི་གིས་ APIལྡེ་མིག་ངོས་ལེན་མ་འབད་བས།</string>
-    <string name="server_run_error_context_overflow">དཔེ་ཚད་འདི་གི་དོན་ལུ་ལཱ་ཡུན་རིང་དྲགས་པས།</string>
     <string name="server_run_error_invalid_request">བྱིན་མི་གིས་ཞུ་བ་ངོས་ལེན་མ་འབད་བས།</string>
     <string name="server_run_error_overloaded">དཔེ་ཚད་ལུ་ལཱ་མང་དྲགས་པས།</string>
     <string name="server_run_error_internal">བྱིན་མི་ལུ་དཀའ་ངལ་བྱུང་ཡོདཔ།</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">སར་བར་གྱི་ཁ་གསལ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་སོང་ནུག་ ཡང་ན་ ཧེ་མ་ལས་ལག་ལེན་འཐབ་ནུག། `opencode pair --remote` ལོག་གཡོག་བཀོལ།</string>
-    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་རའི་གློག་རིག་ནང་ FlashCode དུས་མཐུན་བཟོ་ ཡང་ན་ སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
-    <string name="server_error_notification_previews_need_https">གསང་སྒྱུར་འབད་ཡོད་པའི་བརྡ་བསྐུལ་སྔོན་ལྟ་ལུ་ HTTPS སར་བར་མཐུད་ལམ་དགོ།</string>
+    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་སོང་ནུག་ ཡང་ན་ཧེ་མ་ལས་ལག་ལེན་འཐབ་ཚར་ནུག། ཆ་སྒྲིག་འབྲེལ་མཐུད་ཚུ་ཚར་གཅིག་རྐྱངམ་ཅིག་ལཱ་འབདཝ་དང་ མགྱོགས་པ་ར་དུས་ཡོལ་འགྱོཝ་ཨིན། Messages ཡང་ན་ Slack ནང་གི་འབྲེལ་མཐུད་སྔོན་ལྟ་ཚུ་གིས་དེ་ཚུ་ལག་ལེན་འཐབ་ཚར་བཏང་སྲིད། OpenCode ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ་ › ཆ་སྒྲིག་ ལས་ཨང་རྟགས་གསརཔ་ཅིག་ལེན་ ཡང་ན་ `opencode pair --remote` གཡོག་བཀོལ།</string>
+    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབདཝ་ལས་ ཆ་སྒྲིག་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་གློག་རིག་གུ་ FlashCode ཌེཀསི་ཊོཔ་ ཡང་ན་ CLI དུས་མཐུན་བཟོ་ ཡང་ན་ སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ URL བཙུགས།</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ལས་གཞི་དང་ལཱ་ཡུན་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
     <string name="server_error_load_session_family">འབྲེལ་ཡོད་ལཱ་ཡུན་སྡེ་ཚན་མངོན་གསལ་འབད་མ་ཚུགས།</string>
-    <string name="server_error_update_session">ལཱ་ཡུན་དུས་མཐུན་བཟོ་མ་ཚུགས།</string>
     <string name="server_error_load_session_ancestry">ཤུགས་ལྡན་ལཱ་ཡུན་གྱི་བརྒྱུད་རིམ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">མཐོ་ཤོས།</string>
     <string name="server_delivery_steering">ཁ་ཕྱོགས་སྟོན་དོ།</string>
     <string name="server_delivery_queued">གྱལ་བསྒྲིགས།</string>
+
+    <string name="server_run_error_free_limit">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_free_limit_reset">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན། དེ་ཚུ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན། དེ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_budget_limit">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_budget_limit_reset">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_model_budget_limit">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>
+    <string name="server_run_error_model_budget_limit_reset">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>
+    <string name="server_friendly_name_opentunnel">OpenCode སར་བར།</string>
+    <string name="server_error_response_too_large">སར་བར་གྱི་ལན་གསལ་འདི་ཐབས་འཕྲུལ་འདིའི་དོན་ལུ་སྦོམ་དྲགས་པས།</string>
+    <string name="server_error_message_too_large">འཕྲིན་དོན་འདི་ཐབས་འཕྲུལ་འདི་ལས་གཏང་ནི་ལུ་སྦོམ་དྲགས་པས།</string>
+    <string name="server_project_home">ཁྱིམ་</string>
+    <string name="server_model_variant_minimal">དམའ་ཤོས།</string>
+    <string name="server_model_variant_low">དམའ་བ།</string>
+    <string name="server_model_variant_medium">བར་མ།</string>
+    <string name="server_model_variant_high">མཐོ་བ།</string>
+    <string name="server_model_variant_ultra">མཐོ་ཤོས།</string>
+    <string name="server_model_variant_thinking">བསམ་ཤེས།</string>
 </resources>

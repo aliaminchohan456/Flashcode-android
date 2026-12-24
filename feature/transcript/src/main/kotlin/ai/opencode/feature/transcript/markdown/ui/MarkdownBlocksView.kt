@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.markdown.ui
 
+import ai.opencode.feature.media.LocalAgentFileFolders
 import ai.opencode.feature.media.LocalAgentImageOccurrence
 import ai.opencode.feature.media.LocalAgentImageSiblings
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
@@ -9,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * iOS `MarkdownBlocksView`: a run of blocks with the transcript's spacing between them
@@ -46,9 +48,17 @@ fun MarkdownBlocksView(
         LocalAgentImageOccurrence provides (imageScope?.occurrence ?: rowID ?: LocalAgentImageOccurrence.current),
         LocalAgentImageSiblings provides (imageScope?.siblings ?: remember(blocks) { namedImages(blocks) }),
         LocalLinkPreviewRow provides (rowID ?: LocalLinkPreviewRow.current),
+        LocalAgentFileFolders provides remember(blocks) { namedFolders(blocks) },
     ) {
         Column(modifier) {
+            var listDirection: LayoutDirection? = null
             for ((index, block) in blocks.withIndex()) {
+                val fallbackDirection = listDirection
+                listDirection = when (val kind = block.kind) {
+                    is OpenCodeMarkdownBlock.Kind.ListItem -> block.direction ?: kind.text.proseDirection() ?: listDirection
+                    is OpenCodeMarkdownBlock.Kind.NumberedItem -> block.direction ?: kind.text.proseDirection() ?: listDirection
+                    else -> null
+                }
                 key(block.id) {
                     androidx.compose.runtime.CompositionLocalProvider(ai.opencode.feature.media.LocalAgentImageBlock provides block.id) {
                     Column {
@@ -58,6 +68,7 @@ fun MarkdownBlocksView(
                         arrivals = arrivals[block.id].orEmpty(),
                         isGrowingTail = isGrowing && index == blocks.size - 1,
                         selectionItemID = selectionItemID,
+                        fallbackDirection = fallbackDirection,
                     )
                     imageLinks[block.id]?.let { ai.opencode.feature.transcript.links.BlockImageLinks(block, it) }
                     }
@@ -66,6 +77,32 @@ fun MarkdownBlocksView(
             }
         }
     }
+}
+
+/** The absolute folders the blocks name in inline code: where a file they name by its bare name may be. */
+fun namedFolders(blocks: List<OpenCodeMarkdownBlock>): List<String> {
+    val folders = mutableListOf<String>()
+    for (block in blocks) {
+        val texts = when (val kind = block.kind) {
+            is OpenCodeMarkdownBlock.Kind.Paragraph -> listOf(kind.text)
+            is OpenCodeMarkdownBlock.Kind.NumberedItem -> listOf(kind.text)
+            is OpenCodeMarkdownBlock.Kind.ListItem -> listOf(kind.text)
+            is OpenCodeMarkdownBlock.Kind.Blockquote -> listOf(kind.text)
+            is OpenCodeMarkdownBlock.Kind.Heading -> listOf(kind.text)
+            is OpenCodeMarkdownBlock.Kind.Table -> kind.header + kind.rows.flatten()
+            else -> emptyList()
+        }
+        for (text in texts) {
+            for (run in text.runs) {
+                if (!run.code || run.link != null) continue
+                if (!run.text.startsWith("/") && !run.text.startsWith("~/")) continue
+                val folder = run.text.trimEnd('/')
+                if (folder.isEmpty() || folder.any { it.isWhitespace() } || folder in folders) continue
+                folders += folder
+            }
+        }
+    }
+    return folders
 }
 
 /** The images the blocks name, in reading order (iOS `MarkdownBlocksView.namedImages(in:)`). */

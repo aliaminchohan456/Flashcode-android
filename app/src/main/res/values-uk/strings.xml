@@ -10,20 +10,11 @@
     <string name="app_servers_title">Сервери</string>
     <string name="app_servers_back_description">Назад до %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_new">Продовжуйте роботу над кодом на %1$s.</string>
     <string name="app_connection_intro_returning">Продовжуйте з того ж місця або сполучіть інший комп’ютер.</string>
     <string name="app_connection_enter_manually">Ввести сервер вручну</string>
     <string name="app_connection_scan_pairing_code">Сканувати код сполучення</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">На комп’ютері відкрийте FlashCode і перейдіть у Налаштування → Сполучення або виконайте opencode pair --remote у терміналі. Потім скануйте код цим пристроєм (%1$s).</string>
-    <string name="app_setup_install_title">Ще не маєте FlashCode?</string>
-    <string name="app_setup_other_ways_to_install">Інші способи встановлення</string>
-    <string name="app_setup_terminal_title">Або виконайте це в терміналі</string>
-    <string name="app_setup_terminal_detail">Працює з будь-якої мережі.</string>
-    <string name="app_setup_paste_prompt">Або скопіюйте виведене посилання, а потім</string>
-    <string name="app_setup_paste">Вставити</string>
-    <string name="app_setup_copy_command_description">Копіювати %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Підключення</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Підключено до %1$s</string>
-    <string name="app_pairing_invalid_code">Це не код сполучення FlashCode. Виконайте opencode pair --remote на комп’ютері, а потім відскануйте QR-код або вставте посилання, яке виведе команда.</string>
+    <string name="app_pairing_invalid_code">Це не код сполучення FlashCode. Відкрийте Налаштування › Сполучення в FlashCode Desktop або запустіть opencode pair --remote, а потім відскануйте QR-код чи вставте посилання.</string>
     <string name="app_pairing_unusable_address">Не вдалося використати адресу «%1$s» із цього коду сполучення: вона %2$s.</string>
-    <string name="app_pairing_loopback">Цей сервер приймає підключення лише через localhost, тому цей пристрій (%1$s) не може до нього підключитися. Натомість виконайте opencode pair --remote на комп’ютері — це дає змогу підключатися з будь-якої мережі.</string>
+    <string name="app_pairing_loopback">Сервер приймає підключення лише на localhost, тому цей %1$s не може з ним з’єднатися. Відкрийте Налаштування › Сполучення в OpenCode Desktop або запустіть opencode pair --remote, щоб підключатися з будь-якої мережі.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на який ви надсилали дані, більше не збережено на цьому пристрої. Підключіться до нього знову й повторіть надсилання.</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">Для сполучення вставте посилання, яке виведе `opencode pair --remote`, або вкажіть адресу й пароль вашого сервера FlashCode. Ім’я користувача зазвичай opencode.</string>
     <string name="app_server_form_hint_edit_paired">Зміни збережуться після підключення до цього сервера. Його додано через сполучення, тому пароль — це токен сесії. Замість зміни пароля відскануйте новий код сполучення.</string>
     <string name="app_server_form_hint_edit">Зміни збережуться після підключення до цього сервера.</string>
+
+    <string name="app_resonance_title_connect">Не вдалося підключитися до %1$s</string>
+    <string name="app_resonance_server_fallback_name">сервера</string>
+    <string name="app_resonance_name_prompt">Назва</string>
 </resources>

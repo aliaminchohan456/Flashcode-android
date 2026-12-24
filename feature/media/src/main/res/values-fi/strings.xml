@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Näytä esikatselu</string>
     <string name="media_file_show_source_description">Näytä lähde</string>
+    <string name="media_file_markdown_too_large">Näytetään lähde – tiedosto on liian suuri tai monimutkainen esikatseltavaksi</string>
     <string name="media_file_unwrap_lines_description">Älä rivitä</string>
     <string name="media_file_wrap_lines_description">Rivitä</string>
     <string name="media_file_start_pip_description">Aloita kuva kuvassa</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Ladataan jakamista varten</string>
     <string name="media_file_confirm_large_message">Tiedoston koko on %1$s. Ladataanko se katseltavaksi tällä laitteella?</string>
     <string name="media_file_download">Lataa</string>
+    <string name="media_file_save_to_downloads">Tallenna latauksiin</string>
+    <string name="media_file_saved_to_downloads">Tallennettu latauksiin</string>
+    <string name="media_file_save_failed">Tiedoston tallentaminen latauksiin epäonnistui.</string>
     <string name="media_file_open_in_another_app">Avaa toisessa sovelluksessa</string>
     <string name="media_file_no_app_message">Mikään tämän laitteen sovellus ei voi avata tätä tiedostoa. Voit tallentaa sen tai lähettää sen muualle jakamalla.</string>
     <string name="media_file_pdf_page_description">Sivu %1$d / %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Tutkakaavio</string>
     <string name="media_mermaid_type_treemap">Puukartta</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Lisätty: %1$s</string>
+    <string name="media_diff_removed_description">Poistettu: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s-sovellus</string>
+    <string name="media_mcp_app_loading">Ladataan sovellusta</string>
+    <string name="media_mcp_app_failed">%1$s-sovellusta ei voitu näyttää</string>
 </resources>

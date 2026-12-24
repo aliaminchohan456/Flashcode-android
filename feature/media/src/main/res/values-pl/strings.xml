@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Pokaż podgląd</string>
     <string name="media_file_show_source_description">Pokaż źródło</string>
+    <string name="media_file_markdown_too_large">Wyświetlono źródło – ten plik jest za duży lub zbyt złożony do podglądu</string>
     <string name="media_file_unwrap_lines_description">Nie zawijaj wierszy</string>
     <string name="media_file_wrap_lines_description">Zawijaj wiersze</string>
     <string name="media_file_start_pip_description">Włącz obraz w obrazie</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Pobieranie do udostępnienia</string>
     <string name="media_file_confirm_large_message">Ten plik ma %1$s. Pobrać go, by wyświetlić na tym urządzeniu?</string>
     <string name="media_file_download">Pobierz</string>
+    <string name="media_file_save_to_downloads">Zapisz w Pobranych</string>
+    <string name="media_file_saved_to_downloads">Zapisano w Pobranych</string>
+    <string name="media_file_save_failed">Nie udało się zapisać pliku w Pobranych.</string>
     <string name="media_file_open_in_another_app">Otwórz w innej aplikacji</string>
     <string name="media_file_no_app_message">Żadna aplikacja na tym urządzeniu nie może otworzyć tego pliku. Udostępnij go, aby go zapisać lub wysłać gdzie indziej.</string>
     <string name="media_file_pdf_page_description">Strona %1$d z %2$d</string>
@@ -195,4 +199,11 @@
     <string name="media_mermaid_type_radar">Wykres radarowy</string>
     <string name="media_mermaid_type_treemap">Mapa drzewa</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Dodano: %1$s</string>
+    <string name="media_diff_removed_description">Usunięto: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Aplikacja %1$s</string>
+    <string name="media_mcp_app_loading">Ładowanie aplikacji</string>
+    <string name="media_mcp_app_failed">Nie udało się wyświetlić aplikacji %1$s</string>
 </resources>

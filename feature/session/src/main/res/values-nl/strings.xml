@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Uitgevouwen</string>
     <string name="session_background_work_open_subagent_label">Sessie van de subagent openen</string>
     <string name="session_background_work_show_shell_label">Uitvoer van de shell tonen</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Doel tonen</string>
+    <string name="session_goal_following">Bezig met doel</string>
+    <string name="session_goal_paused">Doel gepauzeerd</string>
+    <string name="session_goal_reached">Doel bereikt</string>
+    <string name="session_goal_pause">Pauzeren</string>
+    <string name="session_goal_resume">Hervatten</string>
+    <string name="session_goal_clear">Wissen</string>
+    <string name="session_goal_command_failed">Doel bijwerken mislukt</string>
+    <string name="session_btw_show_label">Vragen tussendoor tonen</string>
+    <string name="session_btw_summary">Vragen tussendoor</string>
+    <string name="session_btw_summary_answering">Vraag tussendoor wordt beantwoord</string>
+    <string name="session_btw_summary_unread">Nieuw antwoord op een vraag tussendoor</string>
+    <string name="session_btw_summary_failed">Vraag tussendoor beantwoorden mislukt</string>
+    <string name="session_btw_show_answer">Antwoord tonen</string>
+    <string name="session_btw_answering">Wordt beantwoord</string>
+    <string name="session_btw_failed">Kon die vraag niet beantwoorden</string>
+    <string name="session_btw_empty">Het model antwoordde zonder tekst.</string>
+    <string name="session_btw_copy">Antwoord kopiëren</string>
+    <string name="session_btw_forget">Deze vraag vergeten</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Bijgevoegde afbeelding</string>
     <string name="session_visual_tool_image">Afbeelding van hulpmiddel</string>
@@ -39,7 +59,7 @@
     <string name="session_folder_title">Map</string>
     <string name="session_folder_select">Selecteren</string>
     <string name="session_folder_new_workspace">Nieuwe privéwerkruimte</string>
-    <string name="session_folder_new_workspace_description">Maak een privéwerkruimte in de appopslag van FlashCode.</string>
+    <string name="session_folder_new_workspace_description">Maak een privéwerkruimte in de appopslag va FlashCode.</string>
     <string name="session_folder_workspace_name">Naam van werkruimte</string>
     <string name="session_folder_workspace_name_invalid">Voer een naam zonder schuine strepen in.</string>
     <string name="session_folder_workspace_create_failed">De werkruimte kon niet worden aangemaakt.</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Kosten</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Bestanden en links</string>
-    <string name="session_always_notify">Altijd melden</string>
-    <string name="session_always_notify_message_phone">Stuur een melding naar deze telefoon wanneer een antwoord klaar is, ook als je het bericht niet vanaf hier hebt verstuurd.</string>
-    <string name="session_always_notify_message_tablet">Stuur een melding naar deze tablet wanneer een antwoord klaar is, ook als je het bericht niet vanaf hier hebt verstuurd.</string>
     <string name="session_delete_session">Sessie verwijderen</string>
     <string name="session_rename_placeholder">Titel</string>
     <string name="session_auto_rename">Automatisch hernoemen</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Foto op volledig scherm openen</string>
     <string name="session_attachment_image_description">Afbeeldingsbijlage %1$d</string>
     <string name="session_attachment_video_description">Videobijlage %1$d</string>
+    <string name="session_attachment_video_file_description">Videobijlage %1$s</string>
+    <string name="session_attachment_open_video_label">Video op volledig scherm afspelen</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Je eigen antwoord</string>
     <string name="session_answer_own_type_label">Typ of dicteer je eigen antwoord</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">Bericht</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
+    <string name="session_subagent_main_session">Hoofdsessie</string>
     <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
     <string name="session_header_show_details_label">Sessiedetails tonen</string>
     <string name="session_header_idle_description">Inactief</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Eerdere uitvoer laden</string>
     <string name="session_shell_output_unavailable_title">Uitvoer niet beschikbaar</string>
     <string name="session_shell_output_unavailable_message">De server heeft de uitvoer van deze shell niet meer.</string>
-    <string name="session_shell_no_output_yet_title">Nog geen uitvoer</string>
     <string name="session_shell_no_output_title">Geen uitvoer</string>
-    <string name="session_shell_no_output_yet_message">Uitvoer verschijnt hier zodra de opdracht die schrijft.</string>
+    <string name="session_shell_waiting_for_output">Wachten op uitvoer…</string>
     <string name="session_shell_status_stopping">Bezig met stoppen…</string>
     <string name="session_shell_status_unavailable">Niet beschikbaar</string>
     <string name="session_shell_status_interrupted">Onderbroken</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Doel</string>
     <string name="session_goal_open_description">Doel openen</string>
     <string name="session_goal_active_description">Doel actief</string>
-    <string name="session_goal_following">Doel actief</string>
-    <string name="session_goal_paused">Doel gepauzeerd</string>
     <string name="session_goal_complete">Doel voltooid</string>
     <string name="session_goal_pause_click_label">Doel pauzeren</string>
     <string name="session_goal_resume_click_label">Doel hervatten</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Doel</string>
     <string name="session_goal_objective_placeholder">Wat moet FlashCode doen?</string>
     <string name="session_goal_start">Doel starten</string>
-    <string name="session_goal_pause">Pauzeren</string>
-    <string name="session_goal_resume">Hervatten</string>
-    <string name="session_goal_clear">Doel wissen</string>
     <string name="session_goal_rounds">Ronde %1$d van %2$d</string>
     <string name="session_goal_stalls">Vastlopers: %1$d</string>
     <string name="session_goal_reason">Reden</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Voer een doel in.</string>
     <string name="session_goal_objective_too_long">Beperk het doel tot %1$d tekens of minder.</string>
     <string name="session_goal_load_failed">Kan het doel niet laden: %1$s</string>
-    <string name="session_goal_command_failed">Kan het doel niet bijwerken: %1$s</string>
     <string name="session_goal_clear_title">Doel wissen?</string>
     <string name="session_goal_clear_message">Dit stopt het huidige doel. De sessie en de berichten blijven behouden.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Sessie afsplitsen mislukt</string>
     <string name="session_sheet_save_export_failed">Export opslaan mislukt</string>
     <string name="session_sheet_export_failed_title">Sessie exporteren mislukt</string>
-    <string name="session_sheet_notifications_off_message">Zet eerst meldingen aan in Instellingen.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Altijd melden inschakelen mislukt</string>
-    <string name="session_sheet_always_notify_off_failed_title">Altijd melden uitschakelen mislukt</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server ondersteunt geen bestanden</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">Wat doet dit project?</string>
     <string name="session_starter_code_tour">Geef me een korte rondleiding door de code</string>
     <string name="session_starter_recent_changes">Wat is hier onlangs veranderd?</string>
+    <string name="session_starter_get_set_up">Help me OpenCode in te stellen</string>
+    <string name="session_starter_what_can_you_do">Waarmee kun je me helpen?</string>
+    <string name="session_starter_organize_plan">Help me een lijst of plan te ordenen</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Uitvoer vernieuwen mislukt</string>

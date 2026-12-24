@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">ສະແດງຕົວຢ່າງ</string>
     <string name="media_file_show_source_description">ສະແດງລະຫັດຕົ້ນສະບັບ</string>
+    <string name="media_file_markdown_too_large">ກຳລັງສະແດງລະຫັດຕົ້ນສະບັບ — ໄຟລ໌ນີ້ໃຫຍ່ ຫຼືຊັບຊ້ອນເກີນໄປທີ່ຈະສະແດງຕົວຢ່າງ</string>
     <string name="media_file_unwrap_lines_description">ບໍ່ຕັດແຖວ</string>
     <string name="media_file_wrap_lines_description">ຕັດແຖວ</string>
     <string name="media_file_start_pip_description">ເລີ່ມຮູບຊ້ອນຮູບ</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">ກຳລັງດາວໂຫຼດເພື່ອແບ່ງປັນ</string>
     <string name="media_file_confirm_large_message">ໄຟລ໌ນີ້ມີຂະໜາດ %1$s. ດາວໂຫຼດເພື່ອເບິ່ງໃນອຸປະກອນນີ້ບໍ?</string>
     <string name="media_file_download">ດາວໂຫຼດ</string>
+    <string name="media_file_save_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດ</string>
+    <string name="media_file_saved_to_downloads">ບັນທຶກໃສ່ດາວໂຫຼດແລ້ວ</string>
+    <string name="media_file_save_failed">ບັນທຶກໄຟລ໌ໃສ່ດາວໂຫຼດບໍ່ໄດ້.</string>
     <string name="media_file_open_in_another_app">ເປີດໃນແອັບອື່ນ</string>
     <string name="media_file_no_app_message">ບໍ່ມີແອັບໃນອຸປະກອນນີ້ທີ່ເປີດໄຟລ໌ນີ້ໄດ້. ແບ່ງປັນເພື່ອບັນທຶກ ຫຼືສົ່ງໄປບ່ອນອື່ນ.</string>
     <string name="media_file_pdf_page_description">ໜ້າ %1$d ຈາກ %2$d</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">ແຜນພູມເຣດາ</string>
     <string name="media_mermaid_type_treemap">ແຜນພູມຕົ້ນໄມ້</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">ເພີ່ມ: %1$s</string>
+    <string name="media_diff_removed_description">ເອົາອອກແລ້ວ: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">ແອັບ %1$s</string>
+    <string name="media_mcp_app_loading">ກຳລັງໂຫຼດແອັບ</string>
+    <string name="media_mcp_app_failed">ສະແດງແອັບ %1$s ບໍ່ໄດ້</string>
 </resources>

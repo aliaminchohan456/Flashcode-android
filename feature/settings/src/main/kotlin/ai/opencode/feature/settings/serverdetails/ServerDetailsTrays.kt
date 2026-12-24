@@ -2,6 +2,7 @@ package ai.opencode.feature.settings.serverdetails
 
 import ai.opencode.feature.settings.R
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeShape
@@ -119,7 +120,7 @@ internal fun ServerDetailsTray(
 
 /** The tray's inline title bar: Back inside the MCP list, the title and subtitle, Close. */
 @Composable
-private fun TrayHeader(
+internal fun TrayHeader(
     title: String?,
     subtitle: String?,
     onClose: () -> Unit,
@@ -136,7 +137,7 @@ private fun TrayHeader(
             }
         }
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (title != null) Text(title, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, maxLines = 1)
+            if (title != null) Text(title, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) {
                 Text(subtitle, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
             }
@@ -520,6 +521,8 @@ private enum class IntegrationAction { Key, OAuth }
 
 @Composable
 private fun IntegrationRow(integration: OpenCodeIntegration, isSigningIn: Boolean, action: (IntegrationAction) -> Unit) {
+    val supportsKey = integration.methods.any { it is OpenCodeIntegration.Method.Key }
+    val supportsOAuth = integration.methods.any { it is OpenCodeIntegration.Method.OAuth }
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -529,14 +532,14 @@ private fun IntegrationRow(integration: OpenCodeIntegration, isSigningIn: Boolea
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(integration.name, style = SettingsText.title.copy(fontWeight = FontWeight.SemiBold), color = OpenCodeTheme.colors.text)
             val methods = listOfNotNull(
-                stringResource(R.string.settings_provider_api_key).takeIf { integration.supportsKey },
-                stringResource(R.string.settings_provider_oauth).takeIf { integration.supportsOAuth },
+                stringResource(R.string.settings_provider_api_key).takeIf { supportsKey },
+                stringResource(R.string.settings_provider_oauth).takeIf { supportsOAuth },
             ).joinToString(" · ")
             if (methods.isNotEmpty()) Text(methods, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
         }
         when {
-            integration.supportsKey -> CapsuleAction(stringResource(R.string.settings_provider_connect_key), CapsuleKind.Tinted, onClick = { action(IntegrationAction.Key) })
-            integration.supportsOAuth -> if (isSigningIn) {
+            supportsKey -> CapsuleAction(stringResource(R.string.settings_provider_connect_key), CapsuleKind.Tinted, onClick = { action(IntegrationAction.Key) })
+            supportsOAuth -> if (isSigningIn) {
                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) }
             } else CapsuleAction(stringResource(R.string.settings_provider_sign_in), CapsuleKind.Prominent, onClick = { action(IntegrationAction.OAuth) })
         }
@@ -576,16 +579,16 @@ private fun AccountRow(account: OpenCodeAccount, onRemove: () -> Unit) {
 
 val OpenCodeAccount.methodTitle: String
     get() = when (method) {
-        OpenCodeAccount.Method.OAuth -> "Sign-In"
-        OpenCodeAccount.Method.Key -> "API Key"
-        OpenCodeAccount.Method.External -> "External"
-        OpenCodeAccount.Method.Environment -> "Environment"
+        OpenCodeAccount.Method.OAuth -> localized(R.string.settings_connections_method_sign_in)
+        OpenCodeAccount.Method.Key -> localized(R.string.settings_connections_api_key)
+        OpenCodeAccount.Method.External -> localized(R.string.settings_connections_method_external)
+        OpenCodeAccount.Method.Environment -> localized(R.string.settings_connections_method_environment)
     }
 
 /** A Console workspace, a key's variable, or nothing for “default”. */
 val OpenCodeAccount.subtitle: String?
     get() {
-        if (method == OpenCodeAccount.Method.Environment) return if (label.isEmpty()) null else "Key from $label"
+        if (method == OpenCodeAccount.Method.Environment) return if (label.isEmpty()) null else localized(R.string.settings_connections_key_from, label)
         return if (label.isEmpty() || label == "default") null else label
     }
 

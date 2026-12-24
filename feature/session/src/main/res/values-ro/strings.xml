@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Extins</string>
     <string name="session_background_work_open_subagent_label">Deschide sesiunea subagentului</string>
     <string name="session_background_work_show_shell_label">Arată rezultatul shell-ului</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Arată obiectivul</string>
+    <string name="session_goal_following">Se urmărește obiectivul</string>
+    <string name="session_goal_paused">Obiectiv în pauză</string>
+    <string name="session_goal_reached">Obiectiv atins</string>
+    <string name="session_goal_pause">Pauză</string>
+    <string name="session_goal_resume">Reia</string>
+    <string name="session_goal_clear">Curăță</string>
+    <string name="session_goal_command_failed">Nu s-a putut actualiza obiectivul</string>
+    <string name="session_btw_show_label">Arată întrebările secundare</string>
+    <string name="session_btw_summary">Întrebări secundare</string>
+    <string name="session_btw_summary_answering">Se răspunde la o întrebare secundară</string>
+    <string name="session_btw_summary_unread">Răspuns nou la o întrebare secundară</string>
+    <string name="session_btw_summary_failed">Nu s-a putut răspunde la o întrebare secundară</string>
+    <string name="session_btw_show_answer">Arată răspunsul</string>
+    <string name="session_btw_answering">Se răspunde</string>
+    <string name="session_btw_failed">Nu s-a putut răspunde la acea întrebare</string>
+    <string name="session_btw_empty">Modelul a răspuns fără niciun text.</string>
+    <string name="session_btw_copy">Copiază răspunsul</string>
+    <string name="session_btw_forget">Uită această întrebare</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Imagine atașată</string>
     <string name="session_visual_tool_image">Imagine de la instrument</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Cost</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fișiere și linkuri</string>
-    <string name="session_always_notify">Notifică mereu</string>
-    <string name="session_always_notify_message_phone">Primește notificări pe acest telefon când un răspuns e gata, chiar și pentru mesajele trimise de pe alt dispozitiv.</string>
-    <string name="session_always_notify_message_tablet">Primește notificări pe această tabletă când un răspuns e gata, chiar și pentru mesajele trimise de pe alt dispozitiv.</string>
     <string name="session_delete_session">Șterge sesiunea</string>
     <string name="session_rename_placeholder">Titlu</string>
     <string name="session_auto_rename">Redenumește automat</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Deschide fotografia pe tot ecranul</string>
     <string name="session_attachment_image_description">Imagine atașată %1$d</string>
     <string name="session_attachment_video_description">Video atașat %1$d</string>
+    <string name="session_attachment_video_file_description">Video atașat %1$s</string>
+    <string name="session_attachment_open_video_label">Redă videoclipul pe tot ecranul</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Răspunsul tău propriu</string>
     <string name="session_answer_own_type_label">Scrie sau dictează propriul răspuns</string>
@@ -128,6 +147,7 @@
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Înapoi la sesiunea principală</string>
+    <string name="session_subagent_main_session">Sesiunea principală</string>
     <string name="session_header_open_from_catch_up_label">Deschide sesiunea și închide „La zi”</string>
     <string name="session_header_show_details_label">Arată detaliile sesiunii</string>
     <string name="session_header_idle_description">Inactivă</string>
@@ -156,9 +176,8 @@
     <string name="session_shell_load_earlier">Încarcă rezultate anterioare</string>
     <string name="session_shell_output_unavailable_title">Rezultat indisponibil</string>
     <string name="session_shell_output_unavailable_message">Serverul nu mai are rezultatul acestui shell.</string>
-    <string name="session_shell_no_output_yet_title">Încă niciun rezultat</string>
     <string name="session_shell_no_output_title">Niciun rezultat</string>
-    <string name="session_shell_no_output_yet_message">Rezultatul apare aici pe măsură ce comanda îl scrie.</string>
+    <string name="session_shell_waiting_for_output">Se așteaptă rezultatul…</string>
     <string name="session_shell_status_stopping">Se oprește…</string>
     <string name="session_shell_status_unavailable">Indisponibil</string>
     <string name="session_shell_status_interrupted">Întrerupt</string>
@@ -246,8 +265,6 @@
     <string name="session_goal_menu">Obiectiv</string>
     <string name="session_goal_open_description">Deschide obiectivul</string>
     <string name="session_goal_active_description">Obiectiv activ</string>
-    <string name="session_goal_following">Urmărește obiectivul</string>
-    <string name="session_goal_paused">Obiectiv în pauză</string>
     <string name="session_goal_complete">Obiectiv îndeplinit</string>
     <string name="session_goal_pause_click_label">Pauzează obiectivul</string>
     <string name="session_goal_resume_click_label">Reia obiectivul</string>
@@ -262,9 +279,6 @@
     <string name="session_goal_objective_label">Obiectiv</string>
     <string name="session_goal_objective_placeholder">Ce ar trebui să realizeze FlashCode?</string>
     <string name="session_goal_start">Pornește obiectivul</string>
-    <string name="session_goal_pause">Pauză</string>
-    <string name="session_goal_resume">Reia</string>
-    <string name="session_goal_clear">Șterge obiectivul</string>
     <string name="session_goal_rounds">Runda %1$d din %2$d</string>
     <string name="session_goal_stalls">Stagnări: %1$d</string>
     <string name="session_goal_reason">Motiv</string>
@@ -273,7 +287,6 @@
     <string name="session_goal_objective_required">Introdu un obiectiv.</string>
     <string name="session_goal_objective_too_long">Obiectivul trebuie să aibă cel mult %1$d caractere.</string>
     <string name="session_goal_load_failed">Obiectivul nu a putut fi încărcat: %1$s</string>
-    <string name="session_goal_command_failed">Obiectivul nu a putut fi actualizat: %1$s</string>
     <string name="session_goal_clear_title">Ștergi obiectivul?</string>
     <string name="session_goal_clear_message">Aceasta oprește obiectivul curent. Sesiunea și mesajele sale rămân.</string>
 
@@ -307,9 +320,6 @@
     <string name="session_sheet_fork_failed_title">Nu s-a putut deriva sesiunea</string>
     <string name="session_sheet_save_export_failed">Nu s-a putut salva exportul</string>
     <string name="session_sheet_export_failed_title">Nu s-a putut exporta sesiunea</string>
-    <string name="session_sheet_notifications_off_message">Activează mai întâi notificările în Setări.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Nu s-a putut activa „Notifică mereu”</string>
-    <string name="session_sheet_always_notify_off_failed_title">Nu s-a putut dezactiva „Notifică mereu”</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Serverul nu acceptă fișiere</string>
@@ -342,6 +352,9 @@
     <string name="session_starter_project_purpose">Ce face acest proiect?</string>
     <string name="session_starter_code_tour">Prezintă-mi pe scurt codul</string>
     <string name="session_starter_recent_changes">Ce s-a schimbat aici recent?</string>
+    <string name="session_starter_get_set_up">Ajută-mă să configurez OpenCode</string>
+    <string name="session_starter_what_can_you_do">Cu ce mă poți ajuta?</string>
+    <string name="session_starter_organize_plan">Ajută-mă să organizez o listă sau un plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nu s-a putut actualiza rezultatul</string>

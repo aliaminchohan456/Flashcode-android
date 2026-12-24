@@ -10,20 +10,11 @@
     <string name="app_servers_title">サーバー</string>
     <string name="app_servers_back_description">%1$sに戻る</string>
     <string name="app_server_fallback_name">サーバー</string>
-    <string name="app_connection_intro_new">%1$sからコーディングセッションを続けましょう。</string>
     <string name="app_connection_intro_returning">前回の続きを始めるか、別のパソコンとペアリングしましょう。</string>
     <string name="app_connection_enter_manually">サーバーを手動で入力</string>
     <string name="app_connection_scan_pairing_code">ペアリングコードをスキャン</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">パソコンでFlashCodeを開いて「設定 → ペアリング」に進むか、ターミナルでopencode pair --remoteを実行してください。その後、この%1$sでコードをスキャンしてください。</string>
-    <string name="app_setup_install_title">FlashCodeをまだお持ちでないですか？</string>
-    <string name="app_setup_other_ways_to_install">その他のインストール方法</string>
-    <string name="app_setup_terminal_title">またはターミナルで実行</string>
-    <string name="app_setup_terminal_detail">どのネットワークからでも使えます。</string>
-    <string name="app_setup_paste_prompt">または、表示されたリンクをコピーして</string>
-    <string name="app_setup_paste">貼り付け</string>
-    <string name="app_setup_copy_command_description">%1$sをコピー</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">接続中</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sに接続しました</string>
-    <string name="app_pairing_invalid_code">FlashCodeのペアリングコードではありません。パソコンでopencode pair --remoteを実行し、表示されたQRコードをスキャンするか、リンクを貼り付けてください。</string>
+    <string name="app_pairing_invalid_code">FlashCodeのペアリングコードではありません。FlashCodeデスクトップで「設定 › ペアリング」を開くか、opencode pair --remote を実行して、QRコードをスキャンするかリンクを貼り付けてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
-    <string name="app_pairing_loopback">このサーバーはlocalhostでのみ接続を受け付けるため、この%1$sからは接続できません。代わりにパソコンでopencode pair --remoteを実行すると、どのネットワークからでも接続できます。</string>
+    <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからはアクセスできません。どのネットワークからでも接続するには、OpenCodeデスクトップで「設定 › ペアリング」を開くか、opencode pair --remote を実行してください。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">共有先のサーバーは、この端末にはもう保存されていません。もう一度接続してから、共有し直してください。</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">`opencode pair --remote`で表示されるリンクを貼り付けてペアリングするか、FlashCodeサーバーのアドレスとパスワードを入力してください。ユーザー名は通常opencodeです。</string>
     <string name="app_server_form_hint_edit_paired">変更はこのサーバーに接続すると保存されます。このサーバーはペアリング済みのため、パスワードはセッショントークンです。変更せずに、新しいペアリングコードをスキャンしてください。</string>
     <string name="app_server_form_hint_edit">変更はこのサーバーに接続すると保存されます。</string>
+
+    <string name="app_resonance_title_connect">%1$sに接続できませんでした</string>
+    <string name="app_resonance_server_fallback_name">サーバー</string>
+    <string name="app_resonance_name_prompt">名前</string>
 </resources>

@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Prikaži pregled</string>
     <string name="media_file_show_source_description">Prikaži izvor</string>
+    <string name="media_file_markdown_too_large">Prikazuje se izvor – ova je datoteka prevelika ili presložena za pregled</string>
     <string name="media_file_unwrap_lines_description">Ne prelamaj retke</string>
     <string name="media_file_wrap_lines_description">Prelomi retke</string>
     <string name="media_file_start_pip_description">Pokreni sliku u slici</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Preuzimanje za dijeljenje</string>
     <string name="media_file_confirm_large_message">Veličina datoteke je %1$s. Preuzeti je za pregled na ovom uređaju?</string>
     <string name="media_file_download">Preuzmi</string>
+    <string name="media_file_save_to_downloads">Spremi u Preuzimanja</string>
+    <string name="media_file_saved_to_downloads">Spremljeno u Preuzimanja</string>
+    <string name="media_file_save_failed">Nije moguće spremiti datoteku u Preuzimanja.</string>
     <string name="media_file_open_in_another_app">Otvori u drugoj aplikaciji</string>
     <string name="media_file_no_app_message">Nijedna aplikacija na ovom uređaju ne može otvoriti ovu datoteku. Podijelite je da biste je spremili ili poslali drugdje.</string>
     <string name="media_file_pdf_page_description">Stranica %1$d od %2$d</string>
@@ -194,4 +198,11 @@
     <string name="media_mermaid_type_radar">Radarski grafikon</string>
     <string name="media_mermaid_type_treemap">Karta stabla</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Dodano: %1$s</string>
+    <string name="media_diff_removed_description">Uklonjeno: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Aplikacija %1$s</string>
+    <string name="media_mcp_app_loading">Učitavanje aplikacije</string>
+    <string name="media_mcp_app_failed">Nije moguće prikazati aplikaciju %1$s</string>
 </resources>

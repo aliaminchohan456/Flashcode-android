@@ -39,7 +39,6 @@
     <string name="drawer_mark_as_unread">Segna come da leggere</string>
     <string name="drawer_mute">Silenzia</string>
     <string name="drawer_unmute">Riattiva notifiche</string>
-    <string name="drawer_hide">Nascondi</string>
     <string name="drawer_unhide">Mostra</string>
     <string name="drawer_move_up">Sposta su</string>
     <string name="drawer_move_down">Sposta giù</string>
@@ -133,8 +132,6 @@
     <string name="drawer_row_unsent_sending_state">Invio</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Impossibile richiedere l\'autorizzazione. Riprova.</string>
-    <string name="drawer_notifications_open_settings_error">Impossibile aprire le impostazioni. Apri le impostazioni di Android e scegli Notifiche → FlashCode.</string>
     <string name="drawer_delete_session_error">Impossibile eliminare “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Impossibile eliminare %1$d sessione</item>
@@ -179,4 +176,22 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Aiutami a migliorare la schermata della sessione. Mostrami cosa trovi e spiega le modifiche.</string>
     <string name="drawer_appearance_preview_assistant_text">Ho trovato il problema di impaginazione in `SessionView.swift`. La trascrizione e il campo di composizione condividono l\'altezza disponibile, quindi la tastiera è un buon banco di prova.</string>
+
+    <string name="drawer_shortcuts_title">Sessioni</string>
+    <string name="drawer_shortcut_search">Cerca sessioni</string>
+    <string name="drawer_shortcut_previous">Sessione precedente</string>
+    <string name="drawer_shortcut_next">Sessione successiva</string>
+    <string name="drawer_section_open">Aperte</string>
+    <string name="drawer_section_today">Oggi</string>
+    <string name="drawer_section_older">Meno recenti</string>
+    <string name="drawer_show_all">Mostra tutto</string>
+    <string name="drawer_all_projects">Tutti i progetti</string>
+    <string name="drawer_new_session_in_project">Nuova sessione in %1$s</string>
+    <string name="drawer_button_hide_sidebar_description">Nascondi barra laterale</string>
+    <string name="drawer_button_show_sidebar_description">Mostra barra laterale</string>
+    <string name="drawer_appearance_preview_changes_heading">Cosa cambierei</string>
+    <string name="drawer_appearance_preview_change_composer">Tenere la composizione sopra la tastiera.</string>
+    <string name="drawer_appearance_preview_change_scroll">Mantenere la posizione di scorrimento mentre arriva il testo.</string>
+    <string name="drawer_appearance_preview_change_tools">Rendere **l\'avanzamento degli strumenti** facile da leggere.</string>
+    <string name="drawer_notifications_change_error">Impossibile modificare le notifiche. Riprova.</string>
 </resources>

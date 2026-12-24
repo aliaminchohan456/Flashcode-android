@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Rozwinięte</string>
     <string name="session_background_work_open_subagent_label">Otwórz sesję podagenta</string>
     <string name="session_background_work_show_shell_label">Pokaż wynik terminala</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Pokaż cel</string>
+    <string name="session_goal_following">Realizacja celu</string>
+    <string name="session_goal_paused">Cel wstrzymany</string>
+    <string name="session_goal_reached">Cel osiągnięty</string>
+    <string name="session_goal_pause">Wstrzymaj</string>
+    <string name="session_goal_resume">Wznów</string>
+    <string name="session_goal_clear">Wyczyść</string>
+    <string name="session_goal_command_failed">Nie udało się zaktualizować celu</string>
+    <string name="session_btw_show_label">Pokaż poboczne pytania</string>
+    <string name="session_btw_summary">Poboczne pytania</string>
+    <string name="session_btw_summary_answering">Odpowiadanie na poboczne pytanie</string>
+    <string name="session_btw_summary_unread">Nowa odpowiedź na poboczne pytanie</string>
+    <string name="session_btw_summary_failed">Nie udało się odpowiedzieć na poboczne pytanie</string>
+    <string name="session_btw_show_answer">Pokaż odpowiedź</string>
+    <string name="session_btw_answering">Odpowiadanie</string>
+    <string name="session_btw_failed">Nie udało się odpowiedzieć na to pytanie</string>
+    <string name="session_btw_empty">Model odpowiedział bez żadnego tekstu.</string>
+    <string name="session_btw_copy">Kopiuj odpowiedź</string>
+    <string name="session_btw_forget">Zapomnij o tym pytaniu</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Załączony obraz</string>
     <string name="session_visual_tool_image">Obraz z narzędzia</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Koszt</string>
     <string name="session_sheet_media">Multimedia</string>
     <string name="session_sheet_media_value">Pliki i linki</string>
-    <string name="session_always_notify">Zawsze powiadamiaj</string>
-    <string name="session_always_notify_message_phone">Powiadamiaj ten telefon o każdej gotowej odpowiedzi, także na wiadomości wysłane z innych urządzeń.</string>
-    <string name="session_always_notify_message_tablet">Powiadamiaj ten tablet o każdej gotowej odpowiedzi, także na wiadomości wysłane z innych urządzeń.</string>
     <string name="session_delete_session">Usuń sesję</string>
     <string name="session_rename_placeholder">Tytuł</string>
     <string name="session_auto_rename">Nazwij automatycznie</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Otwórz zdjęcie na pełnym ekranie</string>
     <string name="session_attachment_image_description">Załączony obraz %1$d</string>
     <string name="session_attachment_video_description">Załączone wideo %1$d</string>
+    <string name="session_attachment_video_file_description">Załączone wideo %1$s</string>
+    <string name="session_attachment_open_video_label">Odtwórz wideo na pełnym ekranie</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Twoja własna odpowiedź</string>
     <string name="session_answer_own_type_label">Wpisz lub podyktuj własną odpowiedź</string>
@@ -130,6 +149,7 @@
     <string name="session_message_placeholder">Wiadomość</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Wróć do głównej sesji</string>
+    <string name="session_subagent_main_session">Główna sesja</string>
     <string name="session_header_open_from_catch_up_label">Otwórz sesję i wyjdź z nadrabiania zaległości</string>
     <string name="session_header_show_details_label">Pokaż szczegóły sesji</string>
     <string name="session_header_idle_description">Bezczynny</string>
@@ -158,9 +178,8 @@
     <string name="session_shell_load_earlier">Wczytaj wcześniejsze</string>
     <string name="session_shell_output_unavailable_title">Wynik niedostępny</string>
     <string name="session_shell_output_unavailable_message">Serwer nie ma już wyniku tego terminala.</string>
-    <string name="session_shell_no_output_yet_title">Jeszcze brak wyniku</string>
     <string name="session_shell_no_output_title">Brak wyniku</string>
-    <string name="session_shell_no_output_yet_message">Wynik pojawia się tutaj w miarę wykonywania polecenia.</string>
+    <string name="session_shell_waiting_for_output">Oczekiwanie na wynik…</string>
     <string name="session_shell_status_stopping">Zatrzymywanie…</string>
     <string name="session_shell_status_unavailable">Niedostępny</string>
     <string name="session_shell_status_interrupted">Przerwano</string>
@@ -254,8 +273,6 @@
     <string name="session_goal_menu">Cel</string>
     <string name="session_goal_open_description">Otwórz cel</string>
     <string name="session_goal_active_description">Cel aktywny</string>
-    <string name="session_goal_following">Aktywny cel</string>
-    <string name="session_goal_paused">Cel wstrzymany</string>
     <string name="session_goal_complete">Cel ukończony</string>
     <string name="session_goal_pause_click_label">Wstrzymaj cel</string>
     <string name="session_goal_resume_click_label">Wznów cel</string>
@@ -270,9 +287,6 @@
     <string name="session_goal_objective_label">Cel</string>
     <string name="session_goal_objective_placeholder">Co FlashCode ma osiągnąć?</string>
     <string name="session_goal_start">Uruchom cel</string>
-    <string name="session_goal_pause">Wstrzymaj</string>
-    <string name="session_goal_resume">Wznów</string>
-    <string name="session_goal_clear">Wyczyść cel</string>
     <string name="session_goal_rounds">Runda %1$d z %2$d</string>
     <string name="session_goal_stalls">Utknięcia: %1$d</string>
     <string name="session_goal_reason">Powód</string>
@@ -281,7 +295,6 @@
     <string name="session_goal_objective_required">Wpisz cel.</string>
     <string name="session_goal_objective_too_long">Cel może mieć co najwyżej %1$d znaków.</string>
     <string name="session_goal_load_failed">Nie udało się załadować celu: %1$s</string>
-    <string name="session_goal_command_failed">Nie udało się zaktualizować celu: %1$s</string>
     <string name="session_goal_clear_title">Wyczyścić cel?</string>
     <string name="session_goal_clear_message">To zatrzyma bieżący cel. Sesja i jej wiadomości zostaną zachowane.</string>
 
@@ -315,9 +328,6 @@
     <string name="session_sheet_fork_failed_title">Nie udało się rozwidlić sesji</string>
     <string name="session_sheet_save_export_failed">Nie udało się zapisać eksportu</string>
     <string name="session_sheet_export_failed_title">Nie udało się wyeksportować sesji</string>
-    <string name="session_sheet_notifications_off_message">Najpierw włącz powiadomienia w ustawieniach.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Nie udało się włączyć opcji „Zawsze powiadamiaj”</string>
-    <string name="session_sheet_always_notify_off_failed_title">Nie udało się wyłączyć opcji „Zawsze powiadamiaj”</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Serwer nie obsługuje plików</string>
@@ -352,6 +362,9 @@
     <string name="session_starter_project_purpose">Do czego służy ten projekt?</string>
     <string name="session_starter_code_tour">Krótko oprowadź mnie po kodzie</string>
     <string name="session_starter_recent_changes">Co się tu ostatnio zmieniło?</string>
+    <string name="session_starter_get_set_up">Pomóż mi skonfigurować OpenCode</string>
+    <string name="session_starter_what_can_you_do">W czym możesz mi pomóc?</string>
+    <string name="session_starter_organize_plan">Pomóż mi uporządkować listę lub plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nie udało się odświeżyć wyniku</string>

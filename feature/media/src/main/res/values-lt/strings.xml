@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Rodyti peržiūrą</string>
     <string name="media_file_show_source_description">Rodyti šaltinį</string>
+    <string name="media_file_markdown_too_large">Rodomas šaltinis – šis failas per didelis arba per sudėtingas peržiūrai</string>
     <string name="media_file_unwrap_lines_description">Nelaužyti eilučių</string>
     <string name="media_file_wrap_lines_description">Laužyti eilutes</string>
     <string name="media_file_start_pip_description">Įjungti vaizdą vaizde</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Atsiunčiama bendrinti</string>
     <string name="media_file_confirm_large_message">Šio failo dydis – %1$s. Atsisiųsti, kad galėtumėte peržiūrėti šiame įrenginyje?</string>
     <string name="media_file_download">Atsisiųsti</string>
+    <string name="media_file_save_to_downloads">Išsaugoti atsisiuntimuose</string>
+    <string name="media_file_saved_to_downloads">Išsaugota atsisiuntimuose</string>
+    <string name="media_file_save_failed">Nepavyko išsaugoti failo atsisiuntimuose.</string>
     <string name="media_file_open_in_another_app">Atidaryti kita programa</string>
     <string name="media_file_no_app_message">Jokia šio įrenginio programa negali atidaryti šio failo. Bendrinkite jį, kad išsaugotumėte arba išsiųstumėte kitur.</string>
     <string name="media_file_pdf_page_description">Puslapis %1$d iš %2$d</string>
@@ -195,4 +199,11 @@
     <string name="media_mermaid_type_radar">Radaro diagrama</string>
     <string name="media_mermaid_type_treemap">Medžio žemėlapis</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Pridėta: %1$s</string>
+    <string name="media_diff_removed_description">Pašalinta: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s programa</string>
+    <string name="media_mcp_app_loading">Įkeliama programa</string>
+    <string name="media_mcp_app_failed">Nepavyko parodyti %1$s programos</string>
 </resources>

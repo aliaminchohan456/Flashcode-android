@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Dostignuto ograničenje učestalosti zahtjeva</string>
     <string name="server_run_error_quota">Dostignut limit korištenja</string>
     <string name="server_run_error_auth">Provajder je odbio API ključ</string>
-    <string name="server_run_error_context_overflow">Sesija je preduga za ovaj model</string>
     <string name="server_run_error_invalid_request">Provajder je odbio zahtjev</string>
     <string name="server_run_error_overloaded">Model je preopterećen</string>
     <string name="server_run_error_internal">Došlo je do problema kod provajdera</string>
@@ -111,9 +110,8 @@
     <string name="server_error_load_server_details">Nije moguće učitati detalje servera</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Ponovo pokreni `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ovaj server ne podržava linkove za uparivanje. Ažuriraj FlashCode na računaru ili unesi server ručno.</string>
-    <string name="server_error_notification_previews_need_https">Šifrirani pregledi obavještenja zahtijevaju HTTPS vezu sa serverom.</string>
+    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Linkovi za uparivanje važe samo jednom i brzo ističu — pregledi linkova u Porukama ili Slacku mogu ih iskoristiti. Uzmi novi kod u Postavke › Uparivanje u aplikaciji OpenCode Desktop ili pokreni `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Uparivanje nije uspjelo jer ovaj server ne podržava linkove za uparivanje. Ažuriraj FlashCode Desktop ili CLI na svom računaru, ili unesi server ručno.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesi važeći HTTP ili HTTPS URL servera.</string>
@@ -129,7 +127,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nije moguće učitati projekte i sesije</string>
     <string name="server_error_load_session_family">Nije moguće učitati grupu povezanih sesija</string>
-    <string name="server_error_update_session">Nije moguće ažurirati sesiju</string>
     <string name="server_error_load_session_ancestry">Nije moguće učitati nadređene sesije aktivne sesije</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -211,4 +208,23 @@
     <string name="server_model_variant_max">Maksimalno</string>
     <string name="server_delivery_steering">Usmjeravanje</string>
     <string name="server_delivery_queued">Na čekanju</string>
+
+    <string name="server_run_error_free_limit">Današnje besplatne poruke su iskorištene.</string>
+    <string name="server_run_error_free_limit_reset">Današnje besplatne poruke su iskorištene. Resetuju se u %1$s.</string>
+    <string name="server_run_error_go_limit">Dostignut je tvoj limit korištenja za OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Dostignut je tvoj limit korištenja za OpenCode Go. Resetuje se u %1$s.</string>
+    <string name="server_run_error_budget_limit">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani dok se ne resetuje · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_budget_limit_reset">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani do %1$s · besplatni modeli i dalje rade</string>
+    <string name="server_run_error_model_budget_limit">Budžet modela je dostignut · ovaj model je pauziran dok se ne resetuje</string>
+    <string name="server_run_error_model_budget_limit_reset">Budžet modela je dostignut · ovaj model je pauziran do %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode server</string>
+    <string name="server_error_response_too_large">Odgovor servera je prevelik za ovaj uređaj.</string>
+    <string name="server_error_message_too_large">Ova poruka je prevelika za slanje s ovog uređaja.</string>
+    <string name="server_project_home">Početni folder</string>
+    <string name="server_model_variant_minimal">Minimalno</string>
+    <string name="server_model_variant_low">Nisko</string>
+    <string name="server_model_variant_medium">Srednje</string>
+    <string name="server_model_variant_high">Visoko</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Razmišljanje</string>
 </resources>

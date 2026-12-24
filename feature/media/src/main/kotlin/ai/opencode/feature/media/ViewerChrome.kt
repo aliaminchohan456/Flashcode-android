@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
@@ -68,6 +69,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -80,6 +82,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -201,7 +204,7 @@ private fun ChromeBottom(model: ViewerChromeModel, safe: WindowInsets, onTouch: 
         model.movie?.let { MovieSeekBar(it, onTouch) }
         if (model.count > 1) PageDots(model.index, model.count, Modifier.padding(top = 8.dp, bottom = 4.dp))
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
+            Modifier.widthIn(max = TranscriptMetrics.readableColumnWidth).fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -305,6 +308,7 @@ private fun MovieSeekBar(player: Player, onTouch: () -> Unit) {
     val positionDescription = stringResource(R.string.media_video_position_description)
     val positionText = timeText((fraction * duration).toLong())
     val durationText = timeText(duration)
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(28.dp)) {
             if (held) {
@@ -364,6 +368,7 @@ private fun MovieSeekBar(player: Player, onTouch: () -> Unit) {
             TimeLabel(positionText, Modifier.weight(1f))
             TimeLabel(durationText, Modifier)
         }
+    }
     }
 }
 

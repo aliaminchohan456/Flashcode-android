@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Dosiahnutý limit frekvencie požiadaviek</string>
     <string name="server_run_error_quota">Dosiahnutý limit používania</string>
     <string name="server_run_error_auth">Poskytovateľ odmietol API kľúč</string>
-    <string name="server_run_error_context_overflow">Relácia je pre tento model príliš dlhá</string>
     <string name="server_run_error_invalid_request">Poskytovateľ odmietol požiadavku</string>
     <string name="server_run_error_overloaded">Model je preťažený</string>
     <string name="server_run_error_internal">U poskytovateľa nastal problém</string>
@@ -117,9 +116,8 @@
     <string name="server_error_load_server_details">Nepodarilo sa načítať podrobnosti o serveri</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Platnosť tohto párovacieho kódu vypršala alebo už bol použitý. Spustite znova `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovacie odkazy. Aktualizujte FlashCode v počítači alebo zadajte server ručne.</string>
-    <string name="server_error_notification_previews_need_https">Šifrované náhľady upozornení vyžadujú pripojenie k serveru cez HTTPS.</string>
+    <string name="server_error_pairing_expired">Tento párovací kód vypršal alebo už bol použitý. Párovacie odkazy fungujú len raz a rýchlo vypršia – náhľady odkazov v Správach alebo Slacku ich môžu spotrebovať. Získajte nový kód cez Nastavenia › Párovanie v OpenCode Desktop alebo spustite `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Nepodarilo sa spárovať, pretože tento server nepodporuje párovacie odkazy. Aktualizujte FlashCode Desktop alebo CLI na počítači, prípadne zadajte server ručne.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadajte platnú HTTP alebo HTTPS URL servera.</string>
@@ -135,7 +133,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nepodarilo sa načítať projekty a relácie</string>
     <string name="server_error_load_session_family">Nepodarilo sa načítať súvisiace relácie</string>
-    <string name="server_error_update_session">Nepodarilo sa aktualizovať reláciu</string>
     <string name="server_error_load_session_ancestry">Nepodarilo sa načítať nadradené relácie aktívnej relácie</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -224,4 +221,23 @@
     <string name="server_model_variant_max">Maximum</string>
     <string name="server_delivery_steering">Usmerňovanie</string>
     <string name="server_delivery_queued">Zaradené do fronty</string>
+
+    <string name="server_run_error_free_limit">Vyčerpali ste dnešné bezplatné správy.</string>
+    <string name="server_run_error_free_limit_reset">Vyčerpali ste dnešné bezplatné správy. Obnovia sa o %1$s.</string>
+    <string name="server_run_error_go_limit">Dosiahli ste limit používania OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Dosiahli ste limit používania OpenCode Go. Obnoví sa o %1$s.</string>
+    <string name="server_run_error_budget_limit">Rozpočet pracovného priestoru vyčerpaný · platené modely pozastavené do obnovenia · bezplatné modely stále fungujú</string>
+    <string name="server_run_error_budget_limit_reset">Rozpočet pracovného priestoru vyčerpaný · platené modely pozastavené do %1$s · bezplatné modely stále fungujú</string>
+    <string name="server_run_error_model_budget_limit">Rozpočet modelu vyčerpaný · tento model je pozastavený do obnovenia</string>
+    <string name="server_run_error_model_budget_limit_reset">Rozpočet modelu vyčerpaný · tento model je pozastavený do %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
+    <string name="server_error_response_too_large">Odpoveď servera je pre toto zariadenie príliš veľká.</string>
+    <string name="server_error_message_too_large">Táto správa je príliš veľká na odoslanie z tohto zariadenia.</string>
+    <string name="server_project_home">Domov</string>
+    <string name="server_model_variant_minimal">Minimálna</string>
+    <string name="server_model_variant_low">Nízka</string>
+    <string name="server_model_variant_medium">Stredná</string>
+    <string name="server_model_variant_high">Vysoká</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Premýšľanie</string>
 </resources>

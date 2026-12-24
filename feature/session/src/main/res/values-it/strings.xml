@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Espanso</string>
     <string name="session_background_work_open_subagent_label">Apri la sessione del subagente</string>
     <string name="session_background_work_show_shell_label">Mostra l\'output della shell</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Mostra l\'obiettivo</string>
+    <string name="session_goal_following">Obiettivo in corso</string>
+    <string name="session_goal_paused">Obiettivo in pausa</string>
+    <string name="session_goal_reached">Obiettivo raggiunto</string>
+    <string name="session_goal_pause">Pausa</string>
+    <string name="session_goal_resume">Riprendi</string>
+    <string name="session_goal_clear">Cancella</string>
+    <string name="session_goal_command_failed">Impossibile aggiornare l\'obiettivo</string>
+    <string name="session_btw_show_label">Mostra domande a parte</string>
+    <string name="session_btw_summary">Domande a parte</string>
+    <string name="session_btw_summary_answering">Sta rispondendo a una domanda a parte</string>
+    <string name="session_btw_summary_unread">Nuova risposta a una domanda a parte</string>
+    <string name="session_btw_summary_failed">Impossibile rispondere a una domanda a parte</string>
+    <string name="session_btw_show_answer">Mostra la risposta</string>
+    <string name="session_btw_answering">Risposta in corso</string>
+    <string name="session_btw_failed">Impossibile rispondere a questa domanda</string>
+    <string name="session_btw_empty">Il modello ha risposto senza alcun testo.</string>
+    <string name="session_btw_copy">Copia la risposta</string>
+    <string name="session_btw_forget">Dimentica questa domanda</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Immagine allegata</string>
     <string name="session_visual_tool_image">Immagine dello strumento</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Costo</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">File e link</string>
-    <string name="session_always_notify">Notifica sempre</string>
-    <string name="session_always_notify_message_phone">Ricevi una notifica su questo telefono al termine di ogni risposta, anche ai messaggi inviati da altri dispositivi.</string>
-    <string name="session_always_notify_message_tablet">Ricevi una notifica su questo tablet al termine di ogni risposta, anche ai messaggi inviati da altri dispositivi.</string>
     <string name="session_delete_session">Elimina sessione</string>
     <string name="session_rename_placeholder">Titolo</string>
     <string name="session_auto_rename">Rinomina automaticamente</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Apri la foto a schermo intero</string>
     <string name="session_attachment_image_description">Immagine allegata %1$d</string>
     <string name="session_attachment_video_description">Video allegato %1$d</string>
+    <string name="session_attachment_video_file_description">Video allegato %1$s</string>
+    <string name="session_attachment_open_video_label">Riproduci il video a schermo intero</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">La tua risposta</string>
     <string name="session_answer_own_type_label">Scrivi o detta la tua risposta</string>
@@ -128,6 +147,7 @@
     <string name="session_message_placeholder">Messaggio</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Torna alla sessione principale</string>
+    <string name="session_subagent_main_session">Sessione principale</string>
     <string name="session_header_open_from_catch_up_label">Apri la sessione ed esci da Mettiti in pari</string>
     <string name="session_header_show_details_label">Mostra dettagli della sessione</string>
     <string name="session_header_idle_description">In attesa</string>
@@ -156,9 +176,8 @@
     <string name="session_shell_load_earlier">Carica precedenti</string>
     <string name="session_shell_output_unavailable_title">Output non disponibile</string>
     <string name="session_shell_output_unavailable_message">Il server non ha più l\'output di questa shell.</string>
-    <string name="session_shell_no_output_yet_title">Ancora nessun output</string>
     <string name="session_shell_no_output_title">Nessun output</string>
-    <string name="session_shell_no_output_yet_message">L\'output appare qui man mano che il comando lo genera.</string>
+    <string name="session_shell_waiting_for_output">In attesa di output…</string>
     <string name="session_shell_status_stopping">Interruzione in corso…</string>
     <string name="session_shell_status_unavailable">Non disponibile</string>
     <string name="session_shell_status_interrupted">Interrotto</string>
@@ -246,8 +265,6 @@
     <string name="session_goal_menu">Obiettivo</string>
     <string name="session_goal_open_description">Apri obiettivo</string>
     <string name="session_goal_active_description">Obiettivo attivo</string>
-    <string name="session_goal_following">Obiettivo attivo</string>
-    <string name="session_goal_paused">Obiettivo in pausa</string>
     <string name="session_goal_complete">Obiettivo completato</string>
     <string name="session_goal_pause_click_label">Metti in pausa</string>
     <string name="session_goal_resume_click_label">Riprendi obiettivo</string>
@@ -262,9 +279,6 @@
     <string name="session_goal_objective_label">Obiettivo</string>
     <string name="session_goal_objective_placeholder">Cosa deve fare FlashCode?</string>
     <string name="session_goal_start">Avvia obiettivo</string>
-    <string name="session_goal_pause">Pausa</string>
-    <string name="session_goal_resume">Riprendi</string>
-    <string name="session_goal_clear">Cancella obiettivo</string>
     <string name="session_goal_rounds">Ciclo %1$d di %2$d</string>
     <string name="session_goal_stalls">Cicli senza progressi: %1$d</string>
     <string name="session_goal_reason">Motivo</string>
@@ -273,7 +287,6 @@
     <string name="session_goal_objective_required">Inserisci un obiettivo.</string>
     <string name="session_goal_objective_too_long">Limita l’obiettivo a %1$d caratteri.</string>
     <string name="session_goal_load_failed">Impossibile caricare l’obiettivo: %1$s</string>
-    <string name="session_goal_command_failed">Impossibile aggiornare l’obiettivo: %1$s</string>
     <string name="session_goal_clear_title">Cancellare l’obiettivo?</string>
     <string name="session_goal_clear_message">Questo interrompe l’obiettivo attuale. La sessione e i suoi messaggi rimangono.</string>
 
@@ -307,9 +320,6 @@
     <string name="session_sheet_fork_failed_title">Impossibile creare una nuova sessione</string>
     <string name="session_sheet_save_export_failed">Impossibile salvare l\'esportazione</string>
     <string name="session_sheet_export_failed_title">Impossibile esportare la sessione</string>
-    <string name="session_sheet_notifications_off_message">Prima attiva le notifiche nelle impostazioni.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Impossibile attivare “Notifica sempre”</string>
-    <string name="session_sheet_always_notify_off_failed_title">Impossibile disattivare “Notifica sempre”</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Il server non supporta i file</string>
@@ -342,6 +352,9 @@
     <string name="session_starter_project_purpose">A cosa serve questo progetto?</string>
     <string name="session_starter_code_tour">Fammi una breve panoramica del codice</string>
     <string name="session_starter_recent_changes">Cosa è cambiato qui di recente?</string>
+    <string name="session_starter_get_set_up">Aiutami a configurare OpenCode</string>
+    <string name="session_starter_what_can_you_do">In cosa puoi aiutarmi?</string>
+    <string name="session_starter_organize_plan">Aiutami a organizzare una lista o un piano</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Impossibile aggiornare l\'output</string>

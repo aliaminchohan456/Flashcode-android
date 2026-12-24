@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">སྔོན་ལྟ་སྟོན།</string>
     <string name="media_file_show_source_description">འབྱུང་ཁུངས་སྟོན།</string>
+    <string name="media_file_markdown_too_large">འབྱུང་ཁུངས་སྟོན་དོ། ཡིག་སྣོད་འདི་སྔོན་ལྟ་འབད་ནི་ལུ་སྦོམ་དྲགས་ཡང་ན་རྙོག་འཛིང་ཆེ་དྲགས་པས།</string>
     <string name="media_file_unwrap_lines_description">གྲལ་ཐིག་མ་བལྟབ།</string>
     <string name="media_file_wrap_lines_description">གྲལ་ཐིག་བལྟབ།</string>
     <string name="media_file_start_pip_description">པར་ནང་པར་འགོ་བཙུགས།</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">བགོ་བཤའ་རྐྱབ་ནི་ལུ་ཕབ་ལེན་འབད་དོ།</string>
     <string name="media_file_confirm_large_message">ཡིག་སྣོད་འདི་ %1$s ཨིན། ཐབས་འཕྲུལ་འདི་ནང་བལྟ་ནི་ལུ་ཕབ་ལེན་འབད་ནི་ཨིན་ན?</string>
     <string name="media_file_download">ཕབ་ལེན་འབད།</string>
+    <string name="media_file_save_to_downloads">ཕབ་ལེན་ཚུ་ནང་སྲུང་སྐྱོབས་འབད།</string>
+    <string name="media_file_saved_to_downloads">ཕབ་ལེན་ཚུ་ནང་བསྲུངས་ཡོདཔ།</string>
+    <string name="media_file_save_failed">ཡིག་སྣོད་འདི་ཕབ་ལེན་ཚུ་ནང་སྲུང་སྐྱོབས་འབད་མ་ཚུགས།</string>
     <string name="media_file_open_in_another_app">གློག་རིམ་གཞན་ནང་ཁ་ཕྱེ།</string>
     <string name="media_file_no_app_message">ཐབས་འཕྲུལ་འདི་ནང་ཡིག་སྣོད་འདི་ཁ་ཕྱེ་ཚུགས་པའི་གློག་རིམ་མེད། སྲུང་བཞག་འབད་ནི་ཡང་ན་གཞན་ཁར་གཏང་ནི་ལུ་བགོ་བཤའ་རྐྱབས།</string>
     <string name="media_file_pdf_page_description">ཤོག་ངོས་ %2$d ལས་ %1$d</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">རེ་ཌར་རི་མོ།</string>
     <string name="media_mermaid_type_treemap">ཤིང་སྡོང་ས་ཁྲ།</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">ཁ་སྐོང་བརྐྱབ་: %1$s</string>
+    <string name="media_diff_removed_description">བཏོན་གཏང་ཡོདཔ་: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s གློག་རིམ།</string>
+    <string name="media_mcp_app_loading">གློག་རིམ་མངོན་གསལ་འབད་དོ།</string>
+    <string name="media_mcp_app_failed">%1$s གློག་རིམ་སྟོན་མ་ཚུགས།</string>
 </resources>

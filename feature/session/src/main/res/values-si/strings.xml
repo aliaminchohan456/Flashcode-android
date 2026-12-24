@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">දිග හැර ඇත</string>
     <string name="session_background_work_open_subagent_label">උප නියෝජිතයාගේ සැසිය විවෘත කරන්න</string>
     <string name="session_background_work_show_shell_label">ෂෙල් ප්‍රතිදානය පෙන්වන්න</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">ඉලක්කය පෙන්වන්න</string>
+    <string name="session_goal_following">ඉලක්කය අනුගමනය කරමින්</string>
+    <string name="session_goal_paused">ඉලක්කය විරාම කර ඇත</string>
+    <string name="session_goal_reached">ඉලක්කයට ළඟා විය</string>
+    <string name="session_goal_pause">විරාම කරන්න</string>
+    <string name="session_goal_resume">නැවත අරඹන්න</string>
+    <string name="session_goal_clear">හිස් කරන්න</string>
+    <string name="session_goal_command_failed">ඉලක්කය යාවත්කාලීන කිරීමට නොහැකි විය</string>
+    <string name="session_btw_show_label">අතුරු ප්‍රශ්න පෙන්වන්න</string>
+    <string name="session_btw_summary">අතුරු ප්‍රශ්න</string>
+    <string name="session_btw_summary_answering">අතුරු ප්‍රශ්නයකට පිළිතුරු දෙමින්</string>
+    <string name="session_btw_summary_unread">අතුරු ප්‍රශ්නයකට නව පිළිතුරක්</string>
+    <string name="session_btw_summary_failed">අතුරු ප්‍රශ්නයකට පිළිතුරු දීමට නොහැකි විය</string>
+    <string name="session_btw_show_answer">පිළිතුර පෙන්වන්න</string>
+    <string name="session_btw_answering">පිළිතුරු දෙමින්</string>
+    <string name="session_btw_failed">එම ප්‍රශ්නයට පිළිතුරු දීමට නොහැකි විය</string>
+    <string name="session_btw_empty">ආකෘතිය කිසිදු පෙළක් නොමැතිව පිළිතුරු දුන්නේය.</string>
+    <string name="session_btw_copy">පිළිතුර පිටපත් කරන්න</string>
+    <string name="session_btw_forget">මෙම ප්‍රශ්නය අමතක කරන්න</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">අමුණා ඇති රූපය</string>
     <string name="session_visual_tool_image">මෙවලම් රූපය</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">වියදම</string>
     <string name="session_sheet_media">මාධ්‍ය</string>
     <string name="session_sheet_media_value">ගොනු සහ සබැඳි</string>
-    <string name="session_always_notify">සැමවිටම දැනුම් දෙන්න</string>
-    <string name="session_always_notify_message_phone">මෙතැනින් නොයැවූ පණිවිඩවලට ලැබෙන ප්‍රතිචාර ඇතුළුව, ප්‍රතිචාරයක් අවසන් වන සෑම විටම මේ දුරකථනයට දැනුම් දෙන්න.</string>
-    <string name="session_always_notify_message_tablet">මෙතැනින් නොයැවූ පණිවිඩවලට ලැබෙන ප්‍රතිචාර ඇතුළුව, ප්‍රතිචාරයක් අවසන් වන සෑම විටම මේ ටැබ්ලටයට දැනුම් දෙන්න.</string>
     <string name="session_delete_session">සැසිය මකන්න</string>
     <string name="session_rename_placeholder">මාතෘකාව</string>
     <string name="session_auto_rename">ස්වයංක්‍රීයව නැවත නම් කරන්න</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">ඡායාරූපය සම්පූර්ණ තිරයේ විවෘත කරන්න</string>
     <string name="session_attachment_image_description">රූප ඇමුණුම %1$d</string>
     <string name="session_attachment_video_description">වීඩියෝ ඇමුණුම %1$d</string>
+    <string name="session_attachment_video_file_description">වීඩියෝ ඇමුණුම %1$s</string>
+    <string name="session_attachment_open_video_label">වීඩියෝව පූර්ණ තිරයෙන් වාදනය කරන්න</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ඔබේම පිළිතුර</string>
     <string name="session_answer_own_type_label">ඔබේම පිළිතුර ටයිප් කරන්න හෝ හඬින් කියන්න</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">පණිවිඩය</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ප්‍රධාන සැසිය වෙත ආපසු</string>
+    <string name="session_subagent_main_session">ප්‍රධාන සැසිය</string>
     <string name="session_header_open_from_catch_up_label">සැසිය විවෘත කර අලුත් දේ බැලීමෙන් ඉවත් වන්න</string>
     <string name="session_header_show_details_label">සැසි විස්තර පෙන්වන්න</string>
     <string name="session_header_idle_description">නිෂ්ක්‍රීයයි</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">පෙර දේ පූරණය කරන්න</string>
     <string name="session_shell_output_unavailable_title">ප්‍රතිදානය නොමැත</string>
     <string name="session_shell_output_unavailable_message">මෙම ෂෙල් ප්‍රතිදානය තවදුරටත් සේවාදායකයේ නැත.</string>
-    <string name="session_shell_no_output_yet_title">තවම ප්‍රතිදානයක් නැත</string>
     <string name="session_shell_no_output_title">ප්‍රතිදානයක් නැත</string>
-    <string name="session_shell_no_output_yet_message">විධානයෙන් ප්‍රතිදානය ලැබෙන විට මෙහි පෙන්වයි.</string>
+    <string name="session_shell_waiting_for_output">ප්‍රතිදානය සඳහා රැඳී සිටිමින්…</string>
     <string name="session_shell_status_stopping">නවත්වමින්…</string>
     <string name="session_shell_status_unavailable">ලබාගත නොහැකියි</string>
     <string name="session_shell_status_interrupted">බාධා කළා</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">ඉලක්කය</string>
     <string name="session_goal_open_description">ඉලක්කය විවෘත කරන්න</string>
     <string name="session_goal_active_description">ඉලක්කය සක්‍රීයයි</string>
-    <string name="session_goal_following">සක්‍රීය ඉලක්කය</string>
-    <string name="session_goal_paused">විරාම ඉලක්කය</string>
     <string name="session_goal_complete">සම්පූර්ණ ඉලක්කය</string>
     <string name="session_goal_pause_click_label">ඉලක්කය විරාම කරන්න</string>
     <string name="session_goal_resume_click_label">ඉලක්කය නැවත ආරම්භ කරන්න</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">ඉලක්කය</string>
     <string name="session_goal_objective_placeholder">FlashCode මොකක් කළ යුතුද?</string>
     <string name="session_goal_start">ඉලක්කය අරඹන්න</string>
-    <string name="session_goal_pause">විරාම ගන්න</string>
-    <string name="session_goal_resume">නැවත අරඹන්න</string>
-    <string name="session_goal_clear">ඉලක්කය ඉවත් කරන්න</string>
     <string name="session_goal_rounds">රවුන්ඩ් %1$d / %2$d</string>
     <string name="session_goal_stalls">නවතීම්: %1$d</string>
     <string name="session_goal_reason">හේතුව</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">ඉලක්කයක් ඇතුළත් කරන්න.</string>
     <string name="session_goal_objective_too_long">ඉලක්කය අකුරු %1$dක් හෝ ඊට අඩුව තිබිය යුතුය.</string>
     <string name="session_goal_load_failed">ඉලක්කය පූර්ණය කළ නොහැක: %1$s</string>
-    <string name="session_goal_command_failed">ඉලක්කය යාවත් කළ නොහැක: %1$s</string>
     <string name="session_goal_clear_title">ඉලක්කය ඉවත් කරන්නද?</string>
     <string name="session_goal_clear_message">මෙය වර්තමාන ඉලක්කය නවත්වයි. සැසිය සහ පණිවිඩ තිබේ.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">සැසිය ෆෝක් කිරීමට නොහැකි විය</string>
     <string name="session_sheet_save_export_failed">අපනයනය සුරැකීමට නොහැකි විය</string>
     <string name="session_sheet_export_failed_title">සැසිය අපනයනය කිරීමට නොහැකි විය</string>
-    <string name="session_sheet_notifications_off_message">පළමුව සැකසීම් තුළ දැනුම්දීම් සක්‍රිය කරන්න.</string>
-    <string name="session_sheet_always_notify_on_failed_title">සැමවිටම දැනුම් දීම සක්‍රිය කිරීමට නොහැකි විය</string>
-    <string name="session_sheet_always_notify_off_failed_title">සැමවිටම දැනුම් දීම අක්‍රිය කිරීමට නොහැකි විය</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">සේවාදායකය ගොනුවලට සහය නොදක්වයි</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">මේ ව්යාපෘතියෙන් මොකක්ද කරන්නේ?</string>
     <string name="session_starter_code_tour">කේතය ගැන කෙටි හැඳින්වීමක් දෙන්න</string>
     <string name="session_starter_recent_changes">මෑතකදී මෙහි වෙනස් වුණේ මොනවාද?</string>
+    <string name="session_starter_get_set_up">OpenCode සකසා ගැනීමට මට උදව් කරන්න</string>
+    <string name="session_starter_what_can_you_do">ඔබට මට උදව් කළ හැක්කේ මොනවාටද?</string>
+    <string name="session_starter_organize_plan">ලැයිස්තුවක් හෝ සැලැස්මක් සංවිධානය කිරීමට මට උදව් කරන්න</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ප්‍රතිදානය නැවුම් කිරීමට නොහැකි විය</string>

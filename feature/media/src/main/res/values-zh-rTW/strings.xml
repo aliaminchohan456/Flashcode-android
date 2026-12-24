@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">顯示預覽</string>
     <string name="media_file_show_source_description">顯示原始內容</string>
+    <string name="media_file_markdown_too_large">目前顯示原始內容：此檔案太大或太複雜，無法預覽</string>
     <string name="media_file_unwrap_lines_description">不自動換行</string>
     <string name="media_file_wrap_lines_description">自動換行</string>
     <string name="media_file_start_pip_description">啟動子母畫面</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">正在下載以供分享</string>
     <string name="media_file_confirm_large_message">此檔案大小為 %1$s。要下載到此裝置上檢視嗎？</string>
     <string name="media_file_download">下載</string>
+    <string name="media_file_save_to_downloads">儲存至下載</string>
+    <string name="media_file_saved_to_downloads">已儲存至下載</string>
+    <string name="media_file_save_failed">無法將檔案儲存至下載。</string>
     <string name="media_file_open_in_another_app">使用其他應用程式開啟</string>
     <string name="media_file_no_app_message">此裝置上沒有可開啟此檔案的應用程式。你可以透過分享來儲存檔案或傳送到其他地方。</string>
     <string name="media_file_pdf_page_description">第 %1$d 頁，共 %2$d 頁</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">雷達圖</string>
     <string name="media_mermaid_type_treemap">矩形式樹狀圖</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">已新增：%1$s</string>
+    <string name="media_diff_removed_description">已移除：%1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s 應用程式</string>
+    <string name="media_mcp_app_loading">正在載入應用程式</string>
+    <string name="media_mcp_app_failed">無法顯示 %1$s 應用程式</string>
 </resources>

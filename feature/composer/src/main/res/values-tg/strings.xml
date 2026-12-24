@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Сатрҳоро шиканед</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Барои инҳо дигар намепурсад</string>
     <string name="composer_request_always_allow">Ҳамеша иҷозат диҳед</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Тафсилотро пинҳон кунед</string>
     <string name="composer_request_summary_show_command_action">Фармони пурраро нишон диҳед</string>
     <string name="composer_request_summary_show_details_action">Тафсилоти пурраро нишон диҳед</string>
-    <string name="composer_request_show_scope_action">Нишон диҳед, ки барои чӣ дигар намепурсад</string>
     <string name="composer_request_allow_once">Як бор иҷозат диҳед</string>
     <string name="composer_request_sending_description">Фиристода мешавад</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Маҳорат</string>
     <string name="composer_autocomplete_subagent">Зер-агент</string>
     <string name="composer_autocomplete_command">Фармон</string>
+    <string name="composer_autocomplete_btw">Саволи алоҳида диҳед</string>
+    <string name="composer_autocomplete_connect">Таъминкунандаро пайваст кунед</string>
     <string name="composer_autocomplete_no_matches">Барои «%1$s» мувофиқат нест</string>
     <string name="composer_autocomplete_skill_description">Маҳорат, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Зер-агент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Папка, %1$s</string>
     <string name="composer_autocomplete_session_description">Сессия, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Фармон, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Фармон, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Бор карда мешавад, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Илова карда шуд: %1$s</string>
-    <string name="composer_diff_removed_description">Хориҷ карда шуд: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Рад кардани дархост нашуд</string>
     <string name="composer_request_answer_failed">Фиристодани ҷавоб нашуд</string>

@@ -10,20 +10,11 @@
     <string name="app_servers_title">ເຊີບເວີ</string>
     <string name="app_servers_back_description">ກັບໄປທີ່ %1$s</string>
     <string name="app_server_fallback_name">ເຊີບເວີ</string>
-    <string name="app_connection_intro_new">ສືບຕໍ່ເຊດຊັນຂຽນໂຄດຈາກ %1$s ຂອງເຈົ້າ.</string>
     <string name="app_connection_intro_returning">ສືບຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້ ຫຼື ຈັບຄູ່ກັບຄອມພິວເຕີອີກເຄື່ອງ.</string>
     <string name="app_connection_enter_manually">ປ້ອນເຊີບເວີເອງ</string>
     <string name="app_connection_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">ໃນຄອມພິວເຕີ, ເປີດ FlashCode ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຫຼື ແລ່ນ opencode pair --remote ໃນສະຖານີ. ຈາກນັ້ນສະແກນລະຫັດດ້ວຍ %1$s ນີ້.</string>
-    <string name="app_setup_install_title">ຍັງບໍ່ມີ FlashCode ເທື່ອບໍ?</string>
-    <string name="app_setup_other_ways_to_install">ວິທີຕິດຕັ້ງອື່ນໆ</string>
-    <string name="app_setup_terminal_title">ຫຼື ແລ່ນຄຳສັ່ງນີ້ໃນສະຖານີ</string>
-    <string name="app_setup_terminal_detail">ໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
-    <string name="app_setup_paste_prompt">ຫຼື ສຳເນົາລິ້ງທີ່ສະແດງອອກມາ ແລ້ວ</string>
-    <string name="app_setup_paste">ວາງ</string>
-    <string name="app_setup_copy_command_description">ສຳເນົາ %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">ກຳລັງເຊື່ອມຕໍ່</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
-    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ FlashCode. ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ສະແດງຂຶ້ນ.</string>
+    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ຂອງ FlashCode. ເປີດ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ FlashCode ເດັສທັອບ ຫຼື ແລ່ນ opencode pair --remote ແລ້ວສະແກນລະຫັດ QR ຫຼື ວາງລິ້ງ.</string>
     <string name="app_pairing_unusable_address">ໃຊ້ “%1$s” ຈາກລະຫັດຈັບຄູ່ນີ້ບໍ່ໄດ້: ມັນ%2$s.</string>
-    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ຜ່ານ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າແທນ ເພື່ອໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
+    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ສະເພາະໃນ localhost ດັ່ງນັ້ນ %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ເປີດ ການຕັ້ງຄ່າ › ການຈັບຄູ່ ໃນ OpenCode ເດັສທັອບ ຫຼື ແລ່ນ opencode pair --remote ເພື່ອເຊື່ອມຕໍ່ຈາກທຸກເຄືອຂ່າຍ.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ເຊີບເວີທີ່ເຈົ້າແບ່ງປັນໄປຫາບໍ່ໄດ້ບັນທຶກໄວ້ໃນອຸປະກອນນີ້ແລ້ວ. ເຊື່ອມຕໍ່ອີກຄັ້ງ ແລ້ວແບ່ງປັນໃໝ່.</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">ວາງລິ້ງທີ່ `opencode pair --remote` ສະແດງເພື່ອຈັບຄູ່ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານຂອງເຊີບເວີ FlashCode ຂອງເຈົ້າ. ຊື່ຜູ້ໃຊ້ສ່ວນໃຫຍ່ແມ່ນ opencode.</string>
     <string name="app_server_form_hint_edit_paired">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່. ເຊີບເວີນີ້ເຄີຍຈັບຄູ່ແລ້ວ, ລະຫັດຜ່ານຈຶ່ງເປັນໂທເຄັນເຊດຊັນ; ໃຫ້ສະແກນລະຫັດຈັບຄູ່ໃໝ່ແທນການປ່ຽນມັນ.</string>
     <string name="app_server_form_hint_edit">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່.</string>
+
+    <string name="app_resonance_title_connect">ເຊື່ອມຕໍ່ກັບ %1$s ບໍ່ໄດ້</string>
+    <string name="app_resonance_server_fallback_name">ເຊີບເວີ</string>
+    <string name="app_resonance_name_prompt">ຊື່</string>
 </resources>

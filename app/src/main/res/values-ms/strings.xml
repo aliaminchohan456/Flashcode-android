@@ -10,20 +10,11 @@
     <string name="app_servers_title">Pelayan</string>
     <string name="app_servers_back_description">Kembali ke %1$s</string>
     <string name="app_server_fallback_name">pelayan</string>
-    <string name="app_connection_intro_new">Teruskan sesi pengekodan anda dari %1$s anda.</string>
     <string name="app_connection_intro_returning">Sambung dari tempat anda berhenti, atau pasangkan komputer lain.</string>
     <string name="app_connection_enter_manually">Masukkan pelayan secara manual</string>
     <string name="app_connection_scan_pairing_code">Imbas kod pemasangan</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Pada komputer anda, buka FlashCode dan pergi ke Tetapan → Pemasangan, atau jalankan opencode pair --remote dalam terminal. Kemudian imbas kod dengan %1$s ini.</string>
-    <string name="app_setup_install_title">Belum ada FlashCode?</string>
-    <string name="app_setup_other_ways_to_install">Cara lain untuk memasang</string>
-    <string name="app_setup_terminal_title">Atau jalankan ini dalam terminal</string>
-    <string name="app_setup_terminal_detail">Boleh digunakan dari mana-mana rangkaian.</string>
-    <string name="app_setup_paste_prompt">Atau salin pautan yang dipaparkan, kemudian</string>
-    <string name="app_setup_paste">Tampal</string>
-    <string name="app_setup_copy_command_description">Salin %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Menyambung</string>
@@ -96,16 +87,20 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Disambungkan ke %1$s</string>
-    <string name="app_pairing_invalid_code">Itu bukan kod pemasangan FlashCode. Jalankan opencode pair --remote pada komputer anda, kemudian imbas kod QR atau tampal pautan yang dipaparkan.</string>
+    <string name="app_pairing_invalid_code">Itu bukan kod pemasanga FlashCode. Buka Tetapan › Memasangkan dalam FlashCode Desktop atau jalankan opencode pair --remote, kemudian imbas kod QR atau tampal pautan.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
-    <string name="app_pairing_loopback">Pelayan itu hanya menerima sambungan di localhost, jadi %1$s ini tidak dapat mengaksesnya. Jalankan opencode pair --remote pada komputer anda supaya boleh disambungkan dari mana-mana rangkaian.</string>
+    <string name="app_pairing_loopback">Pelayan itu hanya mendengar pada localhost, jadi %1$s ini tidak dapat mencapainya. Buka Tetapan › Memasangkan dalam OpenCode Desktop atau jalankan opencode pair --remote untuk menyambung dari mana-mana rangkaian.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Pelayan yang anda kongsikan item kepadanya tidak lagi disimpan pada peranti ini. Sambung semula, kemudian kongsi lagi.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">kali terakhir digunakan</string>
-    <string name="app_server_form_hint_new">Tampal pautan yang dipaparkan oleh `opencode pair --remote` untuk berpasangan, atau gunakan alamat dan kata laluan pelayan FlashCode anda. Nama pengguna biasanya opencode.</string>
+    <string name="app_server_form_hint_new">Tampal pautan yang dipaparkan oleh `opencode pair --remote` untuk berpasangan, atau gunakan alamat dan kata laluan pelaya FlashCode anda. Nama pengguna biasanya opencode.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah pelayan ini disambungkan. Pelayan ini telah dipasangkan, jadi kata laluannya ialah token sesi; imbas kod pemasangan baharu dan bukannya menukarnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah pelayan ini disambungkan.</string>
+
+    <string name="app_resonance_title_connect">Tidak dapat menyambung ke %1$s</string>
+    <string name="app_resonance_server_fallback_name">pelayan</string>
+    <string name="app_resonance_name_prompt">Nama</string>
 </resources>

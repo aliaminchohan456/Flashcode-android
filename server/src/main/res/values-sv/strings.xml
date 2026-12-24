@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Gränsen för antal anrop nådd</string>
     <string name="server_run_error_quota">Användningsgränsen nådd</string>
     <string name="server_run_error_auth">Leverantören nekade API-nyckeln</string>
-    <string name="server_run_error_context_overflow">Sessionen är för lång för den här modellen</string>
     <string name="server_run_error_invalid_request">Leverantören nekade begäran</string>
     <string name="server_run_error_overloaded">Modellen är överbelastad</string>
     <string name="server_run_error_internal">Ett problem uppstod hos leverantören</string>
@@ -105,9 +104,8 @@
     <string name="server_error_load_server_details">Kunde inte ladda serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Parkopplingskoden har gått ut eller har redan använts. Kör `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Servern stöder inte parkopplingslänkar. Uppdatera FlashCode på datorn eller ange servern manuellt.</string>
-    <string name="server_error_notification_previews_need_https">Krypterade aviseringsförhandsvisningar kräver en HTTPS-anslutning till servern.</string>
+    <string name="server_error_pairing_expired">Den här parkopplingskoden har gått ut eller redan använts. Parkopplingslänkar fungerar bara en gång och går snabbt ut – länkförhandsvisningar i Meddelanden eller Slack kan förbruka dem. Hämta en ny kod under Inställningar › Parkoppling i OpenCode Desktop eller kör `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kunde inte para ihop eftersom den här servern inte stöder parningslänkar. Uppdatera FlashCode-datorappen eller CLI på din dator, eller ange servern manuellt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ange en giltig server-URL med HTTP eller HTTPS.</string>
@@ -123,7 +121,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Kunde inte ladda projekt och sessioner</string>
     <string name="server_error_load_session_family">Kunde inte ladda sessionsfamiljen</string>
-    <string name="server_error_update_session">Kunde inte uppdatera sessionen</string>
     <string name="server_error_load_session_ancestry">Kunde inte ladda den aktiva sessionens överordnade sessioner</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -198,4 +195,23 @@
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Styrning</string>
     <string name="server_delivery_queued">I kö</string>
+
+    <string name="server_run_error_free_limit">Du har använt dagens gratismeddelanden.</string>
+    <string name="server_run_error_free_limit_reset">Du har använt dagens gratismeddelanden. De återställs %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nått din användningsgräns för OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Du har nått din användningsgräns för OpenCode Go. Den återställs %1$s.</string>
+    <string name="server_run_error_budget_limit">Arbetsytans budget har nåtts · betalmodeller pausade tills den återställs · gratismodeller fungerar fortfarande</string>
+    <string name="server_run_error_budget_limit_reset">Arbetsytans budget har nåtts · betalmodeller pausade till %1$s · gratismodeller fungerar fortfarande</string>
+    <string name="server_run_error_model_budget_limit">Modellbudgeten har nåtts · den här modellen är pausad tills den återställs</string>
+    <string name="server_run_error_model_budget_limit_reset">Modellbudgeten har nåtts · den här modellen är pausad till %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-server</string>
+    <string name="server_error_response_too_large">Serverns svar är för stort för den här enheten.</string>
+    <string name="server_error_message_too_large">Det här meddelandet är för stort för att skickas från den här enheten.</string>
+    <string name="server_project_home">Hem</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Låg</string>
+    <string name="server_model_variant_medium">Medel</string>
+    <string name="server_model_variant_high">Hög</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Tänkande</string>
 </resources>

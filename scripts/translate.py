@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills in missing translations with a model, then has a second model review them.
+"""Fills in missing translations with a model, or reviews them with --review.
 
 Usage:
   scripts/translate.py de fr          translates what `values-de` and `values-fr` are missing
@@ -17,24 +17,21 @@ session, agent and model may then differ from the desktop app. Every answer is c
 scripts/translations.py checks the files; a string that fails is asked for again, and left out
 if it still fails.
 
-Models run through `opencode run` (install it from https://opencode.ai). The defaults use the
-Anomaly Console provider (`opencode/…`). Without Console access, pass any model `opencode run -m`
-accepts: `--model <provider/model>` to translate, `--review-model <provider/model>` to review.
+Requires OpenCode with the text generation API (https://opencode.ai). The defaults use the
+Anomaly Console provider (`opencode/…`). For another provider, pass `provider/model` or
+`provider/model#variant` to `--model` for translation or `--review-model` for review.
 Or leave the strings for a maintainer to translate; CI flags them as missing.
 """
 import argparse
 import json
-import os
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 from translations import (
@@ -51,7 +48,11 @@ from translations import (
 TRANSLATE_MODEL = "opencode/gemini-4-neon#high"
 REVIEW_MODEL = "opencode/gemini-4-neon#high"
 DESKTOP_URL = "https://raw.githubusercontent.com/anomalyco/opencode/dev"
-DESKTOP_FOLDERS = ["packages/app/src/runtime/i18n", "packages/ui/src/i18n"]
+DESKTOP_FOLDERS = [
+    ("packages/desktop/crates/opencode-i18n/locales/official", "json"),
+    ("packages/desktop/crates/opencode-i18n/locales/intl", "json"),
+    ("packages/ui/src/i18n", "ts"),
+]
 CHUNK_SIZE = 60
 ATTEMPTS = 3
 
@@ -115,15 +116,6 @@ placeholders (%1$s, %d, %%) stay as written; keep every placeholder in your fix.
 Reply with only one JSON object, no code fences and no commentary, mapping each wrong string's
 name to its corrected translation (for a plural, an object of quantity -> translation). Reply
 {{}} if nothing is wrong."""
-
-AGENT = """---
-description: Translates the OpenCode Android app's strings
-mode: primary
-permission:
-  "*": deny
----
-You translate and review user interface text. Reply with only the JSON the request asks for.
-"""
 
 print_lock = threading.Lock()
 
@@ -246,9 +238,9 @@ def desktop_terms(code):
     """Returns English -> the desktop's translations of its short UI text (up to three words)."""
     english = {}
     translated = {}
-    for folder in DESKTOP_FOLDERS:
-        english.update(read_desktop(f"{folder}/en.ts"))
-        translated.update(read_desktop(f"{folder}/{code}.ts"))
+    for folder, ext in DESKTOP_FOLDERS:
+        english.update(read_desktop(f"{folder}/en.{ext}"))
+        translated.update(read_desktop(f"{folder}/{code}.{ext}"))
     terms = {}
     for key, text in english.items():
         if key not in translated or "{{" in text or len(text.split()) > 3:
@@ -294,8 +286,7 @@ def call_model(model, prompt, workdir):
     executable = shutil.which("opencode.cmd" if os.name == "nt" else "opencode") or "opencode"
     command = [executable, "run", "--agent", "translator", "--archived", "--format", "json", "-m", model]
     result = subprocess.run(
-        command + ["Follow the instructions below."],
-        input=prompt,
+        ["opencode", "api", "post", "/api/experimental/generate/text", "--data", body],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -317,7 +308,7 @@ def call_model(model, prompt, workdir):
     start = output.find("{")
     end = output.rfind("}")
     if start < 0 or end < start:
-        raise ValueError(f"no JSON in the answer: {result.stdout[-300:]!r} {result.stderr[-300:]!r}")
+        raise ValueError(f"no JSON in the answer: {output[-300:]!r}")
     return json.loads(output[start : end + 1])
 
 
@@ -406,7 +397,7 @@ def build_prompt(rules, language, chunk, english, context, terms, guidance, exis
     return "\n\n".join(parts)
 
 
-def translate_file(language, english_path, terms, guidance, model, workdir, review, redo):
+def translate_file(language, english_path, terms, guidance, model, review, redo):
     qualifier, code, tag, name, script = language
     english = read_strings(english_path)
     path = translated_path(english_path, qualifier)
@@ -437,7 +428,7 @@ def translate_file(language, english_path, terms, guidance, model, workdir, revi
             review_of = translations if review else None
             prompt = build_prompt(rules, language, chunk, english, context, terms, guidance, existing, review_of)
             try:
-                answer = call_model(model, prompt, workdir)
+                answer = call_model(model, prompt)
             except Exception as error:
                 message = str(error)
                 if "payment_required" in message or "FreeUsageLimitError" in message:
@@ -477,13 +468,13 @@ def translate_file(language, english_path, terms, guidance, model, workdir, revi
 
 
 def has_desktop():
-    for folder in DESKTOP_FOLDERS:
-        if not fetch_desktop(f"{folder}/en.ts"):
+    for folder, ext in DESKTOP_FOLDERS:
+        if not fetch_desktop(f"{folder}/en.{ext}"):
             return False
     return True
 
 
-def run_language(language, use_desktop, model, workdir, review, redo):
+def run_language(language, use_desktop, model, review, redo):
     qualifier, code = language[0], language[1]
     terms = {}
     guidance = ""
@@ -494,7 +485,7 @@ def run_language(language, use_desktop, model, workdir, review, redo):
             log(f"{qualifier}: no desktop translations found at {DESKTOP_URL}")
     total = 0
     for english_path in ordered_files():
-        total += translate_file(language, english_path, terms, guidance, model, workdir, review, redo)
+        total += translate_file(language, english_path, terms, guidance, model, review, redo)
     log(f"{qualifier}: {'fixed' if review else 'translated'} {total} strings")
 
 
@@ -512,7 +503,14 @@ def main():
         languages = LANGUAGES
     else:
         languages = [language_info(qualifier) for qualifier in args.languages]
-    model = args.review_model if args.review else args.model
+    ref = args.review_model if args.review else args.model
+    match = re.fullmatch(r"([^/#]+)/([^#]+)(?:#([^#]+))?", ref)
+    if not match:
+        parser.error("expected provider/model or provider/model#variant")
+    provider, name, variant = match.groups()
+    model = {"providerID": provider, "id": name}
+    if variant:
+        model["variant"] = variant
     if shutil.which("opencode") is None:
         print("opencode isn't installed; get it from https://opencode.ai (docs/translating.md).")
         return 1

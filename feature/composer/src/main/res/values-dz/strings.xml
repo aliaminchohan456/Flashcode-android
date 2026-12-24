@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">གྲལ་ཐིག་བལྟབ།</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">འདི་ཚུ་གི་དོན་ལུ་ལོག་མི་འདྲི།</string>
     <string name="composer_request_always_allow">ཨ་རྟག་ར་གནང་བཅུག།</string>
 
     <!-- Queued messages -->
@@ -78,7 +77,6 @@
     <string name="composer_request_summary_hide_action">ཁ་གསལ་སྦ་བཞག</string>
     <string name="composer_request_summary_show_command_action">བརྡ་བཀོད་ཆ་ཚང་སྟོན།</string>
     <string name="composer_request_summary_show_details_action">ཁ་གསལ་ཆ་ཚང་སྟོན།</string>
-    <string name="composer_request_show_scope_action">ལོག་མི་འདྲི་མི་ཚུ་སྟོན།</string>
     <string name="composer_request_allow_once">ཚར་གཅིག་འབད་བཅུག།</string>
     <string name="composer_request_sending_description">གཏང་དོ།</string>
 
@@ -160,10 +158,13 @@
     <string name="composer_autocomplete_skill">རིག་རྩལ</string>
     <string name="composer_autocomplete_subagent">ཡན་ལག་ལས་ཚབ།</string>
     <string name="composer_autocomplete_command">བརྡ་བཀོད།</string>
+    <string name="composer_autocomplete_btw">ཟུར་ཁའི་དྲི་བ་ཅིག་འདྲི།</string>
+    <string name="composer_autocomplete_connect">བྱིན་མི་མཐུད།</string>
     <string name="composer_autocomplete_no_matches">“%1$s” དང་མཐུན་མི་མེད།</string>
     <string name="composer_autocomplete_skill_description">རིག་རྩལ་, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ཡན་ལག་ལས་ཚབ་, %1$s</string>
     <string name="composer_autocomplete_file_description">ཡིག༌སྣོད་, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">སྣོད་འཛིན།, %1$s</string>
     <string name="composer_autocomplete_session_description">ལཱ་ཡུན་, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">བརྡ་བཀོད་, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">བརྡ་བཀོད་, %1$s, %2$s</string>
@@ -184,8 +185,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">སྐྱེལ་བཙུགས་འབད་དོ་, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">ཁ་སྐོང་བརྐྱབ་: %1$s</string>
-    <string name="composer_diff_removed_description">བཏོན་གཏང་ཡོདཔ་: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ཞུ་བ་ཁུངས་མེད་བརྩི་མ་ཚུགས།</string>
     <string name="composer_request_answer_failed">ལན་གཏང་མ་ཚུགས།</string>

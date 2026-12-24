@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">पूर्वावलोकन देखाउनुहोस्</string>
     <string name="media_file_show_source_description">स्रोत देखाउनुहोस्</string>
+    <string name="media_file_markdown_too_large">स्रोत देखाइँदैछ—यो फाइल पूर्वावलोकन गर्न धेरै ठूलो वा जटिल छ</string>
     <string name="media_file_unwrap_lines_description">लाइनहरू नबेर्नुहोस्</string>
     <string name="media_file_wrap_lines_description">लाइनहरू बेर्नुहोस्</string>
     <string name="media_file_start_pip_description">पिक्चर इन पिक्चर सुरु गर्नुहोस्</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">साझा गर्न डाउनलोड गर्दै</string>
     <string name="media_file_confirm_large_message">यो फाइल %1$s छ। यो यन्त्रमा हेर्न डाउनलोड गर्ने?</string>
     <string name="media_file_download">डाउनलोड गर्नुहोस्</string>
+    <string name="media_file_save_to_downloads">डाउनलोडहरूमा बचत गर्नुहोस्</string>
+    <string name="media_file_saved_to_downloads">डाउनलोडहरूमा बचत गरियो</string>
+    <string name="media_file_save_failed">फाइल डाउनलोडहरूमा बचत गर्न सकिएन।</string>
     <string name="media_file_open_in_another_app">अर्को एपमा खोल्नुहोस्</string>
     <string name="media_file_no_app_message">यो यन्त्रको कुनै एपले यो फाइल खोल्न सक्दैन। बचत गर्न वा अन्यत्र पठाउन साझा गर्नुहोस्।</string>
     <string name="media_file_pdf_page_description">%2$d मध्ये पृष्ठ %1$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">रडार चार्ट</string>
     <string name="media_mermaid_type_treemap">ट्रीम्याप</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">थपियो: %1$s</string>
+    <string name="media_diff_removed_description">हटाइयो: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s एप</string>
+    <string name="media_mcp_app_loading">एप लोड गर्दै</string>
+    <string name="media_mcp_app_failed">%1$s एप देखाउन सकिएन</string>
 </resources>

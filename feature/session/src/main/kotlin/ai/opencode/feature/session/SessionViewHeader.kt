@@ -30,7 +30,6 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
-import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -124,7 +123,6 @@ internal data class SessionHeaderModel(
     val contextFraction: Double?,
     val contextTokens: Int?,
     val contextLimit: Int?,
-    val goalStatus: OpenCodeGoal.Status?,
     /** What Rename starts from: the server's title, or nothing while the session reads as its first prompt. */
     val renameTitle: String = "",
 ) {
@@ -157,7 +155,6 @@ internal data class SessionHeaderModel(
                 contextFraction = state.contextFraction,
                 contextTokens = state.contextUsage?.tokens,
                 contextLimit = state.contextLimit,
-                goalStatus = state.goal?.takeIf { state.goalSessionID == state.session?.id }?.status,
                 renameTitle = state.session?.let { if (it.isUntitled) "" else it.title }.orEmpty(),
             )
         }
@@ -231,27 +228,8 @@ internal fun SessionHeaderControls(
             HeaderTitle(store, model, listContext, onCatchUpOpen, reducedMotion)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-            model.goalStatus?.let { status ->
-                val description = stringResource(
-                    when (status) {
-                        OpenCodeGoal.Status.Active -> R.string.session_goal_active_description
-                        OpenCodeGoal.Status.Paused -> R.string.session_goal_paused_description
-                        OpenCodeGoal.Status.Complete -> R.string.session_goal_complete_description
-                    },
-                )
-                FloatingControl(
-                    symbol = when (status) {
-                        OpenCodeGoal.Status.Active -> SFSymbol.RecordCircle
-                        OpenCodeGoal.Status.Paused -> SFSymbol.PauseFill
-                        OpenCodeGoal.Status.Complete -> SFSymbol.CheckmarkCircle
-                    },
-                    label = description,
-                    onClick = { store.send(Action.GoalTapped) },
-                    modifier = Modifier.testTag("session-goal"),
-                )
-            }
             model.backToRootID?.let { rootID ->
-                FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description), onClick = { store.send(Action.FamilyPicked(rootID)) })
+                FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
             when {
                 // It fades into the slot a draft kept for it.
@@ -285,8 +263,8 @@ private fun BackControl(onBack: () -> Unit) {
 }
 
 @Composable
-internal fun FloatingControl(symbol: SFSymbol, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    OpenCodeIconButton(symbol = symbol, contentDescription = label, onClick = onClick, size = headerButtonSize, style = OpenCodeIconButtonStyle.Standard, modifier = modifier)
+internal fun FloatingControl(symbol: SFSymbol, label: String, onClick: () -> Unit) {
+    OpenCodeIconButton(symbol = symbol, contentDescription = label, onClick = onClick, size = headerButtonSize, style = OpenCodeIconButtonStyle.Standard)
 }
 
 /** Secondary under high contrast, else primary at 75 %. */
@@ -365,6 +343,7 @@ private fun HeaderTitle(
         ) {
             Column(
                 Modifier
+                    .fillMaxWidth()
                     // The header doesn't carry the screen's transactions: the capsule animates its own width.
                     .then(if (!reducedMotion && animates) Modifier.animateContentSize(Motion.layout.animation(reduceMotion = false)) else Modifier)
                     .heightIn(min = headerButtonSize)
@@ -502,7 +481,7 @@ private fun SessionMenu(
     // stayed up over the ⋮. With the keyboard up the menu still hangs from the ⋮, capped
     // to the room above the keys (it scrolls), rather than moving up over the button to fit. A
     // non-focusable popup gets neither Back nor a hardware Escape: both close it here.
-    BackHandler(enabled = expanded, onBack = onDismiss)
+    if (expanded) BackHandler(onBack = onDismiss)
     EscapeHandler(enabled = expanded, onEscape = onDismiss)
     // Accessibility focus isn't input focus, so TalkBack still treats the open menu as a pane.
     val hostView = LocalView.current
@@ -554,9 +533,6 @@ private fun SessionMenu(
             }
         }
         HorizontalDivider()
-        MenuItem(stringResource(R.string.session_goal_menu), SFSymbol.RecordCircle, Modifier.testTag("session-menu-goal")) {
-            send(Action.GoalTapped)
-        }
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)

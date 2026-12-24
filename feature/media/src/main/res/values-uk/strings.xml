@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Показати попередній перегляд</string>
     <string name="media_file_show_source_description">Показати вихідний код</string>
+    <string name="media_file_markdown_too_large">Показано вихідний код — файл завеликий або надто складний для попереднього перегляду</string>
     <string name="media_file_unwrap_lines_description">Не переносити рядки</string>
     <string name="media_file_wrap_lines_description">Переносити рядки</string>
     <string name="media_file_start_pip_description">Увімкнути «Картинка в картинці»</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Завантаження для поширення</string>
     <string name="media_file_confirm_large_message">Розмір файлу — %1$s. Завантажити його для перегляду на цьому пристрої?</string>
     <string name="media_file_download">Завантажити</string>
+    <string name="media_file_save_to_downloads">Зберегти в «Завантаження»</string>
+    <string name="media_file_saved_to_downloads">Збережено в «Завантаження»</string>
+    <string name="media_file_save_failed">Не вдалося зберегти файл у «Завантаження».</string>
     <string name="media_file_open_in_another_app">Відкрити в іншому застосунку</string>
     <string name="media_file_no_app_message">Жоден застосунок на цьому пристрої не може відкрити цей файл. Натисніть «Поділитися», щоб зберегти його або надіслати деінде.</string>
     <string name="media_file_pdf_page_description">Сторінка %1$d з %2$d</string>
@@ -195,4 +199,11 @@
     <string name="media_mermaid_type_radar">Пелюсткова діаграма</string>
     <string name="media_mermaid_type_treemap">Деревоподібна карта</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Додано: %1$s</string>
+    <string name="media_diff_removed_description">Видалено: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Застосунок %1$s</string>
+    <string name="media_mcp_app_loading">Завантаження застосунку</string>
+    <string name="media_mcp_app_failed">Не вдалося показати застосунок %1$s</string>
 </resources>

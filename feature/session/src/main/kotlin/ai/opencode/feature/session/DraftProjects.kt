@@ -6,9 +6,7 @@ import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeSearchField
-import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeTextField
-import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.motion.transitionBlur
 
 import ai.opencode.core.motion.Motion
@@ -23,6 +21,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.model.OpenCodeProject
+import ai.opencode.feature.composer.OpenCodeBottomSheet
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -38,11 +37,17 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,7 +59,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -73,6 +77,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -87,6 +92,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.text.Normalizer
 import kotlin.math.roundToInt
@@ -426,7 +432,7 @@ private fun lerpFloat(start: Float, stop: Float, fraction: Float): Float = start
  * @param folderBrowser `store.scope(\.folderBrowser, \.folderBrowser.presented)`, or null when
  *   the session can't browse folders (Choose Folder… is hidden).
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ProjectPickerSheet(
     projects: List<OpenCodeProject>,
@@ -439,22 +445,23 @@ fun ProjectPickerSheet(
 ) {
     // Half of it there showed only the title, the search and a row under the gesture bar.
     val compactHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
-    ModalBottomSheet(
-        onDismissRequest = onCancel,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = compactHeight),
-        dragHandle = { OpenCodeSheetHandle() },
-        shape = OpenCodeShape.sheetTop,
-    ) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = compactHeight)
+    val imeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(imeVisible) {
+        if (imeVisible) sheetState.expand()
+    }
+    OpenCodeBottomSheet(onDismissRequest = onCancel, sheetState = sheetState, modifier = Modifier.imePadding()) {
         val routes = folderBrowser?.let { browser -> browser.collectState().value.routes }.orEmpty()
         BackHandler(enabled = routes.isNotEmpty()) {
             folderBrowser?.send(FolderBrowserFeature.Action.RoutesChanged(routes.dropLast(1)))
         }
+        val slideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
         AnimatedContent(
             targetState = routes,
             transitionSpec = {
                 val forward = targetState.size >= initialState.size
-                (slideInHorizontally { if (forward) it else -it / 3 } + fadeIn()) togetherWith
-                    (slideOutHorizontally { if (forward) -it / 3 else it } + fadeOut())
+                (slideInHorizontally { (if (forward) it else -it / 3) * slideSign } + fadeIn()) togetherWith
+                    (slideOutHorizontally { (if (forward) -it / 3 else it) * slideSign } + fadeOut())
             },
             contentKey = { it.size to it.lastOrNull() },
             label = "projectPickerStack",
@@ -489,6 +496,7 @@ private fun ProjectList(
         Box(Modifier.fillMaxWidth().weight(1f, fill = false)) {
             LazyColumn(
                 Modifier.fillMaxWidth().padding(top = ProjectPickerTunables.searchGap),
+                contentPadding = WindowInsets.navigationBars.asPaddingValues(),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
                 if (folderBrowser != null) {
@@ -626,7 +634,7 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
         Box(Modifier.fillMaxWidth().heightIn(min = 240.dp).weight(1f, fill = false)) {
             val loaded = (listing as? FolderBrowserFeature.Listing.Loaded)?.listing
             val folders = loaded?.folders?.let { visibleFolders(it, filter) }.orEmpty()
-            LazyColumn(Modifier.fillMaxWidth()) {
+            LazyColumn(Modifier.fillMaxWidth(), contentPadding = WindowInsets.navigationBars.asPaddingValues()) {
                 items(folders, key = { it }) { folder ->
                     Row(
                         Modifier

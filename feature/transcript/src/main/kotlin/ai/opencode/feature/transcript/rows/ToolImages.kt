@@ -28,9 +28,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Every image a tool read, whole and in order, so it can be read without opening it: justified rows
- * ([JustifiedImageRows]) where each row's images share a height and together fill the width,
- * nothing cropped or hidden. Tapping one opens them all in the gallery, at [onPreview]'s ID.
+ * The images a tool read, whole and in order, so they can be read without opening them: justified
+ * rows ([JustifiedImageRows]) where each row's images share a height and together fill the width,
+ * nothing cropped. At most [ToolImageMosaic.MAX_VISIBLE_TILES] show, the last with a +N badge for
+ * the rest. Tapping one opens them all in the gallery, at [onPreview]'s ID.
  */
 @Composable
 fun ToolImageMosaic(images: List<OpenCodeImageAttachment>, modifier: Modifier = Modifier, onPreview: (String) -> Unit) {
@@ -40,16 +41,27 @@ fun ToolImageMosaic(images: List<OpenCodeImageAttachment>, modifier: Modifier = 
     val loadedAspects = remember { mutableStateMapOf<String, Float>() }
     // The row's place in the transcript, to say its height is about to change.
     val row = remember { AgentImageRowAnchor() }
-    val decoded by produceState(images.map { CachedImage.cachedThumbnail(it.id, it.mediaHash) }, images) {
-        value = withContext(Dispatchers.Default) { images.map(MediaReferenceResolver::thumbnail) }
+    // Several images decode as smaller tiles, so a long run of screenshots fits the cache.
+    val mosaic = images.size > 1
+    val visible = images.take(ToolImageMosaic.visibleCount(images.size))
+    val decoded by produceState(visible.map { CachedImage.cachedThumbnail(it.id, it.mediaHash, mosaic) }, images) {
+        value = withContext(Dispatchers.Default) { visible.map { MediaReferenceResolver.thumbnail(it, mosaic) } }
     }
-    val aspects = ToolImageMosaic.aspects(images, decoded.map { it?.let { image -> IntSize(image.width, image.height) } }, loadedAspects)
+    val sizes = visible.mapIndexed { index, attachment ->
+        decoded.getOrNull(index)?.let { IntSize(it.width, it.height) }
+            ?: MediaReferenceResolver.cachedSize(attachment.mediaHash)?.let { IntSize(it.width.roundToInt(), it.height.roundToInt()) }
+    }
+    val aspects = ToolImageMosaic.aspects(visible, sizes, loadedAspects)
     AgentImageRowAnchor.Placement(row)
     JustifiedImagesLayout(aspects, modifier.semantics { testTag = "tool-image-mosaic" }) {
-        images.forEachIndexed { index, attachment ->
+        visible.forEachIndexed { index, attachment ->
+            val isLast = index == visible.lastIndex
             key(attachment.id) {
                 ToolImageMosaicTile(
                     attachment, decoded.getOrNull(index), index, images.size, onPreview,
+                    mosaic = mosaic,
+                    // The badged tile stands in for the hidden images when the viewer closes on one.
+                    mediaIDs = if (isLast) images.drop(index).map { it.id } else listOf(attachment.id),
                     onLoad = { size ->
                         val change = ToolImageMosaic.change(size, loadedAspects[attachment.id], aspects.getOrElse(index) { 1f })
                         // A new shape marks the row revised first, so the list eases it, or lands
@@ -64,6 +76,11 @@ fun ToolImageMosaic(images: List<OpenCodeImageAttachment>, modifier: Modifier = 
 }
 
 object ToolImageMosaic {
+    /** The most tiles one mosaic shows; the gallery still opens on every image. */
+    const val MAX_VISIBLE_TILES = 12
+
+    /** How many of [total] images get a tile. */
+    fun visibleCount(total: Int, limit: Int = MAX_VISIBLE_TILES): Int = minOf(total, limit)
     /** What a tile's loaded image changes: the shape to remember (null when known), and whether the row's height may change. */
     data class Change(val record: Float?, val revisesRow: Boolean)
 
@@ -109,7 +126,7 @@ fun JustifiedImagesLayout(
         }
         val height = (rows.height * density).roundToInt()
         layout(width.roundToInt(), height.coerceIn(constraints.minHeight, max(constraints.minHeight, constraints.maxHeight))) {
-            for ((placeable, frame) in placeables) placeable.place((frame.left * density).roundToInt(), (frame.top * density).roundToInt())
+            for ((placeable, frame) in placeables) placeable.placeRelative((frame.left * density).roundToInt(), (frame.top * density).roundToInt())
         }
     }
 }
@@ -136,8 +153,8 @@ class JustifiedImageRows(rawAspects: List<Float>, width: Float, loneMaxHeight: F
             frames = listOf(Rect(0f, 0f, min(width, h * aspects[0]), h))
             height = h
         } else {
-            val target = width * 0.6f
-            val maxHeight = width * 0.9f
+            val target = min(width * 0.6f, rowTargetHeight)
+            val maxHeight = min(width * 0.9f, singleMaxHeight)
             // A row's height when it fills the width, and its cost: how far it is from the
             // target, and a steep price for a row that can't fill.
             fun rowHeight(start: Int, end: Int): Float {
@@ -199,7 +216,9 @@ class JustifiedImageRows(rawAspects: List<Float>, width: Float, loneMaxHeight: F
         const val cornerRadius: Float = 14f
         /** Shapes are laid out within this range: a stranger one gets a tile at its edge. */
         val aspectRange: ClosedFloatingPointRange<Float> = 0.2f..8f
-        /** A lone image may stand this tall (a phone screenshot would otherwise run to two screens). */
-        const val singleMaxHeight: Float = 520f
+        /** A lone image or a row stands at most this tall, as a Markdown image does; the viewer shows the full size. */
+        const val singleMaxHeight: Float = 360f
+        /** Rows aim for this height at most, so a column wider than a phone fits more images to a row. */
+        const val rowTargetHeight: Float = 280f
     }
 }

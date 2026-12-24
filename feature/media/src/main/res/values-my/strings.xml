@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">အစမ်းကြည့်ရန်</string>
     <string name="media_file_show_source_description">မူရင်းကို ပြပါ</string>
+    <string name="media_file_markdown_too_large">မူရင်းကို ပြထားသည်—ဤဖိုင်သည် အစမ်းကြည့်ရန် ကြီးလွန်း သို့မဟုတ် ရှုပ်ထွေးလွန်းသည်</string>
     <string name="media_file_unwrap_lines_description">စာကြောင်း မချိုးပါနှင့်</string>
     <string name="media_file_wrap_lines_description">စာကြောင်း ချိုးပါ</string>
     <string name="media_file_start_pip_description">ဝင်းဒိုးငယ်ဖြင့် ဖွင့်ပါ</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">မျှဝေရန် ဒေါင်းလုဒ်လုပ်နေသည်</string>
     <string name="media_file_confirm_large_message">ဒီဖိုင်က %1$s ရှိသည်။ ဒီစက်မှာ ကြည့်ရန် ဒေါင်းလုဒ်လုပ်မလား?</string>
     <string name="media_file_download">ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="media_file_save_to_downloads">ဒေါင်းလုဒ်များထဲ သိမ်းဆည်းပါ</string>
+    <string name="media_file_saved_to_downloads">ဒေါင်းလုဒ်များထဲ သိမ်းပြီးပါပြီ</string>
+    <string name="media_file_save_failed">ဖိုင်ကို ဒေါင်းလုဒ်များထဲ မသိမ်းဆည်းနိုင်ပါ။</string>
     <string name="media_file_open_in_another_app">အခြားအက်ပ်တွင် ဖွင့်ပါ</string>
     <string name="media_file_no_app_message">ဒီဖိုင်ကို ဖွင့်နိုင်သည့် အက်ပ် ဒီစက်မှာ မရှိပါ။ သိမ်းဆည်းရန် သို့မဟုတ် အခြားနေရာသို့ ပို့ရန် မျှဝေပါ။</string>
     <string name="media_file_pdf_page_description">စာမျက်နှာ %2$d မျက်နှာအနက် %1$d</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">ရေဒါ ဇယား</string>
     <string name="media_mermaid_type_treemap">အကွက်ခွဲ ဇယား</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">ထည့်ထားသည်: %1$s</string>
+    <string name="media_diff_removed_description">ဖယ်ရှားခဲ့သည်: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s အက်ပ်</string>
+    <string name="media_mcp_app_loading">အက်ပ်ကို ဖွင့်နေသည်</string>
+    <string name="media_mcp_app_failed">%1$s အက်ပ်ကို မပြနိုင်ပါ</string>
 </resources>

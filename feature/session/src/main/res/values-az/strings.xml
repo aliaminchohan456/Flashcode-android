@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Genişləndirilib</string>
     <string name="session_background_work_open_subagent_label">Alt-agentin sessiyasını aç</string>
     <string name="session_background_work_show_shell_label">Shell çıxışını göstər</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Hədəfi göstər</string>
+    <string name="session_goal_following">Hədəf izlənilir</string>
+    <string name="session_goal_paused">Hədəfə fasilə verilib</string>
+    <string name="session_goal_reached">Hədəfə çatıldı</string>
+    <string name="session_goal_pause">Fasilə ver</string>
+    <string name="session_goal_resume">Davam etdir</string>
+    <string name="session_goal_clear">Təmizlə</string>
+    <string name="session_goal_command_failed">Hədəfi yeniləmək mümkün olmadı</string>
+    <string name="session_btw_show_label">Əlavə sualları göstər</string>
+    <string name="session_btw_summary">Əlavə suallar</string>
+    <string name="session_btw_summary_answering">Əlavə sual cavablandırılır</string>
+    <string name="session_btw_summary_unread">Əlavə suala yeni cavab</string>
+    <string name="session_btw_summary_failed">Əlavə sualı cavablandırmaq mümkün olmadı</string>
+    <string name="session_btw_show_answer">Cavabı göstər</string>
+    <string name="session_btw_answering">Cavablandırılır</string>
+    <string name="session_btw_failed">Bu sualı cavablandırmaq mümkün olmadı</string>
+    <string name="session_btw_empty">Model mətnsiz cavab verdi.</string>
+    <string name="session_btw_copy">Cavabı kopyala</string>
+    <string name="session_btw_forget">Bu sualı unut</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Əlavə edilmiş şəkil</string>
     <string name="session_visual_tool_image">Alət şəkli</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Xərc</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fayllar və linklər</string>
-    <string name="session_always_notify">Həmişə bildir</string>
-    <string name="session_always_notify_message_phone">Mesajı buradan göndərməsəniz belə, hər cavab tamamlananda bu telefona bildiriş göndər.</string>
-    <string name="session_always_notify_message_tablet">Mesajı buradan göndərməsəniz belə, hər cavab tamamlananda bu planşetə bildiriş göndər.</string>
     <string name="session_delete_session">Sessiyanı sil</string>
     <string name="session_rename_placeholder">Başlıq</string>
     <string name="session_auto_rename">Avtomatik adlandır</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Şəkli tam ekranda aç</string>
     <string name="session_attachment_image_description">%1$d nömrəli şəkil əlavəsi</string>
     <string name="session_attachment_video_description">%1$d nömrəli video əlavəsi</string>
+    <string name="session_attachment_video_file_description">Video əlavəsi: %1$s</string>
+    <string name="session_attachment_open_video_label">Videonu tam ekranda oynat</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Öz cavabınız</string>
     <string name="session_answer_own_type_label">Öz cavabınızı yazın və ya səslə deyin</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Əsas sessiyaya qayıt</string>
+    <string name="session_subagent_main_session">Əsas sessiya</string>
     <string name="session_header_open_from_catch_up_label">Sessiyanı aç və yeniliklərə baxışdan çıx</string>
     <string name="session_header_show_details_label">Sessiya detallarını göstər</string>
     <string name="session_header_idle_description">Boşda</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Əvvəlkini yüklə</string>
     <string name="session_shell_output_unavailable_title">Çıxış əlçatan deyil</string>
     <string name="session_shell_output_unavailable_message">Bu Shell-in çıxışı artıq serverdə yoxdur.</string>
-    <string name="session_shell_no_output_yet_title">Hələ çıxış yoxdur</string>
     <string name="session_shell_no_output_title">Çıxış yoxdur</string>
-    <string name="session_shell_no_output_yet_message">Əmr çıxış yaratdıqca burada görünür.</string>
+    <string name="session_shell_waiting_for_output">Çıxış gözlənilir…</string>
     <string name="session_shell_status_stopping">Dayandırılır…</string>
     <string name="session_shell_status_unavailable">Əlçatan deyil</string>
     <string name="session_shell_status_interrupted">Kəsildi</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Məqsəd</string>
     <string name="session_goal_open_description">Məqsədi aç</string>
     <string name="session_goal_active_description">Məqsəd aktiv</string>
-    <string name="session_goal_following">Hədəf aktivdir</string>
-    <string name="session_goal_paused">Hədəf fasilədə</string>
     <string name="session_goal_complete">Hədəf tamamlandı</string>
     <string name="session_goal_pause_click_label">Hədəfə fasilə ver</string>
     <string name="session_goal_resume_click_label">Hədəfə davam et</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Məqsəd</string>
     <string name="session_goal_objective_placeholder">FlashCode nəyi həyata keçirsin?</string>
     <string name="session_goal_start">Məqsədi başlat</string>
-    <string name="session_goal_pause">Dayandır</string>
-    <string name="session_goal_resume">Davam et</string>
-    <string name="session_goal_clear">Məqsədi sil</string>
     <string name="session_goal_rounds">Dövr: %1$d / %2$d</string>
     <string name="session_goal_stalls">Tıxanmalar: %1$d</string>
     <string name="session_goal_reason">Səbəb</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Məqsəd daxil edin.</string>
     <string name="session_goal_objective_too_long">Məqsəd %1$d simvoldan çox olmamalıdır.</string>
     <string name="session_goal_load_failed">Məqsədi yükləmək mümkün olmadı: %1$s</string>
-    <string name="session_goal_command_failed">Məqsədi yeniləmək mümkün olmadı: %1$s</string>
     <string name="session_goal_clear_title">Məqsəd silinsin?</string>
     <string name="session_goal_clear_message">Bu, cari məqsədi dayandırır. Sessiya və onun mesajları qalır.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Sessiyanı fork etmək mümkün olmadı</string>
     <string name="session_sheet_save_export_failed">İxrac faylını saxlamaq mümkün olmadı</string>
     <string name="session_sheet_export_failed_title">Sessiyanı ixrac etmək mümkün olmadı</string>
-    <string name="session_sheet_notifications_off_message">Əvvəlcə tənzimləmələrdə bildirişləri yandırın.</string>
-    <string name="session_sheet_always_notify_on_failed_title">“Həmişə bildir” seçimini yandırmaq mümkün olmadı</string>
-    <string name="session_sheet_always_notify_off_failed_title">“Həmişə bildir” seçimini söndürmək mümkün olmadı</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server faylları dəstəkləmir</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">Bu layihə nə edir?</string>
     <string name="session_starter_code_tour">Kodu mənə qısaca tanıt</string>
     <string name="session_starter_recent_changes">Burada son vaxtlar nə dəyişib?</string>
+    <string name="session_starter_get_set_up">OpenCode-u quraşdırmaqda kömək et</string>
+    <string name="session_starter_what_can_you_do">Mənə nədə kömək edə bilərsən?</string>
+    <string name="session_starter_organize_plan">Siyahı və ya plan hazırlamaqda kömək et</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Çıxışı yeniləmək mümkün olmadı</string>

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">अनुरोध दरको सीमा पुग्यो</string>
     <string name="server_run_error_quota">प्रयोग सीमा पुग्यो</string>
     <string name="server_run_error_auth">प्रदायकले आफ्नो कुञ्जी अस्वीकार गर्‍यो</string>
-    <string name="server_run_error_context_overflow">यो मोडेलका लागि सत्र धेरै लामो छ</string>
     <string name="server_run_error_invalid_request">प्रदायकले अनुरोध अस्वीकार गर्‍यो</string>
     <string name="server_run_error_overloaded">मोडेलमा अत्यधिक भार छ</string>
     <string name="server_run_error_internal">प्रदायकमा समस्या आयो</string>
@@ -105,9 +104,8 @@
     <string name="server_error_load_server_details">सर्भरको विवरण लोड गर्न सकिएन</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">यो जोडा बनाउने कोडको म्याद सकियो वा पहिले नै प्रयोग भयो। `opencode pair --remote` फेरि चलाउनुहोस्।</string>
-    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा FlashCode अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
-    <string name="server_error_notification_previews_need_https">इन्क्रिप्ट गरिएका सूचनाका पूर्वावलोकनका लागि HTTPS सर्भर जडान चाहिन्छ।</string>
+    <string name="server_error_pairing_expired">यो जोड्ने कोडको म्याद सकिएको छ वा पहिले नै प्रयोग भइसकेको छ। जोडी लिङ्कहरू एक पटक मात्र चल्छन् र यिनको म्याद छिट्टै सकिन्छ—Messages वा Slack को लिङ्क पूर्वावलोकनले नै यिनलाई प्रयोग गरिसक्न सक्छ। OpenCode डेस्कटपको सेटिङहरू › जोड्नेबाट नयाँ कोड लिनुहोस् वा `opencode pair --remote` चलाउनुहोस्।</string>
+    <string name="server_error_pairing_unsupported">यो सर्भरले जोडी लिङ्कहरू समर्थन नगर्ने भएकाले जोड्न सकिएन। आफ्नो कम्प्युटरमा FlashCode डेस्कटप वा CLI अपडेट गर्नुहोस्, वा सर्भर म्यानुअल रूपमा लेख्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>
@@ -123,7 +121,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">परियोजनाहरू र सत्रहरू लोड गर्न सकिएन</string>
     <string name="server_error_load_session_family">सम्बन्धित सत्रहरूको समूह लोड गर्न सकिएन</string>
-    <string name="server_error_update_session">सत्र अपडेट गर्न सकिएन</string>
     <string name="server_error_load_session_ancestry">सक्रिय सत्रका पूर्ववर्ती सत्रहरू लोड गर्न सकिएन</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -198,4 +195,23 @@
     <string name="server_model_variant_max">अधिकतम</string>
     <string name="server_delivery_steering">दिशानिर्देशन</string>
     <string name="server_delivery_queued">लामबद्ध</string>
+
+    <string name="server_run_error_free_limit">तपाईंले आजका नि:शुल्क सन्देशहरू प्रयोग गरिसक्नुभयो।</string>
+    <string name="server_run_error_free_limit_reset">तपाईंले आजका नि:शुल्क सन्देशहरू प्रयोग गरिसक्नुभयो। यी %1$s मा रिसेट हुन्छन्।</string>
+    <string name="server_run_error_go_limit">तपाईंको OpenCode Go प्रयोग सीमा पुग्यो।</string>
+    <string name="server_run_error_go_limit_reset">तपाईंको OpenCode Go प्रयोग सीमा पुग्यो। यो %1$s मा रिसेट हुन्छ।</string>
+    <string name="server_run_error_budget_limit">कार्यस्थान बजेट पुग्यो · रिसेट नहुन्जेल सशुल्क मोडेलहरू रोकिएका छन् · नि:शुल्क मोडेलहरू अझै चल्छन्</string>
+    <string name="server_run_error_budget_limit_reset">कार्यस्थान बजेट पुग्यो · %1$s सम्म सशुल्क मोडेलहरू रोकिएका छन् · नि:शुल्क मोडेलहरू अझै चल्छन्</string>
+    <string name="server_run_error_model_budget_limit">मोडेल बजेट पुग्यो · रिसेट नहुन्जेल यो मोडेल रोकिएको छ</string>
+    <string name="server_run_error_model_budget_limit_reset">मोडेल बजेट पुग्यो · %1$s सम्म यो मोडेल रोकिएको छ</string>
+    <string name="server_friendly_name_opentunnel">OpenCode सर्भर</string>
+    <string name="server_error_response_too_large">सर्भरको प्रतिक्रिया यो उपकरणका लागि धेरै ठूलो छ।</string>
+    <string name="server_error_message_too_large">यो सन्देश यस उपकरणबाट पठाउन धेरै ठूलो छ।</string>
+    <string name="server_project_home">होम</string>
+    <string name="server_model_variant_minimal">न्यूनतम</string>
+    <string name="server_model_variant_low">कम</string>
+    <string name="server_model_variant_medium">मध्यम</string>
+    <string name="server_model_variant_high">उच्च</string>
+    <string name="server_model_variant_ultra">अल्ट्रा</string>
+    <string name="server_model_variant_thinking">सोचाइ</string>
 </resources>

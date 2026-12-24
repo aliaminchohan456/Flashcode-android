@@ -153,7 +153,7 @@ data class CachedTranscriptSnapshots(
         val retained = mutableListOf<ByteArray>()
         for (entry in entries.take(MAXIMUM_ENTRIES)) {
             val separator = if (retained.isEmpty()) 0 else 1
-            val encoded = try { encodedWithin(entry, MAXIMUM_BYTES - bytes - separator) } catch (_: Exception) { continue } ?: break
+            val encoded = try { encodedWithin(entry, MAXIMUM_BYTES - bytes - separator) } catch (_: Exception) { continue } ?: continue
             retained += encoded
             bytes += encoded.size + separator
         }
@@ -236,6 +236,7 @@ data class CachedTranscriptSnapshots(
                 when (item) {
                     is OpenCodeTranscriptItem.UserText -> size += item.text.length
                     is OpenCodeTranscriptItem.AssistantMarkdown -> size += item.text.length
+                    is OpenCodeTranscriptItem.Reasoning -> size += item.text.length
                     is OpenCodeTranscriptItem.UserImages -> for (image in item.images) size += base64Length(image.data.size)
                     is OpenCodeTranscriptItem.UserFiles -> for (file in item.files) size += file.text?.length ?: 0
                     is OpenCodeTranscriptItem.Tool -> {

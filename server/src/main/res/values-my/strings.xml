@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">တောင်းဆိုမှုနှုန်း ကန့်သတ်ချက် ပြည့်သွားပြီ</string>
     <string name="server_run_error_quota">အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ</string>
     <string name="server_run_error_auth">ပံ့ပိုးပေးသူက API သော့ကို လက်မခံပါ</string>
-    <string name="server_run_error_context_overflow">ဒီမော်ဒယ်အတွက် စက်ရှင် ရှည်လွန်းသည်</string>
     <string name="server_run_error_invalid_request">ပံ့ပိုးပေးသူက တောင်းဆိုမှုကို ငြင်းပယ်လိုက်သည်</string>
     <string name="server_run_error_overloaded">မော်ဒယ်တွင် ဝန်ပိနေသည်</string>
     <string name="server_run_error_internal">ပံ့ပိုးပေးသူဘက်တွင် ပြဿနာဖြစ်နေသည်</string>
@@ -99,9 +98,8 @@
     <string name="server_error_load_server_details">ဆာဗာအသေးစိတ်ကို မတင်နိုင်ပါ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ဒီချိတ်ဆက်ကုဒ် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် သုံးပြီးသားဖြစ်နေသည်။ `opencode pair --remote` ကို ပြန်လုပ်ပါ။</string>
-    <string name="server_error_pairing_unsupported">ဒီဆာဗာက ချိတ်ဆက်လင့်ခ်များကို မပံ့ပိုးပါ။ ကွန်ပျူတာပေါ်ရှိ FlashCode ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ။</string>
-    <string name="server_error_notification_previews_need_https">ကုဒ်ဝှက်ထားသော အကြောင်းကြားချက်အကြိုမြင်ကွင်းများအတွက် HTTPS ဆာဗာချိတ်ဆက်မှု လိုအပ်သည်။</string>
+    <string name="server_error_pairing_expired">ဤတွဲချိတ်ကုဒ်သည် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် အသုံးပြုပြီးသား ဖြစ်နေပါသည်။ တွဲချိတ်လင့်ခ်များကို တစ်ကြိမ်သာ သုံးနိုင်ပြီး အမြန်သက်တမ်းကုန်တတ်သည်—Messages သို့မဟုတ် Slack ရှိ လင့်ခ်အစမ်းကြည့်ရှုခြင်းကြောင့် သုံးပြီးသား ဖြစ်သွားနိုင်သည်။ OpenCode ဒက်စ်တော့ရှိ ဆက်တင်များ › တွဲချိတ်ခြင်း မှ ကုဒ်အသစ်ယူပါ သို့မဟုတ် `opencode pair --remote` ကို လုပ်ဆောင်ပါ။</string>
+    <string name="server_error_pairing_unsupported">ဤဆာဗာသည် Pairing လင့်ခ်များကို မပံ့ပိုးသောကြောင့် မတွဲချိတ်နိုင်ပါ။ သင့်ကွန်ပျူတာရှိ FlashCode Desktop သို့မဟုတ် CLI ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင် ရိုက်ထည့်ပါ။</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာ URL ကို ထည့်ပါ။</string>
@@ -117,7 +115,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ပရောဂျက်များနှင့် စက်ရှင်များကို မတင်နိုင်ပါ</string>
     <string name="server_error_load_session_family">ဆက်စပ်စက်ရှင်အစုကို မတင်နိုင်ပါ</string>
-    <string name="server_error_update_session">စက်ရှင်ကို အပ်ဒိတ်မလုပ်နိုင်ပါ</string>
     <string name="server_error_load_session_ancestry">လက်ရှိစက်ရှင်၏ မူလစက်ရှင်အဆက်ဆက်ကို မတင်နိုင်ပါ</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -185,4 +182,23 @@
     <string name="server_model_variant_max">အမြင့်ဆုံး</string>
     <string name="server_delivery_steering">လမ်းညွှန်ခြင်း</string>
     <string name="server_delivery_queued">တန်းစီထားသည်။</string>
+
+    <string name="server_run_error_free_limit">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။</string>
+    <string name="server_run_error_free_limit_reset">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
+    <string name="server_run_error_go_limit">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။</string>
+    <string name="server_run_error_go_limit_reset">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
+    <string name="server_run_error_budget_limit">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို ပြန်စချိန်အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
+    <string name="server_run_error_budget_limit_reset">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို %1$s အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
+    <string name="server_run_error_model_budget_limit">မော်ဒယ် ဘတ်ဂျက် ပြည့်သွားပါပြီ · ဤမော်ဒယ်ကို ပြန်စချိန်အထိ ခဏရပ်ထားသည်</string>
+    <string name="server_run_error_model_budget_limit_reset">မော်ဒယ် ဘတ်ဂျက် ပြည့်သွားပါပြီ · ဤမော်ဒယ်ကို %1$s အထိ ခဏရပ်ထားသည်</string>
+    <string name="server_friendly_name_opentunnel">OpenCode ဆာဗာ</string>
+    <string name="server_error_response_too_large">ဆာဗာ၏ တုံ့ပြန်မှုသည် ဤစက်အတွက် ကြီးလွန်းသည်။</string>
+    <string name="server_error_message_too_large">ဤမက်ဆေ့ဂျ်သည် ဤစက်မှ ပို့ရန် ကြီးလွန်းပါသည်။</string>
+    <string name="server_project_home">ပင်မ</string>
+    <string name="server_model_variant_minimal">အနည်းဆုံး</string>
+    <string name="server_model_variant_low">နိမ့်</string>
+    <string name="server_model_variant_medium">အလယ်အလတ်</string>
+    <string name="server_model_variant_high">မြင့်</string>
+    <string name="server_model_variant_ultra">အမြင့်ဆုံး</string>
+    <string name="server_model_variant_thinking">စဉ်းစားမှု</string>
 </resources>

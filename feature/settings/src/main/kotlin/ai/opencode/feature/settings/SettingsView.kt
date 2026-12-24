@@ -9,10 +9,8 @@ import ai.opencode.core.motion.PageTransitions
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
-import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.LocalUpdateBarInfo
@@ -26,7 +24,6 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
@@ -87,8 +84,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
@@ -144,7 +139,6 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
             },
         )
     }
-    OnboardingPlaygroundPresentation(store)
 }
 
 @Composable
@@ -155,6 +149,8 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Themes -> ThemesSettingsView(store)
         SettingsPage.Language -> LanguageSettingsView(store)
         SettingsPage.Sessions -> SessionsSettingsView(store)
+        SettingsPage.Connections -> ConnectionsSettingsView(store)
+        SettingsPage.AddProvider -> AddProviderSettingsView(store)
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
         is SettingsPage.ModelProvider -> ModelVisibilityProviderView(store, page.providerID)
         SettingsPage.Voice -> VoiceSettingsView(store)
@@ -173,28 +169,6 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
-    }
-}
-
-/** The Onboarding playground, full screen over Settings. */
-@Composable
-private fun OnboardingPlaygroundPresentation(store: SettingsStore) {
-    val shown by store.observe { it.onboardingPlayground != null }
-    if (!shown) return
-    Dialog(
-        onDismissRequest = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        val playground = remember(store) {
-            store.scope<SettingsFeature.State, SettingsFeature.Action, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.Action>(
-                state = { it.onboardingPlayground ?: ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State() },
-                action = { SettingsFeature.Action.OnboardingPlayground(PresentationAction.Presented(it)) },
-            )
-        }
-        OnboardingPlaygroundView(
-            playground,
-            onClose = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        )
     }
 }
 
@@ -412,7 +386,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
     val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
     val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
-    val notificationPermission by store.observe { it.notificationPermission }
+    val notificationPermission by store.observe { it.notifications.permission }
     val server by store.observe { it.server }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
     val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -448,6 +422,8 @@ private fun SettingsRootPage(store: SettingsStore) {
                 }
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Sessions)) { push(SettingsPage.Sessions) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_connections_title), "key.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.Connections)) { push(SettingsPage.Connections) }
                 if (ExperimentalFeature.hideModels.isActive(hideModels)) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }

@@ -10,20 +10,11 @@
     <string name="app_servers_title">Serwerler</string>
     <string name="app_servers_back_description">%1$s bölümine dolan</string>
     <string name="app_server_fallback_name">serwer</string>
-    <string name="app_connection_intro_new">%1$s arkaly kod sessiýalaryňyzy dowam etdiriň.</string>
     <string name="app_connection_intro_returning">Galan ýeriňizden dowam ediň ýa-da başga kompýuteri jübütleşdiriň.</string>
     <string name="app_connection_enter_manually">Serweri el bilen giriziň</string>
     <string name="app_connection_scan_pairing_code">Jübütleşdiriş koduny skanirläň</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Kompýuteriňizde FlashCode açyň we Sazlamalar → Jübütleşdiriş bölümine giriň ýa-da terminalda opencode pair --remote işlediň. Soň bu %1$s bilen kody skanirläň.</string>
-    <string name="app_setup_install_title">Entek FlashCode ýokmy?</string>
-    <string name="app_setup_other_ways_to_install">Gurnamagyň beýleki ýollary</string>
-    <string name="app_setup_terminal_title">Ýa-da muny terminalda işlediň</string>
-    <string name="app_setup_terminal_detail">Islendik torda işleýär.</string>
-    <string name="app_setup_paste_prompt">Ýa-da görkezilen baglanyşygy göçüriň, soňra</string>
-    <string name="app_setup_paste">Goý</string>
-    <string name="app_setup_copy_command_description">%1$s göçüriň</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Birikdirilýär</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s bilen birikdirildi</string>
-    <string name="app_pairing_invalid_code">Bu FlashCode jübütleşdiriş kody däl. Kompýuteriňizde opencode pair --remote buýrugyny işlediň, soňra onuň QR koduny skanirläň ýa-da çykaran baglanyşygyny goýuň.</string>
+    <string name="app_pairing_invalid_code">Bu FlashCode jübütleşdiriş kody däl. FlashCode Desktop-da Sazlamalar › Jübütleşdirme bölümini açyň ýa-da opencode pair --remote buýrugyny işlediň, soňra QR kody skanirläň ýa-da baglanyşygy goýuň.</string>
     <string name="app_pairing_unusable_address">Bu jübütleşdiriş kodundaky “%1$s” salgysyny ulanyp bolmady: ol %2$s.</string>
-    <string name="app_pairing_loopback">Bu serwer diňe localhost arkaly birikmeleri kabul edýär, şonuň üçin bu %1$s oňa birigip bilmeýär. Munuň ýerine kompýuteriňizde opencode pair --remote buýrugyny işlediň. Ol islendik tordan işleýär.</string>
+    <string name="app_pairing_loopback">Ol serwer diňe localhost-da birikmeleri kabul edýär, şonuň üçin bu %1$s oňa birigip bilmeýär. Islendik tordan birikmek üçin OpenCode Desktop-da Sazlamalar › Jübütleşdirme bölümini açyň ýa-da opencode pair --remote buýrugyny işlediň.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paýlaşan serweriňiz indi bu enjamda saklanan däl. Oňa täzeden birigiň, soňra gaýtadan paýlaşyň.</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">Jübütleşdirmek üçin `opencode pair --remote` buýrugynyň çykaran baglanyşygyny goýuň ýa-da FlashCode serweriňiziň salgysyny we parolyny ulanyň. Ulanyjy ady adatça opencode bolýar.</string>
     <string name="app_server_form_hint_edit_paired">Üýtgeşmeler bu serwere birigilende saklanýar. Bu serwer jübütleşdirilen, şonuň üçin onuň paroly sessiýa tokenidir; ony üýtgetmegiň ýerine täze jübütleşdiriş koduny skanirläň.</string>
     <string name="app_server_form_hint_edit">Üýtgeşmeler bu serwere birigilende saklanýar.</string>
+
+    <string name="app_resonance_title_connect">%1$s bilen birigip bolmady</string>
+    <string name="app_resonance_server_fallback_name">Serwer</string>
+    <string name="app_resonance_name_prompt">Ady</string>
 </resources>

@@ -40,7 +40,6 @@
     <string name="drawer_mark_as_unread">Označiť ako neprečítané</string>
     <string name="drawer_mute">Stlmiť</string>
     <string name="drawer_unmute">Zrušiť stlmenie</string>
-    <string name="drawer_hide">Skryť</string>
     <string name="drawer_unhide">Zrušiť skrytie</string>
     <string name="drawer_move_up">Posunúť nahor</string>
     <string name="drawer_move_down">Posunúť nadol</string>
@@ -137,8 +136,6 @@
     <string name="drawer_row_unsent_sending_state">Odosiela sa</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Nepodarilo sa požiadať o povolenie. Skúste znova.</string>
-    <string name="drawer_notifications_open_settings_error">Nepodarilo sa otvoriť nastavenia. Otvorte nastavenia Androidu a vyberte Upozornenia → FlashCode.</string>
     <string name="drawer_delete_session_error">Nepodarilo sa odstrániť „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepodarilo sa odstrániť %1$d reláciu</item>
@@ -189,4 +186,22 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomôž mi vylepšiť obrazovku relácie. Ukáž mi, čo nájdeš, a vysvetli zmeny.</string>
     <string name="drawer_appearance_preview_assistant_text">Našiel som problém s rozložením v `SessionView.swift`. Prepis a editor správ si delia dostupnú výšku, takže klávesnica je dobrý záťažový test.</string>
+
+    <string name="drawer_shortcuts_title">Relácie</string>
+    <string name="drawer_shortcut_search">Hľadať relácie</string>
+    <string name="drawer_shortcut_previous">Predchádzajúca relácia</string>
+    <string name="drawer_shortcut_next">Ďalšia relácia</string>
+    <string name="drawer_section_open">Otvorené</string>
+    <string name="drawer_section_today">Dnes</string>
+    <string name="drawer_section_older">Staršie</string>
+    <string name="drawer_show_all">Zobraziť všetko</string>
+    <string name="drawer_all_projects">Všetky projekty</string>
+    <string name="drawer_new_session_in_project">Nová relácia v %1$s</string>
+    <string name="drawer_button_hide_sidebar_description">Skryť bočný panel</string>
+    <string name="drawer_button_show_sidebar_description">Zobraziť bočný panel</string>
+    <string name="drawer_appearance_preview_changes_heading">Čo by som zmenil</string>
+    <string name="drawer_appearance_preview_change_composer">Udržiavať editor správ nad klávesnicou.</string>
+    <string name="drawer_appearance_preview_change_scroll">Zachovať pozíciu posúvania, kým prichádza text.</string>
+    <string name="drawer_appearance_preview_change_tools">Sprehľadniť **priebeh nástrojov**.</string>
+    <string name="drawer_notifications_change_error">Nepodarilo sa zmeniť upozornenia. Skúste znova.</string>
 </resources>

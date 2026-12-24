@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Umbrót linjur</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Spyr ikki aftur um</string>
     <string name="composer_request_always_allow">Loyva altíð</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Goym smálutirnar</string>
     <string name="composer_request_summary_show_command_action">Vís alla skipanina</string>
     <string name="composer_request_summary_show_details_action">Vís allar smálutir</string>
-    <string name="composer_request_show_scope_action">Vís, hvat ikki verður spurt um aftur</string>
     <string name="composer_request_allow_once">Loyva einaferð</string>
     <string name="composer_request_sending_description">Sendir</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Dugnaskapur</string>
     <string name="composer_autocomplete_subagent">Undirumboð</string>
     <string name="composer_autocomplete_command">Skipan</string>
+    <string name="composer_autocomplete_btw">Set ein síðuspurning</string>
+    <string name="composer_autocomplete_connect">Set samband við veitara</string>
     <string name="composer_autocomplete_no_matches">Einki samsvar fyri „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Dugnaskapur, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Undirumboð, %1$s</string>
     <string name="composer_autocomplete_file_description">Skrá, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mappa, %1$s</string>
     <string name="composer_autocomplete_session_description">Seta, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Skipan, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Skipan, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Sendir upp, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Lagt afturat: %1$s</string>
-    <string name="composer_diff_removed_description">Fjernað: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kundi ikki lata umbønina aftur</string>
     <string name="composer_request_answer_failed">Kundi ikki senda svar</string>

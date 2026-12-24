@@ -102,8 +102,9 @@ object OpenCodePromptPresentation {
 
     /** No reference lines, and no page block when the message says it carries one (`metadata.page`). */
     fun displayText(text: String, files: List<OpenCodeFileReference>, metadata: Map<String, OpenCodeJSONValue>?): String {
-        // The quote blocks are the model's; `displayText` is what was typed.
-        if (quotes(metadata).isNotEmpty()) metadata?.get("displayText")?.string?.let { return it.trimmedWhitespace() }
+        if (metadata?.get("voice") == OpenCodeJSONValue.Bool(true) || quotes(metadata).isNotEmpty()) {
+            metadata?.get("displayText")?.string?.let { return it.trimmedWhitespace() }
+        }
         val stripped = if (metadata?.get("page") == null) text else removingPageBlock(text)
         return displayText(stripped, files)
     }
@@ -401,10 +402,11 @@ data class OpenCodeAutocompleteCommand(val name: String, val description: String
     val id: String get() = name
 }
 
-/** A file returned by `GET /api/fs/find`. */
+/** A file or folder returned by `GET /api/fs/find`. */
 @Serializable
 data class OpenCodeAutocompleteFile(val relativePath: String, val absolutePath: String, val directory: String) {
     val id: String get() = relativePath
+    val isFolder: Boolean get() = relativePath.endsWith('/')
     val name: String get() = relativePath.trimEnd('/').substringAfterLast('/')
     val folder: String
         get() {
@@ -449,11 +451,17 @@ data class OpenCodeAutocompleteMentions(
     val isEmpty: Boolean get() = files.isEmpty() && agents.isEmpty() && skills.isEmpty()
 }
 
+/** A one-shot question, kept for retry until it has an answer. */
+data class OpenCodeGeneration(
+    val text: String,
+    val attachments: List<OpenCodeOutgoingAttachment> = emptyList(),
+    val mentions: OpenCodeAutocompleteMentions = OpenCodeAutocompleteMentions(),
+    val quotes: List<OpenCodeQuote> = emptyList(),
+)
+
 /** Per-send context the prompt body folds in without changing every client signature. */
 object PromptContext {
     val page = TaskLocal<OpenCodePageContext?> { null }
-    /** The notify plugin's callback: POSTs here when this run ends. */
-    val notificationCallbackURL = TaskLocal<String?> { null }
     val mentions = TaskLocal<OpenCodeAutocompleteMentions?> { null }
     val quotes = TaskLocal<List<OpenCodeQuote>> { emptyList() }
     /** The ID a prompt sent with `sendDeliveredPrompt` is admitted under; unset, each call makes a fresh one. */

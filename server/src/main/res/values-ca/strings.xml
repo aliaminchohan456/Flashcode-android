@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">S\'ha arribat al límit de sol·licituds</string>
     <string name="server_run_error_quota">S\'ha arribat al límit d\'ús</string>
     <string name="server_run_error_auth">El proveïdor ha rebutjat la seva clau</string>
-    <string name="server_run_error_context_overflow">La sessió és massa llarga per a aquest model</string>
     <string name="server_run_error_invalid_request">El proveïdor ha rebutjat la sol·licitud</string>
     <string name="server_run_error_overloaded">El model està sobrecarregat</string>
     <string name="server_run_error_internal">El proveïdor ha tingut un problema</string>
@@ -111,9 +110,8 @@
     <string name="server_error_load_server_details">No s\'han pogut carregar els detalls del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza FlashCode a l\'ordinador o afegeix el servidor manualment.</string>
-    <string name="server_error_notification_previews_need_https">Les vistes prèvies xifrades de les notificacions necessiten una connexió HTTPS al servidor.</string>
+    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Els enllaços d\'aparellament només funcionen un cop i caduquen aviat: les vistes prèvies a Missatges o Slack els poden consumir. Obtén un codi nou a Configuració › Aparellament d\'OpenCode per a escriptori o executa `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">No s\'ha pogut aparellar perquè aquest servidor no admet enllaços d\'aparellament. Actualitza FlashCode Desktop o la CLI al teu ordinador, o introdueix el servidor manualment.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>
@@ -129,7 +127,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">No s\'han pogut carregar els projectes i les sessions</string>
     <string name="server_error_load_session_family">No s\'ha pogut carregar la família de sessions</string>
-    <string name="server_error_update_session">No s\'ha pogut actualitzar la sessió</string>
     <string name="server_error_load_session_ancestry">No s\'ha pogut carregar l\'ascendència de la sessió activa</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -211,4 +208,23 @@
     <string name="server_model_variant_max">Màxim</string>
     <string name="server_delivery_steering">Redirecció</string>
     <string name="server_delivery_queued">En cua</string>
+
+    <string name="server_run_error_free_limit">Has esgotat els missatges gratuïts d\'avui.</string>
+    <string name="server_run_error_free_limit_reset">Has esgotat els missatges gratuïts d\'avui. Es restableixen a les %1$s.</string>
+    <string name="server_run_error_go_limit">Has arribat al teu límit d\'ús d\'OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Has arribat al teu límit d\'ús d\'OpenCode Go. Es restableix a les %1$s.</string>
+    <string name="server_run_error_budget_limit">S\'ha arribat al pressupost de l\'espai de treball · models de pagament en pausa fins que es restableixi · els models gratuïts continuen funcionant</string>
+    <string name="server_run_error_budget_limit_reset">S\'ha arribat al pressupost de l\'espai de treball · models de pagament en pausa fins a %1$s · els models gratuïts continuen funcionant</string>
+    <string name="server_run_error_model_budget_limit">S\'ha arribat al pressupost del model · aquest model està en pausa fins que es restableixi</string>
+    <string name="server_run_error_model_budget_limit_reset">S\'ha arribat al pressupost del model · aquest model està en pausa fins a %1$s</string>
+    <string name="server_friendly_name_opentunnel">Servidor d\'OpenCode</string>
+    <string name="server_error_response_too_large">La resposta del servidor és massa gran per a aquest dispositiu.</string>
+    <string name="server_error_message_too_large">Aquest missatge és massa gran per enviar-lo des d\'aquest dispositiu.</string>
+    <string name="server_project_home">Carpeta personal</string>
+    <string name="server_model_variant_minimal">Mínim</string>
+    <string name="server_model_variant_low">Baix</string>
+    <string name="server_model_variant_medium">Mitjà</string>
+    <string name="server_model_variant_high">Alt</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Pensament</string>
 </resources>

@@ -10,20 +10,11 @@
     <string name="app_servers_title">Διακομιστές</string>
     <string name="app_servers_back_description">Επιστροφή σε %1$s</string>
     <string name="app_server_fallback_name">διακομιστής</string>
-    <string name="app_connection_intro_new">Συνεχίστε τις συνεδρίες προγραμματισμού από το %1$s σας.</string>
     <string name="app_connection_intro_returning">Συνεχίστε από εκεί που μείνατε ή κάντε ζευγοποίηση με άλλον υπολογιστή.</string>
     <string name="app_connection_enter_manually">Χειροκίνητη εισαγωγή διακομιστή</string>
     <string name="app_connection_scan_pairing_code">Σάρωση κωδικού ζευγοποίησης</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Στον υπολογιστή σας, ανοίξτε το FlashCode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση ή εκτελέστε opencode pair --remote σε ένα τερματικό. Έπειτα σαρώστε τον κωδικό με αυτό το %1$s.</string>
-    <string name="app_setup_install_title">Δεν έχετε ακόμη το FlashCode;</string>
-    <string name="app_setup_other_ways_to_install">Άλλοι τρόποι εγκατάστασης</string>
-    <string name="app_setup_terminal_title">Ή εκτελέστε αυτό σε ένα τερματικό</string>
-    <string name="app_setup_terminal_detail">Λειτουργεί από οποιοδήποτε δίκτυο.</string>
-    <string name="app_setup_paste_prompt">Ή αντιγράψτε τον σύνδεσμο που εμφανίζει και μετά</string>
-    <string name="app_setup_paste">Επικόλληση</string>
-    <string name="app_setup_copy_command_description">Αντιγραφή %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Σύνδεση</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
-    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης FlashCode. Εκτελέστε opencode pair --remote στον υπολογιστή σας και σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο που εμφανίζεται.</string>
+    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης του FlashCode. Ανοίξτε Ρυθμίσεις › Ζευγοποίηση στο FlashCode Desktop ή εκτελέστε opencode pair --remote και μετά σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
-    <string name="app_pairing_loopback">Αυτός ο διακομιστής δέχεται συνδέσεις μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί. Εκτελέστε αντί γι’ αυτό opencode pair --remote στον υπολογιστή σας, για σύνδεση από οποιοδήποτε δίκτυο.</string>
+    <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν έχει πρόσβαση σε αυτόν. Ανοίξτε Ρυθμίσεις › Ζευγοποίηση στο OpenCode Desktop ή εκτελέστε opencode pair --remote για να συνδεθείτε από οποιοδήποτε δίκτυο.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Ο διακομιστής στον οποίο κάνατε κοινοποίηση δεν είναι πλέον αποθηκευμένος σε αυτή τη συσκευή. Συνδεθείτε ξανά και επαναλάβετε την κοινοποίηση.</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">Για ζευγοποίηση, επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair --remote` ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης του διακομιστή FlashCode. Το όνομα χρήστη είναι συνήθως opencode.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
+
+    <string name="app_resonance_title_connect">Αδυναμία σύνδεσης με %1$s</string>
+    <string name="app_resonance_server_fallback_name">τον διακομιστή</string>
+    <string name="app_resonance_name_prompt">Όνομα</string>
 </resources>

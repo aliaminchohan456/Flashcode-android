@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">បំបែកបន្ទាត់ស្វ័យប្រវត្តិ</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">នឹងមិនសួរម្តងទៀតសម្រាប់</string>
     <string name="composer_request_always_allow">អនុញ្ញាតជានិច្ច</string>
 
     <!-- Queued messages -->
@@ -78,7 +77,6 @@
     <string name="composer_request_summary_hide_action">លាក់ព័ត៌មានលម្អិត</string>
     <string name="composer_request_summary_show_command_action">បង្ហាញពាក្យបញ្ជាពេញលេញ</string>
     <string name="composer_request_summary_show_details_action">បង្ហាញព័ត៌មានលម្អិតទាំងអស់</string>
-    <string name="composer_request_show_scope_action">បង្ហាញអ្វីដែលនឹងមិនសួរម្តងទៀត</string>
     <string name="composer_request_allow_once">អនុញ្ញាតម្តង</string>
     <string name="composer_request_sending_description">កំពុងផ្ញើ</string>
 
@@ -160,10 +158,13 @@
     <string name="composer_autocomplete_skill">ជំនាញ</string>
     <string name="composer_autocomplete_subagent">ភ្នាក់ងាររង</string>
     <string name="composer_autocomplete_command">ពាក្យបញ្ជា</string>
+    <string name="composer_autocomplete_btw">សួរសំណួរដោយឡែក</string>
+    <string name="composer_autocomplete_connect">ភ្ជាប់អ្នកផ្តល់សេវា</string>
     <string name="composer_autocomplete_no_matches">គ្មានលទ្ធផលសម្រាប់ “%1$s”</string>
     <string name="composer_autocomplete_skill_description">ជំនាញ, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ភ្នាក់ងាររង, %1$s</string>
     <string name="composer_autocomplete_file_description">ឯកសារ, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">ថត, %1$s</string>
     <string name="composer_autocomplete_session_description">សម័យ, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">ពាក្យបញ្ជា, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">ពាក្យបញ្ជា, %1$s, %2$s</string>
@@ -184,8 +185,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">កំពុងផ្ទុកឡើង, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">បានបន្ថែម៖ %1$s</string>
-    <string name="composer_diff_removed_description">បានដកចេញ៖ %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">មិនអាចច្រានចោលសំណើបាន</string>
     <string name="composer_request_answer_failed">មិនអាចផ្ញើចម្លើយបាន</string>

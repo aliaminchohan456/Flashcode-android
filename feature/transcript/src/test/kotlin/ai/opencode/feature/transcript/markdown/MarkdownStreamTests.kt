@@ -236,6 +236,7 @@ class MarkdownStreamTests {
         assertEquals("Line one **bold\ncontinues**", MarkdownTailHeal.healLastBlock("Line one **bold\ncontinues"))
         assertEquals("# Title\nBody *it*", MarkdownTailHeal.healLastBlock("# Title\nBody *it"))
         assertEquals("| a | b |\n|---|---|\n| **x | `y`", MarkdownTailHeal.healLastBlock("| a | b |\n|---|---|\n| **x | `y"))
+        assertEquals("| a |\n|---|\n| `x\\|y`", MarkdownTailHeal.healLastBlock("| a |\n|---|\n| `x\\|y"))
         assertEquals("> q **a\n> b**", MarkdownTailHeal.healLastBlock("> q **a\n> b"))
         assertEquals("\$\$\n\\sum_{i}^{*}", MarkdownTailHeal.healLastBlock("\$\$\n\\sum_{i}^{*}"))
     }
@@ -335,6 +336,17 @@ class MarkdownStreamTests {
             }
             return sections.joinToString("\n") + "\nThat's the whole reply."
         }
+    }
+
+    @Test fun streamingPreservesHtmlDirAcrossParagraphsAndCodeFences() {
+        val source = "<div dir=\"rtl\">\n\nfirst paragraph\n\n```kotlin\nval x = 1\n```\n\n<p dir=\"ltr\">inline ltr</p>\n\nsecond paragraph\n\n</div>\n\nafter"
+        val stream = MarkdownStream(inlineCache = OpenCodeMarkdownBlock.InlineCache())
+        for (i in 1 until source.length) {
+            stream.update(source.substring(0, i), streaming = true)
+        }
+        val expected = OpenCodeMarkdownBlock.blocks(source, inlineCache = null)
+        val actual = stream.update(source, streaming = false)
+        assertEquals(expected, actual)
     }
 }
 

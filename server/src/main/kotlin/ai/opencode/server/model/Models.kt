@@ -28,23 +28,31 @@ data class OpenCodeProject(
      * `C:\Users\kit`): where sessions land when no project was chosen, not a project someone
      * works in.
      */
-    val isHomeFolder: Boolean
-        get() {
-            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
-            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+    val isHomeFolder: Boolean get() = pathParts(directory).isEmpty() || isUserHomeFolder(directory)
+
+    companion object {
+        private val nonPersonalHomeFolders = setOf("shared", "public", "guest", "default", "all users")
+
+        /** A person's home folder (`/Users/kit`, `/home/kit`, `/root`, `~`, `C:\Users\kit`), not the computer's root or a shared account folder. */
+        fun isUserHomeFolder(directory: String): Boolean {
+            val parts = pathParts(directory)
             return when (parts.size) {
-                0 -> true
                 1 -> parts[0] == "root" || parts[0] == "~"
-                2 -> parts[0] == "users" || parts[0] == "home" || parts == listOf("var", "root")
+                2 -> parts == listOf("var", "root") || ((parts[0] == "users" || parts[0] == "home") && parts[1] !in nonPersonalHomeFolders)
                 else -> false
             }
         }
 
-    companion object {
+        private fun pathParts(directory: String): List<String> {
+            var parts = directory.replace('\\', '/').split('/').filter { it.isNotEmpty() }.map { it.lowercase() }
+            parts.firstOrNull()?.let { drive -> if (drive.length == 2 && drive.endsWith(":")) parts = parts.drop(1) }
+            return parts
+        }
+
         /** A folder chosen on the server: the known project at that directory, or one named by the folder. */
         fun folder(directory: String, projects: List<OpenCodeProject>): OpenCodeProject {
             projects.firstOrNull { it.directory == directory }?.let { return it }
-            val name = ProjectMark.folderName(directory)
+            val name = ProjectMark.displayName(null, null, directory)
             return OpenCodeProject("folder:$directory", name.ifEmpty { directory }, directory)
         }
     }
@@ -78,7 +86,10 @@ data class OpenCodeModel(
     val variants: List<String> = emptyList(),
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
+    val providerName: String? = null,
 ) {
+    val providerTitle: String get() = providerName ?: ModelProviderGroup.title(providerID)
+
     /** The catalog key: unique per provider, unlike [modelID]. */
     val key: String get() = catalogID ?: modelID
     val id: String get() = "$providerID/$key"
@@ -180,8 +191,14 @@ object ModelVariant {
 
     fun label(id: String): String = when (id) {
         "none" -> localized(R.string.server_model_variant_off)
+        "minimal" -> localized(R.string.server_model_variant_minimal)
+        "low" -> localized(R.string.server_model_variant_low)
+        "medium" -> localized(R.string.server_model_variant_medium)
+        "high" -> localized(R.string.server_model_variant_high)
         "xhigh" -> localized(R.string.server_model_variant_extra_high)
         "max" -> localized(R.string.server_model_variant_max)
+        "ultra" -> localized(R.string.server_model_variant_ultra)
+        "thinking" -> localized(R.string.server_model_variant_thinking)
         else -> id.take(1).uppercase() + id.drop(1)
     }
 
@@ -236,8 +253,6 @@ data class OpenCodeSession(
     val agent: String? = null,
     /** Spend in USD for this session alone (`Session.Info.cost`). */
     val cost: Double? = null,
-    /** Always Notify (`metadata.notification.always`). */
-    val alwaysNotify: Boolean = false,
     /** A staged undo (V2's `Session.Revert`): this message and everything after it are hidden. */
     val revertMessageID: String? = null,
     /**
@@ -248,6 +263,7 @@ data class OpenCodeSession(
     val firstPrompt: String? = null,
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
+    val busyMilliseconds: Long? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)
@@ -300,6 +316,22 @@ data class OpenCodeJob(
     val ownerSessionID: String get() = if (kind == Kind.Subagent) childSessionID ?: sessionID else sessionID
 }
 
+/** A session's goal (`Goal.State`): what `/goal` set, and where the server's loop stands on it. */
+data class OpenCodeGoal(
+    val objective: String,
+    val status: Status,
+    /** Why it last changed: the reviewer's words, or what paused it. */
+    val reason: String? = null,
+) {
+    enum class Status(val rawValue: String) {
+        Active("active"), Paused("paused"), Complete("complete");
+
+        companion object {
+            fun of(raw: String): Status? = entries.firstOrNull { it.rawValue == raw }
+        }
+    }
+}
+
 /** A running server shell (`Shell.Info`). `metadata.sessionID` names the owner. */
 data class OpenCodeShell(
     val id: String,
@@ -345,6 +377,8 @@ data class OpenCodeHomeSnapshot(
     val activeSessionParents: Map<String, String>? = null,
     /** The cursor of the page after `sessions`; null at the end of the list. */
     val nextCursor: String? = null,
+    /** The folder the server was started in, where Start In's Default Directory starts. */
+    val defaultDirectory: String? = null,
 )
 
 /** One page of root, unarchived sessions, newest first (`GET /api/session`). */

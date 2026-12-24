@@ -1,7 +1,9 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.R
 import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
@@ -37,6 +39,31 @@ internal suspend fun requestSendDeliveredPrompt(server: OpenCodeServer, sessionI
     return messageID
 }
 
+/** A sixteenth of the heap: Base64 and JSON encoding hold about ten times the inline attachments' size at once. */
+internal val MAX_INLINE_ATTACHMENT_BYTES = Runtime.getRuntime().maxMemory() / 16
+
+/**
+ * Runs [encode] for a prompt carrying [attachments]. Inline bytes past [maxBytes], or the heap
+ * running out anyway, fail as too large to send instead of crashing the app.
+ */
+internal suspend fun encodedPrompt(
+    attachments: List<OpenCodeOutgoingAttachment>,
+    maxBytes: Long = MAX_INLINE_ATTACHMENT_BYTES,
+    encode: suspend () -> ByteArray,
+): ByteArray {
+    // A `media:<hash>` reference sends no bytes.
+    var inlineBytes = 0L
+    for (attachment in attachments) {
+        if (attachment.mediaHash == null) inlineBytes += attachment.data.size
+    }
+    if (inlineBytes > maxBytes) throw OpenCodeClientError(localized(R.string.server_error_message_too_large))
+    try {
+        return encode()
+    } catch (_: OutOfMemoryError) {
+        throw OpenCodeClientError(localized(R.string.server_error_message_too_large))
+    }
+}
+
 private suspend fun postPrompt(
     server: OpenCodeServer,
     sessionID: String,
@@ -46,16 +73,17 @@ private suspend fun postPrompt(
     files: List<OpenCodeFileReference> = emptyList(),
     delivery: OpenCodeDelivery?,
 ) {
-    val body = encodedBody(
-        promptBody(
-            messageID, text, attachments, files, delivery,
-            page = PromptContext.page.current(),
-            callbackURL = PromptContext.notificationCallbackURL.current(),
-            mentions = PromptContext.mentions.current(),
-            quotes = PromptContext.quotes.current(),
-        ),
-        "message",
-    )
+    val body = encodedPrompt(attachments) {
+        encodedBody(
+            promptBody(
+                messageID, text, attachments, files, delivery,
+                page = PromptContext.page.current(),
+                mentions = PromptContext.mentions.current(),
+                quotes = PromptContext.quotes.current(),
+            ),
+            "message",
+        )
+    }
     // The server admits a message ID once (first admission wins), so a retry after a lost
     // response can't make a second copy.
     perform(
@@ -64,30 +92,31 @@ private suspend fun postPrompt(
     )
 }
 
-/** The prompt admission body (see [PromptBody]). */
+/** Transient generations have no message ID or transcript display metadata. */
 internal fun promptBody(
-    messageID: String,
+    messageID: String?,
     text: String,
     attachments: List<OpenCodeOutgoingAttachment>,
     files: List<OpenCodeFileReference>,
     delivery: OpenCodeDelivery?,
     page: OpenCodePageContext? = null,
-    callbackURL: String? = null,
     mentions: OpenCodeAutocompleteMentions? = null,
     quotes: List<OpenCodeQuote> = emptyList(),
 ): PromptBody {
     val bounded = page?.bounded
+    val transcript = attachments.firstNotNullOfOrNull { it.voiceTranscript }
+    val modelText = if (transcript == null) text else text.removeSuffix(transcript).trimEnd()
     val attachmentFiles = attachments.map { PromptBody.File(uri = it.promptURI, name = it.name) }
     val mentionFiles = (mentions?.files ?: emptyList()).map { PromptBody.File(it.uri, it.name, it.description, it.mention) }
     val combinedFiles = attachmentFiles + mentionFiles
     return PromptBody(
         id = messageID,
-        text = OpenCodePromptPresentation.modelText(text, files, bounded, quotes),
+        text = OpenCodePromptPresentation.modelText(modelText, files, bounded, quotes),
         files = combinedFiles.ifEmpty { null },
         agents = mentions?.agents?.ifEmpty { null },
         skills = mentions?.skills?.ifEmpty { null },
         delivery = delivery?.rawValue,
-        metadata = PromptBody.Metadata.of(text, files, bounded, callbackURL, quotes),
+        metadata = if (messageID == null) null else PromptBody.Metadata.of(text, files, bounded, quotes, hasVoice = transcript != null),
     )
 }
 
@@ -98,7 +127,7 @@ internal fun promptBody(
  */
 @Serializable
 internal data class PromptBody(
-    val id: String,
+    val id: String? = null,
     val text: String,
     val files: List<File>? = null,
     val agents: List<OpenCodeAgentMention>? = null,
@@ -112,15 +141,12 @@ internal data class PromptBody(
     @Serializable
     data class Metadata(
         val displayText: String? = null,
+        val voice: Boolean? = null,
         /** Desktop only reads `displayText` when `comments` is an array. */
         val comments: List<Comment>? = null,
         val attachments: List<OpenCodeFileReference>? = null,
-        /** Read by the server's notify plugin: POSTs here when this run ends. */
-        val notification: Notification? = null,
         val page: Page? = null,
     ) {
-        @Serializable data class Notification(val callbackURL: String)
-
         @Serializable data class Comment(val type: String, val text: String, val comment: String? = null)
 
         /** The page a message was sent from; its visible text travels in `text` as a `<page>` block. */
@@ -132,18 +158,17 @@ internal data class PromptBody(
                 text: String,
                 files: List<OpenCodeFileReference>,
                 page: OpenCodePageContext?,
-                callbackURL: String?,
                 quotes: List<OpenCodeQuote> = emptyList(),
+                hasVoice: Boolean = false,
             ): Metadata? {
-                if (files.isEmpty() && page == null && callbackURL == null && quotes.isEmpty()) return null
-                val describes = files.isNotEmpty() || page != null || quotes.isNotEmpty()
+                if (files.isEmpty() && page == null && quotes.isEmpty() && !hasVoice) return null
                 val comments = ArrayList<Comment>()
                 for (quote in quotes) comments += Comment("quote", quote.text, quote.comment?.trim()?.ifEmpty { null })
                 return Metadata(
-                    displayText = if (describes) text else null,
-                    comments = if (describes) comments else null,
+                    displayText = text,
+                    voice = true.takeIf { hasVoice },
+                    comments = comments,
                     attachments = files.ifEmpty { null },
-                    notification = callbackURL?.let(::Notification),
                     page = page?.let { Page(it.url, it.title, it.selection, it.scroll) },
                 )
             }

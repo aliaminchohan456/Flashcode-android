@@ -1,7 +1,15 @@
 # Tasks and Milestones — OpenCode Android
 
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-24
+
+## Milestone 17 — Upstream sync from opencode-mobile dev/android (2026-12-24)
+
+- [x] Compared FlashCode against its base `anomalyco/opencode-android@a99673e4` and upstream `anomalyco/opencode-mobile` `dev/android` at `34e1435` (2026-12-22): 99 commits from opencode-android plus 58 Android commits in opencode-mobile after the monorepo catch-up.
+- [x] Adopted upstream goals, `/btw` side questions, `/connect` and Settings › Connections, transcript Verbosity and Show Thinking, folded inline tool diffs and script cards, MCP Apps, desktop themes, Resonance onboarding, home-screen widgets (Ask, Needs You, Sessions), RTL layouts and translations, large-screen layouts, and upstream security/performance hardening.
+- [x] Preserved FlashCode customizations: local-first bundled runtime, in-app GitHub update bar, dev/prod flavors, runtime updater, SAF folder bridge, downloadable toolchain, private workspaces, FlashCode branding, and reasoning display controls.
+- [x] Removed superseded local duplicates (custom goal model/UI, custom file-change extension and card, old Welcome onboarding) in favour of upstream implementations.
+- [x] Final verification: `gradlew testDevDebugUnitTest testDebugUnitTest` passed across all modules (3,982 tests, 0 failed, 4 opt-in live checks skipped); `:app:assembleDevDebug` and `:app:assembleProdDebug` built both APKs.
 
 ## Milestone 10 — In-app GitHub update flow
 

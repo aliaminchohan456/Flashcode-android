@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Visa förhandsgranskning</string>
     <string name="media_file_show_source_description">Visa källkod</string>
+    <string name="media_file_markdown_too_large">Visar källkod – den här filen är för stor eller komplex för att förhandsgranska</string>
     <string name="media_file_unwrap_lines_description">Bryt inte rader</string>
     <string name="media_file_wrap_lines_description">Bryt rader</string>
     <string name="media_file_start_pip_description">Starta bild i bild</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Laddar ner för att dela</string>
     <string name="media_file_confirm_large_message">Filen är %1$s. Vill du ladda ner den för att visa den på den här enheten?</string>
     <string name="media_file_download">Ladda ner</string>
+    <string name="media_file_save_to_downloads">Spara i Nedladdningar</string>
+    <string name="media_file_saved_to_downloads">Sparad i Nedladdningar</string>
+    <string name="media_file_save_failed">Kunde inte spara filen i Nedladdningar.</string>
     <string name="media_file_open_in_another_app">Öppna i en annan app</string>
     <string name="media_file_no_app_message">Ingen app på den här enheten kan öppna filen. Dela den för att spara den eller skicka den någon annanstans.</string>
     <string name="media_file_pdf_page_description">Sida %1$d av %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radardiagram</string>
     <string name="media_mermaid_type_treemap">Trädkarta</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Tillagd: %1$s</string>
+    <string name="media_diff_removed_description">Borttagen: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s-app</string>
+    <string name="media_mcp_app_loading">Laddar appen</string>
+    <string name="media_mcp_app_failed">Kunde inte visa %1$s-appen</string>
 </resources>

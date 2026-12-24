@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Проширено</string>
     <string name="session_background_work_open_subagent_label">Отвори сесију субагента</string>
     <string name="session_background_work_show_shell_label">Прикажи излаз shell-а</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Прикажи циљ</string>
+    <string name="session_goal_following">Праћење циља</string>
+    <string name="session_goal_paused">Циљ је паузиран</string>
+    <string name="session_goal_reached">Циљ је достигнут</string>
+    <string name="session_goal_pause">Паузирај</string>
+    <string name="session_goal_resume">Настави</string>
+    <string name="session_goal_clear">Обриши</string>
+    <string name="session_goal_command_failed">Није могуће ажурирати циљ</string>
+    <string name="session_btw_show_label">Прикажи успутна питања</string>
+    <string name="session_btw_summary">Успутна питања</string>
+    <string name="session_btw_summary_answering">Одговарање на успутно питање</string>
+    <string name="session_btw_summary_unread">Нови одговор на успутно питање</string>
+    <string name="session_btw_summary_failed">Није могуће одговорити на успутно питање</string>
+    <string name="session_btw_show_answer">Прикажи одговор</string>
+    <string name="session_btw_answering">Одговарање</string>
+    <string name="session_btw_failed">Није могуће одговорити на то питање</string>
+    <string name="session_btw_empty">Модел је одговорио без текста.</string>
+    <string name="session_btw_copy">Копирај одговор</string>
+    <string name="session_btw_forget">Заборави ово питање</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Приложена слика</string>
     <string name="session_visual_tool_image">Слика алата</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Трошак</string>
     <string name="session_sheet_media">Медији</string>
     <string name="session_sheet_media_value">Датотеке и везе</string>
-    <string name="session_always_notify">Увек обавести</string>
-    <string name="session_always_notify_message_phone">Обавести овај телефон кад год је одговор спреман, чак и ако порука није послата одавде.</string>
-    <string name="session_always_notify_message_tablet">Обавести овај таблет кад год је одговор спреман, чак и ако порука није послата одавде.</string>
     <string name="session_delete_session">Избриши сесију</string>
     <string name="session_rename_placeholder">Наслов</string>
     <string name="session_auto_rename">Аутоматски преименуј</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Отвори фотографију преко целог екрана</string>
     <string name="session_attachment_image_description">Приложена слика %1$d</string>
     <string name="session_attachment_video_description">Приложени видео %1$d</string>
+    <string name="session_attachment_video_file_description">Приложени видео %1$s</string>
+    <string name="session_attachment_open_video_label">Пусти видео преко целог екрана</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш одговор</string>
     <string name="session_answer_own_type_label">Упишите или издиктирајте свој одговор</string>
@@ -128,6 +147,7 @@
     <string name="session_message_placeholder">Порука</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад на главну сесију</string>
+    <string name="session_subagent_main_session">Главна сесија</string>
     <string name="session_header_open_from_catch_up_label">Отвори сесију и изађи из прегледа новости</string>
     <string name="session_header_show_details_label">Прикажи детаље сесије</string>
     <string name="session_header_idle_description">Мирује</string>
@@ -156,9 +176,8 @@
     <string name="session_shell_load_earlier">Учитај раније</string>
     <string name="session_shell_output_unavailable_title">Излаз није доступан</string>
     <string name="session_shell_output_unavailable_message">Сервер више нема излаз овог shell-а.</string>
-    <string name="session_shell_no_output_yet_title">Још нема излаза</string>
     <string name="session_shell_no_output_title">Нема излаза</string>
-    <string name="session_shell_no_output_yet_message">Излаз се појављује овде док га команда исписује.</string>
+    <string name="session_shell_waiting_for_output">Чека се излаз…</string>
     <string name="session_shell_status_stopping">Заустављање…</string>
     <string name="session_shell_status_unavailable">Недоступно</string>
     <string name="session_shell_status_interrupted">Прекинут</string>
@@ -246,8 +265,6 @@
     <string name="session_goal_menu">Циљ</string>
     <string name="session_goal_open_description">Отвори циљ</string>
     <string name="session_goal_active_description">Циљ је активан</string>
-    <string name="session_goal_following">Праћење циља</string>
-    <string name="session_goal_paused">Циљ паузиран</string>
     <string name="session_goal_complete">Циљ завршен</string>
     <string name="session_goal_pause_click_label">Паузирај циљ</string>
     <string name="session_goal_resume_click_label">Настави циљ</string>
@@ -262,9 +279,6 @@
     <string name="session_goal_objective_label">Циљ</string>
     <string name="session_goal_objective_placeholder">Шта FlashCode треба да уради?</string>
     <string name="session_goal_start">Покрени циљ</string>
-    <string name="session_goal_pause">Паузирај</string>
-    <string name="session_goal_resume">Настави</string>
-    <string name="session_goal_clear">Обриши циљ</string>
     <string name="session_goal_rounds">Рунда %1$d од %2$d</string>
     <string name="session_goal_stalls">Застоја: %1$d</string>
     <string name="session_goal_reason">Разлог</string>
@@ -273,7 +287,6 @@
     <string name="session_goal_objective_required">Унеси циљ.</string>
     <string name="session_goal_objective_too_long">Циљ мора имати %1$d знакова или мање.</string>
     <string name="session_goal_load_failed">Циљ се не може учитати: %1$s</string>
-    <string name="session_goal_command_failed">Циљ се не може ажурирати: %1$s</string>
     <string name="session_goal_clear_title">Обрисати циљ?</string>
     <string name="session_goal_clear_message">Ово зауставља тренутни циљ. Сесија и њене поруке остају.</string>
 
@@ -307,9 +320,6 @@
     <string name="session_sheet_fork_failed_title">Прављење нове гране сесије није успело</string>
     <string name="session_sheet_save_export_failed">Чување извоза није успело</string>
     <string name="session_sheet_export_failed_title">Извоз сесије није успео</string>
-    <string name="session_sheet_notifications_off_message">Прво укључите обавештења у подешавањима.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Укључивање опције „Увек обавести“ није успело</string>
-    <string name="session_sheet_always_notify_off_failed_title">Искључивање опције „Увек обавести“ није успело</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Сервер не подржава датотеке</string>
@@ -342,6 +352,9 @@
     <string name="session_starter_project_purpose">Чему служи овај пројекат?</string>
     <string name="session_starter_code_tour">Укратко ме проведи кроз код</string>
     <string name="session_starter_recent_changes">Шта се овде недавно променило?</string>
+    <string name="session_starter_get_set_up">Помози ми да подесим OpenCode</string>
+    <string name="session_starter_what_can_you_do">У чему можеш да ми помогнеш?</string>
+    <string name="session_starter_organize_plan">Помози ми да организујем листу или план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Освежавање излаза није успело</string>

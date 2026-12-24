@@ -139,7 +139,7 @@ fun BelowLayout(spacing: Dp, modifier: Modifier = Modifier, content: @Composable
     Layout(content, modifier) { measurables, constraints ->
         val child = measurables.firstOrNull()?.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
         val width = if (constraints.hasBoundedWidth) constraints.maxWidth else child?.width ?: 0
-        layout(width, 0) { child?.place(0, spacing.roundToPx()) }
+        layout(width, 0) { child?.placeRelative(0, spacing.roundToPx()) }
     }
 }
 
@@ -157,6 +157,8 @@ fun TranscriptBand(
     modifier: Modifier = Modifier,
     /** Content that brings its own line padding takes less of the band's. */
     verticalPadding: Dp = TranscriptBandStyle.verticalPadding,
+    /** The desktop's tool group: a thin rule down the left edge instead of the filled block. */
+    ruled: Boolean = false,
     reveal: () -> Float = LocalBandReveal.current,
     content: @Composable () -> Unit,
 ) {
@@ -174,6 +176,10 @@ fun TranscriptBand(
                 val px = hairline.toPx()
                 val height = maxOf(size.height * grow, 2 * px)
                 val alpha = r
+                if (ruled) {
+                    drawLine(colors.border.copy(alpha = colors.border.alpha * alpha), Offset(px / 2, 0f), Offset(px / 2, height), px)
+                    return@drawBehind
+                }
                 val radius = CornerRadius(TranscriptBandStyle.cornerRadius.toPx())
                 // The desktop's inset block, drawn down to the band's growing edge.
                 drawRoundRect(
@@ -192,7 +198,13 @@ fun TranscriptBand(
                 clipRect(bottom = size.height * grow) { this@drawWithContent.drawContent() }
             }
             .padding(hairline)
-            .padding(horizontal = TranscriptBandStyle.horizontalPadding, vertical = verticalPadding),
+            .then(
+                if (ruled) {
+                    Modifier.padding(start = TranscriptBandStyle.horizontalPadding)
+                } else {
+                    Modifier.padding(horizontal = TranscriptBandStyle.horizontalPadding, vertical = verticalPadding)
+                },
+            ),
     ) {
         Box(
             Modifier.graphicsLayer {

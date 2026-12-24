@@ -10,20 +10,11 @@
     <string name="app_servers_title">伺服器</string>
     <string name="app_servers_back_description">返回 %1$s</string>
     <string name="app_server_fallback_name">伺服器</string>
-    <string name="app_connection_intro_new">用你的 %1$s 繼續編寫程式。</string>
     <string name="app_connection_intro_returning">接續上次的工作，或配對另一台電腦。</string>
     <string name="app_connection_enter_manually">手動輸入伺服器</string>
     <string name="app_connection_scan_pairing_code">掃描配對碼</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">在電腦上開啟 FlashCode，前往設定 → 配對，或在終端機執行 opencode pair --remote。接著用這台 %1$s 掃描配對碼。</string>
-    <string name="app_setup_install_title">還沒有 FlashCode 嗎？</string>
-    <string name="app_setup_other_ways_to_install">其他安裝方式</string>
-    <string name="app_setup_terminal_title">或在終端機執行此命令</string>
-    <string name="app_setup_terminal_detail">任何網路都能使用。</string>
-    <string name="app_setup_paste_prompt">或複製顯示的連結，然後</string>
-    <string name="app_setup_paste">貼上</string>
-    <string name="app_setup_copy_command_description">複製 %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">連線中</string>
@@ -96,9 +87,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
-    <string name="app_pairing_invalid_code">這不是 FlashCode 配對碼。請在電腦上執行 opencode pair --remote，再掃描產生的 QR 碼或貼上輸出的連結。</string>
+    <string name="app_pairing_invalid_code">這不是 FlashCode 配對碼。請在 FlashCode 桌面版開啟「設定 › 配對」或執行 opencode pair --remote，再掃描 QR 碼或貼上連結。</string>
     <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
-    <string name="app_pairing_loopback">該伺服器只監聽 localhost，因此這台 %1$s 無法連線。請改在電腦上執行 opencode pair --remote，即可從任何網路連線。</string>
+    <string name="app_pairing_loopback">這個伺服器僅監聽 localhost，因此這台%1$s無法連線。請在 OpenCode 桌面版開啟「設定 › 配對」或執行 opencode pair --remote，即可從任何網路連線。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此裝置已不再儲存你分享內容的目標伺服器。請重新連線後再分享一次。</string>
@@ -108,4 +99,8 @@
     <string name="app_server_form_hint_new">貼上 `opencode pair --remote` 輸出的連結來配對，或使用 FlashCode 伺服器的位址和密碼。使用者名稱通常是 opencode。</string>
     <string name="app_server_form_hint_edit_paired">連線至此伺服器後才會儲存變更。此伺服器已配對，密碼是工作階段權杖；請掃描新的配對碼，不要直接修改密碼。</string>
     <string name="app_server_form_hint_edit">連線至此伺服器後才會儲存變更。</string>
+
+    <string name="app_resonance_title_connect">無法連線至 %1$s</string>
+    <string name="app_resonance_server_fallback_name">伺服器</string>
+    <string name="app_resonance_name_prompt">名稱</string>
 </resources>

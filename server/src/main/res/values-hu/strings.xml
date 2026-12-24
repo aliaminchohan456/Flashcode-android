@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Elérte a kérésgyakorisági korlátot</string>
     <string name="server_run_error_quota">Elérte a használati korlátot</string>
     <string name="server_run_error_auth">A szolgáltató elutasította az API kulcsot</string>
-    <string name="server_run_error_context_overflow">A munkamenet túl hosszú ehhez a modellhez</string>
     <string name="server_run_error_invalid_request">A szolgáltató elutasította a kérést</string>
     <string name="server_run_error_overloaded">A modell túlterhelt</string>
     <string name="server_run_error_internal">Hiba történt a szolgáltatónál</string>
@@ -105,9 +104,8 @@
     <string name="server_error_load_server_details">Nem sikerült betölteni a kiszolgáló adatait</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Futtassa újra az `opencode pair --remote` parancsot.</string>
-    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az FlashCode alkalmazást a számítógépén, vagy adja meg kézzel a kiszolgálót.</string>
-    <string name="server_error_notification_previews_need_https">A titkosított értesítési előnézetekhez HTTPS-kapcsolat szükséges a kiszolgálóval.</string>
+    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. A párosítási linkek egyszer használhatók és gyorsan lejárnak – az Üzenetek vagy a Slack linkelőnézetei is elhasználhatják őket. Kérjen új kódot az OpenCode Desktop Beállítások › Párosítás menüjében, vagy futtassa az `opencode pair --remote` parancsot.</string>
+    <string name="server_error_pairing_unsupported">Nem sikerült a párosítás, mert ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az asztali FlashCode-ot vagy a CLI-t a számítógépén, vagy adja meg a kiszolgálót kézzel.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>
@@ -123,7 +121,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nem sikerült betölteni a projekteket és a munkameneteket</string>
     <string name="server_error_load_session_family">Nem sikerült betölteni a munkamenetcsaládot</string>
-    <string name="server_error_update_session">Nem sikerült frissíteni a munkamenetet</string>
     <string name="server_error_load_session_ancestry">Nem sikerült betölteni az aktív munkamenet elődeit</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -198,4 +195,23 @@
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Irányítás</string>
     <string name="server_delivery_queued">Sorban</string>
+
+    <string name="server_run_error_free_limit">Felhasználta a mai ingyenes üzeneteket.</string>
+    <string name="server_run_error_free_limit_reset">Felhasználta a mai ingyenes üzeneteket. A keret ekkor áll vissza: %1$s.</string>
+    <string name="server_run_error_go_limit">Elérte az OpenCode Go használati korlátját.</string>
+    <string name="server_run_error_go_limit_reset">Elérte az OpenCode Go használati korlátját. Ekkor áll vissza: %1$s.</string>
+    <string name="server_run_error_budget_limit">Elérte a munkaterület költségkeretét · a fizetős modellek a visszaállásig szünetelnek · az ingyenes modellek továbbra is működnek</string>
+    <string name="server_run_error_budget_limit_reset">Elérte a munkaterület költségkeretét · a fizetős modellek ekkorig szünetelnek: %1$s · az ingyenes modellek továbbra is működnek</string>
+    <string name="server_run_error_model_budget_limit">Elérte a modell költségkeretét · ez a modell a visszaállásig szünetel</string>
+    <string name="server_run_error_model_budget_limit_reset">Elérte a modell költségkeretét · ez a modell ekkorig szünetel: %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-kiszolgáló</string>
+    <string name="server_error_response_too_large">A kiszolgáló válasza túl nagy ehhez az eszközhöz.</string>
+    <string name="server_error_message_too_large">Ez az üzenet túl nagy, nem küldhető el erről az eszközről.</string>
+    <string name="server_project_home">Saját mappa</string>
+    <string name="server_model_variant_minimal">Minimális</string>
+    <string name="server_model_variant_low">Alacsony</string>
+    <string name="server_model_variant_medium">Közepes</string>
+    <string name="server_model_variant_high">Magas</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <string name="server_model_variant_thinking">Gondolkodás</string>
 </resources>

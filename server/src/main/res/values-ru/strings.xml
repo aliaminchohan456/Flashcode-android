@@ -52,7 +52,6 @@
     <string name="server_run_error_rate_limit">Достигнут лимит частоты запросов</string>
     <string name="server_run_error_quota">Достигнут лимит использования</string>
     <string name="server_run_error_auth">Провайдер отклонил ключ API</string>
-    <string name="server_run_error_context_overflow">Сессия слишком длинная для этой модели</string>
     <string name="server_run_error_invalid_request">Провайдер отклонил запрос</string>
     <string name="server_run_error_overloaded">Модель перегружена</string>
     <string name="server_run_error_internal">У провайдера возникла ошибка</string>
@@ -117,9 +116,8 @@
     <string name="server_error_load_server_details">Не удалось загрузить сведения о сервере</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Этот код сопряжения истёк или уже использован. Снова выполните `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки для сопряжения. Обновите FlashCode на компьютере или добавьте сервер вручную.</string>
-    <string name="server_error_notification_previews_need_https">Для зашифрованного предпросмотра уведомлений нужно подключение к серверу по HTTPS.</string>
+    <string name="server_error_pairing_expired">Этот код сопряжения устарел или уже использован. Ссылки сопряжения одноразовые и быстро устаревают — предпросмотр ссылок в «Сообщениях» или Slack может их использовать. Получите новый код в OpenCode Desktop (Настройки › Сопряжение) или выполните `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Не удалось создать пару: этот сервер не поддерживает ссылки сопряжения. Обновите FlashCode Desktop или CLI на компьютере либо добавьте сервер вручную.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>
@@ -135,7 +133,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, FlashCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Не удалось загрузить проекты и сессии</string>
     <string name="server_error_load_session_family">Не удалось загрузить связанные сессии</string>
-    <string name="server_error_update_session">Не удалось обновить сессию</string>
     <string name="server_error_load_session_ancestry">Не удалось загрузить родительские сессии активной сессии</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -224,4 +221,23 @@
     <string name="server_model_variant_max">Максимальный</string>
     <string name="server_delivery_steering">Корректировка</string>
     <string name="server_delivery_queued">В очереди</string>
+
+    <string name="server_run_error_free_limit">Вы использовали все бесплатные сообщения на сегодня.</string>
+    <string name="server_run_error_free_limit_reset">Вы использовали все бесплатные сообщения на сегодня. Лимит обновится в %1$s.</string>
+    <string name="server_run_error_go_limit">Вы достигли лимита использования OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Вы достигли лимита использования OpenCode Go. Он обновится в %1$s.</string>
+    <string name="server_run_error_budget_limit">Бюджет рабочего пространства исчерпан · платные модели на паузе до сброса · бесплатные продолжают работать</string>
+    <string name="server_run_error_budget_limit_reset">Бюджет рабочего пространства исчерпан · платные модели на паузе до %1$s · бесплатные продолжают работать</string>
+    <string name="server_run_error_model_budget_limit">Бюджет модели исчерпан · эта модель на паузе до сброса</string>
+    <string name="server_run_error_model_budget_limit_reset">Бюджет модели исчерпан · эта модель на паузе до %1$s</string>
+    <string name="server_friendly_name_opentunnel">Сервер OpenCode</string>
+    <string name="server_error_response_too_large">Ответ сервера слишком большой для этого устройства.</string>
+    <string name="server_error_message_too_large">Это сообщение слишком большое для отправки с этого устройства.</string>
+    <string name="server_project_home">Домашняя папка</string>
+    <string name="server_model_variant_minimal">Минимальный</string>
+    <string name="server_model_variant_low">Низкий</string>
+    <string name="server_model_variant_medium">Средний</string>
+    <string name="server_model_variant_high">Высокий</string>
+    <string name="server_model_variant_ultra">Ультра</string>
+    <string name="server_model_variant_thinking">Размышление</string>
 </resources>

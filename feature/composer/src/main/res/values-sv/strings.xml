@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Bryt rader</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Frågar inte igen för</string>
     <string name="composer_request_always_allow">Tillåt alltid</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Göm detaljerna</string>
     <string name="composer_request_summary_show_command_action">Visa hela kommandot</string>
     <string name="composer_request_summary_show_details_action">Visa alla detaljer</string>
-    <string name="composer_request_show_scope_action">Visa vad agenten inte frågar om igen</string>
     <string name="composer_request_allow_once">Tillåt en gång</string>
     <string name="composer_request_sending_description">Skickar</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Färdighet</string>
     <string name="composer_autocomplete_subagent">Underagent</string>
     <string name="composer_autocomplete_command">Kommando</string>
+    <string name="composer_autocomplete_btw">Ställ en sidofråga</string>
+    <string name="composer_autocomplete_connect">Anslut en leverantör</string>
     <string name="composer_autocomplete_no_matches">Inga träffar för ”%1$s”</string>
     <string name="composer_autocomplete_skill_description">Färdighet, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Underagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fil, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mapp, %1$s</string>
     <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Kommando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Kommando, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laddar upp, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Tillagd: %1$s</string>
-    <string name="composer_diff_removed_description">Borttagen: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kunde inte avfärda förfrågan</string>
     <string name="composer_request_answer_failed">Kunde inte skicka svaret</string>

@@ -3,15 +3,19 @@ package ai.opencode.core.ui
 import ai.opencode.core.motion.OpenCodeMotionScheme
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.shared
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.database.ContentObserver
 import android.os.Build
+import android.os.Bundle
+import android.os.DeadSystemException
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.View
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -29,11 +33,19 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.AndroidClipboard
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeProviderCompat
 
 /**
  * The app's theme: [MaterialExpressiveTheme] plus [OpenCodeColors] for colours Material has no role
@@ -65,7 +77,17 @@ fun OpenCodeTheme(
     }
     val colorScheme = remember(colors, dynamicScheme) { dynamicScheme ?: colors.toColorScheme() }
     val motionScheme = remember(reduceMotion) { OpenCodeMotionScheme(reduceMotion) }
-    CompositionLocalProvider(LocalOpenCodeColors provides colors) {
+    val platformClipboard = LocalClipboard.current
+    val clipboard = remember(platformClipboard) { serviceSafeClipboard(platformClipboard) }
+    val view = LocalView.current
+    DisposableEffect(view) {
+        val delegate = ViewCompat.getAccessibilityDelegate(view)
+        if (delegate != null && delegate !is ServiceSafeAccessibilityDelegate) {
+            ViewCompat.setAccessibilityDelegate(view, ServiceSafeAccessibilityDelegate(delegate))
+        }
+        onDispose {}
+    }
+    CompositionLocalProvider(LocalOpenCodeColors provides colors, LocalClipboard provides clipboard) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = motionScheme,
@@ -75,6 +97,49 @@ fun OpenCodeTheme(
         )
     }
 }
+
+/** The system clipboard, read as empty while its service is dead, so Paste does nothing then. */
+@SuppressLint("VisibleForTests") // Compose's text fields only paste from an AndroidClipboard.
+private fun serviceSafeClipboard(clipboard: Clipboard): Clipboard =
+    if (clipboard is AndroidClipboard) ServiceSafeClipboard(clipboard) else clipboard
+
+@SuppressLint("VisibleForTests")
+private class ServiceSafeClipboard(private val platform: AndroidClipboard) : AndroidClipboard by platform {
+    override suspend fun getClipEntry(): ClipEntry? = nullIfServiceDead { platform.getClipEntry() }
+}
+
+/** Accessibility services get no node for a focused text field while the clipboard's service is dead. */
+private class ServiceSafeAccessibilityDelegate(private val compose: AccessibilityDelegateCompat) : AccessibilityDelegateCompat() {
+    private var provider: AccessibilityNodeProviderCompat? = null
+
+    override fun getAccessibilityNodeProvider(host: View): AccessibilityNodeProviderCompat? {
+        if (provider == null) {
+            provider = compose.getAccessibilityNodeProvider(host)?.let(::ServiceSafeNodeProvider)
+        }
+        return provider
+    }
+}
+
+private class ServiceSafeNodeProvider(private val compose: AccessibilityNodeProviderCompat) : AccessibilityNodeProviderCompat() {
+    override fun createAccessibilityNodeInfo(virtualViewId: Int): AccessibilityNodeInfoCompat? =
+        nullIfServiceDead { compose.createAccessibilityNodeInfo(virtualViewId) }
+
+    override fun findFocus(focus: Int): AccessibilityNodeInfoCompat? = nullIfServiceDead { compose.findFocus(focus) }
+
+    override fun performAction(virtualViewId: Int, action: Int, arguments: Bundle?): Boolean =
+        compose.performAction(virtualViewId, action, arguments)
+
+    override fun addExtraDataToAccessibilityNodeInfo(virtualViewId: Int, info: AccessibilityNodeInfoCompat, extraDataKey: String, arguments: Bundle?) =
+        compose.addExtraDataToAccessibilityNodeInfo(virtualViewId, info, extraDataKey, arguments)
+}
+
+private inline fun <T> nullIfServiceDead(read: () -> T?): T? =
+    try {
+        read()
+    } catch (e: RuntimeException) {
+        if (e.cause !is DeadSystemException) throw e
+        null
+    }
 
 /**
  * [OpenCodeTheme] from the persisted [ThemeSharedKeys]. Once per window root; the system bars

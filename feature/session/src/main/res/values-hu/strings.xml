@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Kibontva</string>
     <string name="session_background_work_open_subagent_label">Az alügynök munkamenetének megnyitása</string>
     <string name="session_background_work_show_shell_label">A shell kimenetének megjelenítése</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Cél megjelenítése</string>
+    <string name="session_goal_following">Cél követése</string>
+    <string name="session_goal_paused">Cél szüneteltetve</string>
+    <string name="session_goal_reached">Cél elérve</string>
+    <string name="session_goal_pause">Szünet</string>
+    <string name="session_goal_resume">Folytatás</string>
+    <string name="session_goal_clear">Törlés</string>
+    <string name="session_goal_command_failed">Nem sikerült frissíteni a célt</string>
+    <string name="session_btw_show_label">Mellékkérdések megjelenítése</string>
+    <string name="session_btw_summary">Mellékkérdések</string>
+    <string name="session_btw_summary_answering">Válaszadás egy mellékkérdésre</string>
+    <string name="session_btw_summary_unread">Új válasz egy mellékkérdésre</string>
+    <string name="session_btw_summary_failed">Nem sikerült megválaszolni egy mellékkérdést</string>
+    <string name="session_btw_show_answer">Válasz megjelenítése</string>
+    <string name="session_btw_answering">Válaszadás</string>
+    <string name="session_btw_failed">Nem sikerült megválaszolni ezt a kérdést</string>
+    <string name="session_btw_empty">A modell szöveg nélkül válaszolt.</string>
+    <string name="session_btw_copy">Válasz másolása</string>
+    <string name="session_btw_forget">Kérdés elfelejtése</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Csatolt kép</string>
     <string name="session_visual_tool_image">Eszköz képe</string>
@@ -76,9 +96,6 @@
     <string name="session_sheet_cost">Költség</string>
     <string name="session_sheet_media">Média</string>
     <string name="session_sheet_media_value">Fájlok és linkek</string>
-    <string name="session_always_notify">Mindig értesítsen</string>
-    <string name="session_always_notify_message_phone">Értesítés ezen a telefonon minden elkészült válaszról, akkor is, ha az üzenetet nem innen küldte.</string>
-    <string name="session_always_notify_message_tablet">Értesítés ezen a táblagépen minden elkészült válaszról, akkor is, ha az üzenetet nem innen küldte.</string>
     <string name="session_delete_session">Delete munkamenet</string>
     <string name="session_rename_placeholder">Cím</string>
     <string name="session_auto_rename">Automatikus átnevezés</string>
@@ -97,6 +114,8 @@
     <string name="session_attachment_open_photo_label">Fotó megnyitása teljes képernyőn</string>
     <string name="session_attachment_image_description">%1$d. képmelléklet</string>
     <string name="session_attachment_video_description">%1$d. videómelléklet</string>
+    <string name="session_attachment_video_file_description">Videómelléklet: %1$s</string>
+    <string name="session_attachment_open_video_label">Videó lejátszása teljes képernyőn</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Saját válasz</string>
     <string name="session_answer_own_type_label">Írja be vagy diktálja le saját válaszát</string>
@@ -126,6 +145,7 @@
     <string name="session_message_placeholder">Üzenet</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Vissza a fő munkamenethez</string>
+    <string name="session_subagent_main_session">Fő munkamenet</string>
     <string name="session_header_open_from_catch_up_label">Munkamenet megnyitása és az áttekintés bezárása</string>
     <string name="session_header_show_details_label">Munkamenet részleteinek megjelenítése</string>
     <string name="session_header_idle_description">Tétlen</string>
@@ -154,9 +174,8 @@
     <string name="session_shell_load_earlier">Korábbiak betöltése</string>
     <string name="session_shell_output_unavailable_title">A kimenet nem érhető el</string>
     <string name="session_shell_output_unavailable_message">A kiszolgálón már nincs meg ennek a shellnek a kimenete.</string>
-    <string name="session_shell_no_output_yet_title">Még nincs kimenet</string>
     <string name="session_shell_no_output_title">Nincs kimenet</string>
-    <string name="session_shell_no_output_yet_message">A parancs kimenete itt jelenik meg, amint elkészül.</string>
+    <string name="session_shell_waiting_for_output">Várakozás a kimenetre…</string>
     <string name="session_shell_status_stopping">Leállítás…</string>
     <string name="session_shell_status_unavailable">Nem érhető el</string>
     <string name="session_shell_status_interrupted">Megszakított</string>
@@ -238,8 +257,6 @@
     <string name="session_goal_menu">Cél</string>
     <string name="session_goal_open_description">Cél megnyitása</string>
     <string name="session_goal_active_description">Cél aktív</string>
-    <string name="session_goal_following">Cél követése</string>
-    <string name="session_goal_paused">Cél szünetel</string>
     <string name="session_goal_complete">Cél teljesült</string>
     <string name="session_goal_pause_click_label">Cél szüneteltetése</string>
     <string name="session_goal_resume_click_label">Cél folytatása</string>
@@ -254,9 +271,6 @@
     <string name="session_goal_objective_label">Célkitűzés</string>
     <string name="session_goal_objective_placeholder">Mit végezzen az FlashCode?</string>
     <string name="session_goal_start">Cél indítása</string>
-    <string name="session_goal_pause">Szünet</string>
-    <string name="session_goal_resume">Folytatás</string>
-    <string name="session_goal_clear">Cél törlése</string>
     <string name="session_goal_rounds">%1$d. kör a %2$d-ből</string>
     <string name="session_goal_stalls">Leállások: %1$d</string>
     <string name="session_goal_reason">Indok</string>
@@ -265,7 +279,6 @@
     <string name="session_goal_objective_required">Adj meg egy célkitűzést.</string>
     <string name="session_goal_objective_too_long">A célkitűzés legfeljebb %1$d karakter legyen.</string>
     <string name="session_goal_load_failed">Nem sikerült betölteni a célt: %1$s</string>
-    <string name="session_goal_command_failed">Nem sikerült frissíteni a célt: %1$s</string>
     <string name="session_goal_clear_title">Cél törlése?</string>
     <string name="session_goal_clear_message">Ez leállítja a jelenlegi célt. A munkamenet és az üzenetei megmaradnak.</string>
 
@@ -299,9 +312,6 @@
     <string name="session_sheet_fork_failed_title">Nem sikerült elágaztatni a munkamenetet</string>
     <string name="session_sheet_save_export_failed">Nem sikerült az export megtakarítása</string>
     <string name="session_sheet_export_failed_title">Nem sikerült exportálni a munkamenetet</string>
-    <string name="session_sheet_notifications_off_message">Előbb kapcsolja be az értesítéseket a beállításokban.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Nem sikerült bekapcsolni a „Mindig értesítsen” beállítást</string>
-    <string name="session_sheet_always_notify_off_failed_title">Nem sikerült kikapcsolni a „Mindig értesítsen” beállítást</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">A kiszolgáló nem támogatja a fájlokat</string>
@@ -332,6 +342,9 @@
     <string name="session_starter_project_purpose">Mire való ez a projekt?</string>
     <string name="session_starter_code_tour">Mutasd be röviden a kódot</string>
     <string name="session_starter_recent_changes">Mi változott itt mostanában?</string>
+    <string name="session_starter_get_set_up">Segíts az OpenCode beállításában</string>
+    <string name="session_starter_what_can_you_do">Miben tudsz segíteni?</string>
+    <string name="session_starter_organize_plan">Segíts rendszerezni egy listát vagy tervet</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nem sikerült frissíteni a kimenetet</string>
