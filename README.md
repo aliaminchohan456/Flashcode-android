@@ -65,15 +65,15 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
 - **Settings** - Connections for provider accounts and API keys/OAuth (the duplicate Providers row is removed), custom providers (Experimental > Server Details), MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
 - **Servers** — Resume or switch to the bundled server with **Use on This Phone**, even after removing its saved entry; switching to it starts or restarts the local engine before probing it.
-- **Surfaces** — Resonance onboarding (scan, paste link, add manually or use on this phone), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
+- **Surfaces** - Resonance onboarding with a **Desktop / CLI / Phone** source picker (Phone shows its steps and **Use on This Phone** action), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
 - **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss, video first-frame previews.
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.2), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.3), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.2.apk
+adb install -r flashcode-v1.1.3.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -127,9 +127,11 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.2** - `flashcode-v1.1.2.apk`, 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`. It is signed and directly installable (versionCode `103`, versionName `1.1.2`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch groups tool calls after each thought into one expandable count breakdown at High and Low verbosity, keeps viewed images visible at the tool that saw them, removes the duplicate Providers row from Settings in favor of Connections, and lets switching or adding a server start the on-device engine with a **Use on This Phone** option.
+**FlashCode v1.1.3** - `flashcode-v1.1.3.apk`, 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4`. It is signed and directly installable (versionCode `104`, versionName `1.1.3`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch puts **Phone** in the same Desktop/CLI source picker with its own steps and Use on This Phone action, and hardens the composer keys listener so a requested-focused field asks for the keyboard when the window gains IME control.
 
-Previous release: **v1.1.1** - `flashcode-v1.1.1.apk`, 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC` (moved Runtime, Toolchain and Folders into Local Engine, added the High-verbosity selectors, removed Show Thinking and locked portrait).
+**v1.1.2** - `flashcode-v1.1.2.apk`, 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`. Folded tool-run summaries with per-tool counts after each thought, inline viewed images, removed the duplicate Providers row in favor of Connections, and made switching or re-adding **On this phone** start the local engine reliably.
+
+**v1.1.1** - `flashcode-v1.1.1.apk`, 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC` (Local Engine settings page, High-verbosity selectors, Show Thinking removed, portrait lock).
 
 > **Signing key notice:** v1.0.0 was signed with the original local-first key, which is no longer available on the build machine. v1.1.1 is signed with a new FlashCode production key. Uninstall FlashCode v1.0.0 once before installing v1.1.1 or newer; future updates signed with the new key install in place.
 

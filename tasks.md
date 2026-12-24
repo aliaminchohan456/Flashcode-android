@@ -3,6 +3,15 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-25
 
+## Milestone 21 — Phone source tab and v1.1.3 (2026-12-25)
+
+- [x] Moved **Phone** into the same segmented source picker as **Desktop** and **CLI** in Resonance / Add Server. Phone shows its own title, three numbered steps and a primary **Use on This Phone** action; unsupported devices keep the two-way picker.
+- [x] Fixed the CI-only failure in `ComposerKeyboardProgressTests.twoFieldsSurviveTheWindowGainingControlOfTheKeys`: the composer's controllable-insets listener now also honours the requested `isFocused` state, so a field that is about to take focus still asks for the keyboard when the window gains IME control. `:feature:composer:testDebugUnitTest` passes.
+- [x] Verified Phone and Desktop tabs visually on WSA debug, tapped **Use on This Phone**, and returned to the On this phone Home.
+- [x] Tests passed: `:feature:settings:testDebugUnitTest`, `:app:testDebugUnitTest`, `:feature:composer:testDebugUnitTest`.
+- [x] Built and verified signed production `flashcode-v1.1.3.apk`: 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4`, versionCode `104`, versionName `1.1.3`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Installed on WSA and positioned at `(1108,33)-(1524,843)` size `416×810`.
+- [ ] Commit/push `v1.1.3`, publish latest GitHub release, confirm CI green, and record the release URL.
+
 ## Milestone 20 — Folded tool runs, inline images, cleaner Settings and local server recovery (2026-12-25)
 
 - [x] Transcript: reasoning is rendered as its own expanded/collapsed thought row in order. Consecutive tools/notices after a thought fold into one summary line with per-kind counts in first-use order (for example `3 edits, 1 write, 1 shell, 3 searches`; repeats, script calls, aliases and unknown tools counted); Low and High start folded, Medium lists rows, and tapping a High fold opens rows with Shell/Edits detail per selector. Updated Sessions settings copy.
