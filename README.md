@@ -63,17 +63,17 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 - **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
 - **Transcript** - bottom-anchored streaming, expanded thinking between folded tool-run summaries with per-tool counts (for example “3 edits, 1 write, 1 shell, 3 searches”), inline viewed images at the exact tool that saw them, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels (Low, Medium, High with separate Expanded/Collapsed selectors for Shell commands, Edits and Thoughts), and RTL layouts.
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
-- **Settings** - Connections for provider accounts and API keys/OAuth (the duplicate Providers row is removed), custom providers (Experimental > Server Details), MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
+- **Settings** - Connections for provider accounts and API keys/OAuth (the duplicate Providers row is removed), custom providers (Experimental > Server Details), MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New and **Check for Updates**. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
 - **Servers** — Resume or switch to the bundled server with **Use on This Phone**, even after removing its saved entry; switching to it starts or restarts the local engine before probing it.
 - **Surfaces** - Resonance onboarding with a **Desktop / CLI / Phone** source picker (Phone shows its steps and **Use on This Phone** action), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
 - **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss, video first-frame previews.
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.3), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.4), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.3.apk
+adb install -r flashcode-v1.1.4.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -127,7 +127,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.3** - `flashcode-v1.1.3.apk`, 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4`. It is signed and directly installable (versionCode `104`, versionName `1.1.3`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch puts **Phone** in the same Desktop/CLI source picker with its own steps and Use on This Phone action, and hardens the composer keys listener so a requested-focused field asks for the keyboard when the window gains IME control.
+**FlashCode v1.1.4** - `flashcode-v1.1.4.apk`, 159,224,980 bytes, SHA-256 `C705871465CAC1F2F9D71379084B41380263E55E2547CA6F1CF3730E9C653DF2`. It is signed and directly installable (versionCode `105`, versionName `1.1.4`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch fixes the app updater: a finished check can run again whenever the app returns to the foreground, so a process opened before a new GitHub release no longer stays stuck without an update bar, and Settings now has a **Check for Updates** row.
+
+**v1.1.3** - `flashcode-v1.1.3.apk`, 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4` (Desktop/CLI/**Phone** source picker with Phone steps and action; composer keyboard listener reliability).
 
 **v1.1.2** - `flashcode-v1.1.2.apk`, 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`. Folded tool-run summaries with per-tool counts after each thought, inline viewed images, removed the duplicate Providers row in favor of Connections, and made switching or re-adding **On this phone** start the local engine reliably.
 
