@@ -51,16 +51,21 @@ class TranscriptEntryTests {
     }
 
     @Test
-    fun thoughtsCollapseWithTools() {
+    fun thoughtsStandBetweenSeparateToolRunsInOrder() {
         val items = listOf(
-            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Look first."), tool("read"),
-            OpenCodeTranscriptItem.Reasoning("m-reasoning-1", "Now edit."),
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Look first."),
+            tool("read"), tool("edit"),
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-1", "Now verify."),
+            tool("shell"), tool("edit"), tool("edit"),
             OpenCodeTranscriptItem.AssistantMarkdown("answer", ""),
         )
         val entries = TranscriptEntry.build(items)
-        assertEquals(listOf("group-m-reasoning-0", "answer"), entries.map { it.id })
-        assertEquals(listOf("m-reasoning-0", "read", "m-reasoning-1"), entries[0].itemIDs)
-        assertEquals(0, TranscriptEntry.entryStart(2, items))
+        assertEquals(listOf("m-reasoning-0", "group-read", "m-reasoning-1", "group-shell", "answer"), entries.map { it.id })
+        assertEquals(listOf("m-reasoning-0"), entries[0].itemIDs)
+        assertEquals(listOf("read", "edit"), entries[1].itemIDs)
+        assertEquals(listOf("m-reasoning-1"), entries[2].itemIDs)
+        assertEquals(listOf("shell", "edit", "edit"), entries[3].itemIDs)
+        assertEquals("A page window keeps each tool run whole and a thought on its own", listOf(1, 1, 3, 4, 4, 4), (1..6).map { TranscriptEntry.entryStart(it, items) })
     }
 
     @Test
@@ -420,11 +425,14 @@ class TranscriptEntryTests {
     fun entryStartStopsAtWhatBreaksAGroup() {
         val items = listOf(
             tool("t0"), question("q"), tool("t1"), tool("t2"),
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Think."), tool("t3"), tool("t4"),
             OpenCodeTranscriptItem.UserText("u1", "One"), OpenCodeTranscriptItem.UserText("u2", "Two"),
         )
         assertEquals(2, TranscriptEntry.entryStart(3, items))
+        assertEquals("A thought is its own entry", 4, TranscriptEntry.entryStart(4, items))
+        assertEquals("The run after a thought starts at its first tool", 5, TranscriptEntry.entryStart(6, items))
         // Adjacent sends are separate entries.
-        assertEquals(5, TranscriptEntry.entryStart(5, items))
+        assertEquals(8, TranscriptEntry.entryStart(8, items))
     }
 
     // `ReplyEndTests`.

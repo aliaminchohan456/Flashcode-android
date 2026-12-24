@@ -4,6 +4,7 @@ import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.feature.transcript.R
+import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
@@ -81,6 +82,14 @@ data class InlineToolRow(
     val repeatCount: Int?
         get() = ((kind as? Kind.Tool)?.call?.metadata?.get(REPEAT_COUNT) as? OpenCodeJSONValue.Number)?.value?.toInt()
 
+    /** The images this row's calls returned, shown under the row that viewed them. */
+    val images: List<OpenCodeImageAttachment>
+        get() = when (kind) {
+            is Kind.Tool -> kind.call.imageAttachments
+            is Kind.Reads -> kind.calls.flatMap { it.imageAttachments }
+            is Kind.Notice, is Kind.Thought -> emptyList()
+        }
+
     /** Whether the row starts with its detail open at [verbosity]: only High opens details, and each kind follows its own choice. */
     fun startsOpen(
         verbosity: TranscriptVerbosity,
@@ -125,6 +134,7 @@ data class InlineToolRow(
                     result += item
                     continue
                 }
+                val firstEmitted = result.size
                 val failed = script.status == OpenCodeToolCall.Status.Error || script.metadata["error"] == OpenCodeJSONValue.Bool(true)
                 val error = if (failed && script.errorType != "aborted") (script.error ?: script.output.joinToString("\n")).trim().nonEmpty else null
                 val owner = calls.indexOfLast { it.errorType != "aborted" }.takeIf { calls.getOrNull(it)?.status == OpenCodeToolCall.Status.Error }
@@ -148,6 +158,10 @@ data class InlineToolRow(
                 }
                 for ((index, file) in files.withIndex()) {
                     if (!placed[index]) result += OpenCodeTranscriptItem.Tool("${item.id}:file:$index", script.change(file))
+                }
+                if (script.imageAttachments.isNotEmpty()) {
+                    val first = result.getOrNull(firstEmitted) as? OpenCodeTranscriptItem.Tool
+                    if (first != null) result[firstEmitted] = OpenCodeTranscriptItem.Tool(first.id, first.call.copy(images = script.images))
                 }
             }
             return result
@@ -441,96 +455,68 @@ object ToolGroupLabel {
         }
         val denied = tools.any { (it as? OpenCodeTranscriptItem.Tool)?.call?.decline == OpenCodeToolCall.Decline.Denied }
         // A denied call is an answer: a quiet cue, like a failed notice's.
-        val label = activity(tools) ?: localizedPlural(R.plurals.transcript_tool_group_used, toolCount, toolCount)
+        val label = counts(tools) ?: localizedPlural(R.plurals.transcript_tool_group_used, toolCount, toolCount)
         return label to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
     }
 
+    private const val OTHER_TOOL = "tool:"
+
     /**
-     * What the group did, as the desktop's activity label says it: “Edited config.ts · Ran 1 command
-     * · Read 2 files, 1 search”. A Code Mode script counts as the calls it made. Null when nothing
-     * in the group is counted.
+     * The fold line's breakdown: “3 edits, 1 write, 2 shells, 3 searches”, in the order each tool
+     * first appears. A Code Mode script counts as the calls it made, and a repeated call counts
+     * every time it ran. Unknown and connected tools keep their names beside the count.
      */
-    fun activity(tools: List<OpenCodeTranscriptItem>): String? {
-        val files = LinkedHashSet<String>()
-        val reads = HashSet<String>()
-        val namespaces = LinkedHashSet<String>()
-        val used = LinkedHashSet<String>()
-        var commands = 0
-        var searches = 0
-        var webSearches = 0
-        var pages = 0
-        var skills = 0
-        var modelCalls = 0
-        var subagents = 0
-        var bareScripts = 0
-
-        fun record(name: String, path: String?, changed: List<String>) {
-            when (name) {
-                "edit", "write", "patch" -> if (changed.isEmpty()) path?.let { files += it } else files += changed
-                "shell" -> commands += 1
-                // A read with no path yet is still its own file.
-                "read" -> reads += path ?: "#${reads.size}"
-                "glob", "grep", "list", "search", "codemode_search" -> searches += 1
-                "websearch" -> webSearches += 1
-                "webfetch" -> pages += 1
-                "skill" -> skills += 1
-                "llm" -> modelCalls += 1
-                "subagent" -> subagents += 1
-                else -> if ('.' in name) namespaces += name.substringBefore('.') else used += OpenCodeToolCall.displayName(name)
-            }
+    fun counts(tools: List<OpenCodeTranscriptItem>): String? {
+        val counts = LinkedHashMap<String, Int>()
+        fun add(key: String, times: Int) {
+            if (times > 0) counts[key] = (counts[key] ?: 0) + times
         }
-
-        for (item in tools) {
+        fun keyFor(name: String): String = when (name) {
+            "edit", "patch", "apply_patch", "multiedit" -> "edit"
+            "write" -> "write"
+            "read" -> "read"
+            "shell", "bash" -> "shell"
+            "glob", "grep", "list", "search", "codemode_search", "websearch" -> "search"
+            "webfetch", "fetch" -> "fetch"
+            "subagent", "task", "agent" -> "subagent"
+            "skill" -> "skill"
+            "llm" -> "model"
+            "execute" -> "script"
+            else -> "$OTHER_TOOL$name"
+        }
+        for (item in InlineToolRow.flattened(tools)) {
             val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: continue
-            if (call.name != "execute") {
-                val (name, _) = InlineToolRow.normalized(call.name, emptyMap())
-                // A call a script made several times in a row is one row, and still that many calls.
-                val repeats = (call.metadata[InlineToolRow.REPEAT_COUNT] as? OpenCodeJSONValue.Number)?.value?.toInt() ?: 1
-                repeat(repeats) { record(name, call.inputPath, call.fileChanges.map { it.path }) }
-                continue
+            if (call.name == "execute") {
+                // A script left whole (too many calls to flatten) still reports the calls it made.
+                var inner = 0
+                val rows = (call.metadata["toolCalls"] as? OpenCodeJSONValue.Array)?.values.orEmpty()
+                for (value in rows) {
+                    val tool = value.obj?.get("tool")?.string?.nonEmpty ?: continue
+                    add(keyFor(InlineToolRow.normalized(tool, value.obj?.get("input")?.obj.orEmpty()).first), 1)
+                    inner++
+                }
+                if (inner > 0) continue
             }
-            val rows = (call.metadata["toolCalls"] as? OpenCodeJSONValue.Array)?.values.orEmpty()
-            var counted = false
-            for (value in rows) {
-                val row = value.obj ?: continue
-                val tool = row["tool"]?.string?.nonEmpty ?: continue
-                val (name, input) = InlineToolRow.normalized(tool, row["input"]?.obj.orEmpty())
-                // The script's file changes say what it edited.
-                val path = listOf("path", "filePath", "file_path").firstNotNullOfOrNull { input[it]?.string?.nonEmpty }
-                record(name, path, emptyList())
-                counted = true
+            val repeats = ((call.metadata[InlineToolRow.REPEAT_COUNT] as? OpenCodeJSONValue.Number)?.value?.toInt() ?: 1).coerceAtLeast(1)
+            val name = InlineToolRow.normalized(call.name, emptyMap()).first
+            add(keyFor(name), repeats)
+        }
+        if (counts.isEmpty()) return null
+        return counts.entries.joinToString(", ") { (key, n) ->
+            when (key) {
+                "edit" -> localizedPlural(R.plurals.transcript_tool_count_edits, n, n)
+                "write" -> localizedPlural(R.plurals.transcript_tool_count_writes, n, n)
+                "read" -> localizedPlural(R.plurals.transcript_activity_reads, n, n)
+                "shell" -> localizedPlural(R.plurals.transcript_tool_count_shells, n, n)
+                "search" -> localizedPlural(R.plurals.transcript_activity_searches, n, n)
+                "fetch" -> localizedPlural(R.plurals.transcript_tool_count_fetches, n, n)
+                "subagent" -> localizedPlural(R.plurals.transcript_activity_subagents, n, n)
+                "skill" -> localizedPlural(R.plurals.transcript_activity_skills, n, n)
+                "model" -> localizedPlural(R.plurals.transcript_activity_model_calls, n, n)
+                "script" -> localizedPlural(R.plurals.transcript_tool_count_scripts, n, n)
+                else -> localized(R.string.transcript_tool_count_named, n, OpenCodeToolCall.displayName(key.removePrefix(OTHER_TOOL)))
             }
-            for (file in call.fileChanges) files += file.path
-            if (!counted && call.fileChanges.isEmpty()) bareScripts += 1
         }
-
-        val parts = mutableListOf<String>()
-        fun part(verb: Int, clauses: List<String>) {
-            if (clauses.isNotEmpty()) parts += localized(R.string.transcript_activity_part, localized(verb), clauses.joinToString(", "))
-        }
-        fun count(plural: Int, n: Int): String? = if (n > 0) localizedPlural(plural, n, n) else null
-
-        val edited = if (files.size > 2) listOf(localizedPlural(R.plurals.transcript_activity_files, files.size, files.size)) else files.map { it.substringAfterLast('/') }
-        val explored = listOfNotNull(
-            count(R.plurals.transcript_activity_files, reads.size),
-            count(R.plurals.transcript_activity_searches, searches),
-            count(R.plurals.transcript_activity_web_searches, webSearches),
-            count(R.plurals.transcript_activity_pages, pages),
-            count(R.plurals.transcript_activity_skills, skills),
-        )
-        // The connected tools' names go between chip edges, side by side: the header draws them as chips.
-        val chips = namespaces.joinToString(" ") { "$CHIP_EDGE$it$CHIP_EDGE" }
-        val usedClauses = listOfNotNull(chips.nonEmpty) +
-            listOfNotNull(count(R.plurals.transcript_activity_model_calls, modelCalls), count(R.plurals.transcript_activity_subagents, subagents)) +
-            used
-        // A script that recorded no calls is still something that ran, when nothing else says so.
-        if (edited.isEmpty() && explored.isEmpty() && usedClauses.isEmpty() && commands == 0) commands = bareScripts
-
-        part(R.string.transcript_activity_edited, edited)
-        part(R.string.transcript_activity_ran, listOfNotNull(count(R.plurals.transcript_activity_commands, commands)))
-        part(R.string.transcript_activity_used, usedClauses)
-        part(if (reads.isEmpty()) R.string.transcript_activity_explored else R.string.transcript_tool_read, explored)
-        return parts.joinToString(" · ").nonEmpty
     }
 
     /**

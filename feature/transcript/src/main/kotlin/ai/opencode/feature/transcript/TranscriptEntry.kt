@@ -270,8 +270,14 @@ sealed interface TranscriptEntry {
                         flush()
                         entries += Single(item)
                     }
-                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice, is OpenCodeTranscriptItem.Reasoning ->
+                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice ->
                         append(item, Run.Tools)
+                    is OpenCodeTranscriptItem.Reasoning -> {
+                        // A thought stands on its own and ends the tool run before it, so the tools
+                        // that follow fold separately, in order.
+                        flush()
+                        entries += Single(item)
+                    }
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> {
                         endReply()
                         turnHasRunError = false
@@ -280,10 +286,6 @@ sealed interface TranscriptEntry {
                     is OpenCodeTranscriptItem.RunError -> {
                         if (item.error.beforeReply && turnHasRunError) continue
                         turnHasRunError = true
-                        flush()
-                        entries += Single(item)
-                    }
-                    is OpenCodeTranscriptItem.Reasoning -> {
                         flush()
                         entries += Single(item)
                     }
@@ -323,8 +325,7 @@ sealed interface TranscriptEntry {
                 item is OpenCodeTranscriptItem.Tool && isPendingQuestion(item) ->
                     if (isRunningOrStreaming(item.call)) "passes" else "breaks"
                 item is OpenCodeTranscriptItem.Notice && item.goal != null -> "breaks"
-                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice ||
-                    item is OpenCodeTranscriptItem.Reasoning -> "run:tools"
+                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice -> "run:tools"
                 item is OpenCodeTranscriptItem.UserText || item is OpenCodeTranscriptItem.UserImages ||
                     item is OpenCodeTranscriptItem.UserFiles -> "run:user:${promptID(item) ?: item.id}"
                 item is OpenCodeTranscriptItem.SendFailure || item is OpenCodeTranscriptItem.RunRetry -> "passes"

@@ -5,6 +5,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.transcript.TranscriptDisclosureState
+import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
@@ -63,7 +64,7 @@ class InlineRowsTests {
         val rows = InlineToolRow.rows(listOf(thoughts[0], read("r1", "src/main.rs"), thoughts[1]))
         assertEquals(listOf("Thought", "Read", "Thought"), rows.map { it.name })
         assertEquals(listOf("Checking the build", "main.rs", "Run it again."), rows.map { it.detail })
-        assertEquals("Tools are what a group counts", "Read 1 file", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
+        assertEquals("Tools are what a group counts", "1 read", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
         assertEquals("2 thoughts", ToolGroupLabel.of(thoughts).first)
         val alone = InlineToolGroupHeader(thoughts.take(1))
         assertEquals("A lone thought reads as its row", "Thought" to "Checking the build", alone.title to alone.detail)
@@ -151,7 +152,7 @@ class InlineRowsTests {
         assertEquals(listOf(2, null, null), rows.map(InlineToolRow::repeatCount))
         assertEquals(listOf(OpenCodeToolCall.FileChange("src/a.kt", "@@ -1 +1 @@\n-a\n+b")), shown(done).last().fileChanges)
         assertEquals(emptyList<String>(), shown(done).first().output)
-        assertEquals("Edited a.kt · Ran 2 commands · Read 1 file", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
+        assertEquals("2 shells, 1 read, 1 edit", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
 
         val change = obj("file" to str("src/a.kt"), "patch" to str("@@ -1 +1 @@\n-a\n+b"))
         val running = script(
@@ -191,7 +192,7 @@ class InlineRowsTests {
         assertEquals(listOf(busy), InlineToolRow.flattened(listOf(busy)))
         assertEquals("11 reads", InlineToolRow.detail(shown(busy).single()))
         assertEquals("Script", InlineToolRow.rows(listOf(busy)).single().name)
-        assertEquals("A script counts as the calls it made", "Read 11 files", InlineToolGroupHeader(listOf(busy)).title)
+        assertEquals("A script counts as the calls it made", "11 reads", InlineToolGroupHeader(listOf(busy)).title)
         val mcp = inner("docs.find", "completed", "topic" to str("rows"), "filters" to obj())
         assertEquals("filters: …, topic: rows", InlineToolRow.detail(shown(script(OpenCodeToolCall.Status.Completed, calls(mcp))).single()))
         val liveRepeat = shown(script(OpenCodeToolCall.Status.Running, calls(poll, inner("bash", "running", "command" to str("gh pr checks")))))
@@ -278,18 +279,79 @@ class InlineRowsTests {
             tool("t2", call("shell", status = OpenCodeToolCall.Status.Completed, startedAt = start.plusSeconds(30), completedAt = start.plusSeconds(108))),
         )
         val header = InlineToolGroupHeader(items)
-        assertEquals("Notices don't count", "Ran 2 commands · Read 1 file", header.title)
+        assertEquals("Notices don't count", "2 shells, 1 read", header.title)
         assertEquals(0, header.failed)
-        assertEquals("No elapsed duration in the header", "Ran 2 commands · Read 1 file", header.spoken)
+        assertEquals("No elapsed duration in the header", "2 shells, 1 read", header.spoken)
 
         val failed = InlineToolGroupHeader(items + tool("t3", call("shell", status = OpenCodeToolCall.Status.Error)))
-        assertEquals("Ran 3 commands · Read 1 file", failed.title)
+        assertEquals("3 shells, 1 read", failed.title)
         assertEquals(1, failed.failed)
-        assertEquals("Ran 3 commands · Read 1 file, 1 failed", failed.spoken)
+        assertEquals("3 shells, 1 read, 1 failed", failed.spoken)
 
-        assertEquals("Ran 1 command", InlineToolGroupHeader(listOf(tool("t1", call("shell", status = OpenCodeToolCall.Status.Running, startedAt = start)))).spoken)
-        assertEquals("Read 1 file", InlineToolGroupHeader(listOf(read("r1", "a.md"))).title)
+        assertEquals("1 shell", InlineToolGroupHeader(listOf(tool("t1", call("shell", status = OpenCodeToolCall.Status.Running, startedAt = start)))).spoken)
+        assertEquals("1 read", InlineToolGroupHeader(listOf(read("r1", "a.md"))).title)
         assertEquals("Shell finished", InlineToolGroupHeader(listOf(shellFinished)).title)
+    }
+
+    @Test fun foldedBreakdownCountsEveryKindInFirstUseOrder() {
+        val items = List(3) { tool("e$it", call("edit")) } +
+            tool("w1", call("write")) +
+            tool("s1", call("shell")) +
+            List(3) { tool("x$it", call("websearch")) }
+        val header = InlineToolGroupHeader(items)
+        assertEquals("3 edits, 1 write, 1 shell, 3 searches", header.title)
+        assertEquals("3 edits, 1 write, 1 shell, 3 searches", header.spoken)
+
+        val aliases = listOf(
+            tool("a", call("bash")), tool("b", call("apply_patch")), tool("c", call("multiedit")),
+            tool("d", call("webfetch")), tool("e", call("task")), tool("f", call("skill")),
+            tool("g", call("llm")), tool("h", call("execute")),
+        )
+        assertEquals("1 shell, 2 edits, 1 web fetch, 1 subagent, 1 skill, 1 model call, 1 script", ToolGroupLabel.counts(aliases))
+        assertEquals("1 read, 1 edit", ToolGroupLabel.counts(listOf(read("r", "a.md"), tool("e", call("edit")))))
+        assertEquals("2 × Docs find", ToolGroupLabel.counts(List(2) { tool("m$it", call("docs_find")) }))
+
+        val repeated = call("shell").copy(metadata = mapOf(InlineToolRow.REPEAT_COUNT to OpenCodeJSONValue.Number(3.0)))
+        assertEquals("A repeated call counts every time it ran", "3 shells", ToolGroupLabel.counts(listOf(tool("s", repeated))))
+    }
+
+    @Test fun viewedImagesStayWithTheToolThatViewedThem() {
+        val first = OpenCodeImageAttachment(id = "first", data = byteArrayOf(1))
+        val second = OpenCodeImageAttachment(id = "second", data = byteArrayOf(2))
+        val items = listOf(
+            tool("e1", call("edit")),
+            tool("r1", call("read", mapOf("path" to str("before.png"))).copy(images = listOf(first))),
+            tool("e2", call("edit")),
+            tool("r2", call("read", mapOf("path" to str("after.png"))).copy(images = listOf(second))),
+        )
+        val rows = InlineToolRow.rows(InlineToolRow.flattened(items))
+        assertEquals(listOf("e1", "r1", "e2", "r2"), rows.map { it.id })
+        assertEquals(listOf("first"), rows[1].images.map { it.id })
+        assertEquals(listOf("second"), rows[3].images.map { it.id })
+        assertTrue(rows[0].images.isEmpty() && rows[2].images.isEmpty())
+
+        val merged = InlineToolRow.rows(listOf(
+            tool("r1", call("read", mapOf("path" to str("a.png"))).copy(images = listOf(first))),
+            tool("r2", call("read", mapOf("path" to str("b.png"))).copy(images = listOf(second))),
+        ))
+        assertEquals(listOf("first", "second"), merged.single().images.map { it.id })
+
+        fun obj(vararg pairs: Pair<String, OpenCodeJSONValue>) = OpenCodeJSONValue.Object(mapOf(*pairs))
+        val inner = obj("tool" to str("shell"), "status" to str("completed"), "input" to obj("command" to str("echo hi")))
+        val script = tool(
+            "script",
+            call("execute", mapOf("code" to str("await tools.shell({ command: 'echo hi' })")))
+                .copy(metadata = mapOf("toolCalls" to OpenCodeJSONValue.Array(listOf(inner))), images = listOf(first)),
+        )
+        val flattened = InlineToolRow.rows(InlineToolRow.flattened(listOf(script)))
+        assertEquals("Shell", flattened.single().name)
+        assertEquals("A script's images stay on the first row it becomes", listOf("first"), flattened.single().images.map { it.id })
+    }
+
+    @Test fun toolRowsFoldAtLowAndHighWhileMediumListsThem() {
+        assertFalse(toolGroupStartsOpen(TranscriptVerbosity.Low))
+        assertTrue(toolGroupStartsOpen(TranscriptVerbosity.Medium))
+        assertFalse(toolGroupStartsOpen(TranscriptVerbosity.High))
     }
 
     @Test fun shellEditsAndThoughtsStartOpenAtHighVerbosity() {
@@ -398,7 +460,7 @@ class InlineRowsTests {
         val header = InlineToolGroupHeader(listOf(tool("t1", denied)))
         assertEquals(0, header.failed)
         assertEquals("Denied", header.cue)
-        assertEquals("Ran 1 command, Denied", header.spoken)
+        assertEquals("1 shell, Denied", header.spoken)
     }
 
     // aLostEdgeCountsFromTheRequest: dropped. It probes the CALayer edge band a reused or

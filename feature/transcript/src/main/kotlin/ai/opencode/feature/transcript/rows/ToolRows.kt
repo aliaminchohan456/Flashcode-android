@@ -39,6 +39,7 @@ import ai.opencode.feature.transcript.markdown.ui.TranscriptBand
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
 import ai.opencode.feature.transcript.user.transcriptDragSource
 import ai.opencode.server.model.AgentDisplayName
+import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -110,6 +111,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 private val Kind = TranscriptDisclosureState.Kind.Tools
+
+/** Medium lists every tool row up front; Low and High start at the fold line, and High opens each row's detail as chosen. */
+internal fun toolGroupStartsOpen(verbosity: TranscriptVerbosity): Boolean = verbosity == TranscriptVerbosity.Medium
 
 private fun OpenCodeToolCall.isSubagent(): Boolean = name == "subagent" || name == "task"
 
@@ -277,8 +281,9 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
 }
 
 /**
- * iOS `inlineToolGroupView`: “Used 12 tools”, opening to one row per tool on the band code and
- * tables use. Grouping, notices and counting are unchanged. [key] is the row's identity, so the
+ * iOS `inlineToolGroupView`: a folded breakdown (“3 edits, 1 write, 2 shells”), opening to one row
+ * per tool on the band code and tables use. A tool's viewed images draw under its own row, and
+ * remain visible under the fold line while the rows are closed. [key] is the row's identity, so the
  * group stays open when a member joins ahead of its first one.
  */
 @Composable
@@ -286,8 +291,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val context = LocalTranscriptRowContext.current
     val tools = remember(items) { InlineToolRow.flattened(items) }
     val disclosure = context.disclosure
-    val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low
-    val images = entry.toolImageAttachments
+    val groupStartsOpen = toolGroupStartsOpen(disclosure.verbosity)
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
     val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
@@ -308,7 +312,6 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
-    val toolImageLabel = stringResource(R.string.transcript_tool_image)
     Column {
         InlineToolGroupHeaderLabel(
             header,
@@ -326,10 +329,9 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
                         },
                 ),
         )
-        if (images.isNotEmpty()) {
-            ToolImageMosaic(images, Modifier.padding(top = TranscriptMetrics.clustered)) { id ->
-                TranscriptImagePreview.fromAttachments(images, id, toolImageLabel, context.server)?.let { context.send(TranscriptAction.PreviewImage(it)) }
-            }
+        val foldedImages = remember(rows) { rows.flatMap { it.images } }
+        if (!isExpanded && foldedImages.isNotEmpty()) {
+            ToolRowImages(foldedImages, Modifier.padding(top = TranscriptMetrics.clustered))
         }
         val server = context.server
         val sessionID = context.sessionID
@@ -360,16 +362,31 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
 
 @Composable
 private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>, isAlone: Boolean) {
-    when (val kind = row.kind) {
-        // The subagent card stays a card, in the band.
-        is InlineToolRow.Kind.Tool if kind.call.isSubagent() -> {
-            SubagentToolView(kind.call, subagents, Modifier.padding(vertical = InlineRowMetrics.rowPadding))
-            ScriptLinks(entry, row)
+    Column(Modifier.fillMaxWidth()) {
+        when (val kind = row.kind) {
+            // The subagent card stays a card, in the band.
+            is InlineToolRow.Kind.Tool if kind.call.isSubagent() -> {
+                SubagentToolView(kind.call, subagents, Modifier.padding(vertical = InlineRowMetrics.rowPadding))
+                ScriptLinks(entry, row)
+            }
+            is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
+            is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
+            is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
+            is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind, isAlone = isAlone)
         }
-        is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
-        is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
-        is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
-        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind, isAlone = isAlone)
+        if (row.images.isNotEmpty()) {
+            ToolRowImages(row.images, Modifier.padding(top = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered))
+        }
+    }
+}
+
+/** Images a call returned, inline at that call, opening to the preview of that call's images. */
+@Composable
+private fun ToolRowImages(images: List<OpenCodeImageAttachment>, modifier: Modifier = Modifier) {
+    val context = LocalTranscriptRowContext.current
+    val toolImageLabel = stringResource(R.string.transcript_tool_image)
+    ToolImageMosaic(images, modifier) { id ->
+        TranscriptImagePreview.fromAttachments(images, id, toolImageLabel, context.server)?.let { context.send(TranscriptAction.PreviewImage(it)) }
     }
 }
 
