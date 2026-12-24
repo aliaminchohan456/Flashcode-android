@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Bryt linjer</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Spør ikke igjen om</string>
     <string name="composer_request_always_allow">Tillat alltid</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Skjul detaljene</string>
     <string name="composer_request_summary_show_command_action">Vis hele kommandoen</string>
     <string name="composer_request_summary_show_details_action">Vis alle detaljene</string>
-    <string name="composer_request_show_scope_action">Vis hva det ikke spørres om igjen</string>
     <string name="composer_request_allow_once">Tillat én gang</string>
     <string name="composer_request_sending_description">Sender</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Ferdighet</string>
     <string name="composer_autocomplete_subagent">Underagent</string>
     <string name="composer_autocomplete_command">Kommando</string>
+    <string name="composer_autocomplete_btw">Still et sidespørsmål</string>
+    <string name="composer_autocomplete_connect">Koble til en leverandør</string>
     <string name="composer_autocomplete_no_matches">Ingen treff for «%1$s»</string>
     <string name="composer_autocomplete_skill_description">Ferdighet, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Underagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fil, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mappe, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesjon, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Kommando, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Kommando, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laster opp, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Lagt til: %1$s</string>
-    <string name="composer_diff_removed_description">Fjernet: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kunne ikke avvise forespørselen</string>
     <string name="composer_request_answer_failed">Kunne ikke sende svaret</string>

@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">已達請求頻率上限</string>
     <string name="server_run_error_quota">已達使用額度上限</string>
     <string name="server_run_error_auth">提供者拒絕了 API 金鑰</string>
-    <string name="server_run_error_context_overflow">工作階段過長，此模型無法處理</string>
     <string name="server_run_error_invalid_request">提供者拒絕了要求</string>
     <string name="server_run_error_overloaded">模型負載過高</string>
     <string name="server_run_error_internal">提供者發生問題</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">此模型無法使用</string>
     <string name="server_run_error_unsupported_operation">此模型不支援這項操作</string>
     <string name="server_run_error_tool_execution">工具執行失敗，已停止執行</string>
+    <string name="server_run_error_free_limit">今天的免費訊息已用完。</string>
+    <string name="server_run_error_free_limit_reset">今天的免費訊息已用完，將於 %1$s 重設。</string>
+    <string name="server_run_error_go_limit">已達 OpenCode Go 使用額度上限。</string>
+    <string name="server_run_error_go_limit_reset">已達 OpenCode Go 使用額度上限，將於 %1$s 重設。</string>
+    <string name="server_run_error_budget_limit">已達工作區預算上限 · 付費模型暫停至預算重設 · 免費模型仍可使用</string>
+    <string name="server_run_error_budget_limit_reset">已達工作區預算上限 · 付費模型暫停至 %1$s · 免費模型仍可使用</string>
+    <string name="server_run_error_model_budget_limit">已達模型預算上限 · 此模型暫停至預算重設</string>
+    <string name="server_run_error_model_budget_limit_reset">已達模型預算上限 · 此模型暫停至 %1$s</string>
     <string name="server_run_error_other">發生錯誤，已停止執行</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒後重試</string>
     <string name="server_run_retry_now">%1$s · 重試中</string>
@@ -89,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">伺服器</string>
     <string name="server_friendly_name_numbered">伺服器 %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode 伺服器</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">訊息送出後連線中斷，訊息可能已送達。</string>
@@ -99,9 +107,8 @@
     <string name="server_error_load_server_details">無法載入伺服器詳細資訊</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 OpenCode，或手動輸入伺服器資訊。</string>
-    <string name="server_error_notification_previews_need_https">加密通知預覽需要 HTTPS 伺服器連線。</string>
+    <string name="server_error_pairing_expired">此配對碼已過期或已被使用。配對連結只能使用一次且很快就會過期，「訊息」或 Slack 的連結預覽可能會先把它用掉。請在 OpenCode 桌面版的「設定 › 配對」取得新的配對碼，或執行 `opencode pair --remote`。</string>
+    <string name="server_error_pairing_unsupported">無法配對，因為此伺服器不支援配對連結。請更新電腦上的 OpenCode 桌面版或 CLI，或手動輸入伺服器資訊。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>
@@ -109,6 +116,8 @@
     <string name="server_error_http_status">伺服器傳回 HTTP %1$d。</string>
     <string name="server_error_event_stream_http">事件串流傳回 HTTP %1$d。</string>
     <string name="server_error_event_stream_oversized_frame">事件串流傳送的訊框過大。</string>
+    <string name="server_error_response_too_large">伺服器的回應太大，這台裝置無法處理。</string>
+    <string name="server_error_message_too_large">這則訊息太大，無法從此裝置傳送。</string>
     <string name="server_error_event_stream_ended">事件串流已結束。</string>
     <string name="server_error_event_stream_server_failure">事件串流回報伺服器故障。</string>
     <string name="server_tool_failed">工具執行失敗</string>
@@ -117,7 +126,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">無法載入專案與工作階段</string>
     <string name="server_error_load_session_family">無法載入工作階段家族</string>
-    <string name="server_error_update_session">無法更新工作階段</string>
     <string name="server_error_load_session_ancestry">無法載入目前工作階段的上層關係</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -145,6 +153,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">專案</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">家目錄</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">檔案</string>
@@ -180,9 +190,17 @@
     <string name="server_model_visibility_only_show">僅顯示所選項目</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">關閉</string>
+    <string name="server_model_variant_minimal">極低</string>
+    <string name="server_model_variant_low">低</string>
+    <string name="server_model_variant_medium">中</string>
+    <string name="server_model_variant_high">高</string>
     <string name="server_model_variant_extra_high">極高</string>
     <string name="server_model_variant_max">最高</string>
+    <string name="server_model_variant_ultra">超高</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">思考</string>
     <string name="server_delivery_steering">引導</string>
     <string name="server_delivery_queued">已加入佇列</string>
 </resources>

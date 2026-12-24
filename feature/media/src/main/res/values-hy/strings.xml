@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Ցույց տալ նախադիտումը</string>
     <string name="media_file_show_source_description">Ցույց տալ սկզբնաղբյուրը</string>
+    <string name="media_file_markdown_too_large">Ցուցադրվում է սկզբնաղբյուրը — այս ֆայլը չափազանց մեծ կամ բարդ է նախադիտելու համար</string>
     <string name="media_file_unwrap_lines_description">Չտողադարձել</string>
     <string name="media_file_wrap_lines_description">Տողադարձել</string>
     <string name="media_file_start_pip_description">Միացնել «պատկեր՝ պատկերի մեջ» ռեժիմը</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Ներբեռնվում է՝ կիսվելու համար</string>
     <string name="media_file_confirm_large_message">Ֆայլի չափը %1$s է։ Ներբեռնե՞լ՝ այս սարքում դիտելու համար։</string>
     <string name="media_file_download">Ներբեռնել</string>
+    <string name="media_file_save_to_downloads">Պահել ներբեռնումներում</string>
+    <string name="media_file_saved_to_downloads">Պահվեց ներբեռնումներում</string>
+    <string name="media_file_save_failed">Չհաջողվեց պահել ֆայլը ներբեռնումներում։</string>
     <string name="media_file_open_in_another_app">Բացել այլ հավելվածում</string>
     <string name="media_file_no_app_message">Այս սարքում չկա այս ֆայլը բացող հավելված։ Կիսվեք ֆայլով՝ այն պահելու կամ այլ տեղ ուղարկելու համար։</string>
     <string name="media_file_pdf_page_description">Էջ %1$d՝ %2$d-ից</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Ռադարային դիագրամ</string>
     <string name="media_mermaid_type_treemap">Ծառաձև քարտեզ</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ավելացված է՝ %1$s</string>
+    <string name="media_diff_removed_description">Հեռացված է՝ %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s հավելված</string>
+    <string name="media_mcp_app_loading">Հավելվածը բեռնվում է</string>
+    <string name="media_mcp_app_failed">Չհաջողվեց ցուցադրել %1$s հավելվածը</string>
 </resources>

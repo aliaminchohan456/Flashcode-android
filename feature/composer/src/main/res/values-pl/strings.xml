@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Zawijaj wiersze</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Nie pytaj ponownie o</string>
     <string name="composer_request_always_allow">Zezwalaj zawsze</string>
 
     <!-- Queued messages -->
@@ -84,7 +83,6 @@
     <string name="composer_request_summary_hide_action">Ukryj szczegóły</string>
     <string name="composer_request_summary_show_command_action">Pokaż całe polecenie</string>
     <string name="composer_request_summary_show_details_action">Pokaż wszystkie szczegóły</string>
-    <string name="composer_request_show_scope_action">Pokaż, o co nie zapyta ponownie</string>
     <string name="composer_request_allow_once">Zezwól raz</string>
     <string name="composer_request_sending_description">Wysyłanie</string>
 
@@ -169,10 +167,13 @@
     <string name="composer_autocomplete_skill">Umiejętność</string>
     <string name="composer_autocomplete_subagent">Podagent</string>
     <string name="composer_autocomplete_command">Polecenie</string>
+    <string name="composer_autocomplete_btw">Zadaj poboczne pytanie</string>
+    <string name="composer_autocomplete_connect">Połącz dostawcę</string>
     <string name="composer_autocomplete_no_matches">Brak dopasowań dla „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Umiejętność, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Podagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Plik, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Folder, %1$s</string>
     <string name="composer_autocomplete_session_description">Sesja, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Polecenie, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Polecenie, %1$s, %2$s</string>
@@ -193,8 +194,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Przesyłanie, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Dodano: %1$s</string>
-    <string name="composer_diff_removed_description">Usunięto: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nie udało się odrzucić prośby</string>
     <string name="composer_request_answer_failed">Nie udało się wysłać odpowiedzi</string>

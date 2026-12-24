@@ -1,5 +1,9 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningEnded
@@ -9,10 +13,12 @@ import ai.opencode.server.OpenCodeLiveContentEvent.ToolInputDelta
 import ai.opencode.server.live.decodeStreamFrame
 import ai.opencode.server.live.decodeTranscriptPage
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolBounds
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -166,6 +172,21 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun goalChangedFramesDecodeTheGoalAndItsRemoval() {
+        fun frame(goal: String) = """{"type":"rpc.opencode.goal.changed","data":{"sessionID":"s","goal":$goal}}"""
+        assertEquals(
+            OpenCodeServerEvent.GoalChanged("s", OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Active)),
+            decodeStreamFrame(frame("""{"id":"g","objective":"Ship it","status":"active","rounds":0,"maxRounds":50,"boot":"b","updatedAt":7}""")),
+        )
+        assertEquals(
+            OpenCodeServerEvent.GoalChanged("s", OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Paused, reason = "Paused by the user")),
+            decodeStreamFrame(frame("""{"id":"g","objective":"Ship it","status":"paused","reason":"Paused by the user"}""")),
+        )
+        assertEquals(OpenCodeServerEvent.GoalChanged("s", null), decodeStreamFrame(frame("null")))
+        assertNull(decodeStreamFrame("""{"type":"rpc.opencode.goal.changed","data":{"goal":null}}"""))
+    }
+
+    @Test
     fun streamFramesDecodeOnceAndThrowOnServerFailure() {
         // The bytes after `data:` keep their leading space; JSON tolerates it.
         val frame = """ {"type":"session.text.delta","data":{"sessionID":"s","assistantMessageID":"m","ordinal":0,"delta":"Hi"}}"""
@@ -214,6 +235,84 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun anMCPAppsResultIsKeptWhole() {
+        val rows = OpenCodeJSONValue.Array(List(150) { OpenCodeJSONValue.Number(it.toDouble()) })
+        val app = OpenCodeJSONValue.Object(mapOf("structuredContent" to rows))
+        val bounded = OpenCodeToolBounds.metadata(mapOf("mcpApp" to app, "rows" to rows))
+        assertEquals(app, bounded["mcpApp"])
+        assertEquals(100, (bounded["rows"] as OpenCodeJSONValue.Array).values.size)
+    }
+
+    @Test
+    fun toolOutputAndMetadataAreBoundedByTotalSize() {
+        val output = OpenCodeToolBounds.output(List(5) { "日本語".repeat(1_500) })
+        assertTrue(output.sumOf { it.toByteArray().size } < 21_000)
+        assertTrue(output.last().endsWith("… output truncated"))
+        assertEquals(33, OpenCodeToolBounds.output(List(40) { "line" }).size)
+
+        val huge = OpenCodeJSONValue.Str("a".repeat(19_000))
+        fun nested(depth: Int): OpenCodeJSONValue =
+            if (depth == 0) OpenCodeJSONValue.Str("leaf") else OpenCodeJSONValue.Object(mapOf("l$depth" to nested(depth - 1)))
+        val metadata = OpenCodeToolBounds.metadata(
+            mapOf(
+                "answers" to OpenCodeJSONValue.Array(List(4) { OpenCodeJSONValue.Str("r".repeat(15_000)) }),
+                "a_blob" to huge,
+                "b_blob" to huge,
+                "sessionID" to OpenCodeJSONValue.Str("ses_keep"),
+                "title" to OpenCodeJSONValue.Str("kept title"),
+                "exit" to OpenCodeJSONValue.Number(0.0),
+                "deep" to nested(5),
+            ),
+        )
+        assertEquals(OpenCodeJSONValue.Str("ses_keep"), metadata["sessionID"])
+        assertEquals(OpenCodeJSONValue.Str("kept title"), metadata["title"])
+        assertEquals(OpenCodeJSONValue.Number(0.0), metadata["exit"])
+        assertEquals(3, (metadata["answers"] as OpenCodeJSONValue.Array).values.size)
+        assertNull(metadata["a_blob"])
+        assertTrue(metadata.values.sumOf { it.compactText.toByteArray().size } < 34_000)
+
+        fun obj(key: String, value: OpenCodeJSONValue) = OpenCodeJSONValue.Object(mapOf(key to value))
+        val cut = obj("l5", obj("l4", obj("l3", obj("l2", OpenCodeJSONValue.Str("… output truncated")))))
+        assertEquals(cut, OpenCodeToolBounds.metadata(mapOf("deep" to nested(5)))["deep"])
+    }
+
+    @Test
+    fun largePatchesKeepEveryChangedFile() {
+        val paths = listOf("Sheet.kt", "Feature.kt", "Settings.kt", "Tests.kt")
+        val patch = JsonPrimitive("+val enabled = true // 有効\n".repeat(1_200))
+        val files = paths.joinToString(",") { """{"file":"$it","patch":$patch,"status":"added"}""" }
+        val metadata = """{"files":[$files]}"""
+        val state = """{"status":"completed","input":{},"content":[],"metadata":$metadata}"""
+        val page = decodeTranscriptPage(
+            """{"data":[{"id":"m","type":"assistant","content":[{"type":"tool","id":"t","name":"execute","state":$state}]}]}""".toByteArray(),
+            null,
+        )
+        val call = (page.items.first() as OpenCodeTranscriptItem.Tool).call
+        assertEquals(paths, call.fileChanges.map { it.path })
+        for (change in call.fileChanges) {
+            assertTrue(change.patch.orEmpty().startsWith("+val enabled"))
+            assertTrue(change.patch.orEmpty().endsWith("… output truncated"))
+        }
+        assertTrue(call.fileChanges.sumOf { it.patch.orEmpty().toByteArray().size } <= 32_768)
+    }
+
+    @Test
+    fun aCodeModeScriptShowsItsCallsMCPApps() {
+        val content = OpenCodeJSONValue.Array(List(150) { OpenCodeJSONValue.Number(it.toDouble()) })
+        val app = OpenCodeJSONValue.Object(
+            mapOf("server" to OpenCodeJSONValue.Str("charts"), "resourceUri" to OpenCodeJSONValue.Str("ui://charts/view"), "content" to content),
+        )
+        val plain = OpenCodeJSONValue.Object(mapOf("tool" to OpenCodeJSONValue.Str("read")))
+        val chart = OpenCodeJSONValue.Object(mapOf("tool" to OpenCodeJSONValue.Str("charts.draw"), "metadata" to OpenCodeJSONValue.Object(mapOf("mcpApp" to app))))
+        val metadata = OpenCodeToolBounds.metadata(mapOf("toolCalls" to OpenCodeJSONValue.Array(listOf(plain, chart))))
+        val script = OpenCodeToolCall("c", null, "execute", OpenCodeToolCall.Status.Completed, OpenCodeJSONValue.Null, emptyList(), metadata = metadata)
+        val expected = OpenCodeToolCall.McpApp(
+            "charts", "ui://charts/view", OpenCodeJSONValue.Object(emptyMap()), OpenCodeJSONValue.Object(mapOf("content" to content)),
+        )
+        assertEquals(mapOf(1 to expected), script.mcpApps)
+    }
+
+    @Test
     fun reasoningFramesDecodeWithoutTheirText() {
         val thinking = "hmm ".repeat(10_000)
         val cases = listOf(
@@ -227,6 +326,23 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun reasoningFramesCarryTheirTextWhileThinkingIsShown() {
+        val delta = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"hm\"}}"
+        val end = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(true)
+            val streamed = ReasoningDelta("m", 2, "hm")
+            val ended = ReasoningEnded("m", 2, "hmm")
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(streamed)), decodeStreamFrame(delta))
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(ended)), decodeStreamFrame(end))
+            assertEquals("m-reasoning-2", streamed.transcriptItemID)
+            assertEquals("m-reasoning-2", ended.transcriptItemID)
+            assertNull(ReasoningDelta("m", 2).transcriptItemID)
+            assertNull(ReasoningEnded("m", 2).transcriptItemID)
+        }
+    }
+
+    @Test
     fun adjacentDeltasForOnePartCoalesceWithoutReordering() {
         val pending = mutableListOf<OpenCodeLiveContentEvent>()
         pending.appendCoalescingDeltas(
@@ -236,6 +352,8 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hm"),
+                ReasoningDelta("m", 1, "m"),
                 ToolInputDelta("m", "t", "{\"a\""),
             ),
         )
@@ -254,6 +372,7 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 0, "Hello"),
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hmm"),
                 ToolInputDelta("m", "t", "{\"a\":1}"),
                 ToolInputDelta("m", "u", "{}"),
                 TextDelta("m", 0, "!"),
@@ -323,6 +442,10 @@ class OpenCodeEventDecodingTests {
         assertEquals(OpenCodeServerEvent.ModelsChanged, decodeStreamFrame("""{"type":"model.updated"$location,"data":{}}"""))
         assertEquals(OpenCodeServerEvent.ModelsChanged, decodeStreamFrame("""{"type":"provider.updated","data":{"providers":[1,2,3]}}"""))
         assertEquals(OpenCodeServerEvent.AgentsChanged, decodeStreamFrame("""{"type":"agent.updated"$location,"data":{}}"""))
+        assertEquals(OpenCodeServerEvent.CommandsChanged, decodeStreamFrame("""{"type":"command.updated"$location,"data":{}}"""))
+        assertEquals(OpenCodeServerEvent.SkillsChanged, decodeStreamFrame("""{"type":"skill.updated"$location,"data":{}}"""))
+        assertEquals(OpenCodeServerEvent.CapabilitiesChanged, decodeStreamFrame("""{"type":"mcp.status.changed"$location,"data":{"server":"figma"}}"""))
+        assertEquals(OpenCodeServerEvent.CapabilitiesChanged, decodeStreamFrame("""{"type":"integration.updated"$location,"data":{}}"""))
         assertEquals(OpenCodeServerEvent.ModelsChanged, decodeStreamFrame("""{"type":"model.updated"}"""))
     }
 }

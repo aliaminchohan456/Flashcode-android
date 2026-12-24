@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Sətirləri böl</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Bunlar üçün bir daha soruşulmayacaq</string>
     <string name="composer_request_always_allow">Həmişə icazə ver</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Təfərrüatları gizlət</string>
     <string name="composer_request_summary_show_command_action">Əmri tam göstər</string>
     <string name="composer_request_summary_show_details_action">Bütün təfərrüatları göstər</string>
-    <string name="composer_request_show_scope_action">Bir daha soruşulmayacaqları göstər</string>
     <string name="composer_request_allow_once">Bir dəfə icazə ver</string>
     <string name="composer_request_sending_description">Göndərilir</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Bacarıq</string>
     <string name="composer_autocomplete_subagent">Alt-agent</string>
     <string name="composer_autocomplete_command">Əmr</string>
+    <string name="composer_autocomplete_btw">Əlavə sual ver</string>
+    <string name="composer_autocomplete_connect">Provayder qoş</string>
     <string name="composer_autocomplete_no_matches">“%1$s” üçün uyğun nəticə yoxdur</string>
     <string name="composer_autocomplete_skill_description">Bacarıq, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alt-agent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fayl, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Qovluq, %1$s</string>
     <string name="composer_autocomplete_session_description">Sessiya, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Əmr, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Əmr, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Yüklənir, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Əlavə edildi: %1$s</string>
-    <string name="composer_diff_removed_description">Silindi: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Sorğu bağlana bilmədi</string>
     <string name="composer_request_answer_failed">Cavab göndərilə bilmədi</string>

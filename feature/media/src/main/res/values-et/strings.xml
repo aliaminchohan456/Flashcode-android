@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Näita eelvaadet</string>
     <string name="media_file_show_source_description">Näita lähtekoodi</string>
+    <string name="media_file_markdown_too_large">Näidatakse lähtekoodi – see fail on eelvaate jaoks liiga suur või keerukas</string>
     <string name="media_file_unwrap_lines_description">Ära murra ridu</string>
     <string name="media_file_wrap_lines_description">Murra ridu</string>
     <string name="media_file_start_pip_description">Käivita pilt-pildis-režiim</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Allalaadimine jagamiseks</string>
     <string name="media_file_confirm_large_message">Faili suurus on %1$s. Kas laadida see alla, et seda selles seadmes vaadata?</string>
     <string name="media_file_download">Laadi alla</string>
+    <string name="media_file_save_to_downloads">Salvesta allalaadimistesse</string>
+    <string name="media_file_saved_to_downloads">Salvestatud allalaadimistesse</string>
+    <string name="media_file_save_failed">Faili salvestamine allalaadimistesse ebaõnnestus.</string>
     <string name="media_file_open_in_another_app">Ava teises rakenduses</string>
     <string name="media_file_no_app_message">Ükski selle seadme rakendus ei saa seda faili avada. Salvesta või saada see mujale jagamise kaudu.</string>
     <string name="media_file_pdf_page_description">Lehekülg %1$d / %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radardiagramm</string>
     <string name="media_mermaid_type_treemap">Puukaart</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Lisatud: %1$s</string>
+    <string name="media_diff_removed_description">Eemaldatud: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Rakendus %1$s</string>
+    <string name="media_mcp_app_loading">Rakenduse laadimine</string>
+    <string name="media_mcp_app_failed">Rakenduse %1$s kuvamine ebaõnnestus</string>
 </resources>

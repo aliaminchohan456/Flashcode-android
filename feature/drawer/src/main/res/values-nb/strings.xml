@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Ny sesjon</string>
     <string name="drawer_start_voice_call_description">Start talesamtale</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Sesjoner</string>
+    <string name="drawer_shortcut_search">Søk etter sesjoner</string>
+    <string name="drawer_shortcut_previous">Forrige sesjon</string>
+    <string name="drawer_shortcut_next">Neste sesjon</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Arkivert</string>
     <string name="drawer_archived_search_placeholder">Søk i arkiverte</string>
@@ -38,7 +44,6 @@
     <string name="drawer_mark_as_unread">Merk som ulest</string>
     <string name="drawer_mute">Demp</string>
     <string name="drawer_unmute">Opphev demping</string>
-    <string name="drawer_hide">Skjul</string>
     <string name="drawer_unhide">Vis igjen</string>
     <string name="drawer_move_up">Flytt opp</string>
     <string name="drawer_move_down">Flytt ned</string>
@@ -46,6 +51,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Festede</string>
     <string name="drawer_section_recents">Nylige</string>
+    <string name="drawer_section_open">Åpne</string>
+    <string name="drawer_section_today">I dag</string>
+    <string name="drawer_section_older">Eldre</string>
+    <string name="drawer_show_all">Vis alle</string>
+    <string name="drawer_all_projects">Alle prosjekter</string>
+    <string name="drawer_new_session_in_project">Ny sesjon i %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d sesjon</item>
         <item quantity="other">%1$d sesjoner</item>
@@ -81,6 +92,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Åpne sesjoner</string>
+    <string name="drawer_button_hide_sidebar_description">Skjul sidepanel</string>
+    <string name="drawer_button_show_sidebar_description">Vis sidepanel</string>
     <string name="drawer_button_attention_state">En sesjon trenger svar fra deg</string>
     <string name="drawer_button_unread_state">Uleste sesjoner</string>
 
@@ -129,8 +142,6 @@
     <string name="drawer_row_unsent_sending_state">Sender</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Kunne ikke be om tillatelse. Prøv igjen.</string>
-    <string name="drawer_notifications_open_settings_error">Kunne ikke åpne innstillinger. Åpne Android-innstillingene og velg Varsler → OpenCode.</string>
     <string name="drawer_delete_session_error">Kunne ikke slette «%1$s»</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Kunne ikke slette %1$d sesjon</item>
@@ -169,4 +180,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjelp meg å forbedre sesjonsvisningen. Vis meg hva du finner, og forklar endringene.</string>
     <string name="drawer_appearance_preview_assistant_text">Jeg fant layoutproblemet i `SessionView.swift`. Samtaleloggen og skrivefeltet deler den tilgjengelige høyden, så tastaturet er en nyttig stresstest.</string>
+    <string name="drawer_appearance_preview_changes_heading">Hva jeg ville endret</string>
+    <string name="drawer_appearance_preview_change_composer">Hold skrivefeltet over tastaturet.</string>
+    <string name="drawer_appearance_preview_change_scroll">Behold rulleposisjonen mens tekst kommer inn.</string>
+    <string name="drawer_appearance_preview_change_tools">Gjør **verktøyfremdriften** lett å få oversikt over.</string>
+    <string name="drawer_notifications_change_error">Kunne ikke endre varsler. Prøv igjen.</string>
 </resources>

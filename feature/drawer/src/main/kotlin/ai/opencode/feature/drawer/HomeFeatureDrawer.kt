@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.experiments.ExperimentalFeatures
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
@@ -10,6 +11,7 @@ import ai.opencode.core.experiments.key
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -26,10 +28,14 @@ import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.*
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.SystemAction
+import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -139,7 +145,33 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         Action.NewSessionTapped -> {
             // A draft is local; the server is only needed on first send. Only a confirmed outage blocks it.
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            return Reduced(state.leavingCatchUp().openingDraft(reason = "you tapped New Session"))
+            val listsOwnProject = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList) && state.drawerProjectServer == null
+            val project = if (listsOwnProject) state.drawerProject else null
+            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Session"))
+        }
+
+        is Action.NewSessionInProjectTapped -> {
+            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
+        }
+
+        is Action.DrawerProjectChanged ->
+            return Reduced(state.copy(drawerProject = action.project, drawerProjectServer = action.server))
+
+        is Action.OpenSessionClosed -> {
+            val key = action.server.persistenceID + "|" + action.sessionID
+            return Reduced(state.updatingOpenSessionKeys { keys -> keys.filterNot { it == key } })
+        }
+
+        is Action.OtherServerSnapshotLoaded -> {
+            val id = action.server.persistenceID
+            val saved = shared(ServerSharedKeys.savedServers).value.any { it.persistenceID == id }
+            if (!saved || id == state.server.persistenceID) return Reduced(state)
+            val snapshots = shared(ServerSharedKeys.cachedHomeSnapshots)
+            val known = snapshots.value[id]?.snapshot?.sessions.orEmpty()
+            val snapshot = action.snapshot.copy(sessions = action.snapshot.sessions.keepingFirstPrompts(known))
+            snapshots.update { it + (id to CachedHomeSnapshot(serverID = id, snapshot = snapshot, capturedAt = dependency(HomeSnapshotDate).now())) }
+            return Reduced(state)
         }
 
         Action.PairedComputerOpened -> {
@@ -156,16 +188,27 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         Action.FirstComputerPaired -> {
             // The install's first computer opens a new session in its latest project, with starter
-            // prompts, ready to send. With no project but the home folder, or something already on
-            // screen, it lands as any new computer does.
+            // prompts, ready to send. A brand-new computer with no project but the home folder and no
+            // sessions opens one in the home folder with general starters. Otherwise, or with
+            // something already on screen, it lands as any new computer does.
+            if (state.sessionDetail?.isDraft == false || state.catchUp != null) {
+                AppLog.app.info { "first computer keeps active screen projects=${state.projects.size}" }
+                return reduceDrawer(state, Action.PairedComputerOpened)
+            }
             val project = state.firstSessionProject
-            if (state.sessionDetail?.isDraft == false || state.catchUp != null || project == null) {
+            if (project != null) {
+                AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
+                val (s, draft) = state.makeDraft(directory = project.directory, reason = "you paired your first computer")
+                return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters)))
+            }
+            val home = state.projectsByRecency.firstOrNull()
+            if (home == null || state.sessions.any { it.parentID == null }) {
                 AppLog.app.info { "first computer has no project to open projects=${state.projects.size}" }
                 return reduceDrawer(state, Action.PairedComputerOpened)
             }
-            AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
-            val (s, draft) = state.makeDraft(directory = project.directory, reason = "you paired your first computer")
-            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters)))
+            AppLog.app.info { "first computer opens a ready home session projects=${state.projects.size}" }
+            val (s, draft) = state.makeDraft(directory = home.directory, reason = "you paired your first computer")
+            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstHomeSessionStarters)))
         }
 
         Action.DrawerOpenRequestHandled -> return Reduced(state.copy(drawerOpenRequest = null))
@@ -196,8 +239,10 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             val key = state.sessionKey(action.sessionID)
             val s = if (state.isMuted(action.sessionID)) state.updatingMutedSessionKeys { it - key }
             else state.updatingMutedSessionKeys { it + key }
+            val sessionNotifications = dependency(SessionNotificationsClient)
+            val server = state.server
             // A muted card leaves the stack unless it is the one on screen.
-            return Reduced(s.reconcilingCatchUp())
+            return Reduced(s.reconcilingCatchUp(), Effect.run { sessionNotifications.syncMuted(server) })
         }
 
         is Action.ToggleHidden -> {
@@ -479,7 +524,9 @@ internal fun HomeFeature.openViewedSession(
     opensDetail: Boolean = true,
     reason: String = "you opened it",
 ): HomeReduced {
-    var s = state.updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }.markingReadLocally(session)
+    var s = state.updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }
+        .notingSessionOpened(session)
+        .markingReadLocally(session)
     val openedNewDetail = opensDetail && s.sessionDetail?.session?.id != session.id
     var cancel: Effect<Action> = Effect.none()
     if (openedNewDetail) {

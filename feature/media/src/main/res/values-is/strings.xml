@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Sýna forskoðun</string>
     <string name="media_file_show_source_description">Sýna frumkóða</string>
+    <string name="media_file_markdown_too_large">Sýnir frumkóða – þessi skrá er of stór eða flókin til að forskoða</string>
     <string name="media_file_unwrap_lines_description">Ekki skipta línum</string>
     <string name="media_file_wrap_lines_description">Skipta línum</string>
     <string name="media_file_start_pip_description">Opna mynd í mynd</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Sækir til að deila</string>
     <string name="media_file_confirm_large_message">Þessi skrá er %1$s. Viltu sækja hana til að skoða í þessu tæki?</string>
     <string name="media_file_download">Sækja</string>
+    <string name="media_file_save_to_downloads">Vista í Niðurhal</string>
+    <string name="media_file_saved_to_downloads">Vistað í Niðurhal</string>
+    <string name="media_file_save_failed">Ekki tókst að vista skrána í Niðurhal.</string>
     <string name="media_file_open_in_another_app">Opna í öðru forriti</string>
     <string name="media_file_no_app_message">Ekkert forrit í þessu tæki getur opnað skrána. Deildu henni til að vista hana eða senda annað.</string>
     <string name="media_file_pdf_page_description">Síða %1$d af %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Ratsjárrit</string>
     <string name="media_mermaid_type_treemap">Trjákort</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Bætt við: %1$s</string>
+    <string name="media_diff_removed_description">Fjarlægt: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s forrit</string>
+    <string name="media_mcp_app_loading">Hleður forriti</string>
+    <string name="media_mcp_app_failed">Ekki tókst að sýna %1$s forritið</string>
 </resources>

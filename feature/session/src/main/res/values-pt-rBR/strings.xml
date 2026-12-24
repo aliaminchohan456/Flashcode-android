@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Expandido</string>
     <string name="session_background_work_open_subagent_label">Abrir a sessão do subagente</string>
     <string name="session_background_work_show_shell_label">Mostrar a saída do shell</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Mostrar o objetivo</string>
+    <string name="session_goal_following">Seguindo objetivo</string>
+    <string name="session_goal_paused">Objetivo pausado</string>
+    <string name="session_goal_reached">Objetivo atingido</string>
+    <string name="session_goal_pause">Pausar</string>
+    <string name="session_goal_resume">Retomar</string>
+    <string name="session_goal_clear">Limpar</string>
+    <string name="session_goal_command_failed">Não foi possível atualizar o objetivo</string>
+    <string name="session_btw_show_label">Mostrar perguntas à parte</string>
+    <string name="session_btw_summary">Perguntas à parte</string>
+    <string name="session_btw_summary_answering">Respondendo a uma pergunta à parte</string>
+    <string name="session_btw_summary_unread">Nova resposta para uma pergunta à parte</string>
+    <string name="session_btw_summary_failed">Não foi possível responder a uma pergunta à parte</string>
+    <string name="session_btw_show_answer">Mostrar a resposta</string>
+    <string name="session_btw_answering">Respondendo</string>
+    <string name="session_btw_failed">Não foi possível responder a essa pergunta</string>
+    <string name="session_btw_empty">O modelo respondeu sem nenhum texto.</string>
+    <string name="session_btw_copy">Copiar resposta</string>
+    <string name="session_btw_forget">Esquecer esta pergunta</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Imagem anexada</string>
     <string name="session_visual_tool_image">Imagem da ferramenta</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Custo</string>
     <string name="session_sheet_media">Mídia</string>
     <string name="session_sheet_media_value">Arquivos e links</string>
-    <string name="session_always_notify">Notificar sempre</string>
-    <string name="session_always_notify_message_phone">Notificar neste celular sempre que uma resposta ficar pronta, mesmo para mensagens enviadas de outro dispositivo.</string>
-    <string name="session_always_notify_message_tablet">Notificar neste tablet sempre que uma resposta ficar pronta, mesmo para mensagens enviadas de outro dispositivo.</string>
     <string name="session_delete_session">Excluir sessão</string>
     <string name="session_rename_placeholder">Título</string>
     <string name="session_auto_rename">Renomear automaticamente</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Abrir a foto em tela inteira</string>
     <string name="session_attachment_image_description">Imagem anexada %1$d</string>
     <string name="session_attachment_video_description">Vídeo anexado %1$d</string>
+    <string name="session_attachment_video_file_description">Vídeo anexado %1$s</string>
+    <string name="session_attachment_open_video_label">Reproduzir vídeo em tela inteira</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Sua própria resposta</string>
     <string name="session_answer_own_type_label">Digite ou dite sua própria resposta</string>
@@ -123,6 +142,7 @@
     <string name="session_message_placeholder">Mensagem</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Voltar à sessão principal</string>
+    <string name="session_subagent_main_session">Sessão principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir a sessão e sair do modo Fique em dia</string>
     <string name="session_header_show_details_label">Mostrar detalhes da sessão</string>
     <string name="session_header_idle_description">Em espera</string>
@@ -151,9 +171,8 @@
     <string name="session_shell_load_earlier">Carregar anteriores</string>
     <string name="session_shell_output_unavailable_title">Saída indisponível</string>
     <string name="session_shell_output_unavailable_message">O servidor não tem mais a saída deste shell.</string>
-    <string name="session_shell_no_output_yet_title">Ainda sem saída</string>
     <string name="session_shell_no_output_title">Sem saída</string>
-    <string name="session_shell_no_output_yet_message">A saída aparece aqui conforme o comando a gera.</string>
+    <string name="session_shell_waiting_for_output">Aguardando saída…</string>
     <string name="session_shell_status_stopping">Parando…</string>
     <string name="session_shell_status_unavailable">Indisponível</string>
     <string name="session_shell_status_interrupted">Interrompido</string>
@@ -266,9 +285,6 @@
     <string name="session_sheet_fork_failed_title">Não foi possível bifurcar a sessão</string>
     <string name="session_sheet_save_export_failed">Não foi possível salvar a exportação</string>
     <string name="session_sheet_export_failed_title">Não foi possível exportar a sessão</string>
-    <string name="session_sheet_notifications_off_message">Ative as notificações nas configurações primeiro.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Não foi possível ativar Notificar sempre</string>
-    <string name="session_sheet_always_notify_off_failed_title">Não foi possível desativar Notificar sempre</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">O servidor não aceita arquivos</string>
@@ -301,6 +317,9 @@
     <string name="session_starter_project_purpose">O que este projeto faz?</string>
     <string name="session_starter_code_tour">Me dê uma visão geral do código</string>
     <string name="session_starter_recent_changes">O que mudou aqui recentemente?</string>
+    <string name="session_starter_get_set_up">Me ajude a configurar o OpenCode</string>
+    <string name="session_starter_what_can_you_do">Com o que você pode me ajudar?</string>
+    <string name="session_starter_organize_plan">Me ajude a organizar uma lista ou um plano</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Não foi possível atualizar a saída</string>

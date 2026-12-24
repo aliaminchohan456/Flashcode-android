@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Разгънато</string>
     <string name="session_background_work_open_subagent_label">Отворете сесията на субагента</string>
     <string name="session_background_work_show_shell_label">Показване на изхода на черупката</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Показване на целта</string>
+    <string name="session_goal_following">Следване на целта</string>
+    <string name="session_goal_paused">Целта е на пауза</string>
+    <string name="session_goal_reached">Целта е постигната</string>
+    <string name="session_goal_pause">Пауза</string>
+    <string name="session_goal_resume">Възобновяване</string>
+    <string name="session_goal_clear">Изчистване</string>
+    <string name="session_goal_command_failed">Неуспешно обновяване на целта</string>
+    <string name="session_btw_show_label">Показване на странични въпроси</string>
+    <string name="session_btw_summary">Странични въпроси</string>
+    <string name="session_btw_summary_answering">Отговаряне на страничен въпрос</string>
+    <string name="session_btw_summary_unread">Нов отговор на страничен въпрос</string>
+    <string name="session_btw_summary_failed">Неуспешен отговор на страничен въпрос</string>
+    <string name="session_btw_show_answer">Показване на отговора</string>
+    <string name="session_btw_answering">Отговаряне</string>
+    <string name="session_btw_failed">Неуспешен отговор на този въпрос</string>
+    <string name="session_btw_empty">Моделът отговори без текст.</string>
+    <string name="session_btw_copy">Копиране на отговора</string>
+    <string name="session_btw_forget">Забравяне на този въпрос</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Прикачено изображение</string>
     <string name="session_visual_tool_image">Изображение от инструмента</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Цена</string>
     <string name="session_sheet_media">Медия</string>
     <string name="session_sheet_media_value">Файлове и връзки</string>
-    <string name="session_always_notify">Винаги известявай</string>
-    <string name="session_always_notify_message_phone">Известяване на този телефон при всеки готов отговор, дори за съобщения, изпратени от друго устройство.</string>
-    <string name="session_always_notify_message_tablet">Известяване на този таблет при всеки готов отговор, дори за съобщения, изпратени от друго устройство.</string>
     <string name="session_delete_session">Изтриване на сесия</string>
     <string name="session_rename_placeholder">Заглавие</string>
     <string name="session_auto_rename">Автоматично преименуване</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Отворете снимката на цял екран</string>
     <string name="session_attachment_image_description">Прикачено изображение %1$d</string>
     <string name="session_attachment_video_description">Прикачено видео %1$d</string>
+    <string name="session_attachment_video_file_description">Прикачено видео %1$s</string>
+    <string name="session_attachment_open_video_label">Възпроизвеждане на видеото на цял екран</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ваш собствен отговор</string>
     <string name="session_answer_own_type_label">Напишете или продиктувайте свой отговор</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">Съобщение</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Назад към основната сесия</string>
+    <string name="session_subagent_main_session">Основна сесия</string>
     <string name="session_header_open_from_catch_up_label">Отворете сесията и излезте от наваксването</string>
     <string name="session_header_show_details_label">Показване на подробности за сесията</string>
     <string name="session_header_idle_description">В покой</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">Зареждане на по-ранния изход</string>
     <string name="session_shell_output_unavailable_title">Изходът е недостъпен</string>
     <string name="session_shell_output_unavailable_message">Сървърът вече не разполага с изхода на тази черупка.</string>
-    <string name="session_shell_no_output_yet_title">Все още няма изход</string>
     <string name="session_shell_no_output_title">Няма изход</string>
-    <string name="session_shell_no_output_yet_message">Изходът се показва тук, докато командата го извежда.</string>
+    <string name="session_shell_waiting_for_output">Изчакване на изход…</string>
     <string name="session_shell_status_stopping">Спиране…</string>
     <string name="session_shell_status_unavailable">Недостъпно</string>
     <string name="session_shell_status_interrupted">Прекъснат</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">Неуспешно разклоняване на сесията</string>
     <string name="session_sheet_save_export_failed">Неуспешно запазване на експортирания файл</string>
     <string name="session_sheet_export_failed_title">Неуспешно експортиране на сесията</string>
-    <string name="session_sheet_notifications_off_message">Първо включете известията в Настройки.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Неуспешно включване на „Винаги известявай“</string>
-    <string name="session_sheet_always_notify_off_failed_title">Неуспешно изключване на „Винаги известявай“</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Сървърът не поддържа файлове</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">Какво прави този проект?</string>
     <string name="session_starter_code_tour">Разкажи ми накратко за кода</string>
     <string name="session_starter_recent_changes">Какво се промени тук напоследък?</string>
+    <string name="session_starter_get_set_up">Помогни ми да настроя OpenCode</string>
+    <string name="session_starter_what_can_you_do">С какво можеш да ми помогнеш?</string>
+    <string name="session_starter_organize_plan">Помогни ми да организирам списък или план</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Неуспешно обновяване на изхода</string>

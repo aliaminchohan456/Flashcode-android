@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">行を折り返す</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">今後確認しない対象</string>
     <string name="composer_request_always_allow">常に許可</string>
 
     <!-- Queued messages -->
@@ -78,7 +77,6 @@
     <string name="composer_request_summary_hide_action">詳細を非表示</string>
     <string name="composer_request_summary_show_command_action">コマンド全体を表示</string>
     <string name="composer_request_summary_show_details_action">詳細をすべて表示</string>
-    <string name="composer_request_show_scope_action">今後確認しない対象を表示</string>
     <string name="composer_request_allow_once">今回のみ許可</string>
     <string name="composer_request_sending_description">送信中</string>
 
@@ -160,10 +158,13 @@
     <string name="composer_autocomplete_skill">スキル</string>
     <string name="composer_autocomplete_subagent">サブエージェント</string>
     <string name="composer_autocomplete_command">コマンド</string>
+    <string name="composer_autocomplete_btw">本題とは別に質問する</string>
+    <string name="composer_autocomplete_connect">プロバイダーを接続</string>
     <string name="composer_autocomplete_no_matches">「%1$s」に一致するものはありません</string>
     <string name="composer_autocomplete_skill_description">スキル、%1$s</string>
     <string name="composer_autocomplete_subagent_description">サブエージェント、%1$s</string>
     <string name="composer_autocomplete_file_description">ファイル、%1$s、%2$s</string>
+    <string name="composer_autocomplete_folder_description">フォルダ、%1$s</string>
     <string name="composer_autocomplete_session_description">セッション、%1$s、%2$s</string>
     <string name="composer_autocomplete_command_description">コマンド、%1$s</string>
     <string name="composer_autocomplete_command_with_label_description">コマンド、%1$s、%2$s</string>
@@ -184,8 +185,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">アップロード中、%1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">追加: %1$s</string>
-    <string name="composer_diff_removed_description">削除: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">リクエストを閉じられませんでした</string>
     <string name="composer_request_answer_failed">回答を送信できませんでした</string>

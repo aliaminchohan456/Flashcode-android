@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">विस्तारित</string>
     <string name="session_background_work_open_subagent_label">उप-एजेन्टको सत्र खोल्नुहोस्</string>
     <string name="session_background_work_show_shell_label">शेलको आउटपुट देखाउनुहोस्</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">लक्ष्य देखाउनुहोस्</string>
+    <string name="session_goal_following">लक्ष्य पछ्याउँदै</string>
+    <string name="session_goal_paused">लक्ष्य रोकिएको</string>
+    <string name="session_goal_reached">लक्ष्य पूरा भयो</string>
+    <string name="session_goal_pause">रोक्नुहोस्</string>
+    <string name="session_goal_resume">जारी राख्नुहोस्</string>
+    <string name="session_goal_clear">खाली गर्नुहोस्</string>
+    <string name="session_goal_command_failed">लक्ष्य अपडेट गर्न सकिएन</string>
+    <string name="session_btw_show_label">छुट्टै प्रश्नहरू देखाउनुहोस्</string>
+    <string name="session_btw_summary">छुट्टै प्रश्नहरू</string>
+    <string name="session_btw_summary_answering">छुट्टै प्रश्नको उत्तर दिँदै</string>
+    <string name="session_btw_summary_unread">छुट्टै प्रश्नको नयाँ उत्तर</string>
+    <string name="session_btw_summary_failed">छुट्टै प्रश्नको उत्तर दिन सकिएन</string>
+    <string name="session_btw_show_answer">उत्तर देखाउनुहोस्</string>
+    <string name="session_btw_answering">उत्तर दिँदै</string>
+    <string name="session_btw_failed">त्यो प्रश्नको उत्तर दिन सकिएन</string>
+    <string name="session_btw_empty">मोडेलले कुनै पाठ बिना जवाफ दियो।</string>
+    <string name="session_btw_copy">उत्तर प्रतिलिपि गर्नुहोस्</string>
+    <string name="session_btw_forget">यो प्रश्न बिर्सनुहोस्</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">संलग्न छवि</string>
     <string name="session_visual_tool_image">उपकरणको छवि</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">खर्च</string>
     <string name="session_sheet_media">मिडिया</string>
     <string name="session_sheet_media_value">फाइलहरू र लिङ्कहरू</string>
-    <string name="session_always_notify">सधैं सूचना दिनुहोस्</string>
-    <string name="session_always_notify_message_phone">हरेक जवाफ तयार हुँदा यो फोनमा सूचना दिनुहोस्, सन्देश यहाँबाट नपठाएको भए पनि।</string>
-    <string name="session_always_notify_message_tablet">हरेक जवाफ तयार हुँदा यो ट्याब्लेटमा सूचना दिनुहोस्, सन्देश यहाँबाट नपठाएको भए पनि।</string>
     <string name="session_delete_session">सत्र मेटाउनुहोस्</string>
     <string name="session_rename_placeholder">शीर्षक</string>
     <string name="session_auto_rename">स्वतः पुन: नामाकरण</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">फोटो पूरा स्क्रिनमा खोल्नुहोस्</string>
     <string name="session_attachment_image_description">छवि संलग्नक %1$d</string>
     <string name="session_attachment_video_description">भिडियो संलग्नक %1$d</string>
+    <string name="session_attachment_video_file_description">भिडियो संलग्नक %1$s</string>
+    <string name="session_attachment_open_video_label">भिडियो पूरा स्क्रिनमा चलाउनुहोस्</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">तपाईंको आफ्नै उत्तर</string>
     <string name="session_answer_own_type_label">आफ्नो उत्तर टाइप गर्नुहोस् वा बोलेर लेख्नुहोस्</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">सन्देश</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">मुख्य सत्रमा फर्कनुहोस्</string>
+    <string name="session_subagent_main_session">मुख्य सत्र</string>
     <string name="session_header_open_from_catch_up_label">सत्र खोल्नुहोस् र छुटेका अपडेटहरूबाट बाहिरिनुहोस्</string>
     <string name="session_header_show_details_label">सत्रको विवरण देखाउनुहोस्</string>
     <string name="session_header_idle_description">निष्क्रिय</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">अघिल्लो लोड गर्नुहोस्</string>
     <string name="session_shell_output_unavailable_title">आउटपुट उपलब्ध छैन</string>
     <string name="session_shell_output_unavailable_message">सर्भरमा अब यो शेलको आउटपुट छैन।</string>
-    <string name="session_shell_no_output_yet_title">अझै आउटपुट छैन</string>
     <string name="session_shell_no_output_title">आउटपुट छैन</string>
-    <string name="session_shell_no_output_yet_message">आदेशले आउटपुट लेख्दै जाँदा यहाँ देखिन्छ।</string>
+    <string name="session_shell_waiting_for_output">आउटपुटको प्रतीक्षा गर्दै…</string>
     <string name="session_shell_status_stopping">रोक्दै…</string>
     <string name="session_shell_status_unavailable">उपलब्ध छैन</string>
     <string name="session_shell_status_interrupted">बाधा भयो</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">सत्र फोर्क गर्न सकिएन</string>
     <string name="session_sheet_save_export_failed">निर्यात बचत गर्न सकिएन</string>
     <string name="session_sheet_export_failed_title">सत्र निर्यात गर्न सकिएन</string>
-    <string name="session_sheet_notifications_off_message">पहिले सेटिङहरूमा सूचनाहरू चालु गर्नुहोस्।</string>
-    <string name="session_sheet_always_notify_on_failed_title">“सधैं सूचना दिनुहोस्” चालु गर्न सकिएन</string>
-    <string name="session_sheet_always_notify_off_failed_title">“सधैं सूचना दिनुहोस्” बन्द गर्न सकिएन</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">सर्भरले फाइलहरू समर्थन गर्दैन</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">यो परियोजनाले के गर्छ?</string>
     <string name="session_starter_code_tour">मलाई कोडको छोटो परिचय दिनुहोस्</string>
     <string name="session_starter_recent_changes">यहाँ हालै के परिवर्तन भयो?</string>
+    <string name="session_starter_get_set_up">मलाई OpenCode सेटअप गर्न मद्दत गर्नुहोस्</string>
+    <string name="session_starter_what_can_you_do">तपाईं मलाई केमा मद्दत गर्न सक्नुहुन्छ?</string>
+    <string name="session_starter_organize_plan">मलाई सूची वा योजना व्यवस्थित गर्न मद्दत गर्नुहोस्</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">आउटपुट रिफ्रेस गर्न सकिएन</string>

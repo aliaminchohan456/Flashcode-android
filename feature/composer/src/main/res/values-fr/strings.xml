@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Activer le retour à la ligne</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Ne plus demander pour</string>
     <string name="composer_request_always_allow">Toujours autoriser</string>
 
     <!-- Queued messages -->
@@ -82,7 +81,6 @@
     <string name="composer_request_summary_hide_action">Masquer les détails</string>
     <string name="composer_request_summary_show_command_action">Afficher la commande complète</string>
     <string name="composer_request_summary_show_details_action">Afficher tous les détails</string>
-    <string name="composer_request_show_scope_action">Afficher ce qui ne sera plus demandé</string>
     <string name="composer_request_allow_once">Autoriser une fois</string>
     <string name="composer_request_sending_description">Envoi en cours</string>
 
@@ -166,10 +164,13 @@
     <string name="composer_autocomplete_skill">Compétence</string>
     <string name="composer_autocomplete_subagent">Sous-agent</string>
     <string name="composer_autocomplete_command">Commande</string>
+    <string name="composer_autocomplete_btw">Poser une question à part</string>
+    <string name="composer_autocomplete_connect">Connecter un fournisseur</string>
     <string name="composer_autocomplete_no_matches">Aucune correspondance pour « %1$s »</string>
     <string name="composer_autocomplete_skill_description">Compétence, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Sous-agent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fichier, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Dossier, %1$s</string>
     <string name="composer_autocomplete_session_description">Session, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Commande, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Commande, %1$s, %2$s</string>
@@ -190,8 +191,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Téléversement en cours, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Ajout : %1$s</string>
-    <string name="composer_diff_removed_description">Suppression : %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Impossible d’ignorer la demande</string>
     <string name="composer_request_answer_failed">Impossible d’envoyer la réponse</string>

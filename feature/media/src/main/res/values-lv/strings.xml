@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Rādīt priekšskatījumu</string>
     <string name="media_file_show_source_description">Rādīt pirmkodu</string>
+    <string name="media_file_markdown_too_large">Tiek rādīts pirmkods — šis fails ir pārāk liels vai sarežģīts priekšskatījumam</string>
     <string name="media_file_unwrap_lines_description">Nelauzt rindas</string>
     <string name="media_file_wrap_lines_description">Lauzt rindas</string>
     <string name="media_file_start_pip_description">Ieslēgt attēlu attēlā</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Notiek lejupielāde kopīgošanai</string>
     <string name="media_file_confirm_large_message">Faila lielums ir %1$s. Lejupielādēt to, lai skatītu šajā ierīcē?</string>
     <string name="media_file_download">Lejupielādēt</string>
+    <string name="media_file_save_to_downloads">Saglabāt lejupielādēs</string>
+    <string name="media_file_saved_to_downloads">Saglabāts lejupielādēs</string>
+    <string name="media_file_save_failed">Neizdevās saglabāt failu lejupielādēs.</string>
     <string name="media_file_open_in_another_app">Atvērt citā lietotnē</string>
     <string name="media_file_no_app_message">Neviena lietotne šajā ierīcē nevar atvērt šo failu. Kopīgo to, lai saglabātu vai nosūtītu citur.</string>
     <string name="media_file_pdf_page_description">Lapa %1$d no %2$d</string>
@@ -194,4 +198,11 @@
     <string name="media_mermaid_type_radar">Radara diagramma</string>
     <string name="media_mermaid_type_treemap">Koka karte</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Pievienots: %1$s</string>
+    <string name="media_diff_removed_description">Noņemts: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s lietotne</string>
+    <string name="media_mcp_app_loading">Ielādē lietotni</string>
+    <string name="media_mcp_app_failed">Neizdevās parādīt %1$s lietotni</string>
 </resources>

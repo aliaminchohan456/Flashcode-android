@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Prošireno</string>
     <string name="session_background_work_open_subagent_label">Otvori sesiju podagenta</string>
     <string name="session_background_work_show_shell_label">Prikaži izlaz ljuske</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Prikaži cilj</string>
+    <string name="session_goal_following">Praćenje cilja</string>
+    <string name="session_goal_paused">Cilj pauziran</string>
+    <string name="session_goal_reached">Cilj postignut</string>
+    <string name="session_goal_pause">Pauziraj</string>
+    <string name="session_goal_resume">Nastavi</string>
+    <string name="session_goal_clear">Očisti</string>
+    <string name="session_goal_command_failed">Nije moguće ažurirati cilj</string>
+    <string name="session_btw_show_label">Prikaži usputna pitanja</string>
+    <string name="session_btw_summary">Usputna pitanja</string>
+    <string name="session_btw_summary_answering">Odgovaranje na usputno pitanje</string>
+    <string name="session_btw_summary_unread">Novi odgovor na usputno pitanje</string>
+    <string name="session_btw_summary_failed">Nije moguće odgovoriti na usputno pitanje</string>
+    <string name="session_btw_show_answer">Prikaži odgovor</string>
+    <string name="session_btw_answering">Odgovaranje</string>
+    <string name="session_btw_failed">Nije moguće odgovoriti na to pitanje</string>
+    <string name="session_btw_empty">Model je odgovorio bez teksta.</string>
+    <string name="session_btw_copy">Kopiraj odgovor</string>
+    <string name="session_btw_forget">Zaboravi ovo pitanje</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Priložena slika</string>
     <string name="session_visual_tool_image">Slika alata</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Trošak</string>
     <string name="session_sheet_media">Mediji</string>
     <string name="session_sheet_media_value">Datoteke i linkovi</string>
-    <string name="session_always_notify">Uvijek obavijesti</string>
-    <string name="session_always_notify_message_phone">Obavijesti ovaj telefon kad god je odgovor spreman, čak i na poruke poslane s drugog uređaja.</string>
-    <string name="session_always_notify_message_tablet">Obavijesti ovaj tablet kad god je odgovor spreman, čak i na poruke poslane s drugog uređaja.</string>
     <string name="session_delete_session">Izbriši sesiju</string>
     <string name="session_rename_placeholder">Naslov</string>
     <string name="session_auto_rename">Automatski preimenuj</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Otvori fotografiju preko cijelog ekrana</string>
     <string name="session_attachment_image_description">Priložena slika %1$d</string>
     <string name="session_attachment_video_description">Priloženi video %1$d</string>
+    <string name="session_attachment_video_file_description">Priloženi video %1$s</string>
+    <string name="session_attachment_open_video_label">Reproduciraj video preko cijelog ekrana</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Tvoj vlastiti odgovor</string>
     <string name="session_answer_own_type_label">Upiši ili izdiktiraj svoj odgovor</string>
@@ -123,6 +142,7 @@
     <string name="session_message_placeholder">Poruka</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Nazad na glavnu sesiju</string>
+    <string name="session_subagent_main_session">Glavna sesija</string>
     <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
     <string name="session_header_show_details_label">Prikaži detalje sesije</string>
     <string name="session_header_idle_description">U mirovanju</string>
@@ -151,9 +171,8 @@
     <string name="session_shell_load_earlier">Učitaj ranije</string>
     <string name="session_shell_output_unavailable_title">Izlaz nije dostupan</string>
     <string name="session_shell_output_unavailable_message">Server više nema izlaz ove ljuske.</string>
-    <string name="session_shell_no_output_yet_title">Još nema izlaza</string>
     <string name="session_shell_no_output_title">Nema izlaza</string>
-    <string name="session_shell_no_output_yet_message">Izlaz se prikazuje ovdje dok ga komanda ispisuje.</string>
+    <string name="session_shell_waiting_for_output">Čekanje na izlaz…</string>
     <string name="session_shell_status_stopping">Zaustavljanje…</string>
     <string name="session_shell_status_unavailable">Nedostupno</string>
     <string name="session_shell_status_interrupted">Prekinuto</string>
@@ -266,9 +285,6 @@
     <string name="session_sheet_fork_failed_title">Forkanje sesije nije uspjelo</string>
     <string name="session_sheet_save_export_failed">Čuvanje izvoza nije uspjelo</string>
     <string name="session_sheet_export_failed_title">Izvoz sesije nije uspio</string>
-    <string name="session_sheet_notifications_off_message">Prvo uključi obavještenja u postavkama.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Nije moguće uključiti „Uvijek obavijesti“</string>
-    <string name="session_sheet_always_notify_off_failed_title">Nije moguće isključiti „Uvijek obavijesti“</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server ne podržava datoteke</string>
@@ -301,6 +317,9 @@
     <string name="session_starter_project_purpose">Čemu služi ovaj projekat?</string>
     <string name="session_starter_code_tour">Ukratko me provedi kroz kod</string>
     <string name="session_starter_recent_changes">Šta se ovdje nedavno promijenilo?</string>
+    <string name="session_starter_get_set_up">Pomozi mi da podesim OpenCode</string>
+    <string name="session_starter_what_can_you_do">U čemu mi možeš pomoći?</string>
+    <string name="session_starter_organize_plan">Pomozi mi da organizujem listu ili plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Osvježavanje izlaza nije uspjelo</string>

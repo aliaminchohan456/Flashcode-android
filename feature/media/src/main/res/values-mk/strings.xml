@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Прикажи преглед</string>
     <string name="media_file_show_source_description">Прикажи изворен код</string>
+    <string name="media_file_markdown_too_large">Се прикажува изворниот код — оваа датотека е преголема или пресложена за преглед</string>
     <string name="media_file_unwrap_lines_description">Не преломувај редови</string>
     <string name="media_file_wrap_lines_description">Преломи редови</string>
     <string name="media_file_start_pip_description">Вклучи слика во слика</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Се презема за споделување</string>
     <string name="media_file_confirm_large_message">Оваа датотека е %1$s. Да се преземе за да ја прегледаш на овој уред?</string>
     <string name="media_file_download">Преземи</string>
+    <string name="media_file_save_to_downloads">Зачувај во Преземања</string>
+    <string name="media_file_saved_to_downloads">Зачувано во Преземања</string>
+    <string name="media_file_save_failed">Не успеа зачувувањето на датотеката во Преземања.</string>
     <string name="media_file_open_in_another_app">Отвори во друга апликација</string>
     <string name="media_file_no_app_message">Ниту една апликација на овој уред не може да ја отвори датотеката. Сподели ја за да ја зачуваш или испратиш на друго место.</string>
     <string name="media_file_pdf_page_description">Страница %1$d од %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Радарски дијаграм</string>
     <string name="media_mermaid_type_treemap">Дрвовидна карта</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Додадено: %1$s</string>
+    <string name="media_diff_removed_description">Отстранет: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Апликација %1$s</string>
+    <string name="media_mcp_app_loading">Се вчитува апликацијата</string>
+    <string name="media_mcp_app_failed">Не можеше да се прикаже апликацијата %1$s</string>
 </resources>

@@ -10,20 +10,9 @@
     <string name="app_servers_title">服务器</string>
     <string name="app_servers_back_description">返回%1$s</string>
     <string name="app_server_fallback_name">服务器</string>
-    <string name="app_connection_intro_new">用你的%1$s继续编程会话。</string>
     <string name="app_connection_intro_returning">继续上次的会话，或配对另一台电脑。</string>
     <string name="app_connection_enter_manually">手动输入服务器</string>
     <string name="app_connection_scan_pairing_code">扫描配对码</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">在电脑上打开 OpenCode，前往设置 → 配对，或在终端运行 opencode pair --remote。然后用此%1$s扫码。</string>
-    <string name="app_setup_install_title">还没有 OpenCode？</string>
-    <string name="app_setup_other_ways_to_install">其他安装方式</string>
-    <string name="app_setup_terminal_title">也可在终端运行以下命令</string>
-    <string name="app_setup_terminal_detail">任何网络下都能使用。</string>
-    <string name="app_setup_paste_prompt">也可复制输出的链接，然后</string>
-    <string name="app_setup_paste">粘贴</string>
-    <string name="app_setup_copy_command_description">复制 %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">正在连接</string>
@@ -86,6 +75,12 @@
     <string name="app_error_title_pair">无法配对</string>
     <string name="app_error_title_load_sessions">无法加载会话</string>
     <string name="app_error_title_connect">无法连接到 %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">无法连接到 %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">服务器</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">名称</string>
     <string name="app_error_announcement">%1$s。%2$s</string>
 
     <!-- App messages (AppFeature) -->
@@ -96,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
-    <string name="app_pairing_invalid_code">这不是 OpenCode 配对码。请在电脑上运行 opencode pair --remote，然后扫描生成的二维码或粘贴输出的链接。</string>
+    <string name="app_pairing_invalid_code">这不是 OpenCode 配对码。在 OpenCode 桌面端打开“设置 › 配对”或运行 opencode pair --remote，然后扫描 QR 码或粘贴链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
-    <string name="app_pairing_loopback">该服务器仅监听 localhost，因此这台 %1$s 无法访问。请改为在电脑上运行 opencode pair --remote，即可通过任意网络连接。</string>
+    <string name="app_pairing_loopback">该服务器仅监听 localhost，这台%1$s无法访问。在 OpenCode 桌面端打开“设置 › 配对”或运行 opencode pair --remote，即可从任意网络连接。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此设备上已不再保存你分享内容到的服务器。请重新连接后再分享。</string>

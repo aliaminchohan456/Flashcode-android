@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Előnézet megjelenítése</string>
     <string name="media_file_show_source_description">Forrás megjelenítése</string>
+    <string name="media_file_markdown_too_large">Forrás megjelenítése – ez a fájl túl nagy vagy összetett az előnézethez</string>
     <string name="media_file_unwrap_lines_description">Sortördelés kikapcsolása</string>
     <string name="media_file_wrap_lines_description">Sortördelés</string>
     <string name="media_file_start_pip_description">Kép a képben indítása</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Letöltés a megosztáshoz</string>
     <string name="media_file_confirm_large_message">A fájl mérete %1$s. Letölti, hogy megtekinthesse ezen az eszközön?</string>
     <string name="media_file_download">Letöltés</string>
+    <string name="media_file_save_to_downloads">Mentés a Letöltések mappába</string>
+    <string name="media_file_saved_to_downloads">Mentve a Letöltések mappába</string>
+    <string name="media_file_save_failed">Nem sikerült menteni a fájlt a Letöltések mappába.</string>
     <string name="media_file_open_in_another_app">Megnyitás másik alkalmazásban</string>
     <string name="media_file_no_app_message">Ezen az eszközön nincs alkalmazás a fájl megnyitásához. Megosztással mentheti vagy máshová küldheti.</string>
     <string name="media_file_pdf_page_description">%1$d. oldal (összesen %2$d)</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radardiagram</string>
     <string name="media_mermaid_type_treemap">Fatérkép</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Hozzáadva: %1$s</string>
+    <string name="media_diff_removed_description">Eltávolítva: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s alkalmazás</string>
+    <string name="media_mcp_app_loading">Alkalmazás betöltése</string>
+    <string name="media_mcp_app_failed">Nem sikerült megjeleníteni az alkalmazást (%1$s)</string>
 </resources>

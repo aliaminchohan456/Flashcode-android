@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">ඉල්ලීම් වේග සීමාවට ළඟා වුණා</string>
     <string name="server_run_error_quota">භාවිත සීමාවට ළඟා වුණා</string>
     <string name="server_run_error_auth">සපයන්නා API යතුර ප්‍රතික්ෂේප කළා</string>
-    <string name="server_run_error_context_overflow">මෙම ආකෘතියට සැසිය දිග වැඩියි</string>
     <string name="server_run_error_invalid_request">සපයන්නා ඉල්ලීම ප්‍රතික්ෂේප කළා</string>
     <string name="server_run_error_overloaded">ආකෘතියට වැඩ බර වැඩියි</string>
     <string name="server_run_error_internal">සපයන්නාගේ ගැටලුවක් ඇති වුණා</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">මෙම ආකෘතිය ලබාගත නොහැකියි</string>
     <string name="server_run_error_unsupported_operation">මෙම ආකෘතියට එය කළ නොහැකියි</string>
     <string name="server_run_error_tool_execution">මෙවලමක් අසාර්ථක වී ධාවනය නැවතුණා</string>
+    <string name="server_run_error_free_limit">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්.</string>
+    <string name="server_run_error_free_limit_reset">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්. ඒවා %1$s ට යළි පිහිටුවේ.</string>
+    <string name="server_run_error_go_limit">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා.</string>
+    <string name="server_run_error_go_limit_reset">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා. එය %1$s ට යළි පිහිටුවේ.</string>
+    <string name="server_run_error_budget_limit">වැඩබිම් අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
+    <string name="server_run_error_budget_limit_reset">වැඩබිම් අයවැයට ළඟා විය · %1$s තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
+    <string name="server_run_error_model_budget_limit">ආකෘති අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් මෙම ආකෘතිය විරාම කර ඇත</string>
+    <string name="server_run_error_model_budget_limit_reset">ආකෘති අයවැයට ළඟා විය · %1$s තෙක් මෙම ආකෘතිය විරාම කර ඇත</string>
     <string name="server_run_error_other">දෝෂයක් නිසා ධාවනය නැවතුණා</string>
     <string name="server_run_retry_in_seconds">%1$s · තත්පර %2$dකින් නැවත උත්සාහ කරනවා</string>
     <string name="server_run_retry_now">%1$s · නැවත උත්සාහ කරනවා</string>
@@ -95,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">සේවාදායකය</string>
     <string name="server_friendly_name_numbered">සේවාදායකය %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode සේවාදායකය</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">පණිවිඩය යැවූ පසු සම්බන්ධතාවය බිඳ වැටුණා. ඒ නිසා එය ලැබී තිබිය හැකියි.</string>
@@ -105,9 +113,8 @@
     <string name="server_error_load_server_details">සේවාදායක විස්තර පූරණය කිරීමට නොහැකි විය</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. නැවත `opencode pair --remote` ක්‍රියාත්මක කරන්න.</string>
-    <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වයි. පරිගණකයේ OpenCode යාවත්කාලීන කරන්න, නැත්නම් සේවාදායක විස්තර අතින් ඇතුළත් කරන්න.</string>
-    <string name="server_error_notification_previews_need_https">සංකේතනය කළ දැනුම්දීම් පෙරදසුන් සඳහා HTTPS සේවාදායක සම්බන්ධතාවයක් අවශ්‍යයි.</string>
+    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. යුගල කිරීමේ සබැඳි එක් වරක් පමණක් ක්‍රියා කරන අතර ඉක්මනින් කල් ඉකුත් වේ—Messages හෝ Slack හි සබැඳි පෙරදසුන් මගින් ඒවා භාවිත වී අවසන් විය හැක. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම වෙතින් නව කේතයක් ලබා ගන්න, නැතහොත් `opencode pair --remote` ධාවනය කරන්න.</string>
+    <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වන බැවින් යුගල කිරීමට නොහැකි විය. ඔබේ පරිගණකයේ OpenCode ඩෙස්ක්ටොප් හෝ CLI යාවත්කාලීන කරන්න, නැතහොත් සේවාදායකය අතින් ඇතුළත් කරන්න.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">වලංගු HTTP හෝ HTTPS සේවාදායක URL එකක් ඇතුළත් කරන්න.</string>
@@ -115,6 +122,8 @@
     <string name="server_error_http_status">සේවාදායකයෙන් HTTP %1$d ලැබුණා.</string>
     <string name="server_error_event_stream_http">සිදුවීම් ප්‍රවාහයෙන් HTTP %1$d ලැබුණා.</string>
     <string name="server_error_event_stream_oversized_frame">සිදුවීම් ප්‍රවාහය විශාල වැඩි දත්ත රාමුවක් එවා ඇත.</string>
+    <string name="server_error_response_too_large">සේවාදායකයේ ප්‍රතිචාරය මෙම උපාංගයට විශාල වැඩියි.</string>
+    <string name="server_error_message_too_large">මෙම පණිවිඩය මෙම උපාංගයෙන් යැවීමට විශාල වැඩියි.</string>
     <string name="server_error_event_stream_ended">සිදුවීම් ප්‍රවාහය අවසන් වුණා.</string>
     <string name="server_error_event_stream_server_failure">සිදුවීම් ප්‍රවාහය සේවාදායක දෝෂයක් වාර්තා කළා.</string>
     <string name="server_tool_failed">මෙවලම අසාර්ථකයි</string>
@@ -123,7 +132,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ව්‍යාපෘති සහ සැසි පූරණය කිරීමට නොහැකි විය</string>
     <string name="server_error_load_session_family">අදාළ සැසි සමූහය පූරණය කිරීමට නොහැකි විය</string>
-    <string name="server_error_update_session">සැසිය යාවත්කාලීන කිරීමට නොහැකි විය</string>
     <string name="server_error_load_session_ancestry">සක්‍රිය සැසියේ මව් සැසි පෙළ පූරණය කිරීමට නොහැකි විය</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -154,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">ව්යාපෘතිය</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">නිවස</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">ගොනුව</string>
@@ -193,9 +203,17 @@
     <string name="server_model_visibility_only_show">තෝරාගත් ඒවා පමණක් පෙන්වන්න</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">අක්‍රියයි</string>
+    <string name="server_model_variant_minimal">අවම</string>
+    <string name="server_model_variant_low">අඩු</string>
+    <string name="server_model_variant_medium">මධ්‍යම</string>
+    <string name="server_model_variant_high">ඉහළ</string>
     <string name="server_model_variant_extra_high">ඉතා ඉහළ</string>
     <string name="server_model_variant_max">උපරිම</string>
+    <string name="server_model_variant_ultra">අතිශය ඉහළ</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">කල්පනා කිරීම</string>
     <string name="server_delivery_steering">මඟ පෙන්වීම</string>
     <string name="server_delivery_queued">පෝලිමේ</string>
 </resources>

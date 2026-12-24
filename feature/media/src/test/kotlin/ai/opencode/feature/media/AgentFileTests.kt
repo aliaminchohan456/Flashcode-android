@@ -9,6 +9,7 @@ import ai.opencode.server.model.OpenCodeTranscriptFile
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.retry.ServerContact
+import androidx.compose.ui.unit.IntSize
 import androidx.media3.datasource.DataSpec
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -247,6 +248,30 @@ class AgentFileLoadingTests {
         assertTrue(postCapResult.safePrefixUTF8Count <= SyntaxHighlighter.maxHighlightedUTF8Bytes)
     }
 
+    @Test
+    fun largeMarkdownPreviewsWithinBudgetAndLineLinksOpenSource() = runTest {
+        val directory = temporaryDirectory("markdown-preview-test").apply { mkdirs() }
+        try {
+            val report = File(directory, "report.md")
+            val section = "## Section\n\n" + "A paragraph of findings with `code` and a [link](https://example.com). ".repeat(4) + "\n\n| Name | Value |\n| --- | --- |\n| a | 1 |\n\n"
+            report.writeText(section.repeat(300))
+            assertTrue(report.length() > AgentTextDocument.maxNumberedBytes)
+            val large = AgentFileViewerModel.loadTextContent(report, fileName = "report.md", focusLine = null, isMarkdown = true)
+            assertTrue(large is AgentFileViewerModel.Content.Markdown)
+
+            val dense = File(directory, "dense.md")
+            dense.writeText("line\n".repeat(5_000))
+            val tooLarge = AgentFileViewerModel.loadTextContent(dense, fileName = "dense.md", focusLine = null, isMarkdown = true)
+            assertTrue((tooLarge as AgentFileViewerModel.Content.Text).previewTooLarge)
+
+            val atLine = TranscriptImagePreview.Page(AgentFileDestination(AgentFileReference("report.md", line = 42), "/work"))
+            assertTrue(atLine.showsSource)
+            assertFalse(TranscriptImagePreview.Page(AgentFileDestination(AgentFileReference("report.md"), "/work")).showsSource)
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
     /**
      * Its paint, wrap-toggle and memory-footprint probes drive `UIHostingController` and
      * `drawHierarchy`.
@@ -473,6 +498,12 @@ class AgentFileLoadingTests {
             assertFalse(contact.hasAnsweredHTTPOrigin(url))
         }
     }
+
+    @Test
+    fun aVeryTallPdfPageRendersWithinTheBitmapLimit() {
+        assertEquals(IntSize(1017, 1316), AgentPdfDocument.bitmapSize(1017, 612f / 792))
+        assertEquals(IntSize(4, 4096), AgentPdfDocument.bitmapSize(1017, 612f / 600_000))
+    }
 }
 
 /** Exercise the same Media3 DataSource that the remote gallery player reads after a seek. */
@@ -575,12 +606,26 @@ class AgentFileCheckTests {
     }
 
     @Test
-    fun onlyFilesInTheFolderOtherThanImagesAreChecked() {
+    fun fileOutsideTheFolderIsLookedForInItsOwnFoldersListing() = runTest {
+        val listing = """{"location":{"directory":"/work/app"},"data":[{"path":"../shots/a.png","type":"file"}]}"""
+        WireFixture { WireFixture.Reply.Json(200, listing) }.use { wire ->
+            assertEquals(AgentFileChecks.Result.Found(file("/work/shots/a.png")), AgentFileChecks.check(wire.server, directory, file("/work/shots/a.png")))
+            assertEquals(AgentFileChecks.Result.Missing, AgentFileChecks.check(wire.server, directory, file("/work/shots/b.png")))
+            val request = wire.requests.first()
+            assertEquals("/api/fs/list", request.path)
+            assertEquals(directory, request.queryValue("location[directory]"))
+            assertEquals("/work/shots", request.queryValue("path"))
+        }
+        assertEquals(AgentFileChecks.Result.Missing, check("/gone/a.png", 404))
+        assertEquals(AgentFileChecks.Result.Found(file("/old/a.png")), check("/old/a.png", 500))
+    }
+
+    @Test
+    fun everyFileWithAPathIsChecked() {
         assertTrue(AgentFileChecks.checks(file("clip.mp4"), directory))
-        assertTrue(AgentFileChecks.checks(file("/work/app/docs/spec.pdf"), directory))
-        assertFalse(AgentFileChecks.checks(file("/elsewhere/clip.mp4"), directory))
-        assertFalse(AgentFileChecks.checks(file("shot.png"), directory))
-        assertFalse(AgentFileChecks.checks(file("Main.kt"), directory))
+        assertTrue(AgentFileChecks.checks(file("/elsewhere/clip.mp4"), directory))
+        assertTrue(AgentFileChecks.checks(file("shot.png"), directory))
+        assertTrue(AgentFileChecks.checks(file("Main.kt"), directory))
     }
 
     @Test
@@ -592,20 +637,19 @@ class AgentFileCheckTests {
             gates.getOrPut(reference.path) { CompletableDeferred() }.await()
         }, dispatcher = Dispatchers.Unconfined)
         val files = listOf("a.mp4", "b.mp4", "c.mp4", "d.mp4", "e.mp4", "f.mp4").map(::file)
-        val outside = file("/elsewhere/x.mp4")
 
-        checks.watch(server, directory, files + outside)
+        checks.watch(server, directory, files)
         checks.watch(server, directory, files)
         assertEquals(listOf("a.mp4", "b.mp4", "c.mp4", "d.mp4"), started)
         assertEquals(AgentFileChecks.Status.Pending, checks.status(server, directory, files[0]))
         assertNull(checks.shown(server, directory, files[0]))
-        assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
 
         gates.getValue("a.mp4").complete(AgentFileChecks.Result.Found(file("clips/a.mp4")))
         gates.getValue("b.mp4").complete(AgentFileChecks.Result.Missing)
         assertEquals(listOf("a.mp4", "b.mp4", "c.mp4", "d.mp4", "e.mp4", "f.mp4"), started)
         assertEquals(AgentFileChecks.Status.Found(file("clips/a.mp4")), checks.status(server, directory, files[0]))
         assertEquals(file("clips/a.mp4"), checks.shown(server, directory, files[0]))
+        assertEquals(file("clips/a.mp4").copy(line = 42), checks.shown(server, directory, files[0].copy(line = 42)))
         assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, files[1]))
         assertNull(checks.shown(server, directory, files[1]))
 
@@ -650,9 +694,32 @@ class AgentFileCheckTests {
     }
 
     @Test
+    fun aBareNameIsFoundInAFolderTheReplyNames() {
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            if (reference.path == "/tmp/shots/a.png") AgentFileChecks.Result.Found(reference) else AgentFileChecks.Result.Missing
+        }, dispatcher = Dispatchers.Unconfined)
+        val folders = listOf("/tmp/other", "/tmp/shots")
+        checks.watch(server, directory, listOf(file("a.png"), file("b.png")), folders)
+        assertEquals(file("/tmp/shots/a.png"), checks.shown(server, directory, file("a.png"), folders))
+        assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, file("b.png"), folders))
+    }
+
+    @Test
+    fun aBareNameFoundAtAPathTheReplyAlsoNamesShowsOneCard() {
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            AgentFileChecks.Result.Found(if (reference.path == "spec.pdf") file("docs/spec.pdf") else reference)
+        }, dispatcher = Dispatchers.Unconfined)
+        val files = listOf(file("spec.pdf"), file("docs/spec.pdf"), file("clip.mp4"))
+        assertEquals(emptyList<AgentFileReference>(), checks.shown(server, directory, files))
+        checks.watch(server, directory, files)
+        assertEquals(listOf(file("docs/spec.pdf"), file("clip.mp4")), checks.shown(server, directory, files))
+    }
+
+    @Test
     fun aFileTheViewerCouldNotFindLosesItsCard() {
         val checks = AgentFileChecks(checker = { _, _, reference -> AgentFileChecks.Result.Found(reference) }, dispatcher = Dispatchers.Unconfined)
         val outside = file("/elsewhere/x.mp4")
+        checks.watch(server, directory, listOf(outside))
         assertEquals(AgentFileChecks.Status.Found(outside), checks.status(server, directory, outside))
         checks.markMissing(server, "/elsewhere/x.mp4")
         assertEquals(AgentFileChecks.Status.Missing, checks.status(server, directory, outside))

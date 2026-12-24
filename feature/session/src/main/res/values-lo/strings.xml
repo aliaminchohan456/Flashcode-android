@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">ຂະຫຍາຍແລ້ວ</string>
     <string name="session_background_work_open_subagent_label">ເປີດເຊດຊັນຂອງຕົວແທນຍ່ອຍ</string>
     <string name="session_background_work_show_shell_label">ສະແດງຜົນລັບຂອງ shell</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">ສະແດງເປົ້າໝາຍ</string>
+    <string name="session_goal_following">ກຳລັງເຮັດຕາມເປົ້າໝາຍ</string>
+    <string name="session_goal_paused">ຢຸດເປົ້າໝາຍຊົ່ວຄາວແລ້ວ</string>
+    <string name="session_goal_reached">ບັນລຸເປົ້າໝາຍແລ້ວ</string>
+    <string name="session_goal_pause">ຢຸດຊົ່ວຄາວ</string>
+    <string name="session_goal_resume">ສືບຕໍ່</string>
+    <string name="session_goal_clear">ລ້າງ</string>
+    <string name="session_goal_command_failed">ອັບເດດເປົ້າໝາຍບໍ່ໄດ້</string>
+    <string name="session_btw_show_label">ສະແດງຄຳຖາມເສີມ</string>
+    <string name="session_btw_summary">ຄຳຖາມເສີມ</string>
+    <string name="session_btw_summary_answering">ກຳລັງຕອບຄຳຖາມເສີມ</string>
+    <string name="session_btw_summary_unread">ຄຳຕອບໃໝ່ສຳລັບຄຳຖາມເສີມ</string>
+    <string name="session_btw_summary_failed">ຕອບຄຳຖາມເສີມບໍ່ໄດ້</string>
+    <string name="session_btw_show_answer">ສະແດງຄຳຕອບ</string>
+    <string name="session_btw_answering">ກຳລັງຕອບ</string>
+    <string name="session_btw_failed">ຕອບຄຳຖາມນັ້ນບໍ່ໄດ້</string>
+    <string name="session_btw_empty">ຕົວແບບຕອບກັບໂດຍບໍ່ມີຂໍ້ຄວາມ.</string>
+    <string name="session_btw_copy">ສຳເນົາຄຳຕອບ</string>
+    <string name="session_btw_forget">ລືມຄຳຖາມນີ້</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">ຮູບພາບທີ່ແນບ</string>
     <string name="session_visual_tool_image">ຮູບພາບຈາກເຄື່ອງມື</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">ຄ່າໃຊ້ຈ່າຍ</string>
     <string name="session_sheet_media">ສື່</string>
     <string name="session_sheet_media_value">ໄຟລ໌ ແລະລິ້ງ</string>
-    <string name="session_always_notify">ແຈ້ງເຕືອນສະເໝີ</string>
-    <string name="session_always_notify_message_phone">ແຈ້ງເຕືອນໂທລະສັບນີ້ທຸກຄັ້ງທີ່ຕອບແລ້ວ ເຖິງແມ່ນເຈົ້າບໍ່ໄດ້ສົ່ງຈາກທີ່ນີ້.</string>
-    <string name="session_always_notify_message_tablet">ແຈ້ງເຕືອນແທັບເລັດນີ້ທຸກຄັ້ງທີ່ຕອບແລ້ວ ເຖິງແມ່ນເຈົ້າບໍ່ໄດ້ສົ່ງຈາກທີ່ນີ້.</string>
     <string name="session_delete_session">ລຶບເຊດຊັນ</string>
     <string name="session_rename_placeholder">ຊື່</string>
     <string name="session_auto_rename">ປ່ຽນຊື່ອັດຕະໂນມັດ</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">ເປີດຮູບຖ່າຍເຕັມຈໍ</string>
     <string name="session_attachment_image_description">ຮູບພາບແນບ %1$d</string>
     <string name="session_attachment_video_description">ວິດີໂອແນບ %1$d</string>
+    <string name="session_attachment_video_file_description">ວິດີໂອແນບ %1$s</string>
+    <string name="session_attachment_open_video_label">ຫຼິ້ນວິດີໂອເຕັມຈໍ</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ຄຳຕອບຂອງເຈົ້າເອງ</string>
     <string name="session_answer_own_type_label">ພິມ ຫຼື ເວົ້າຄຳຕອບຂອງເຈົ້າ</string>
@@ -119,6 +138,7 @@
     <string name="session_message_placeholder">ຂໍ້ຄວາມ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ກັບໄປທີ່ເຊດຊັນຫຼັກ</string>
+    <string name="session_subagent_main_session">ເຊດຊັນຫຼັກ</string>
     <string name="session_header_open_from_catch_up_label">ເປີດເຊດຊັນແລະອອກຈາກການຕິດຕາມອັບເດດ</string>
     <string name="session_header_show_details_label">ສະແດງລາຍລະອຽດເຊດຊັນ</string>
     <string name="session_header_idle_description">ວ່າງ</string>
@@ -147,9 +167,8 @@
     <string name="session_shell_load_earlier">ໂຫຼດກ່ອນໜ້າ</string>
     <string name="session_shell_output_unavailable_title">ບໍ່ມີຜົນລັບ</string>
     <string name="session_shell_output_unavailable_message">ເຊີບເວີບໍ່ມີຜົນລັບຂອງ shell ນີ້ແລ້ວ.</string>
-    <string name="session_shell_no_output_yet_title">ຍັງບໍ່ມີຜົນລັບ</string>
     <string name="session_shell_no_output_title">ບໍ່ມີຜົນລັບ</string>
-    <string name="session_shell_no_output_yet_message">ຜົນລັບຈະປາກົດຢູ່ນີ້ເມື່ອຄຳສັ່ງສົ່ງອອກມາ.</string>
+    <string name="session_shell_waiting_for_output">ກຳລັງລໍຖ້າຜົນລັບ…</string>
     <string name="session_shell_status_stopping">ກຳລັງຢຸດ…</string>
     <string name="session_shell_status_unavailable">ບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="session_shell_status_interrupted">ຂັດຂວາງ</string>
@@ -250,9 +269,6 @@
     <string name="session_sheet_fork_failed_title">ແຍກເຊດຊັນບໍ່ໄດ້</string>
     <string name="session_sheet_save_export_failed">ບັນທຶກໄຟລ໌ສົ່ງອອກບໍ່ໄດ້</string>
     <string name="session_sheet_export_failed_title">ສົ່ງອອກເຊດຊັນບໍ່ໄດ້</string>
-    <string name="session_sheet_notifications_off_message">ເປີດການແຈ້ງເຕືອນໃນການຕັ້ງຄ່າກ່ອນ.</string>
-    <string name="session_sheet_always_notify_on_failed_title">ເປີດແຈ້ງເຕືອນສະເໝີບໍ່ໄດ້</string>
-    <string name="session_sheet_always_notify_off_failed_title">ປິດແຈ້ງເຕືອນສະເໝີບໍ່ໄດ້</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">ເຊີບເວີບໍ່ຮອງຮັບໄຟລ໌</string>
@@ -281,6 +297,9 @@
     <string name="session_starter_project_purpose">ໂຄງການນີ້ເຮັດຫຍັງ?</string>
     <string name="session_starter_code_tour">ຊ່ວຍອະທິບາຍພາບລວມຂອງໂຄດໃຫ້ຟັງແບບສັ້ນໆ</string>
     <string name="session_starter_recent_changes">ມີຫຍັງປ່ຽນແປງຢູ່ນີ້ແດ່ໃນຊ່ວງຜ່ານມາ?</string>
+    <string name="session_starter_get_set_up">ຊ່ວຍຂ້ອຍຕັ້ງຄ່າໃຊ້ງານ OpenCode ແດ່</string>
+    <string name="session_starter_what_can_you_do">ເຈົ້າຊ່ວຍຫຍັງຂ້ອຍໄດ້ແດ່?</string>
+    <string name="session_starter_organize_plan">ຊ່ວຍຂ້ອຍຈັດລະບຽບລາຍການ ຫຼື ແຜນການແດ່</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ອັບເດດຜົນລັບບໍ່ໄດ້</string>

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Преломи редови</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Нема повторно да прашува за</string>
     <string name="composer_request_always_allow">Дозволете секогаш</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Сокриј ги деталите</string>
     <string name="composer_request_summary_show_command_action">Прикажи ја целата наредба</string>
     <string name="composer_request_summary_show_details_action">Прикажи ги сите детали</string>
-    <string name="composer_request_show_scope_action">Прикажи за што нема повторно да прашува</string>
     <string name="composer_request_allow_once">Дозволете еднаш</string>
     <string name="composer_request_sending_description">Се испраќа</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Вештина</string>
     <string name="composer_autocomplete_subagent">Субагенс</string>
     <string name="composer_autocomplete_command">Наредба</string>
+    <string name="composer_autocomplete_btw">Постави споредно прашање</string>
+    <string name="composer_autocomplete_connect">Поврзи провајдер</string>
     <string name="composer_autocomplete_no_matches">Нема совпаѓања за „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Вештина, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагенс, %1$s</string>
     <string name="composer_autocomplete_file_description">Датотека, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Папка, %1$s</string>
     <string name="composer_autocomplete_session_description">Сесија, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Наредба, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Наредба, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Се поставува, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Додадено: %1$s</string>
-    <string name="composer_diff_removed_description">Отстранет: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не успеа отфрлањето на барањето</string>
     <string name="composer_request_answer_failed">Не успеа испраќањето на одговорот</string>

@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Afficher l’aperçu</string>
     <string name="media_file_show_source_description">Afficher la source</string>
+    <string name="media_file_markdown_too_large">Affichage de la source : ce fichier est trop volumineux ou complexe pour l’aperçu</string>
     <string name="media_file_unwrap_lines_description">Désactiver le retour à la ligne</string>
     <string name="media_file_wrap_lines_description">Activer le retour à la ligne</string>
     <string name="media_file_start_pip_description">Activer l’image dans l’image</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Téléchargement pour le partage</string>
     <string name="media_file_confirm_large_message">Ce fichier fait %1$s. Le télécharger pour le consulter sur cet appareil ?</string>
     <string name="media_file_download">Télécharger</string>
+    <string name="media_file_save_to_downloads">Enregistrer dans Téléchargements</string>
+    <string name="media_file_saved_to_downloads">Enregistré dans Téléchargements</string>
+    <string name="media_file_save_failed">Impossible d’enregistrer le fichier dans Téléchargements.</string>
     <string name="media_file_open_in_another_app">Ouvrir dans une autre application</string>
     <string name="media_file_no_app_message">Aucune application sur cet appareil ne peut ouvrir ce fichier. Partagez-le pour l’enregistrer ou l’envoyer ailleurs.</string>
     <string name="media_file_pdf_page_description">Page %1$d sur %2$d</string>
@@ -194,4 +198,11 @@
     <string name="media_mermaid_type_radar">Graphique radar</string>
     <string name="media_mermaid_type_treemap">Carte arborescente</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ajout : %1$s</string>
+    <string name="media_diff_removed_description">Suppression : %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Application %1$s</string>
+    <string name="media_mcp_app_loading">Chargement de l’application</string>
+    <string name="media_mcp_app_failed">Impossible d’afficher l’application %1$s</string>
 </resources>

@@ -46,7 +46,6 @@
     <string name="server_run_error_rate_limit">Limită de solicitări atinsă</string>
     <string name="server_run_error_quota">Limită de utilizare atinsă</string>
     <string name="server_run_error_auth">Furnizorul a respins cheia API</string>
-    <string name="server_run_error_context_overflow">Sesiune prea lungă pentru acest model</string>
     <string name="server_run_error_invalid_request">Furnizorul a respins solicitarea</string>
     <string name="server_run_error_overloaded">Modelul este suprasolicitat</string>
     <string name="server_run_error_internal">Furnizorul a întâmpinat o problemă</string>
@@ -56,6 +55,14 @@
     <string name="server_run_error_unavailable">Acest model nu este disponibil</string>
     <string name="server_run_error_unsupported_operation">Acest model nu poate face asta</string>
     <string name="server_run_error_tool_execution">Un instrument a eșuat și execuția s-a oprit</string>
+    <string name="server_run_error_free_limit">Ai folosit mesajele gratuite de astăzi.</string>
+    <string name="server_run_error_free_limit_reset">Ai folosit mesajele gratuite de astăzi. Se resetează la %1$s.</string>
+    <string name="server_run_error_go_limit">Ai atins limita de utilizare OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Ai atins limita de utilizare OpenCode Go. Se resetează la %1$s.</string>
+    <string name="server_run_error_budget_limit">Bugetul spațiului de lucru a fost atins · modelele cu plată sunt în pauză până la resetare · modelele gratuite încă funcționează</string>
+    <string name="server_run_error_budget_limit_reset">Bugetul spațiului de lucru a fost atins · modelele cu plată sunt în pauză până la %1$s · modelele gratuite încă funcționează</string>
+    <string name="server_run_error_model_budget_limit">Bugetul modelului a fost atins · acest model este în pauză până la resetare</string>
+    <string name="server_run_error_model_budget_limit_reset">Bugetul modelului a fost atins · acest model este în pauză până la %1$s</string>
     <string name="server_run_error_other">Execuția s-a oprit cu o eroare</string>
     <string name="server_run_retry_in_seconds">%1$s · se reîncearcă în %2$d s</string>
     <string name="server_run_retry_now">%1$s · se reîncearcă</string>
@@ -101,6 +108,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Conexiunea s-a întrerupt după trimiterea mesajului, deci este posibil ca acesta să fi ajuns.</string>
@@ -111,9 +119,8 @@
     <string name="server_error_load_server_details">Nu s-au putut încărca detaliile serverului</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost deja folosit. Rulează din nou `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează OpenCode pe computer sau adaugă serverul manual.</string>
-    <string name="server_error_notification_previews_need_https">Previzualizările criptate ale notificărilor necesită o conexiune HTTPS la server.</string>
+    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost deja folosit. Linkurile de asociere funcționează o singură dată și expiră repede — previzualizările de linkuri din Mesaje sau Slack le pot consuma. Obține un cod nou din Setări › Asociere în OpenCode Desktop sau rulează `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Asocierea nu a reușit deoarece acest server nu acceptă linkuri de asociere. Actualizează OpenCode Desktop sau CLI pe computerul tău ori introdu serverul manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdu un URL de server HTTP sau HTTPS valid.</string>
@@ -121,6 +128,8 @@
     <string name="server_error_http_status">Serverul a returnat HTTP %1$d.</string>
     <string name="server_error_event_stream_http">Fluxul de evenimente a returnat HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Fluxul de evenimente a trimis un cadru prea mare.</string>
+    <string name="server_error_response_too_large">Răspunsul serverului este prea mare pentru acest dispozitiv.</string>
+    <string name="server_error_message_too_large">Acest mesaj este prea mare pentru a fi trimis de pe acest dispozitiv.</string>
     <string name="server_error_event_stream_ended">Fluxul de evenimente s-a încheiat.</string>
     <string name="server_error_event_stream_server_failure">Fluxul de evenimente a raportat o eroare de server.</string>
     <string name="server_tool_failed">Instrumentul a eșuat</string>
@@ -129,7 +138,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nu s-au putut încărca proiectele și sesiunile</string>
     <string name="server_error_load_session_family">Nu s-a putut încărca familia de sesiuni</string>
-    <string name="server_error_update_session">Nu s-a putut actualiza sesiunea</string>
     <string name="server_error_load_session_ancestry">Nu s-au putut încărca sesiunile părinte ale sesiunii active</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -163,6 +171,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Proiect</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Acasă</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Fișier</string>
@@ -206,9 +216,17 @@
     <string name="server_model_visibility_only_show">Arată doar modelele selectate</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Dezactivat</string>
+    <string name="server_model_variant_minimal">Minim</string>
+    <string name="server_model_variant_low">Scăzut</string>
+    <string name="server_model_variant_medium">Mediu</string>
+    <string name="server_model_variant_high">Ridicat</string>
     <string name="server_model_variant_extra_high">Foarte ridicat</string>
     <string name="server_model_variant_max">Maxim</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Gândire</string>
     <string name="server_delivery_steering">Ghidare</string>
     <string name="server_delivery_queued">În așteptare</string>
 </resources>

@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Pyyntöraja saavutettu</string>
     <string name="server_run_error_quota">Käyttöraja saavutettu</string>
     <string name="server_run_error_auth">Palveluntarjoaja hylkäsi API-avaimen</string>
-    <string name="server_run_error_context_overflow">Istunto on liian pitkä tälle mallille</string>
     <string name="server_run_error_invalid_request">Palveluntarjoaja hylkäsi pyynnön</string>
     <string name="server_run_error_overloaded">Malli on ylikuormittunut</string>
     <string name="server_run_error_internal">Palveluntarjoajalla ilmeni ongelma</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Tämä malli ei ole käytettävissä</string>
     <string name="server_run_error_unsupported_operation">Tämä malli ei pysty siihen</string>
     <string name="server_run_error_tool_execution">Työkalu epäonnistui ja suoritus pysähtyi</string>
+    <string name="server_run_error_free_limit">Olet käyttänyt tämän päivän ilmaiset viestit.</string>
+    <string name="server_run_error_free_limit_reset">Olet käyttänyt tämän päivän ilmaiset viestit. Ne nollautuvat %1$s.</string>
+    <string name="server_run_error_go_limit">Olet saavuttanut OpenCode Go -käyttörajasi.</string>
+    <string name="server_run_error_go_limit_reset">Olet saavuttanut OpenCode Go -käyttörajasi. Se nollautuu %1$s.</string>
+    <string name="server_run_error_budget_limit">Työtilan budjetti saavutettu · maksulliset mallit keskeytetty nollautumiseen asti · ilmaiset mallit toimivat yhä</string>
+    <string name="server_run_error_budget_limit_reset">Työtilan budjetti saavutettu · maksulliset mallit keskeytetty %1$s asti · ilmaiset mallit toimivat yhä</string>
+    <string name="server_run_error_model_budget_limit">Mallin budjetti saavutettu · tämä malli on keskeytetty nollautumiseen asti</string>
+    <string name="server_run_error_model_budget_limit_reset">Mallin budjetti saavutettu · tämä malli on keskeytetty %1$s asti</string>
     <string name="server_run_error_other">Suoritus pysähtyi virheeseen</string>
     <string name="server_run_retry_in_seconds">%1$s · yritetään uudelleen %2$d s kuluttua</string>
     <string name="server_run_retry_now">%1$s · yritetään uudelleen</string>
@@ -95,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Palvelin</string>
     <string name="server_friendly_name_numbered">Palvelin %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-palvelin</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Yhteys katkesi viestin lähettämisen jälkeen, joten viesti saattoi mennä perille.</string>
@@ -105,9 +113,8 @@
     <string name="server_error_load_server_details">Palvelimen tietojen lataus epäonnistui</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Suorita `opencode pair --remote` uudelleen.</string>
-    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä OpenCode tietokoneellasi tai lisää palvelin käsin.</string>
-    <string name="server_error_notification_previews_need_https">Salatut ilmoitusten esikatselut vaativat HTTPS-yhteyden palvelimeen.</string>
+    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Pariliitoslinkit ovat kertakäyttöisiä ja vanhenevat nopeasti – Viestit-sovelluksen tai Slackin linkkiesikatselut voivat käyttää ne. Hae uusi koodi OpenCode Desktopin kohdasta Asetukset › Pariliitos tai suorita `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Laiteparin muodostus epäonnistui, koska tämä palvelin ei tue pariliitoslinkkejä. Päivitä tietokoneesi OpenCode Desktop tai CLI, tai lisää palvelin käsin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>
@@ -115,6 +122,8 @@
     <string name="server_error_http_status">Palvelin palautti HTTP-tilakoodin %1$d.</string>
     <string name="server_error_event_stream_http">Tapahtumavirta palautti HTTP-tilakoodin %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Tapahtumavirta lähetti liian suuren kehyksen.</string>
+    <string name="server_error_response_too_large">Palvelimen vastaus on liian suuri tälle laitteelle.</string>
+    <string name="server_error_message_too_large">Tämä viesti on liian suuri lähetettäväksi tältä laitteelta.</string>
     <string name="server_error_event_stream_ended">Tapahtumavirta päättyi.</string>
     <string name="server_error_event_stream_server_failure">Tapahtumavirta ilmoitti palvelinvirheestä.</string>
     <string name="server_tool_failed">Työkalu epäonnistui</string>
@@ -123,7 +132,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projektien ja istuntojen lataus epäonnistui</string>
     <string name="server_error_load_session_family">Istuntoperheen lataus epäonnistui</string>
-    <string name="server_error_update_session">Istunnon päivitys epäonnistui</string>
     <string name="server_error_load_session_ancestry">Aktiivisen istunnon edeltäjien lataus epäonnistui</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -154,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s Gt</string>
     <string name="server_file_size_terabytes">%1$s Tt</string>
     <string name="server_autocomplete_folder_project">Projekti</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Koti</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Tiedosto</string>
@@ -193,9 +203,17 @@
     <string name="server_model_visibility_only_show">Näytä vain valitut</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Pois käytöstä</string>
+    <string name="server_model_variant_minimal">Minimaalinen</string>
+    <string name="server_model_variant_low">Matala</string>
+    <string name="server_model_variant_medium">Keskitaso</string>
+    <string name="server_model_variant_high">Korkea</string>
     <string name="server_model_variant_extra_high">Erittäin korkea</string>
     <string name="server_model_variant_max">Suurin</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Pohdinta</string>
     <string name="server_delivery_steering">Ohjaus</string>
     <string name="server_delivery_queued">Jonossa</string>
 </resources>

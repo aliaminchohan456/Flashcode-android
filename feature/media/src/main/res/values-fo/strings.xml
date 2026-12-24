@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Vís forskoðan</string>
     <string name="media_file_show_source_description">Vís keldu</string>
+    <string name="media_file_markdown_too_large">Vísir keldu – henda skráin er ov stór ella fløkt at forskoða</string>
     <string name="media_file_unwrap_lines_description">Ikki umbróta linjur</string>
     <string name="media_file_wrap_lines_description">Umbrót linjur</string>
     <string name="media_file_start_pip_description">Byrja mynd í mynd</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Tekur niður at deila</string>
     <string name="media_file_confirm_large_message">Henda skráin er %1$s. Vilt tú taka hana niður og vísa hana á hesum tólinum?</string>
     <string name="media_file_download">Tak niður</string>
+    <string name="media_file_save_to_downloads">Goym í Niðurtøkur</string>
+    <string name="media_file_saved_to_downloads">Goymt í Niðurtøkur</string>
+    <string name="media_file_save_failed">Kundi ikki goyma skránna í Niðurtøkur.</string>
     <string name="media_file_open_in_another_app">Opna í øðrum forriti</string>
     <string name="media_file_no_app_message">Einki forrit á hesum tólinum kann opna hesa skránna. Deil hana fyri at goyma hana ella senda hana aðrastaðni.</string>
     <string name="media_file_pdf_page_description">Síða %1$d av %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radarrit</string>
     <string name="media_mermaid_type_treemap">Trækort</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Lagt afturat: %1$s</string>
+    <string name="media_diff_removed_description">Fjernað: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s-forrit</string>
+    <string name="media_mcp_app_loading">Heintar forrit</string>
+    <string name="media_mcp_app_failed">Kundi ikki vísa %1$s-forritið</string>
 </resources>

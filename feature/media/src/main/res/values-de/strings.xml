@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Vorschau anzeigen</string>
     <string name="media_file_show_source_description">Quelltext anzeigen</string>
+    <string name="media_file_markdown_too_large">Quelltext wird angezeigt – diese Datei ist für die Vorschau zu groß oder zu komplex</string>
     <string name="media_file_unwrap_lines_description">Zeilen nicht umbrechen</string>
     <string name="media_file_wrap_lines_description">Zeilen umbrechen</string>
     <string name="media_file_start_pip_description">Bild-in-Bild starten</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Wird zum Teilen heruntergeladen</string>
     <string name="media_file_confirm_large_message">Diese Datei ist %1$s groß. Herunterladen, um sie auf diesem Gerät anzusehen?</string>
     <string name="media_file_download">Herunterladen</string>
+    <string name="media_file_save_to_downloads">In Downloads speichern</string>
+    <string name="media_file_saved_to_downloads">In Downloads gespeichert</string>
+    <string name="media_file_save_failed">Die Datei konnte nicht in Downloads gespeichert werden.</string>
     <string name="media_file_open_in_another_app">In anderer App öffnen</string>
     <string name="media_file_no_app_message">Keine App auf diesem Gerät kann diese Datei öffnen. Teile sie, um sie zu speichern oder anderswohin zu senden.</string>
     <string name="media_file_pdf_page_description">Seite %1$d von %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Netzdiagramm</string>
     <string name="media_mermaid_type_treemap">Kacheldiagramm</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Hinzugefügt: %1$s</string>
+    <string name="media_diff_removed_description">Entfernt: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s-App</string>
+    <string name="media_mcp_app_loading">App wird geladen</string>
+    <string name="media_mcp_app_failed">Die %1$s-App konnte nicht angezeigt werden</string>
 </resources>

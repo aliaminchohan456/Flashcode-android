@@ -34,7 +34,6 @@
     <string name="server_run_error_rate_limit">Batas laju tercapai</string>
     <string name="server_run_error_quota">Batas penggunaan tercapai</string>
     <string name="server_run_error_auth">Penyedia menolak kuncinya</string>
-    <string name="server_run_error_context_overflow">Sesi terlalu panjang untuk model ini</string>
     <string name="server_run_error_invalid_request">Penyedia menolak permintaan</string>
     <string name="server_run_error_overloaded">Model kelebihan beban</string>
     <string name="server_run_error_internal">Penyedia mengalami masalah</string>
@@ -44,6 +43,14 @@
     <string name="server_run_error_unavailable">Model ini tidak tersedia</string>
     <string name="server_run_error_unsupported_operation">Model ini tidak bisa melakukannya</string>
     <string name="server_run_error_tool_execution">Alat gagal dan proses berhenti</string>
+    <string name="server_run_error_free_limit">Anda telah menghabiskan pesan gratis hari ini.</string>
+    <string name="server_run_error_free_limit_reset">Anda telah menghabiskan pesan gratis hari ini. Diatur ulang pada %1$s.</string>
+    <string name="server_run_error_go_limit">Anda telah mencapai batas penggunaan OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Anda telah mencapai batas penggunaan OpenCode Go. Diatur ulang pada %1$s.</string>
+    <string name="server_run_error_budget_limit">Anggaran ruang kerja tercapai · model berbayar dijeda hingga diatur ulang · model gratis tetap berfungsi</string>
+    <string name="server_run_error_budget_limit_reset">Anggaran ruang kerja tercapai · model berbayar dijeda hingga %1$s · model gratis tetap berfungsi</string>
+    <string name="server_run_error_model_budget_limit">Anggaran model tercapai · model ini dijeda hingga diatur ulang</string>
+    <string name="server_run_error_model_budget_limit_reset">Anggaran model tercapai · model ini dijeda hingga %1$s</string>
     <string name="server_run_error_other">Proses berhenti karena kesalahan</string>
     <string name="server_run_retry_in_seconds">%1$s · mencoba ulang dalam %2$d dtk</string>
     <string name="server_run_retry_now">%1$s · mencoba ulang</string>
@@ -89,6 +96,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_opentunnel">Server OpenCode</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Koneksi terputus setelah pesan dikirim, jadi pesan mungkin sudah diterima.</string>
@@ -99,9 +107,8 @@
     <string name="server_error_load_server_details">Gagal memuat detail server</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Jalankan `opencode pair --remote` lagi.</string>
-    <string name="server_error_pairing_unsupported">Server ini tidak mendukung tautan pemasangan. Perbarui OpenCode di komputer Anda, atau masukkan server secara manual.</string>
-    <string name="server_error_notification_previews_need_https">Pratinjau notifikasi terenkripsi memerlukan koneksi server HTTPS.</string>
+    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Tautan pemasangan hanya berlaku sekali dan cepat kedaluwarsa—pratinjau tautan di Messages atau Slack bisa langsung menggunakannya. Dapatkan kode baru dari Pengaturan › Pemasangan di OpenCode Desktop atau jalankan `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Gagal memasangkan karena server ini tidak mendukung tautan pemasangan. Perbarui OpenCode Desktop atau CLI di komputer Anda, atau masukkan server secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>
@@ -109,6 +116,8 @@
     <string name="server_error_http_status">Server mengembalikan HTTP %1$d.</string>
     <string name="server_error_event_stream_http">Aliran event mengembalikan HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Aliran event mengirim bingkai yang terlalu besar.</string>
+    <string name="server_error_response_too_large">Respons server terlalu besar untuk perangkat ini.</string>
+    <string name="server_error_message_too_large">Pesan ini terlalu besar untuk dikirim dari perangkat ini.</string>
     <string name="server_error_event_stream_ended">Aliran event berakhir.</string>
     <string name="server_error_event_stream_server_failure">Aliran event melaporkan kegagalan server.</string>
     <string name="server_tool_failed">Alat gagal</string>
@@ -117,7 +126,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Gagal memuat proyek dan sesi</string>
     <string name="server_error_load_session_family">Gagal memuat keluarga sesi</string>
-    <string name="server_error_update_session">Gagal memperbarui sesi</string>
     <string name="server_error_load_session_ancestry">Gagal memuat silsilah sesi aktif</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -145,6 +153,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Proyek</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Beranda</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Berkas</string>
@@ -180,9 +190,17 @@
     <string name="server_model_visibility_only_show">Tampilkan hanya yang dipilih</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Nonaktif</string>
+    <string name="server_model_variant_minimal">Minimal</string>
+    <string name="server_model_variant_low">Rendah</string>
+    <string name="server_model_variant_medium">Sedang</string>
+    <string name="server_model_variant_high">Tinggi</string>
     <string name="server_model_variant_extra_high">Ekstra tinggi</string>
     <string name="server_model_variant_max">Maksimal</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Berpikir</string>
     <string name="server_delivery_steering">Mengarahkan</string>
     <string name="server_delivery_queued">Dalam antrean</string>
 </resources>

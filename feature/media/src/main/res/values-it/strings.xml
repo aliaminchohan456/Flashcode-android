@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Mostra anteprima</string>
     <string name="media_file_show_source_description">Mostra sorgente</string>
+    <string name="media_file_markdown_too_large">Visualizzazione sorgente: questo file è troppo grande o complesso per l\'anteprima</string>
     <string name="media_file_unwrap_lines_description">Non andare a capo</string>
     <string name="media_file_wrap_lines_description">Vai a capo</string>
     <string name="media_file_start_pip_description">Avvia Picture in Picture</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Download per la condivisione</string>
     <string name="media_file_confirm_large_message">Questo file è di %1$s. Vuoi scaricarlo per visualizzarlo su questo dispositivo?</string>
     <string name="media_file_download">Scarica</string>
+    <string name="media_file_save_to_downloads">Salva in Download</string>
+    <string name="media_file_saved_to_downloads">Salvato in Download</string>
+    <string name="media_file_save_failed">Impossibile salvare il file in Download.</string>
     <string name="media_file_open_in_another_app">Apri in un\'altra app</string>
     <string name="media_file_no_app_message">Nessuna app su questo dispositivo può aprire il file. Condividilo per salvarlo o inviarlo altrove.</string>
     <string name="media_file_pdf_page_description">Pagina %1$d di %2$d</string>
@@ -194,4 +198,11 @@
     <string name="media_mermaid_type_radar">Grafico radar</string>
     <string name="media_mermaid_type_treemap">Mappa ad albero</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Aggiunto: %1$s</string>
+    <string name="media_diff_removed_description">Rimosso: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">App %1$s</string>
+    <string name="media_mcp_app_loading">Caricamento app</string>
+    <string name="media_mcp_app_failed">Impossibile mostrare l\'app %1$s</string>
 </resources>

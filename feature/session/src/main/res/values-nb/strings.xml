@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Utvidet</string>
     <string name="session_background_work_open_subagent_label">Åpne underagentens sesjon</string>
     <string name="session_background_work_show_shell_label">Vis utdata fra skallet</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Vis målet</string>
+    <string name="session_goal_following">Følger målet</string>
+    <string name="session_goal_paused">Målet er på pause</string>
+    <string name="session_goal_reached">Målet er nådd</string>
+    <string name="session_goal_pause">Pause</string>
+    <string name="session_goal_resume">Fortsett</string>
+    <string name="session_goal_clear">Tøm</string>
+    <string name="session_goal_command_failed">Kunne ikke oppdatere målet</string>
+    <string name="session_btw_show_label">Vis sidespørsmål</string>
+    <string name="session_btw_summary">Sidespørsmål</string>
+    <string name="session_btw_summary_answering">Svarer på et sidespørsmål</string>
+    <string name="session_btw_summary_unread">Nytt svar på et sidespørsmål</string>
+    <string name="session_btw_summary_failed">Kunne ikke svare på et sidespørsmål</string>
+    <string name="session_btw_show_answer">Vis svaret</string>
+    <string name="session_btw_answering">Svarer</string>
+    <string name="session_btw_failed">Kunne ikke svare på det spørsmålet</string>
+    <string name="session_btw_empty">Modellen svarte uten tekst.</string>
+    <string name="session_btw_copy">Kopier svar</string>
+    <string name="session_btw_forget">Glem dette spørsmålet</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Vedlagt bilde</string>
     <string name="session_visual_tool_image">Verktøybilde</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Kostnad</string>
     <string name="session_sheet_media">Medier</string>
     <string name="session_sheet_media_value">Filer og lenker</string>
-    <string name="session_always_notify">Varsle alltid</string>
-    <string name="session_always_notify_message_phone">Varsle denne telefonen når et svar er klart, også når meldingen ikke ble sendt herfra.</string>
-    <string name="session_always_notify_message_tablet">Varsle dette nettbrettet når et svar er klart, også når meldingen ikke ble sendt herfra.</string>
     <string name="session_delete_session">Slett sesjon</string>
     <string name="session_rename_placeholder">Tittel</string>
     <string name="session_auto_rename">Gi navn automatisk</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Åpne bildet i fullskjerm</string>
     <string name="session_attachment_image_description">Bildevedlegg %1$d</string>
     <string name="session_attachment_video_description">Videovedlegg %1$d</string>
+    <string name="session_attachment_video_file_description">Videovedlegg %1$s</string>
+    <string name="session_attachment_open_video_label">Spill av videoen i fullskjerm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ditt eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller dikter ditt eget svar</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">Melding</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tilbake til hovedsesjonen</string>
+    <string name="session_subagent_main_session">Hovedsesjon</string>
     <string name="session_header_open_from_catch_up_label">Åpne sesjonen og avslutt oppdateringen</string>
     <string name="session_header_show_details_label">Vis sesjonsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">Last inn tidligere</string>
     <string name="session_shell_output_unavailable_title">Utdata er utilgjengelige</string>
     <string name="session_shell_output_unavailable_message">Serveren har ikke lenger utdata fra dette skallet.</string>
-    <string name="session_shell_no_output_yet_title">Ingen utdata ennå</string>
     <string name="session_shell_no_output_title">Ingen utdata</string>
-    <string name="session_shell_no_output_yet_message">Utdata vises her etter hvert som kommandoen skriver dem.</string>
+    <string name="session_shell_waiting_for_output">Venter på utdata…</string>
     <string name="session_shell_status_stopping">Stopper…</string>
     <string name="session_shell_status_unavailable">Ikke tilgjengelig</string>
     <string name="session_shell_status_interrupted">Avbrutt</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">Kunne ikke forgrene sesjonen</string>
     <string name="session_sheet_save_export_failed">Kunne ikke lagre eksporten</string>
     <string name="session_sheet_export_failed_title">Kunne ikke eksportere sesjonen</string>
-    <string name="session_sheet_notifications_off_message">Slå på varsler i innstillingene først.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Kunne ikke slå på «Varsle alltid»</string>
-    <string name="session_sheet_always_notify_off_failed_title">Kunne ikke slå av «Varsle alltid»</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Serveren støtter ikke filer</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">Hva gjør dette prosjektet?</string>
     <string name="session_starter_code_tour">Gi meg en rask gjennomgang av koden</string>
     <string name="session_starter_recent_changes">Hva har endret seg her i det siste?</string>
+    <string name="session_starter_get_set_up">Hjelp meg med å sette opp OpenCode</string>
+    <string name="session_starter_what_can_you_do">Hva kan du hjelpe meg med?</string>
+    <string name="session_starter_organize_plan">Hjelp meg med å organisere en liste eller plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunne ikke oppdatere utdata</string>

@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Tunjukkan pratonton</string>
     <string name="media_file_show_source_description">Tunjukkan sumber</string>
+    <string name="media_file_markdown_too_large">Menunjukkan sumber—fail ini terlalu besar atau rumit untuk dipratonton</string>
     <string name="media_file_unwrap_lines_description">Jangan balut baris</string>
     <string name="media_file_wrap_lines_description">Balut baris</string>
     <string name="media_file_start_pip_description">Mulakan gambar dalam gambar</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Memuat turun untuk dikongsi</string>
     <string name="media_file_confirm_large_message">Saiz fail ini %1$s. Muat turun untuk melihatnya pada peranti ini?</string>
     <string name="media_file_download">Muat turun</string>
+    <string name="media_file_save_to_downloads">Simpan ke Muat Turun</string>
+    <string name="media_file_saved_to_downloads">Disimpan ke Muat Turun</string>
+    <string name="media_file_save_failed">Tidak dapat menyimpan fail ke Muat Turun.</string>
     <string name="media_file_open_in_another_app">Buka dalam aplikasi lain</string>
     <string name="media_file_no_app_message">Tiada aplikasi pada peranti ini yang boleh membuka fail ini. Kongsi untuk menyimpannya atau menghantarnya ke tempat lain.</string>
     <string name="media_file_pdf_page_description">Laman %1$d daripada %2$d</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">Carta radar</string>
     <string name="media_mermaid_type_treemap">Peta pokok</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Ditambah: %1$s</string>
+    <string name="media_diff_removed_description">Dibuang: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">Aplikasi %1$s</string>
+    <string name="media_mcp_app_loading">Memuatkan aplikasi</string>
+    <string name="media_mcp_app_failed">Tidak dapat memaparkan aplikasi %1$s</string>
 </resources>

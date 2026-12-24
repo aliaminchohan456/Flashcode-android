@@ -2,6 +2,8 @@ package ai.opencode.feature.composer
 
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.openCodeHairline
+import ai.opencode.feature.media.DiffPreview
+import ai.opencode.feature.media.DiffPreviewLines
 import androidx.compose.material3.MaterialTheme
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -14,11 +16,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -31,16 +30,11 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import ai.opencode.core.ui.OpenCodeFonts
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
@@ -88,8 +82,6 @@ internal fun lastPathComponent(path: String): String {
 
 /** The permission actions' sizes. */
 object RequestTunables {
-    /** `requests.permission.scopeMaxHeight`: the scope list's maximum height (120…400). */
-    val scopeMaxHeight = 220.dp
     /** `requests.permission.labelHeight`: the action label's height (20…44); with the button's padding, a 48 dp target. */
     val labelHeight = 30.dp
     /** `requests.permission.buttonRadius`: the actions' corner radius (6…24), the card's family rather than a capsule. */
@@ -102,9 +94,9 @@ object RequestTunables {
  */
 internal object RequestTranscriptMetrics {
     /** `TranscriptMetrics.toolFont`: footnote, monospaced. */
-    val toolFont: TextStyle get() = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace)
+    val toolFont: TextStyle get() = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
     /** `TranscriptMetrics.codeFont`: subheadline, monospaced. */
-    val codeFont: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace)
+    val codeFont: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontFamily = OpenCodeFonts.monospace, textDirection = TextDirection.Ltr)
     /** `TranscriptMetrics.controlCornerRadius`. */
     val controlCornerRadius = 6.dp
     /** `TranscriptBandStyle.verticalPadding`: from a hairline to the content's first line box. */
@@ -139,41 +131,6 @@ internal fun RequestPermissionButton(
     }
 }
 
-/**
- * Always Allow's scope, shown in full before it's given: every pattern
- * wraps, selectable, and a long list scrolls above the confirm, which stays in view.
- */
-@Composable
-fun PermissionScopeConfirm(save: List<String>, confirm: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = OpenCodeTheme.colors
-    Column(modifier.width(280.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(
-            stringResource(R.string.composer_request_scope_title),
-            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
-            color = colors.secondaryText,
-        )
-        SelectionContainer(
-            Modifier
-                .heightIn(max = RequestTunables.scopeMaxHeight)
-                .verticalScroll(rememberScrollState())
-                .testTag("request-scope-list"),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                for (pattern in save) {
-                    Text(pattern, style = RequestTranscriptMetrics.toolFont, color = colors.text, modifier = Modifier.fillMaxWidth())
-                }
-            }
-        }
-        RequestPermissionButton(primary = true, onClick = confirm, modifier = Modifier.fillMaxWidth().testTag("request-always-confirm")) {
-            Text(
-                stringResource(R.string.composer_request_always_allow),
-                style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold),
-                maxLines = 1,
-            )
-        }
-    }
-}
-
 /** What a permission would do: the command as a full-width band, or the file and its diff. */
 @Composable
 fun PermissionPreview(permission: OpenCodePermissionRequest, command: String?, modifier: Modifier = Modifier) {
@@ -190,7 +147,12 @@ fun PermissionPreview(permission: OpenCodePermissionRequest, command: String?, m
                         modifier = Modifier.padding(horizontal = RequestDockMetrics.edge),
                     )
                 }
-                DiffPreview(preview.second, Modifier.padding(horizontal = RequestDockMetrics.edge))
+                // The desktop diff block: a hairline ring around the lines.
+                val shape = RoundedCornerShape(RequestTranscriptMetrics.controlCornerRadius)
+                DiffPreview(
+                    remember(preview.second) { DiffPreviewLines.lines(preview.second) },
+                    Modifier.padding(horizontal = RequestDockMetrics.edge).clip(shape).openCodeHairline(shape),
+                )
             }
             command != null -> PermissionBand(command)
             permission.resources.isNotEmpty() -> PermissionBand(permission.resources.joinToString("\n"))
@@ -225,65 +187,5 @@ private fun PermissionBand(text: String) {
                 }
                 .padding(vertical = RequestTranscriptMetrics.bandVerticalPadding, horizontal = RequestDockMetrics.edge),
         )
-    }
-}
-
-/** A unified diff's changed lines, tinted, without the file headers. */
-@Composable
-private fun DiffPreview(patch: String, modifier: Modifier = Modifier) {
-    val colors = OpenCodeTheme.colors
-    val lines = remember(patch) { DiffPreviewLines.lines(patch) }
-    // The desktop diff block: a hairline ring around the lines.
-    Column(modifier.clip(RoundedCornerShape(RequestTranscriptMetrics.controlCornerRadius)).openCodeHairline(RoundedCornerShape(RequestTranscriptMetrics.controlCornerRadius))) {
-        for (line in lines) {
-            val (foreground, fill) = when (line.kind) {
-                DiffPreviewLines.Kind.Added -> colors.diffAddedText to colors.diffAddedFill
-                DiffPreviewLines.Kind.Removed -> colors.diffRemovedText to colors.diffRemovedFill
-                DiffPreviewLines.Kind.Context -> colors.text to Color.Transparent
-                DiffPreviewLines.Kind.Hunk -> colors.secondaryText to Color.Transparent
-            }
-            val body = line.text.drop(1)
-            val spoken = when (line.kind) {
-                DiffPreviewLines.Kind.Added -> stringResource(R.string.composer_diff_added_description, body)
-                DiffPreviewLines.Kind.Removed -> stringResource(R.string.composer_diff_removed_description, body)
-                DiffPreviewLines.Kind.Context, DiffPreviewLines.Kind.Hunk -> body
-            }
-            Text(
-                line.text.ifEmpty { " " },
-                style = RequestTranscriptMetrics.toolFont,
-                color = foreground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(fill)
-                    .padding(horizontal = 6.dp)
-                    .semantics { contentDescription = spoken },
-            )
-        }
-    }
-}
-
-internal object DiffPreviewLines {
-    enum class Kind { Added, Removed, Context, Hunk }
-
-    data class Line(val kind: Kind, val text: String)
-
-    fun lines(patch: String, limit: Int = 60): List<Line> {
-        val result = mutableListOf<Line>()
-        for (line in patch.split("\n")) {
-            if (line.startsWith("Index:") || line.startsWith("===") || line.startsWith("---") || line.startsWith("+++") || line.startsWith("\\")) continue
-            val kind = when {
-                line.startsWith("@@") -> Kind.Hunk
-                line.startsWith("+") -> Kind.Added
-                line.startsWith("-") -> Kind.Removed
-                else -> Kind.Context
-            }
-            if (kind == Kind.Context && line.isEmpty() && result.isEmpty()) continue
-            result += Line(kind, line)
-            if (result.size == limit) break
-        }
-        while (result.lastOrNull()?.let { it.kind == Kind.Context && it.text.isEmpty() } == true) result.removeAt(result.lastIndex)
-        return result
     }
 }

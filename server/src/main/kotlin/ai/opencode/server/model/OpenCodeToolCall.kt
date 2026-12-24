@@ -5,6 +5,8 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import java.nio.ByteBuffer
+import java.nio.CharBuffer
 import java.time.Instant
 
 @Serializable
@@ -47,7 +49,41 @@ data class OpenCodeToolCall(
 
     val imageAttachments: List<OpenCodeImageAttachment> get() = images ?: emptyList()
 
+    /** A call of a tool with an MCP App: where its view is, and the input and result the view draws. */
+    data class McpApp(val server: String, val resourceUri: String, val input: OpenCodeJSONValue, val result: OpenCodeJSONValue)
+
+    /**
+     * The call's MCP Apps by row: its own (`metadata.mcpApp`), or those of the tools a Code Mode
+     * script called (`metadata.toolCalls`).
+     */
+    val mcpApps: Map<Int, McpApp>
+        get() {
+            val apps = mutableMapOf<Int, McpApp>()
+            if (name != "execute") {
+                mcpApp(metadata, input)?.let { apps[0] = it }
+                return apps
+            }
+            val rows = (metadata["toolCalls"] as? OpenCodeJSONValue.Array)?.values ?: return apps
+            for ((index, row) in rows.withIndex()) {
+                val input = row.obj?.get("input") ?: OpenCodeJSONValue.Object(emptyMap())
+                mcpApp(row.obj?.get("metadata")?.obj, input)?.let { apps[index] = it }
+            }
+            return apps
+        }
+
+    private fun mcpApp(metadata: Map<String, OpenCodeJSONValue>?, input: OpenCodeJSONValue): McpApp? {
+        val app = metadata?.get("mcpApp")?.obj ?: return null
+        val server = app["server"]?.string ?: return null
+        val resourceUri = app["resourceUri"]?.string ?: return null
+        val result = mutableMapOf("content" to (app["content"] ?: return null))
+        app["structuredContent"]?.let { result["structuredContent"] = it }
+        app["meta"]?.let { result["_meta"] = it }
+        return McpApp(server, resourceUri, input, OpenCodeJSONValue.Object(result))
+    }
+
     val isShell: Boolean get() = name == "shell" || name == "bash"
+
+    val isEdit: Boolean get() = name == "edit" || name == "write" || name == "patch" || name == "apply_patch"
 
     /** The row title shared with the Used N summary: "Shell", "Read", "Web fetch". */
     val displayName: String get() = displayName(name)
@@ -64,6 +100,19 @@ data class OpenCodeToolCall(
             val path = inputPath ?: return null
             if (path.contains("*")) return null
             return AgentFileReference.withLocation(path)?.takeIf { it.hasViewableName }
+        }
+
+    /** A file the call changed, with its unified diff when the server kept one. */
+    data class FileChange(val path: String, val patch: String?)
+
+    /** The files the call changed (`metadata.files`): an edit's own, or everything a Code Mode script changed. */
+    val fileChanges: List<FileChange>
+        get() {
+            val files = (metadata["files"] as? OpenCodeJSONValue.Array)?.values ?: return emptyList()
+            return files.mapNotNull { value ->
+                val path = value.obj?.get("file")?.string ?: return@mapNotNull null
+                FileChange(path, value.obj?.get("patch")?.string?.nonEmpty)
+            }
         }
 
     /** The row's one-line detail: the command, file name, pattern, URL, or query. */
@@ -164,12 +213,190 @@ data class OpenCodeToolCall(
 
 object OpenCodeToolBounds {
     const val TEXT_LIMIT = 20_000
+    /** UTF-8 bytes kept across all of a call's output chunks. */
+    private const val TOTAL_OUTPUT_LIMIT = 20_000
+    private const val MAX_OUTPUT_CHUNKS = 32
+    /** UTF-8 bytes kept across a call's metadata keys and values. */
+    private const val METADATA_BYTE_LIMIT = 32_768
+    /** Nested arrays and objects kept inside metadata. */
+    private const val METADATA_DEPTH_LIMIT = 4
+    private const val COLLECTION_LIMIT = 100
+    private const val TRUNCATED = "… output truncated"
 
-    fun output(texts: List<String>): List<String> = texts.map { it.bounded(TEXT_LIMIT) }
+    // An MCP App's view draws its call's whole result. A Code Mode script's rows are drawn from its
+    // `toolCalls`, which keep the per-value bounds and their MCP Apps whole.
+    private const val MCP_APP = "mcpApp"
+    private const val TOOL_CALLS = "toolCalls"
+
+    /** Small keys the UI reads, kept whole outside the shared budget so a large value can't push them out. */
+    private val ESSENTIAL_KEYS = setOf("shellID", "sessionID", "jobID", "title", "name", "exit", "status")
+
+    // A diff or command output can contain multibyte text. Stop at the last complete code point that fits.
+    private fun boundedText(text: String, limit: Int): String {
+        if (text.length <= limit && utf8Length(text) <= limit) return text
+        val input = CharBuffer.wrap(text)
+        Charsets.UTF_8.newEncoder().encode(input, ByteBuffer.allocate(limit), true)
+        return text.substring(0, input.position()) + "\n$TRUNCATED"
+    }
+
+    fun output(texts: List<String>): List<String> {
+        var remaining = TOTAL_OUTPUT_LIMIT
+        val result = mutableListOf<String>()
+        for ((index, text) in texts.withIndex()) {
+            if (index >= MAX_OUTPUT_CHUNKS || remaining <= 0) {
+                if (!result.last().endsWith(TRUNCATED)) result += TRUNCATED
+                break
+            }
+            val bounded = boundedText(text, remaining)
+            result += bounded
+            remaining = if (bounded == text) remaining - utf8Length(text) else 0
+        }
+        return result
+    }
 
     fun metadata(metadata: Map<String, OpenCodeJSONValue>): Map<String, OpenCodeJSONValue> {
-        if (metadata.values.any { it.needsBounding(TEXT_LIMIT, 100) }) return metadata.mapValues { it.value.bounded() }
-        return metadata
+        var needsBounding = metadata.size > COLLECTION_LIMIT
+        val check = Budget(METADATA_BYTE_LIMIT)
+        for ((key, value) in metadata) {
+            if (needsBounding) break
+            if (key == MCP_APP) continue
+            if (key == TOOL_CALLS) {
+                needsBounding = value.needsBounding(TEXT_LIMIT, COLLECTION_LIMIT, MCP_APP)
+                continue
+            }
+            check.bytes -= utf8Length(key)
+            needsBounding = check.bytes < 0 || check.exceeds(value, METADATA_DEPTH_LIMIT)
+        }
+        if (!needsBounding) return metadata
+
+        // A fixed order, so a live call and its settled read keep the same keys: the essential keys,
+        // then `answers` and a script's `error` flag, then the rest by name.
+        val keys = metadata.keys.sortedWith(compareBy<String>({ tier(it) }, { it }))
+        val shared = Budget(METADATA_BYTE_LIMIT)
+        val result = mutableMapOf<String, OpenCodeJSONValue>()
+        for (key in keys.take(COLLECTION_LIMIT)) {
+            val value = metadata.getValue(key)
+            if (key == MCP_APP) {
+                result[key] = value
+            } else if (key == TOOL_CALLS) {
+                result[key] = value.bounded(keeping = MCP_APP)
+            } else if (key in ESSENTIAL_KEYS) {
+                result[key] = Budget(TEXT_LIMIT).bound(value, METADATA_DEPTH_LIMIT)
+            } else {
+                if (shared.bytes <= 0) break
+                shared.bytes = maxOf(0, shared.bytes - utf8Length(key))
+                result[key] = if (key == "files" && value is OpenCodeJSONValue.Array) {
+                    shared.boundFiles(value)
+                } else {
+                    shared.bound(value, METADATA_DEPTH_LIMIT)
+                }
+            }
+        }
+        return result
+    }
+
+    private fun tier(key: String): Int {
+        if (key == MCP_APP || key == TOOL_CALLS || key in ESSENTIAL_KEYS) return 0
+        if (key == "answers" || key == "error") return 1
+        return 2
+    }
+
+    /** UTF-8 bytes left to spend; scalars count as 8. */
+    private class Budget(var bytes: Int) {
+        // Reserve the file list first: the transcript uses it to build a row for each edit.
+        fun boundFiles(value: OpenCodeJSONValue.Array): OpenCodeJSONValue.Array {
+            val files = mutableListOf<OpenCodeJSONValue>()
+            val patches = mutableMapOf<Int, String>()
+            for ((index, item) in value.values.take(COLLECTION_LIMIT).withIndex()) {
+                if (bytes <= 0) break
+                val fields = item.obj
+                val patch = fields?.get("patch")?.string
+                if (patch == null) {
+                    files += bound(item, METADATA_DEPTH_LIMIT - 1)
+                    continue
+                }
+                patches[index] = patch
+                files += bound(OpenCodeJSONValue.Object(fields - "patch"), METADATA_DEPTH_LIMIT - 1)
+            }
+
+            // Keep small patches whole and share the rest among the larger previews.
+            var remaining = patches.size
+            for ((index, patch) in patches.entries.sortedBy { it.value.length }) {
+                val fields = files[index].obj ?: continue
+                val share = bytes / remaining - "patch".length
+                val limit = minOf(share - utf8Length("\n$TRUNCATED"), TEXT_LIMIT)
+                if (limit <= 0) break
+                val preview = boundedText(patch, limit)
+                files[index] = OpenCodeJSONValue.Object(fields + ("patch" to OpenCodeJSONValue.Str(preview)))
+                bytes = maxOf(0, bytes - "patch".length - utf8Length(preview))
+                remaining--
+            }
+            return OpenCodeJSONValue.Array(files)
+        }
+
+        /** Whether [value] runs past the budget, a string or collection limit, or the depth limit. */
+        fun exceeds(value: OpenCodeJSONValue, depth: Int): Boolean {
+            when (value) {
+                OpenCodeJSONValue.Null, is OpenCodeJSONValue.Bool, is OpenCodeJSONValue.Number -> {
+                    bytes -= 8
+                    return bytes < 0
+                }
+                is OpenCodeJSONValue.Str -> {
+                    val size = utf8Length(value.value)
+                    bytes -= size
+                    return bytes < 0 || size > TEXT_LIMIT
+                }
+                is OpenCodeJSONValue.Array -> {
+                    if (depth <= 0 || value.values.size > COLLECTION_LIMIT) return true
+                    for (item in value.values) {
+                        if (exceeds(item, depth - 1)) return true
+                    }
+                    return false
+                }
+                is OpenCodeJSONValue.Object -> {
+                    if (depth <= 0 || value.values.size > COLLECTION_LIMIT) return true
+                    for ((key, item) in value.values) {
+                        bytes -= utf8Length(key)
+                        if (bytes < 0 || exceeds(item, depth - 1)) return true
+                    }
+                    return false
+                }
+            }
+        }
+
+        /** [value] cut to what's left of the budget; a container past the depth limit becomes a marker. */
+        fun bound(value: OpenCodeJSONValue, depth: Int): OpenCodeJSONValue {
+            when (value) {
+                OpenCodeJSONValue.Null, is OpenCodeJSONValue.Bool, is OpenCodeJSONValue.Number -> {
+                    bytes = maxOf(0, bytes - 8)
+                    return value
+                }
+                is OpenCodeJSONValue.Str -> {
+                    val cut = boundedText(value.value, minOf(TEXT_LIMIT, bytes))
+                    bytes = maxOf(0, bytes - utf8Length(cut))
+                    return OpenCodeJSONValue.Str(cut)
+                }
+                is OpenCodeJSONValue.Array -> {
+                    if (depth <= 0) return OpenCodeJSONValue.Str(TRUNCATED)
+                    val items = mutableListOf<OpenCodeJSONValue>()
+                    for (item in value.values.take(COLLECTION_LIMIT)) {
+                        if (bytes <= 0) break
+                        items += bound(item, depth - 1)
+                    }
+                    return OpenCodeJSONValue.Array(items)
+                }
+                is OpenCodeJSONValue.Object -> {
+                    if (depth <= 0) return OpenCodeJSONValue.Str(TRUNCATED)
+                    val entries = mutableMapOf<String, OpenCodeJSONValue>()
+                    for (key in value.values.keys.sorted().take(COLLECTION_LIMIT)) {
+                        if (bytes <= 0) break
+                        bytes = maxOf(0, bytes - utf8Length(key))
+                        entries[key] = bound(value.values.getValue(key), depth - 1)
+                    }
+                    return OpenCodeJSONValue.Object(entries)
+                }
+            }
+        }
     }
 }
 

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">სტრიქონების გადატანა</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">აღარ გკითხავთ შემდეგზე</string>
     <string name="composer_request_always_allow">ყოველთვის ნებადართული</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">დეტალების დამალვა</string>
     <string name="composer_request_summary_show_command_action">სრული ბრძანების ჩვენება</string>
     <string name="composer_request_summary_show_details_action">სრული დეტალების ჩვენება</string>
-    <string name="composer_request_show_scope_action">ჩვენება, რაზე აღარ გკითხავთ</string>
     <string name="composer_request_allow_once">დაშვება ერთხელ</string>
     <string name="composer_request_sending_description">იგზავნება</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">უნარი</string>
     <string name="composer_autocomplete_subagent">ქვეაგენტი</string>
     <string name="composer_autocomplete_command">ბრძანება</string>
+    <string name="composer_autocomplete_btw">დასვით გვერდითი კითხვა</string>
+    <string name="composer_autocomplete_connect">პროვაიდერის დაკავშირება</string>
     <string name="composer_autocomplete_no_matches">„%1$s“ — დამთხვევები არ არის</string>
     <string name="composer_autocomplete_skill_description">უნარი, %1$s</string>
     <string name="composer_autocomplete_subagent_description">ქვეაგენტი, %1$s</string>
     <string name="composer_autocomplete_file_description">ფაილი, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">საქაღალდე, %1$s</string>
     <string name="composer_autocomplete_session_description">სესია, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">ბრძანება, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">ბრძანება, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">იტვირთება, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">დამატებულია: %1$s</string>
-    <string name="composer_diff_removed_description">ამოღებულია: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">მოთხოვნის დატოვება ვერ მოხერხდა</string>
     <string name="composer_request_answer_failed">პასუხი ვერ გაიგზავნა</string>

@@ -13,6 +13,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /*
@@ -31,6 +32,17 @@ import kotlin.math.roundToInt
  *   one-pixel rule on whole pixels, so Android has no offset to compute)
  */
 class JustifiedImageRowsTests {
+    @Test
+    fun toolImageMosaicCapsOversizedGridsAndPreservesSmallOnes() {
+        assertEquals(0, ToolImageMosaic.visibleCount(0))
+        assertEquals(1, ToolImageMosaic.visibleCount(1))
+        assertEquals(4, ToolImageMosaic.visibleCount(4))
+        assertEquals(12, ToolImageMosaic.visibleCount(12))
+        assertEquals(12, ToolImageMosaic.visibleCount(13))
+        assertEquals(12, ToolImageMosaic.visibleCount(30))
+        assertEquals(3, ToolImageMosaic.visibleCount(8, limit = 3))
+    }
+
     private val width = 402f
 
     @Test
@@ -66,7 +78,7 @@ class JustifiedImageRowsTests {
             val right = row.maxOf { it.right }
             val height = row[0].height
             assertTrue("a row shares one height", row.all { abs(it.height - height) < 0.01f })
-            assertTrue(abs(right - width) < 0.01f || height >= width * 0.9f - 0.01f)
+            assertTrue(abs(right - width) < 0.01f || height >= min(width * 0.9f, JustifiedImageRows.singleMaxHeight) - 0.01f)
         }
         assertEquals(rows.frames.maxOf { it.bottom }, rows.height, 0.01f)
     }

@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Önizlemeyi göster</string>
     <string name="media_file_show_source_description">Kaynağı göster</string>
+    <string name="media_file_markdown_too_large">Kaynak gösteriliyor — bu dosya önizleme için çok büyük veya karmaşık</string>
     <string name="media_file_unwrap_lines_description">Satırları kaydırma</string>
     <string name="media_file_wrap_lines_description">Satırları kaydır</string>
     <string name="media_file_start_pip_description">Resim içinde resmi başlat</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Paylaşmak için indiriliyor</string>
     <string name="media_file_confirm_large_message">Bu dosyanın boyutu %1$s. Bu cihazda görüntülemek için indirilsin mi?</string>
     <string name="media_file_download">İndir</string>
+    <string name="media_file_save_to_downloads">İndirilenlere kaydet</string>
+    <string name="media_file_saved_to_downloads">İndirilenlere kaydedildi</string>
+    <string name="media_file_save_failed">Dosya İndirilenler klasörüne kaydedilemedi.</string>
     <string name="media_file_open_in_another_app">Başka uygulamada aç</string>
     <string name="media_file_no_app_message">Bu cihazda bu dosyayı açabilecek bir uygulama yok. Kaydetmek veya başka bir yere göndermek için paylaşın.</string>
     <string name="media_file_pdf_page_description">Sayfa %1$d / %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radar grafiği</string>
     <string name="media_mermaid_type_treemap">Ağaç haritası</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Eklendi: %1$s</string>
+    <string name="media_diff_removed_description">Kaldırıldı: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s uygulaması</string>
+    <string name="media_mcp_app_loading">Uygulama yükleniyor</string>
+    <string name="media_mcp_app_failed">%1$s uygulaması gösterilemedi</string>
 </resources>

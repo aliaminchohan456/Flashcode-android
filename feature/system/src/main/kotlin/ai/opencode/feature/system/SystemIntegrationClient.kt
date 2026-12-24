@@ -7,6 +7,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.feature.system.intents.SystemQuickAction
 import ai.opencode.feature.system.intents.SystemSearchIndex
 import ai.opencode.feature.system.widgets.OpenCodeControls
+import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeProject
@@ -85,7 +86,7 @@ class SystemPublication(
         val sameServer = server == other.server
         // A rename in place keeps the ID but changes the name the directory lists
         // (the name, else one of the ID's addresses).
-        return (sameServer || (serverID == other.serverID && server.name == other.server.name && server.url == other.server.url)) &&
+        return (sameServer || (serverID == other.serverID && server.name == other.server.name && server.reportedHostname == other.server.reportedHostname && server.url == other.server.url)) &&
             loaded == other.loaded &&
             ((sameServer && lastViewedSessionIDs == other.lastViewedSessionIDs) || lastViewedSessionID == other.lastViewedSessionID) &&
             voiceAvailable == other.voiceAvailable &&
@@ -229,6 +230,7 @@ internal object SystemIntegrationEffects {
                 setQuickActions(context, SystemQuickAction.items(job.server, job.voiceAvailable))
             }
             is SystemIntegrationPublisher.Job.Remove -> {
+                HomeWidgetStore.update(context) { it.removeServer(job.key) }
                 var directory = SessionDirectory.load(file) ?: return
                 val wasCurrent = directory.currentServerKey == job.key
                 directory = directory.removeServer(job.key)

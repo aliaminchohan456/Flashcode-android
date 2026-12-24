@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Murra ridu</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Enam ei küsi järgmise kohta</string>
     <string name="composer_request_always_allow">Luba alati</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Peida üksikasjad</string>
     <string name="composer_request_summary_show_command_action">Näita kogu käsku</string>
     <string name="composer_request_summary_show_details_action">Näita kõiki üksikasju</string>
-    <string name="composer_request_show_scope_action">Näita, mille kohta enam ei küsita</string>
     <string name="composer_request_allow_once">Luba üks kord</string>
     <string name="composer_request_sending_description">Saatmine</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Oskus</string>
     <string name="composer_autocomplete_subagent">Alamagent</string>
     <string name="composer_autocomplete_command">Käsk</string>
+    <string name="composer_autocomplete_btw">Esita kõrvalküsimus</string>
+    <string name="composer_autocomplete_connect">Ühenda pakkuja</string>
     <string name="composer_autocomplete_no_matches">Päringule „%1$s” pole vasteid</string>
     <string name="composer_autocomplete_skill_description">Oskus, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alamagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fail, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Kaust, %1$s</string>
     <string name="composer_autocomplete_session_description">Seanss, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Käsk, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Käsk, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Üleslaadimine, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Lisatud: %1$s</string>
-    <string name="composer_diff_removed_description">Eemaldatud: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Taotlusest loobumine ebaõnnestus</string>
     <string name="composer_request_answer_failed">Vastuse saatmine ebaõnnestus</string>

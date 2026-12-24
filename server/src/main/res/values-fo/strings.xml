@@ -40,7 +40,6 @@
     <string name="server_run_error_rate_limit">Mark fyri umbønum er nátt</string>
     <string name="server_run_error_quota">Nýtslumark er nátt</string>
     <string name="server_run_error_auth">Veitarin góðtók ikki lykilin</string>
-    <string name="server_run_error_context_overflow">Setan er ov long til hetta modellið</string>
     <string name="server_run_error_invalid_request">Veitarin noktaði umbønini</string>
     <string name="server_run_error_overloaded">Modellið er ovbyrjað</string>
     <string name="server_run_error_internal">Trupulleiki hjá veitaranum</string>
@@ -50,6 +49,14 @@
     <string name="server_run_error_unavailable">Hetta modellið er ikki tøkt</string>
     <string name="server_run_error_unsupported_operation">Hetta modellið kann ikki gera tað</string>
     <string name="server_run_error_tool_execution">Eitt tól miseydnaðist, og koyringin steðgaði</string>
+    <string name="server_run_error_free_limit">Tú hevur brúkt dagsins ókeypis boð.</string>
+    <string name="server_run_error_free_limit_reset">Tú hevur brúkt dagsins ókeypis boð. Tey nullstillast kl. %1$s.</string>
+    <string name="server_run_error_go_limit">Tú hevur nátt títt nýtslumark fyri OpenCode Go.</string>
+    <string name="server_run_error_go_limit_reset">Tú hevur nátt títt nýtslumark fyri OpenCode Go. Tað nullstillast kl. %1$s.</string>
+    <string name="server_run_error_budget_limit">Fíggjarætlanin hjá workspace er nátt · gjaldsmodell eru steðgað fyribils, til hon nullstillast · ókeypis modell virka enn</string>
+    <string name="server_run_error_budget_limit_reset">Fíggjarætlanin hjá workspace er nátt · gjaldsmodell eru steðgað fyribils til %1$s · ókeypis modell virka enn</string>
+    <string name="server_run_error_model_budget_limit">Fíggjarætlanin fyri modellið er nátt · hetta modellið er steðgað fyribils, til hon nullstillast</string>
+    <string name="server_run_error_model_budget_limit_reset">Fíggjarætlanin fyri modellið er nátt · hetta modellið er steðgað fyribils til %1$s</string>
     <string name="server_run_error_other">Koyringin steðgaði við einum feili</string>
     <string name="server_run_retry_in_seconds">%1$s · royna aftur um %2$d s</string>
     <string name="server_run_retry_now">%1$s · royna aftur</string>
@@ -95,6 +102,7 @@
     <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Ambætari</string>
     <string name="server_friendly_name_numbered">Ambætari %1$s</string>
+    <string name="server_friendly_name_opentunnel">OpenCode-ambætari</string>
 
     <!-- OpenCodeClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Sambandið slitnaði, eftir at boðini vórðu send, so tey kunnu vera komin fram.</string>
@@ -105,9 +113,8 @@
     <string name="server_error_load_server_details">Kundi ikki lesa ambætaraupplýsingar inn</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Henda paringarkodan er útgingin ella longu brúkt. Koyr `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode á telduni, ella skriva ambætaran inn manuelt.</string>
-    <string name="server_error_notification_previews_need_https">Bronglaðar forskoðanir av fráboðanum krevja HTTPS-samband við ambætaran.</string>
+    <string name="server_error_pairing_expired">Henda paringarkotan er gingin út ella er longu brúkt. Paringarleinkjur virka einaferð og ganga skjótt út – leinkjuforskoðanir í Messages ella Slack kunnu brúka tær upp. Fá eina nýggja kotu undir Innstillingar › Paring í OpenCode Desktop ella koyr `opencode pair --remote`.</string>
+    <string name="server_error_pairing_unsupported">Kundi ikki para, tí hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode Desktop ella CLI á telduni hjá tær, ella skriva ambætaran inn við hond.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>
@@ -115,6 +122,8 @@
     <string name="server_error_http_status">Ambætarin svaraði við HTTP %1$d.</string>
     <string name="server_error_event_stream_http">Hendingastreymurin svaraði við HTTP %1$d.</string>
     <string name="server_error_event_stream_oversized_frame">Hendingastreymurin sendi ein ov stóran ramma.</string>
+    <string name="server_error_response_too_large">Svarið frá ambætaranum er ov stórt til hetta tólið.</string>
+    <string name="server_error_message_too_large">Hesi boðini eru ov stór at senda frá hesum tólinum.</string>
     <string name="server_error_event_stream_ended">Hendingastreymurin endaði.</string>
     <string name="server_error_event_stream_server_failure">Hendingastreymurin boðaði frá ambætarafeili.</string>
     <string name="server_tool_failed">Tólið mistókst</string>
@@ -123,7 +132,6 @@
     <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Kundi ikki lesa verkætlanir og setur inn</string>
     <string name="server_error_load_session_family">Kundi ikki lesa setufamiljuna inn</string>
-    <string name="server_error_update_session">Kundi ikki dagføra setuna</string>
     <string name="server_error_load_session_ancestry">Kundi ikki lesa yvirskipaðu seturnar hjá virknu setuni inn</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
@@ -154,6 +162,8 @@
     <string name="server_file_size_gigabytes">%1$s GB</string>
     <string name="server_file_size_terabytes">%1$s TB</string>
     <string name="server_autocomplete_folder_project">Verkætlan</string>
+    <!-- The name shown for a project that is a person's home folder, instead of their user name. -->
+    <string name="server_project_home">Heim</string>
 
     <!-- Payloads.kt -->
     <string name="server_transcript_file_fallback">Skrá</string>
@@ -193,9 +203,17 @@
     <string name="server_model_visibility_only_show">Vís bert valdu</string>
 
     <!-- Models.kt -->
+    <!-- A model's thinking levels, lowest first, as picked in the model picker. -->
     <string name="server_model_variant_off">Sløkt</string>
+    <string name="server_model_variant_minimal">Minimalt</string>
+    <string name="server_model_variant_low">Lágt</string>
+    <string name="server_model_variant_medium">Miðal</string>
+    <string name="server_model_variant_high">Høgt</string>
     <string name="server_model_variant_extra_high">Eyka høgt</string>
     <string name="server_model_variant_max">Mest</string>
+    <string name="server_model_variant_ultra">Ultra</string>
+    <!-- Thinking switched on, for a model with no levels: the opposite of Off. -->
+    <string name="server_model_variant_thinking">Hugsan</string>
     <string name="server_delivery_steering">Stýring</string>
     <string name="server_delivery_queued">Bíðirøð</string>
 </resources>

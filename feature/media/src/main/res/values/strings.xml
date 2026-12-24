@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">Show Preview</string>
     <string name="media_file_show_source_description">Show Source</string>
+    <string name="media_file_markdown_too_large">Showing Source—this file is too large or complex to preview</string>
     <string name="media_file_unwrap_lines_description">Don’t Wrap Lines</string>
     <string name="media_file_wrap_lines_description">Wrap Lines</string>
     <string name="media_file_start_pip_description">Start Picture in Picture</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">Downloading to share</string>
     <string name="media_file_confirm_large_message">This file is %1$s. Download it to view it on this device?</string>
     <string name="media_file_download">Download</string>
+    <string name="media_file_save_to_downloads">Save to Downloads</string>
+    <string name="media_file_saved_to_downloads">Saved to Downloads</string>
+    <string name="media_file_save_failed">Couldn’t save the file to Downloads.</string>
     <string name="media_file_open_in_another_app">Open in Another App</string>
     <string name="media_file_no_app_message">No app on this device can open this file. Share it to save it or send it elsewhere.</string>
     <string name="media_file_pdf_page_description">Page %1$d of %2$d</string>
@@ -193,4 +197,11 @@
     <string name="media_mermaid_type_radar">Radar chart</string>
     <string name="media_mermaid_type_treemap">Treemap</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">Added: %1$s</string>
+    <string name="media_diff_removed_description">Removed: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$s app</string>
+    <string name="media_mcp_app_loading">Loading app</string>
+    <string name="media_mcp_app_failed">Couldn’t show the %1$s app</string>
 </resources>

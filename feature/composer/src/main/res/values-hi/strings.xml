@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">पंक्तियाँ रैप करें</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">इनके लिए दोबारा नहीं पूछा जाएगा</string>
     <string name="composer_request_always_allow">हमेशा अनुमति दें</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">विवरण छिपाएँ</string>
     <string name="composer_request_summary_show_command_action">पूरी कमांड दिखाएँ</string>
     <string name="composer_request_summary_show_details_action">पूरा विवरण दिखाएँ</string>
-    <string name="composer_request_show_scope_action">दिखाएँ कि किनके लिए दोबारा नहीं पूछा जाएगा</string>
     <string name="composer_request_allow_once">एक बार की अनुमति दें</string>
     <string name="composer_request_sending_description">भेजा जा रहा है</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">कौशल</string>
     <string name="composer_autocomplete_subagent">सबएजेंट</string>
     <string name="composer_autocomplete_command">कमांड</string>
+    <string name="composer_autocomplete_btw">अलग से प्रश्न पूछें</string>
+    <string name="composer_autocomplete_connect">प्रोवाइडर कनेक्ट करें</string>
     <string name="composer_autocomplete_no_matches">“%1$s” के लिए कोई मिलान नहीं</string>
     <string name="composer_autocomplete_skill_description">कौशल, %1$s</string>
     <string name="composer_autocomplete_subagent_description">सबएजेंट, %1$s</string>
     <string name="composer_autocomplete_file_description">फ़ाइल, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">फ़ोल्डर, %1$s</string>
     <string name="composer_autocomplete_session_description">सेशन, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">कमांड, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">कमांड, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड हो रहा है, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">जोड़ा: %1$s</string>
-    <string name="composer_diff_removed_description">हटाया गया: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध नहीं हटाया जा सका</string>
     <string name="composer_request_answer_failed">उत्तर नहीं भेजा जा सका</string>

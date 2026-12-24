@@ -3,19 +3,18 @@
 <!-- tallow -->
 
 The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
-Lives at github.com/anomalyco/opencode-android. Work goes on a feature branch → squash-merged PR
+Lives in `android/` of github.com/anomalyco/opencode-mobile. Work goes on a feature branch → squash-merged PR
 into `dev`, the default branch.
-CI (`.github/workflows/ci.yml`) runs `scripts/check.sh` on every PR and push to `dev`; a push to
-`dev` also publishes the debug APK as the `dev-latest` pre-release.
-`.github/workflows/release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
-by hand to release sooner (`gh workflow run release.yml --ref dev -f bump=patch`). Changes under
-`.github/` need Dax's review ([docs/releasing.md](docs/releasing.md)).
+CI (`.github/workflows/ci.yml` at the repo root) runs `scripts/check.sh` on every PR and push to `dev` that changes `android/`; such a push to
+`dev` also publishes the debug APK as the `android/dev-latest` pre-release.
+`.github/workflows/android-release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
+by hand to release sooner (`gh workflow run android-release.yml --ref dev -f bump=patch`).
 
 ## The iOS app is a reference
 
 - The app started as a port of the iOS app, and most of its code still mirrors it. Android may
   differ from iOS where that makes it a better Android app (for example, translations).
-- iOS repo: `/Users/vogel/dev/opencode-ios` (read-only; never modify it). When porting or
+- iOS repo: `../ios` (read-only; never modify it). When porting or
   comparing, read the Swift, not just the docs: docs drift, the code doesn't.
 - Ported code keeps iOS type and function names where they still make sense, so the two
   codebases diff side by side. Copy keeps one voice: the same UI vocabulary, “Couldn’t …” error
@@ -180,6 +179,24 @@ a one-frame change is not a bug by itself.
 
 A PR that adds motion says how often the moment happens.
 
+## Large screens
+
+Phones come first, but every screen also has to look right on a tablet in landscape.
+
+- **Keep content to a readable width.** On a wide pane, cap it at
+  `TranscriptMetrics.readableColumnWidth` (720 dp) and centre it, so it lines up with the
+  transcript and composer. Put `widthIn(max = …)` before `fillMaxWidth()`; after it the cap does
+  nothing. Rows, fields, buttons and images don't stretch from edge to edge.
+- **Lay out from the space you're given** (`BoxWithConstraints`, as `HomeView`'s `usesSidebar`
+  does), not from the device: a tablet in split screen has a phone-sized window.
+- **A sheet opened from the session uses `OpenCodeBottomSheet`**, which centres it on the session
+  pane at the composer's width. A raw `ModalBottomSheet` centres on the window, across the sidebar.
+- **Look at it once.** A PR that adds a screen, sheet or dialog, or changes one's layout, also
+  shows it on a tablet in landscape (1280 × 800 dp). That one size is the whole check; other
+  tablets, portrait and foldables aren't checked per PR. A phone emulator can do it:
+  `adb shell wm size 1600x2560`, `wm density 320` and `wm user-rotation lock 1`, then
+  `wm size reset`, `wm density reset` and `wm user-rotation lock 0`.
+
 ## Comments
 
 - Default to no comment. Never explain a fix, a past bug or what the code used to do
@@ -218,7 +235,7 @@ Add a new library only with a one-line justification here.
   read-only, so several agents can each run one on their own even port), `scripts/emu.sh
   install [port]`, `scripts/emu.sh shot out.png [port]`, `scripts/emu.sh kill [port]`. Never use
   or modify `Rebase_API_36`.
-- Fixture server: `python3 /Users/vogel/dev/opencode-ios/scripts/session-lab.py serve` (REST/SSE
+- Fixture server: `python3 ../ios/scripts/session-lab.py serve` (REST/SSE
   on 127.0.0.1:4110, control page at http://127.0.0.1:4110, see its `scripts/SESSION_LAB.md`).
   From the emulator connect to `http://10.0.2.2:4110` via Enter a Server Manually (cleartext
   is allowed for 10.0.2.2/localhost in debug builds only). Stop servers you start.
@@ -237,7 +254,7 @@ Add a new library only with a one-line justification here.
 
 ## Tests
 
-- Port the iOS unit tests (`/Users/vogel/dev/opencode-ios/OpenCodeTests/`) into each module's
+- Port the iOS unit tests (`../ios/OpenCodeTests/`) into each module's
   `src/test` (JVM, exhaustive `TestStore` like iOS's `TestStore`), keeping iOS test names so the
   suites diff side by side. When a ported test fails, work out whether the code is wrong or
   Android differs on purpose; for a deliberate difference, change or delete the test and note

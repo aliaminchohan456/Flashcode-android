@@ -22,6 +22,12 @@
     <string name="drawer_new_session">Nýggj setan</string>
     <string name="drawer_start_voice_call_description">Byrja røddarsamrøðu</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Setur</string>
+    <string name="drawer_shortcut_search">Leita eftir setum</string>
+    <string name="drawer_shortcut_previous">Fyrra seta</string>
+    <string name="drawer_shortcut_next">Næsta seta</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Í arkivi</string>
     <string name="drawer_archived_search_placeholder">Leita í arkivinum</string>
@@ -38,7 +44,6 @@
     <string name="drawer_mark_as_unread">Merk sum ólisið</string>
     <string name="drawer_mute">Sløkk fráboðanir</string>
     <string name="drawer_unmute">Tendra fráboðanir</string>
-    <string name="drawer_hide">Goym</string>
     <string name="drawer_unhide">Vís aftur</string>
     <string name="drawer_move_up">Flyt upp</string>
     <string name="drawer_move_down">Flyt niður</string>
@@ -46,6 +51,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Festar</string>
     <string name="drawer_section_recents">Nýliga brúkt</string>
+    <string name="drawer_section_open">Opið</string>
+    <string name="drawer_section_today">Í dag</string>
+    <string name="drawer_section_older">Eldri</string>
+    <string name="drawer_show_all">Vís øll</string>
+    <string name="drawer_all_projects">Allar verkætlanir</string>
+    <string name="drawer_new_session_in_project">Nýggj setan í %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d seta</item>
         <item quantity="other">%1$d setur</item>
@@ -81,6 +92,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Opna setur</string>
+    <string name="drawer_button_hide_sidebar_description">Goym síðukarmin</string>
+    <string name="drawer_button_show_sidebar_description">Vís síðukarmin</string>
     <string name="drawer_button_attention_state">Ein seta krevur tína luttøku</string>
     <string name="drawer_button_unread_state">Ólisnar setur</string>
 
@@ -129,8 +142,6 @@
     <string name="drawer_row_unsent_sending_state">Sendir</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Kundi ikki biðja um loyvi. Royn aftur.</string>
-    <string name="drawer_notifications_open_settings_error">Kundi ikki opna innstillingar. Opna Android-innstillingar og vel Fráboðanir → OpenCode.</string>
     <string name="drawer_delete_session_error">Kundi ikki strika „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Kundi ikki strika %1$d setu</item>
@@ -169,4 +180,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Hjálp mær at bøta um setuvísingina. Vís mær, hvat tú finnur, og greið frá broytingunum.</string>
     <string name="drawer_appearance_preview_assistant_text">Eg fann uppsetingarfeilin í `SessionView.swift`. Samrøðuteksturin og skriviteigurin deilast um tøku hæddina, so knappaborðið er ein góð roynd undir trýsti.</string>
+    <string name="drawer_appearance_preview_changes_heading">Hvat eg hevði broytt</string>
+    <string name="drawer_appearance_preview_change_composer">Halt skriviteigin oman fyri knappaborðið.</string>
+    <string name="drawer_appearance_preview_change_scroll">Varðveit rullustøðuna, meðan tekstur kemur.</string>
+    <string name="drawer_appearance_preview_change_tools">Ger **framgongd hjá tólum** lætta at yvirskoða.</string>
+    <string name="drawer_notifications_change_error">Kundi ikki broyta fráboðanir. Royn aftur.</string>
 </resources>

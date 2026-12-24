@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">გაშლილი</string>
     <string name="session_background_work_open_subagent_label">ქვეაგენტის სესიის გახსნა</string>
     <string name="session_background_work_show_shell_label">გარსის შედეგის ჩვენება</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">მიზნის ჩვენება</string>
+    <string name="session_goal_following">მიზანს მიჰყვება</string>
+    <string name="session_goal_paused">მიზანი შეჩერებულია</string>
+    <string name="session_goal_reached">მიზანი მიღწეულია</string>
+    <string name="session_goal_pause">პაუზა</string>
+    <string name="session_goal_resume">გაგრძელება</string>
+    <string name="session_goal_clear">გასუფთავება</string>
+    <string name="session_goal_command_failed">მიზნის განახლება ვერ მოხერხდა</string>
+    <string name="session_btw_show_label">გვერდითი კითხვების ჩვენება</string>
+    <string name="session_btw_summary">გვერდითი კითხვები</string>
+    <string name="session_btw_summary_answering">პასუხობს გვერდით კითხვას</string>
+    <string name="session_btw_summary_unread">ახალი პასუხი გვერდით კითხვაზე</string>
+    <string name="session_btw_summary_failed">გვერდით კითხვაზე პასუხის გაცემა ვერ მოხერხდა</string>
+    <string name="session_btw_show_answer">პასუხის ჩვენება</string>
+    <string name="session_btw_answering">პასუხობს</string>
+    <string name="session_btw_failed">ამ კითხვაზე პასუხის გაცემა ვერ მოხერხდა</string>
+    <string name="session_btw_empty">მოდელმა ტექსტის გარეშე უპასუხა.</string>
+    <string name="session_btw_copy">პასუხის კოპირება</string>
+    <string name="session_btw_forget">ამ კითხვის დავიწყება</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">თანდართული სურათი</string>
     <string name="session_visual_tool_image">ხელსაწყოს სურათი</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">ღირებულება</string>
     <string name="session_sheet_media">მედია</string>
     <string name="session_sheet_media_value">ფაილები და ბმულები</string>
-    <string name="session_always_notify">ყოველთვის შემატყობინე</string>
-    <string name="session_always_notify_message_phone">ამ ტელეფონზე შემატყობინე ყოველი პასუხის დასრულება, მაშინაც, თუ შეტყობინება აქედან არ გამიგზავნია.</string>
-    <string name="session_always_notify_message_tablet">ამ პლანშეტზე შემატყობინე ყოველი პასუხის დასრულება, მაშინაც, თუ შეტყობინება აქედან არ გამიგზავნია.</string>
     <string name="session_delete_session">სესიის წაშლა</string>
     <string name="session_rename_placeholder">სათაური</string>
     <string name="session_auto_rename">ავტომატური გადარქმევა</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">ფოტოს სრულ ეკრანზე გახსნა</string>
     <string name="session_attachment_image_description">სურათის დანართი %1$d</string>
     <string name="session_attachment_video_description">ვიდეოს დანართი %1$d</string>
+    <string name="session_attachment_video_file_description">ვიდეოს დანართი %1$s</string>
+    <string name="session_attachment_open_video_label">ვიდეოს დაკვრა სრულ ეკრანზე</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">თქვენი პასუხი</string>
     <string name="session_answer_own_type_label">აკრიფეთ ან უკარნახეთ თქვენი პასუხი</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">შეტყობინება</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">მთავარ სესიაზე დაბრუნება</string>
+    <string name="session_subagent_main_session">მთავარი სესია</string>
     <string name="session_header_open_from_catch_up_label">სესიის გახსნა და სიახლეების გაცნობიდან გასვლა</string>
     <string name="session_header_show_details_label">სესიის დეტალების ჩვენება</string>
     <string name="session_header_idle_description">უმოქმედოა</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">წინა შედეგის ჩატვირთვა</string>
     <string name="session_shell_output_unavailable_title">შედეგი მიუწვდომელია</string>
     <string name="session_shell_output_unavailable_message">სერვერზე ამ გარსის შედეგი აღარ არის.</string>
-    <string name="session_shell_no_output_yet_title">შედეგი ჯერ არ არის</string>
     <string name="session_shell_no_output_title">შედეგი არ არის</string>
-    <string name="session_shell_no_output_yet_message">ბრძანების შედეგი აქ გამოჩნდება შესრულებისას.</string>
+    <string name="session_shell_waiting_for_output">შედეგის მოლოდინში…</string>
     <string name="session_shell_status_stopping">ჩერდება…</string>
     <string name="session_shell_status_unavailable">მიუწვდომელია</string>
     <string name="session_shell_status_interrupted">შეწყვეტილია</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">სესიის განშტოება ვერ მოხერხდა</string>
     <string name="session_sheet_save_export_failed">ექსპორტის შენახვა ვერ მოხერხდა</string>
     <string name="session_sheet_export_failed_title">სესიის ექსპორტი ვერ მოხერხდა</string>
-    <string name="session_sheet_notifications_off_message">ჯერ პარამეტრებში ჩართეთ შეტყობინებები.</string>
-    <string name="session_sheet_always_notify_on_failed_title">„ყოველთვის შემატყობინე“ ვერ ჩაირთო</string>
-    <string name="session_sheet_always_notify_off_failed_title">„ყოველთვის შემატყობინე“ ვერ გამოირთო</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">სერვერს ფაილების მხარდაჭერა არ აქვს</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">რას აკეთებს ეს პროექტი?</string>
     <string name="session_starter_code_tour">მოკლედ გამაცანი კოდი</string>
     <string name="session_starter_recent_changes">რა შეიცვალა აქ ბოლო დროს?</string>
+    <string name="session_starter_get_set_up">დამეხმარე OpenCode-ის გამართვაში</string>
+    <string name="session_starter_what_can_you_do">რით შეგიძლია დამეხმარო?</string>
+    <string name="session_starter_organize_plan">დამეხმარე სიის ან გეგმის დალაგებაში</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">შედეგის განახლება ვერ მოხერხდა</string>

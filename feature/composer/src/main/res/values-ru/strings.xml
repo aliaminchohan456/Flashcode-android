@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Переносить строки</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Больше не спрашивать для</string>
     <string name="composer_request_always_allow">Разрешить всегда</string>
 
     <!-- Queued messages -->
@@ -84,7 +83,6 @@
     <string name="composer_request_summary_hide_action">Скрыть подробности</string>
     <string name="composer_request_summary_show_command_action">Показать команду целиком</string>
     <string name="composer_request_summary_show_details_action">Показать все подробности</string>
-    <string name="composer_request_show_scope_action">Показать, для чего больше не спрашивать</string>
     <string name="composer_request_allow_once">Разрешить один раз</string>
     <string name="composer_request_sending_description">Отправка</string>
 
@@ -169,10 +167,13 @@
     <string name="composer_autocomplete_skill">Навык</string>
     <string name="composer_autocomplete_subagent">Субагент</string>
     <string name="composer_autocomplete_command">Команда</string>
+    <string name="composer_autocomplete_btw">Задать попутный вопрос</string>
+    <string name="composer_autocomplete_connect">Подключить провайдера</string>
     <string name="composer_autocomplete_no_matches">Нет совпадений для «%1$s»</string>
     <string name="composer_autocomplete_skill_description">Навык, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Субагент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Папка, %1$s</string>
     <string name="composer_autocomplete_session_description">Сессия, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Команда, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Команда, %1$s, %2$s</string>
@@ -193,8 +194,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Загрузка, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Добавлено: %1$s</string>
-    <string name="composer_diff_removed_description">Удалено: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не удалось закрыть запрос</string>
     <string name="composer_request_answer_failed">Не удалось отправить ответ</string>

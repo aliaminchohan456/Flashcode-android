@@ -51,6 +51,7 @@
     <!-- File viewer -->
     <string name="media_file_show_preview_description">プレビューを表示</string>
     <string name="media_file_show_source_description">ソースを表示</string>
+    <string name="media_file_markdown_too_large">ソースを表示中：このファイルは大きすぎるか複雑なためプレビューできません</string>
     <string name="media_file_unwrap_lines_description">行を折り返さない</string>
     <string name="media_file_wrap_lines_description">行を折り返す</string>
     <string name="media_file_start_pip_description">ピクチャーインピクチャーを開始</string>
@@ -59,6 +60,9 @@
     <string name="media_file_share_downloading_description">共有用にダウンロード中</string>
     <string name="media_file_confirm_large_message">このファイルのサイズは%1$sです。ダウンロードしてこの端末で表示しますか？</string>
     <string name="media_file_download">ダウンロード</string>
+    <string name="media_file_save_to_downloads">ダウンロードに保存</string>
+    <string name="media_file_saved_to_downloads">ダウンロードに保存しました</string>
+    <string name="media_file_save_failed">ファイルをダウンロードに保存できませんでした。</string>
     <string name="media_file_open_in_another_app">別のアプリで開く</string>
     <string name="media_file_no_app_message">このファイルを開けるアプリが端末にありません。共有して保存するか、別の場所に送信してください。</string>
     <string name="media_file_pdf_page_description">%2$dページ中%1$dページ目</string>
@@ -192,4 +196,11 @@
     <string name="media_mermaid_type_radar">レーダーチャート</string>
     <string name="media_mermaid_type_treemap">ツリーマップ</string>
     <string name="media_viewer_page_counter">%1$d / %2$d</string>
+    <string name="media_diff_added_description">追加: %1$s</string>
+    <string name="media_diff_removed_description">削除: %1$s</string>
+
+    <!-- MCP App: a view an MCP server's tool draws under its call in the transcript. %1$s is the MCP server's name -->
+    <string name="media_mcp_app_title">%1$sのアプリ</string>
+    <string name="media_mcp_app_loading">アプリを読み込み中</string>
+    <string name="media_mcp_app_failed">%1$sのアプリを表示できませんでした</string>
 </resources>

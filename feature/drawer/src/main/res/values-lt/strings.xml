@@ -24,6 +24,12 @@
     <string name="drawer_new_session">Naujas seansas</string>
     <string name="drawer_start_voice_call_description">Pradėti balso skambutį</string>
 
+    <!-- Keyboard shortcuts -->
+    <string name="drawer_shortcuts_title">Seansai</string>
+    <string name="drawer_shortcut_search">Ieškoti seansų</string>
+    <string name="drawer_shortcut_previous">Ankstesnis seansas</string>
+    <string name="drawer_shortcut_next">Kitas seansas</string>
+
     <!-- Archived page -->
     <string name="drawer_archived">Suarchyvuoti</string>
     <string name="drawer_archived_search_placeholder">Ieškoti archyve</string>
@@ -40,7 +46,6 @@
     <string name="drawer_mark_as_unread">Pažymėti kaip neperskaitytą</string>
     <string name="drawer_mute">Nutildyti</string>
     <string name="drawer_unmute">Įjungti garsą</string>
-    <string name="drawer_hide">Slėpti</string>
     <string name="drawer_unhide">Rodyti</string>
     <string name="drawer_move_up">Perkelti aukštyn</string>
     <string name="drawer_move_down">Perkelti žemyn</string>
@@ -48,6 +53,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Prisegti</string>
     <string name="drawer_section_recents">Naujausi</string>
+    <string name="drawer_section_open">Atviri</string>
+    <string name="drawer_section_today">Šiandien</string>
+    <string name="drawer_section_older">Senesni</string>
+    <string name="drawer_show_all">Rodyti viską</string>
+    <string name="drawer_all_projects">Visi projektai</string>
+    <string name="drawer_new_session_in_project">Naujas seansas projekte %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d seansas</item>
         <item quantity="few">%1$d seansai</item>
@@ -89,6 +100,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atidaryti seansus</string>
+    <string name="drawer_button_hide_sidebar_description">Slėpti šoninį skydelį</string>
+    <string name="drawer_button_show_sidebar_description">Rodyti šoninį skydelį</string>
     <string name="drawer_button_attention_state">Seansui reikia jūsų atsakymo</string>
     <string name="drawer_button_unread_state">Neperskaityti seansai</string>
 
@@ -137,8 +150,6 @@
     <string name="drawer_row_unsent_sending_state">Siunčiama</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Nepavyko paprašyti leidimo. Bandykite dar kartą.</string>
-    <string name="drawer_notifications_open_settings_error">Nepavyko atidaryti nustatymų. Atidarykite Android nustatymus ir pasirinkite Pranešimai → OpenCode.</string>
     <string name="drawer_delete_session_error">Nepavyko ištrinti „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepavyko ištrinti %1$d seanso</item>
@@ -189,4 +200,9 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Padėk patobulinti seanso ekraną. Parodyk, ką rasi, ir paaiškink pakeitimus.</string>
     <string name="drawer_appearance_preview_assistant_text">Faile `SessionView.swift` radau išdėstymo problemą. Pokalbio išrašas ir rašymo laukas dalijasi turima vieta pagal aukštį, tad klaviatūra padeda patikrinti, kaip jie telpa, kai vietos mažai.</string>
+    <string name="drawer_appearance_preview_changes_heading">Ką pakeisčiau</string>
+    <string name="drawer_appearance_preview_change_composer">Laikyti rašymo lauką virš klaviatūros.</string>
+    <string name="drawer_appearance_preview_change_scroll">Išlaikyti slinkimo padėtį atsirandant tekstui.</string>
+    <string name="drawer_appearance_preview_change_tools">Padaryti **įrankių eigą** lengvai peržvelgiamą.</string>
+    <string name="drawer_notifications_change_error">Nepavyko pakeisti pranešimų nustatymų. Bandykite dar kartą.</string>
 </resources>

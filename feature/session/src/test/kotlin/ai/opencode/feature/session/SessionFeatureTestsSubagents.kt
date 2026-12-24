@@ -5,6 +5,8 @@ import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.RequestDockFeature
@@ -60,6 +62,23 @@ class SessionFeatureTestsSubagents {
             delay(10)
         }
         return condition()
+    }
+
+    /** A subagent's session takes no prompts: Send keeps the draft and posts nothing. */
+    @Test fun aSubagentSessionSendsNoPrompt() = sessionTest { h ->
+        val posts = LockIsolated(emptyList<String>())
+        val session = testSession(id = "ses_child", parentID = "ses_parent", agent = "explore")
+        val state = h.makeState(session = session).withDraft("Also check iOS")
+        val store = h.store(state) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(sendPrompt = { _, _, _, _, _, messageID, _ -> posts.append(messageID) })
+        }
+        assertFalse(store.state.canSendPrompt)
+        store.send(Action.SendTapped)
+        settleEffects()
+        assertEquals("Also check iOS", store.state.draft)
+        assertTrue(store.state.optimisticPromptIDs.isEmpty())
+        assertEquals(emptyList<String>(), posts.value)
+        store.finish()
     }
 
     /**
@@ -225,6 +244,25 @@ class SessionFeatureTestsSubagents {
                 .withAnswerShownTarget(null)
         }
         store.receive(Action.PendingRequestsResponse(sessionID = root.id, result = Result.success(OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()))))
+    }
+
+    @Test fun autoAcceptAllowsAPermissionOnceWithoutDockingIt() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root", directory = "/tmp/demo")
+        val permission = OpenCodePermissionRequest(id = "per_1", sessionID = root.id, action = "shell", resources = listOf("git status"))
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, sessionID, requestID, reply, _ -> replies.append("$sessionID $requestID $reply") },
+            )
+        }
+
+        store.send(Action.PendingRequestsResponse(sessionID = root.id, result = Result.success(OpenCodePendingRequests(permissions = listOf(permission), forms = emptyList())))) {
+            it.withRequestArrivalsAreLive(true)
+        }
+        store.finish()
+        assertEquals(listOf("ses_root per_1 Once"), replies.value)
+        assertFalse(store.state.hasPendingRequests)
     }
 
     @Test fun formsInitializeDefaultsAndSubmitActiveAnswers() = sessionTest { h ->

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Мөр шилжүүлэх</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Дахин асуухгүй зүйлс</string>
     <string name="composer_request_always_allow">Үргэлж зөвшөөрөх</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Дэлгэрэнгүйг нуух</string>
     <string name="composer_request_summary_show_command_action">Тушаалыг бүтнээр нь харуулах</string>
     <string name="composer_request_summary_show_details_action">Дэлгэрэнгүйг бүрэн харуулах</string>
-    <string name="composer_request_show_scope_action">Юуг дахин асуухгүйг харуулах</string>
     <string name="composer_request_allow_once">Нэг удаа зөвшөөрнө үү</string>
     <string name="composer_request_sending_description">Илгээж байна</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Ур чадвар</string>
     <string name="composer_autocomplete_subagent">Дэд агент</string>
     <string name="composer_autocomplete_command">Тушаал</string>
+    <string name="composer_autocomplete_btw">Тусдаа асуулт асуух</string>
+    <string name="composer_autocomplete_connect">Үйлчилгээ үзүүлэгч холбох</string>
     <string name="composer_autocomplete_no_matches">“%1$s”-д тохирох зүйл алга</string>
     <string name="composer_autocomplete_skill_description">Ур чадвар, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Дэд агент, %1$s</string>
     <string name="composer_autocomplete_file_description">Файл, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Фолдер, %1$s</string>
     <string name="composer_autocomplete_session_description">Сесс, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Тушаал, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Тушаал, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Байршуулж байна, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Нэмсэн: %1$s</string>
-    <string name="composer_diff_removed_description">Устгасан: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Хүсэлтийг хааж чадсангүй</string>
     <string name="composer_request_answer_failed">Хариулт илгээж чадсангүй</string>

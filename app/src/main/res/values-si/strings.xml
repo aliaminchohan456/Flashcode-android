@@ -10,20 +10,9 @@
     <string name="app_servers_title">සේවාදායකයන්</string>
     <string name="app_servers_back_description">%1$s වෙත ආපසු</string>
     <string name="app_server_fallback_name">සේවාදායකය</string>
-    <string name="app_connection_intro_new">ඔබේ %1$s එකෙන් කේත ලිවීමේ සැසි දිගටම කරගෙන යන්න.</string>
     <string name="app_connection_intro_returning">නැවැත්වූ තැනින් දිගටම කරගෙන යන්න, නැත්නම් වෙනත් පරිගණකයක් යුගල කරන්න.</string>
     <string name="app_connection_enter_manually">සේවාදායකයක් අතින් ඇතුළත් කරන්න</string>
     <string name="app_connection_scan_pairing_code">යුගල කිරීමේ කේතය පරිලෝකනය කරන්න</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">ඔබේ පරිගණකයේ OpenCode විවෘත කර සැකසීම් → යුගල කිරීම වෙත යන්න, නැත්නම් පර්යන්තයක opencode pair --remote ධාවනය කරන්න. ඉන්පසු මෙම %1$s එකෙන් කේතය පරිලෝකනය කරන්න.</string>
-    <string name="app_setup_install_title">තවම OpenCode නැද්ද?</string>
-    <string name="app_setup_other_ways_to_install">ස්ථාපනය කළ හැකි වෙනත් ක්‍රම</string>
-    <string name="app_setup_terminal_title">නැත්නම් මෙය පර්යන්තයක ධාවනය කරන්න</string>
-    <string name="app_setup_terminal_detail">එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>
-    <string name="app_setup_paste_prompt">නැත්නම් එයින් පෙන්වන සබැඳිය පිටපත් කර, ඉන්පසු</string>
-    <string name="app_setup_paste">අලවන්න</string>
-    <string name="app_setup_copy_command_description">%1$s පිටපත් කරන්න</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">සම්බන්ධ වෙමින්</string>
@@ -86,6 +75,12 @@
     <string name="app_error_title_pair">යුගල කිරීමට නොහැකි විය</string>
     <string name="app_error_title_load_sessions">සැසි පූරණය කිරීමට නොහැකි විය</string>
     <string name="app_error_title_connect">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">සේවාදායකය</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">නම</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->
@@ -96,9 +91,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s වෙත සම්බන්ධ වුණා</string>
-    <string name="app_pairing_invalid_code">එය OpenCode යුගල කිරීමේ කේතයක් නොවේ. ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කර, එහි QR කේතය පරිලෝකනය කරන්න හෝ එය පෙන්වන සබැඳිය අලවන්න.</string>
+    <string name="app_pairing_invalid_code">එය OpenCode යුගල කිරීමේ කේතයක් නොවේ. OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම විවෘත කරන්න හෝ opencode pair --remote ධාවනය කරන්න, ඉන්පසු QR කේතය පරිලෝකනය කරන්න හෝ සබැඳිය අලවන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
-    <string name="app_pairing_loopback">එම සේවාදායකය සම්බන්ධතා භාරගන්නේ localhost හරහා පමණක් නිසා මේ %1$s වෙතින් එයට සම්බන්ධ විය නොහැකියි. ඒ වෙනුවට ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කරන්න. එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>
+    <string name="app_pairing_loopback">එම සේවාදායකය localhost මත පමණක් සවන් දෙන නිසා, මෙම %1$s වෙතින් එයට ළඟා විය නොහැක. ඕනෑම ජාලයකින් සම්බන්ධ වීමට OpenCode ඩෙස්ක්ටොප් හි සැකසීම් › යුගල කිරීම විවෘත කරන්න හෝ opencode pair --remote ධාවනය කරන්න.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ඔබ බෙදාගත් සේවාදායකය තවදුරටත් මෙම උපාංගයේ සුරැකී නැහැ. නැවත එයට සම්බන්ධ වී, යළි බෙදාගන්න.</string>

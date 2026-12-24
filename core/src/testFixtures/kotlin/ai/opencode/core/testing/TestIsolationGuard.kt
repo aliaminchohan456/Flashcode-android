@@ -213,11 +213,14 @@ object TestIsolationGuard {
         sharedProbe("Shared.appTheme", ThemeSharedKeys.appTheme, "System"),
         sharedProbe("Shared.appearanceColorScheme", ThemeSharedKeys.appearanceColorScheme, "System"),
         sharedProbe("Shared.returnKeySends", SharedKeys.returnKeySends, "false"),
+        sharedProbe("Shared.showThinking", SharedKeys.showThinking, "false"),
+        sharedProbe("Shared.transcriptVerbosity", SharedKeys.transcriptVerbosity, "Low"),
         sharedProbe("Shared.developerMode", SharedKeys.developerMode, "false"),
         sharedProbe("Shared.voiceDemoMode", SharedKeys.voiceDemoMode, "false"),
         sharedProbe("Shared.voiceModeEnabled", SharedKeys.voiceModeEnabled, "false"),
         sharedProbe("Shared.raiseToTalk", SharedKeys.raiseToTalk, "false"),
         sharedProbe("Shared.defaultAgentID", SharedKeys.defaultAgentID, ""),
+        sharedProbe("Shared.newSessionStart", SharedKeys.newSessionStart, "DefaultDirectory"),
     )
 }
 

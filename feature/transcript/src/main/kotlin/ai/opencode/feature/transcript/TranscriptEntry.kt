@@ -5,6 +5,7 @@ import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.server.model.AgentFileReference
 import ai.opencode.server.model.OpenCodeImageAttachment
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeQueuedInput
 import ai.opencode.server.model.OpenCodeToolCall
@@ -69,7 +70,7 @@ sealed interface TranscriptEntry {
             is ReplyEnd -> emptyList()
         }
 
-    private val toolCalls: List<OpenCodeToolCall>
+    val toolCalls: List<OpenCodeToolCall>
         get() = when (this) {
             is Single -> listOfNotNull((item as? OpenCodeTranscriptItem.Tool)?.call)
             is ToolGroup -> tools.mapNotNull { (it as? OpenCodeTranscriptItem.Tool)?.call }
@@ -106,10 +107,23 @@ sealed interface TranscriptEntry {
                     emptyList()
                 }
             }
-            is ToolGroup -> tools.mapNotNull { item ->
-                val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: return@mapNotNull null
-                if (call.name != "subagent" && call.name != "task") return@mapNotNull null
-                call.metadata["sessionID"]?.string
+            // Snapshot construction only needs IDs, not every script's arguments and file rows.
+            is ToolGroup -> buildList {
+                for (item in tools) {
+                    val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: continue
+                    when (call.name) {
+                        "task", "subagent" -> call.metadata["sessionID"]?.string?.let { add(it) }
+                        "execute" -> {
+                            val nested = (call.metadata["toolCalls"] as? OpenCodeJSONValue.Array)?.values ?: continue
+                            for (value in nested) {
+                                val row = value.obj ?: continue
+                                when (row["tool"]?.string) {
+                                    "agent", "task", "subagent" -> row["metadata"]?.obj?.get("sessionID")?.string?.let { add(it) }
+                                }
+                            }
+                        }
+                    }
+                }
             }
             else -> emptyList()
         }
@@ -146,6 +160,7 @@ sealed interface TranscriptEntry {
                     // A time sits close over the message it dates.
                     is OpenCodeTranscriptItem.Info if item.id.startsWith(TranscriptTimeStamps.PREFIX) ->
                         RowInsets(section, TranscriptMetrics.compact)
+                    is OpenCodeTranscriptItem.Notice if item.goal != null -> RowInsets(turn, turn)
                     else -> RowInsets(flow, flow)
                 }
                 is ToolGroup -> RowInsets(flow, flow)
@@ -248,7 +263,14 @@ sealed interface TranscriptEntry {
                         flush()
                         entries += Single(item)
                     }
-                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice -> append(item, Run.Tools)
+                    is OpenCodeTranscriptItem.Notice if item.goal != null -> {
+                        endReply()
+                        turnHasRunError = false
+                        flush()
+                        entries += Single(item)
+                    }
+                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice, is OpenCodeTranscriptItem.Reasoning ->
+                        append(item, Run.Tools)
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> {
                         endReply()
                         turnHasRunError = false
@@ -295,7 +317,9 @@ sealed interface TranscriptEntry {
             fun kind(item: OpenCodeTranscriptItem): String = when {
                 item is OpenCodeTranscriptItem.Tool && isPendingQuestion(item) ->
                     if (isRunningOrStreaming(item.call)) "passes" else "breaks"
-                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice -> "run:tools"
+                item is OpenCodeTranscriptItem.Notice && item.goal != null -> "breaks"
+                item is OpenCodeTranscriptItem.Tool || item is OpenCodeTranscriptItem.Notice ||
+                    item is OpenCodeTranscriptItem.Reasoning -> "run:tools"
                 item is OpenCodeTranscriptItem.UserText || item is OpenCodeTranscriptItem.UserImages ||
                     item is OpenCodeTranscriptItem.UserFiles -> "run:user:${promptID(item) ?: item.id}"
                 item is OpenCodeTranscriptItem.SendFailure || item is OpenCodeTranscriptItem.RunRetry -> "passes"

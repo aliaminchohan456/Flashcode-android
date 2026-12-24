@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Տողադարձել</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Այլևս չի հարցնի հետևյալի համար</string>
     <string name="composer_request_always_allow">Թույլատրել միշտ</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Թաքցնել մանրամասները</string>
     <string name="composer_request_summary_show_command_action">Ցույց տալ ամբողջ հրամանը</string>
     <string name="composer_request_summary_show_details_action">Ցույց տալ բոլոր մանրամասները</string>
-    <string name="composer_request_show_scope_action">Ցույց տալ՝ ինչի համար այլևս չի հարցնի</string>
     <string name="composer_request_allow_once">Թույլատրել մեկ անգամ</string>
     <string name="composer_request_sending_description">Ուղարկվում է</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Հմտություն</string>
     <string name="composer_autocomplete_subagent">Ենթագործակալ</string>
     <string name="composer_autocomplete_command">Հրաման</string>
+    <string name="composer_autocomplete_btw">Կողմնակի հարց տալ</string>
+    <string name="composer_autocomplete_connect">Միացնել մատակարար</string>
     <string name="composer_autocomplete_no_matches">«%1$s»-ի համար համընկնումներ չկան</string>
     <string name="composer_autocomplete_skill_description">Հմտություն, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Ենթագործակալ, %1$s</string>
     <string name="composer_autocomplete_file_description">Ֆայլ, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Թղթապանակ, %1$s</string>
     <string name="composer_autocomplete_session_description">Նիստ, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Հրաման, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Հրաման, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Վերբեռնվում է, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Ավելացված է՝ %1$s</string>
-    <string name="composer_diff_removed_description">Հեռացված է՝ %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Չհաջողվեց փակել հարցումը</string>
     <string name="composer_request_answer_failed">Չհաջողվեց ուղարկել պատասխանը</string>

@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Laužyti eilutes</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Daugiau neklaus dėl</string>
     <string name="composer_request_always_allow">Leiskite visada</string>
 
     <!-- Queued messages -->
@@ -84,7 +83,6 @@
     <string name="composer_request_summary_hide_action">Slėpti išsamią informaciją</string>
     <string name="composer_request_summary_show_command_action">Rodyti visą komandą</string>
     <string name="composer_request_summary_show_details_action">Rodyti visą informaciją</string>
-    <string name="composer_request_show_scope_action">Rodyti, dėl ko daugiau neklaus</string>
     <string name="composer_request_allow_once">Leisti vieną kartą</string>
     <string name="composer_request_sending_description">Siunčiama</string>
 
@@ -169,10 +167,13 @@
     <string name="composer_autocomplete_skill">Įgūdis</string>
     <string name="composer_autocomplete_subagent">Subagentas</string>
     <string name="composer_autocomplete_command">Komanda</string>
+    <string name="composer_autocomplete_btw">Užduoti šalutinį klausimą</string>
+    <string name="composer_autocomplete_connect">Prijungti teikėją</string>
     <string name="composer_autocomplete_no_matches">Jokių atitikmenų pagal „%1$s“</string>
     <string name="composer_autocomplete_skill_description">Įgūdis, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagentas, %1$s</string>
     <string name="composer_autocomplete_file_description">Failas, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Aplankas, %1$s</string>
     <string name="composer_autocomplete_session_description">Seansas, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Komanda, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Komanda, %1$s, %2$s</string>
@@ -193,8 +194,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Įkeliama, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Pridėta: %1$s</string>
-    <string name="composer_diff_removed_description">Pašalinta: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>

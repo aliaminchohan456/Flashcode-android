@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Laajennettu</string>
     <string name="session_background_work_open_subagent_label">Avaa aliagentin istunto</string>
     <string name="session_background_work_show_shell_label">Näytä komentotulkin tuloste</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Näytä tavoite</string>
+    <string name="session_goal_following">Seurataan tavoitetta</string>
+    <string name="session_goal_paused">Tavoite keskeytetty</string>
+    <string name="session_goal_reached">Tavoite saavutettu</string>
+    <string name="session_goal_pause">Keskeytä</string>
+    <string name="session_goal_resume">Jatka</string>
+    <string name="session_goal_clear">Tyhjennä</string>
+    <string name="session_goal_command_failed">Tavoitteen päivittäminen epäonnistui</string>
+    <string name="session_btw_show_label">Näytä sivukysymykset</string>
+    <string name="session_btw_summary">Sivukysymykset</string>
+    <string name="session_btw_summary_answering">Vastataan sivukysymykseen</string>
+    <string name="session_btw_summary_unread">Uusi vastaus sivukysymykseen</string>
+    <string name="session_btw_summary_failed">Sivukysymykseen ei voitu vastata</string>
+    <string name="session_btw_show_answer">Näytä vastaus</string>
+    <string name="session_btw_answering">Vastataan</string>
+    <string name="session_btw_failed">Tähän kysymykseen ei voitu vastata</string>
+    <string name="session_btw_empty">Malli vastasi ilman tekstiä.</string>
+    <string name="session_btw_copy">Kopioi vastaus</string>
+    <string name="session_btw_forget">Unohda tämä kysymys</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Liitetty kuva</string>
     <string name="session_visual_tool_image">Työkalun kuva</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Kustannus</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Tiedostot ja linkit</string>
-    <string name="session_always_notify">Ilmoita aina</string>
-    <string name="session_always_notify_message_phone">Ilmoita tähän puhelimeen aina, kun vastaus valmistuu, myös muualla lähetettyihin viesteihin.</string>
-    <string name="session_always_notify_message_tablet">Ilmoita tähän tablettiin aina, kun vastaus valmistuu, myös muualla lähetettyihin viesteihin.</string>
     <string name="session_delete_session">Poista istunto</string>
     <string name="session_rename_placeholder">Otsikko</string>
     <string name="session_auto_rename">Nimeä automaattisesti</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Avaa valokuva koko näytölle</string>
     <string name="session_attachment_image_description">Kuvaliite %1$d</string>
     <string name="session_attachment_video_description">Videoliite %1$d</string>
+    <string name="session_attachment_video_file_description">Videoliite %1$s</string>
+    <string name="session_attachment_open_video_label">Toista video koko näytössä</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Oma vastauksesi</string>
     <string name="session_answer_own_type_label">Kirjoita tai sanele oma vastauksesi</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">Viesti</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Takaisin pääistuntoon</string>
+    <string name="session_subagent_main_session">Pääistunto</string>
     <string name="session_header_open_from_catch_up_label">Avaa istunto ja lopeta läpikäynti</string>
     <string name="session_header_show_details_label">Näytä istunnon tiedot</string>
     <string name="session_header_idle_description">Toimeton</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">Lataa aiemmat</string>
     <string name="session_shell_output_unavailable_title">Tuloste ei ole saatavilla</string>
     <string name="session_shell_output_unavailable_message">Palvelimella ei enää ole tämän komentotulkin tulostetta.</string>
-    <string name="session_shell_no_output_yet_title">Ei vielä tulostetta</string>
     <string name="session_shell_no_output_title">Ei tulostetta</string>
-    <string name="session_shell_no_output_yet_message">Tuloste näkyy tässä sitä mukaa kuin komento tuottaa sitä.</string>
+    <string name="session_shell_waiting_for_output">Odotetaan tulostetta…</string>
     <string name="session_shell_status_stopping">Pysäytetään…</string>
     <string name="session_shell_status_unavailable">Ei saatavilla</string>
     <string name="session_shell_status_interrupted">Keskeytetty</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">Istunnon haarautus epäonnistui</string>
     <string name="session_sheet_save_export_failed">Viennin tallentaminen epäonnistui</string>
     <string name="session_sheet_export_failed_title">Istunnon vienti epäonnistui</string>
-    <string name="session_sheet_notifications_off_message">Ota ilmoitukset ensin käyttöön asetuksista.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Ilmoita aina -asetuksen käyttöönotto epäonnistui</string>
-    <string name="session_sheet_always_notify_off_failed_title">Ilmoita aina -asetuksen poisto käytöstä epäonnistui</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Palvelin ei tue tiedostoja</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">Mitä tämä projekti tekee?</string>
     <string name="session_starter_code_tour">Esittele koodi lyhyesti</string>
     <string name="session_starter_recent_changes">Mitä täällä on viime aikoina muutettu?</string>
+    <string name="session_starter_get_set_up">Auta ottamaan OpenCode käyttöön</string>
+    <string name="session_starter_what_can_you_do">Missä voit auttaa minua?</string>
+    <string name="session_starter_organize_plan">Auta jäsentämään lista tai suunnitelma</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Tulosteen päivitys epäonnistui</string>

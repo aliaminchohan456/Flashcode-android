@@ -41,7 +41,6 @@
     <string name="composer_pasted_text_wrap_description">Sortördelés</string>
 
     <!-- Permission request -->
-    <string name="composer_request_scope_title">Ezekhez nem kér újra engedélyt</string>
     <string name="composer_request_always_allow">Mindig engedje meg</string>
 
     <!-- Queued messages -->
@@ -80,7 +79,6 @@
     <string name="composer_request_summary_hide_action">Részletek elrejtése</string>
     <string name="composer_request_summary_show_command_action">Teljes parancs megjelenítése</string>
     <string name="composer_request_summary_show_details_action">Összes részlet megjelenítése</string>
-    <string name="composer_request_show_scope_action">Engedélykérés alóli kivételek megjelenítése</string>
     <string name="composer_request_allow_once">Engedje meg egyszer</string>
     <string name="composer_request_sending_description">Küldés</string>
 
@@ -163,10 +161,13 @@
     <string name="composer_autocomplete_skill">Képesség</string>
     <string name="composer_autocomplete_subagent">Alügynök</string>
     <string name="composer_autocomplete_command">Parancs</string>
+    <string name="composer_autocomplete_btw">Mellékkérdés feltevése</string>
+    <string name="composer_autocomplete_connect">Szolgáltató csatlakoztatása</string>
     <string name="composer_autocomplete_no_matches">Nincs egyezés erre: „%1$s”</string>
     <string name="composer_autocomplete_skill_description">Képesség, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Alügynök, %1$s</string>
     <string name="composer_autocomplete_file_description">Fájl, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">Mappa, %1$s</string>
     <string name="composer_autocomplete_session_description">Munkamenet, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Parancs, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Parancs, %1$s, %2$s</string>
@@ -187,8 +188,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Feltöltés, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">Hozzáadva: %1$s</string>
-    <string name="composer_diff_removed_description">Eltávolítva: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nem sikerült elvetni a kérést</string>
     <string name="composer_request_answer_failed">Nem sikerült elküldeni a választ</string>

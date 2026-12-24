@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Utfälld</string>
     <string name="session_background_work_open_subagent_label">Öppna underagentens session</string>
     <string name="session_background_work_show_shell_label">Visa skalets utdata</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Visa målet</string>
+    <string name="session_goal_following">Följer målet</string>
+    <string name="session_goal_paused">Målet pausat</string>
+    <string name="session_goal_reached">Målet nått</string>
+    <string name="session_goal_pause">Pausa</string>
+    <string name="session_goal_resume">Återuppta</string>
+    <string name="session_goal_clear">Rensa</string>
+    <string name="session_goal_command_failed">Kunde inte uppdatera målet</string>
+    <string name="session_btw_show_label">Visa sidofrågor</string>
+    <string name="session_btw_summary">Sidofrågor</string>
+    <string name="session_btw_summary_answering">Svarar på en sidofråga</string>
+    <string name="session_btw_summary_unread">Nytt svar på en sidofråga</string>
+    <string name="session_btw_summary_failed">Kunde inte svara på en sidofråga</string>
+    <string name="session_btw_show_answer">Visa svaret</string>
+    <string name="session_btw_answering">Svarar</string>
+    <string name="session_btw_failed">Kunde inte svara på den frågan</string>
+    <string name="session_btw_empty">Modellen svarade utan text.</string>
+    <string name="session_btw_copy">Kopiera svaret</string>
+    <string name="session_btw_forget">Glöm den här frågan</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Bifogad bild</string>
     <string name="session_visual_tool_image">Verktygsbild</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Kostnad</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Filer och länkar</string>
-    <string name="session_always_notify">Meddela alltid</string>
-    <string name="session_always_notify_message_phone">Meddela den här telefonen när ett svar är klart, även om meddelandet skickades från en annan enhet.</string>
-    <string name="session_always_notify_message_tablet">Meddela den här surfplattan när ett svar är klart, även om meddelandet skickades från en annan enhet.</string>
     <string name="session_delete_session">Ta bort session</string>
     <string name="session_rename_placeholder">Titel</string>
     <string name="session_auto_rename">Byt namn automatiskt</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Öppna fotot i helskärm</string>
     <string name="session_attachment_image_description">Bildbilaga %1$d</string>
     <string name="session_attachment_video_description">Videobilaga %1$d</string>
+    <string name="session_attachment_video_file_description">Videobilaga %1$s</string>
+    <string name="session_attachment_open_video_label">Spela upp videon i helskärm</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ditt eget svar</string>
     <string name="session_answer_own_type_label">Skriv eller diktera ditt eget svar</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">Meddelande</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
+    <string name="session_subagent_main_session">Huvudsession</string>
     <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
     <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
     <string name="session_header_idle_description">Inaktiv</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">Ladda tidigare</string>
     <string name="session_shell_output_unavailable_title">Utdata saknas</string>
     <string name="session_shell_output_unavailable_message">Servern har inte längre kvar skalets utdata.</string>
-    <string name="session_shell_no_output_yet_title">Inga utdata än</string>
     <string name="session_shell_no_output_title">Inga utdata</string>
-    <string name="session_shell_no_output_yet_message">Utdata visas här när kommandot skriver dem.</string>
+    <string name="session_shell_waiting_for_output">Väntar på utdata…</string>
     <string name="session_shell_status_stopping">Stoppar…</string>
     <string name="session_shell_status_unavailable">Inte tillgänglig</string>
     <string name="session_shell_status_interrupted">Avbruten</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">Kunde inte förgrena sessionen</string>
     <string name="session_sheet_save_export_failed">Kunde inte spara exporten</string>
     <string name="session_sheet_export_failed_title">Kunde inte exportera sessionen</string>
-    <string name="session_sheet_notifications_off_message">Slå först på aviseringar i inställningarna.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Kunde inte slå på Meddela alltid</string>
-    <string name="session_sheet_always_notify_off_failed_title">Kunde inte slå av Meddela alltid</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Servern stöder inte filer</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">Vad gör det här projektet?</string>
     <string name="session_starter_code_tour">Ge mig en snabb genomgång av koden</string>
     <string name="session_starter_recent_changes">Vad har ändrats här på sistone?</string>
+    <string name="session_starter_get_set_up">Hjälp mig komma igång med OpenCode</string>
+    <string name="session_starter_what_can_you_do">Vad kan du hjälpa mig med?</string>
+    <string name="session_starter_organize_plan">Hjälp mig organisera en lista eller plan</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunde inte uppdatera utdata</string>

@@ -24,8 +24,11 @@ import android.content.pm.PackageManager
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CompletableDeferred
 import android.os.Bundle
+import android.os.Process
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.KeyboardShortcutGroup
+import android.view.Menu
 import android.view.ViewGroup
 import android.view.Window
 import androidx.activity.ComponentActivity
@@ -40,6 +43,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.lifecycleScope
 import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.drawer.SessionKeyboardShortcutHandler
+import ai.opencode.feature.drawer.SessionKeyboardShortcutHost
 import ai.opencode.feature.system.SessionWindowTarget
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -49,7 +54,7 @@ import kotlinx.coroutines.launch
  * The app's window. Its [Store] lives in a retained [RootStore] so configuration changes keep state
  * and in-flight effects. [route] turns intents into [AppFeature.Action]s.
  */
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), SessionKeyboardShortcutHost {
     private val root: RootStore by viewModels()
     private val store get() = root.store
 
@@ -65,10 +70,11 @@ class MainActivity : ComponentActivity() {
         localNetworkRequest = null
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
+    override var sessionKeyboardShortcuts: SessionKeyboardShortcutHandler? = null
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
-        applyOverrideConfiguration(LeftToRight.configuration())
+        LeftToRight.configuration(newBase)?.let(::applyOverrideConfiguration)
     }
 
     private class TouchModeExit(val at: Long, val hadFocus: Boolean)
@@ -96,6 +102,12 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // A process started for a backup or restore runs a plain Application, so nothing is installed.
+        if (application !is OpenCodeApplication) {
+            super.onCreate(savedInstanceState)
+            Process.killProcess(Process.myPid())
+            return
+        }
         // Debug lab hooks run before anything reads the store.
         if (savedInstanceState == null) LabLaunch.apply(intent)
         // The transcript cache decodes off the main thread; the store's first read takes it.
@@ -139,7 +151,9 @@ class MainActivity : ComponentActivity() {
         }
         val callback = window.callback
         window.callback = object : Window.Callback by callback {
-            override fun dispatchKeyEvent(event: KeyEvent): Boolean = dropsTypedFocus(event) || callback.dispatchKeyEvent(event)
+            override fun dispatchKeyEvent(event: KeyEvent): Boolean = dropsTypedFocus(event) ||
+                sessionKeyboardShortcuts?.onKeyEvent(event) == true ||
+                callback.dispatchKeyEvent(event)
         }
         if (root.follows) followShownSession()
         followAppearanceNightMode()
@@ -230,12 +244,22 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        sessionKeyboardShortcuts?.let { data += it.group(this) }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         if (!root.follows) return
         val shown = root.shown ?: root.pendingTarget ?: return
         outState.putString(SessionWindowTarget.EXTRA_SERVER_ID, shown.serverID)
         outState.putString(SessionWindowTarget.EXTRA_SESSION_ID, shown.sessionID)
+    }
+
+    override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
+        super.onTopResumedActivityChanged(isTopResumedActivity)
+        if (isTopResumedActivity) SceneWindows.resumed(root)
     }
 
     override fun onDestroy() {

@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">Васеъшуда</string>
     <string name="session_background_work_open_subagent_label">Сессияи зер-агентро кушоед</string>
     <string name="session_background_work_show_shell_label">Натиҷаи shell-ро нишон диҳед</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">Ҳадафро нишон диҳед</string>
+    <string name="session_goal_following">Пайгирии ҳадаф</string>
+    <string name="session_goal_paused">Ҳадаф таваққуф шуд</string>
+    <string name="session_goal_reached">Ба ҳадаф расид</string>
+    <string name="session_goal_pause">Таваққуф</string>
+    <string name="session_goal_resume">Идома</string>
+    <string name="session_goal_clear">Тоза</string>
+    <string name="session_goal_command_failed">Ҳадаф навсозӣ нашуд</string>
+    <string name="session_btw_show_label">Саволҳои алоҳидаро нишон диҳед</string>
+    <string name="session_btw_summary">Саволҳои алоҳида</string>
+    <string name="session_btw_summary_answering">Ба саволи алоҳида ҷавоб медиҳад</string>
+    <string name="session_btw_summary_unread">Ҷавоби нав ба саволи алоҳида</string>
+    <string name="session_btw_summary_failed">Ба саволи алоҳида ҷавоб дода нашуд</string>
+    <string name="session_btw_show_answer">Ҷавобро нишон диҳед</string>
+    <string name="session_btw_answering">Ҷавоб медиҳад</string>
+    <string name="session_btw_failed">Ба ин савол ҷавоб дода нашуд</string>
+    <string name="session_btw_empty">Модел бе ягон матн ҷавоб дод.</string>
+    <string name="session_btw_copy">Ҷавобро нусхабардорӣ кунед</string>
+    <string name="session_btw_forget">Ин саволро фаромӯш кунед</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Тасвири замимашуда</string>
     <string name="session_visual_tool_image">Тасвири абзор</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">Арзиш</string>
     <string name="session_sheet_media">Медиа</string>
     <string name="session_sheet_media_value">Файлҳо ва истинодҳо</string>
-    <string name="session_always_notify">Ҳамеша огоҳ кунед</string>
-    <string name="session_always_notify_message_phone">Ҳар боре ки ҷавоб омода шуд, ин телефонро огоҳ кунед, ҳатто агар паёмро аз ин ҷо нафиристода бошед.</string>
-    <string name="session_always_notify_message_tablet">Ҳар боре ки ҷавоб омода шуд, ин планшетро огоҳ кунед, ҳатто агар паёмро аз ин ҷо нафиристода бошед.</string>
     <string name="session_delete_session">Сеансро нест кунед</string>
     <string name="session_rename_placeholder">Сарлавҳа</string>
     <string name="session_auto_rename">Номгузории худкор</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">Аксро дар тамоми экран кушоед</string>
     <string name="session_attachment_image_description">Замимаи тасвирӣ %1$d</string>
     <string name="session_attachment_video_description">Замимаи видеоӣ %1$d</string>
+    <string name="session_attachment_video_file_description">Замимаи видеоӣ %1$s</string>
+    <string name="session_attachment_open_video_label">Видеоро дар экрани пурра пахш кунед</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">Ҷавоби худи шумо</string>
     <string name="session_answer_own_type_label">Ҷавоби худро нависед ё дикта кунед</string>
@@ -121,6 +140,7 @@
     <string name="session_message_placeholder">Паём</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Бозгашт ба ҷаласаи асосӣ.</string>
+    <string name="session_subagent_main_session">Ҷаласаи асосӣ</string>
     <string name="session_header_open_from_catch_up_label">Сессияро кушоед ва аз бохабаршавӣ бароед</string>
     <string name="session_header_show_details_label">Тафсилоти сессияро нишон диҳед</string>
     <string name="session_header_idle_description">Бекор</string>
@@ -149,9 +169,8 @@
     <string name="session_shell_load_earlier">Натиҷаи қаблиро бор кунед</string>
     <string name="session_shell_output_unavailable_title">Натиҷа дастрас нест</string>
     <string name="session_shell_output_unavailable_message">Натиҷаи ин shell дигар дар сервер нест.</string>
-    <string name="session_shell_no_output_yet_title">Ҳанӯз натиҷа нест</string>
     <string name="session_shell_no_output_title">Натиҷа нест</string>
-    <string name="session_shell_no_output_yet_message">Натиҷаи фармон ҳангоми иҷро дар ин ҷо пайдо мешавад.</string>
+    <string name="session_shell_waiting_for_output">Мунтазири натиҷа…</string>
     <string name="session_shell_status_stopping">Қатъ мешавад…</string>
     <string name="session_shell_status_unavailable">Дастрас нест</string>
     <string name="session_shell_status_interrupted">Қатъ карда шуд</string>
@@ -258,9 +277,6 @@
     <string name="session_sheet_fork_failed_title">Аз сессия шоха сохта нашуд</string>
     <string name="session_sheet_save_export_failed">Содирот захира нашуд</string>
     <string name="session_sheet_export_failed_title">Сессия содир нашуд</string>
-    <string name="session_sheet_notifications_off_message">Аввал огоҳиҳоро дар танзимот фаъол кунед.</string>
-    <string name="session_sheet_always_notify_on_failed_title">«Ҳамеша огоҳ кунед» фаъол нашуд</string>
-    <string name="session_sheet_always_notify_off_failed_title">«Ҳамеша огоҳ кунед» хомӯш нашуд</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Сервер файлҳоро дастгирӣ намекунад</string>
@@ -291,6 +307,9 @@
     <string name="session_starter_project_purpose">Ин лоиҳа чӣ кор мекунад?</string>
     <string name="session_starter_code_tour">Кодро кӯтоҳ шинос кунед</string>
     <string name="session_starter_recent_changes">Ба наздикӣ дар ин ҷо чӣ тағйир ёфт?</string>
+    <string name="session_starter_get_set_up">Ба ман дар танзими OpenCode кумак кунед</string>
+    <string name="session_starter_what_can_you_do">Ба ман дар чӣ кумак карда метавонед?</string>
+    <string name="session_starter_organize_plan">Ба ман дар тартиб додани рӯйхат ё нақша кумак кунед</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Натиҷа навсозӣ нашуд</string>

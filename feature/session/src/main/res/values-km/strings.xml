@@ -8,6 +8,26 @@
     <string name="session_background_work_expanded_description">បានពង្រីក</string>
     <string name="session_background_work_open_subagent_label">បើកសម័យរបស់ភ្នាក់ងាររង</string>
     <string name="session_background_work_show_shell_label">បង្ហាញលទ្ធផលរបស់សែល</string>
+    <!-- Goal capsule and panel -->
+    <string name="session_goal_show_label">បង្ហាញគោលដៅ</string>
+    <string name="session_goal_following">កំពុងធ្វើតាមគោលដៅ</string>
+    <string name="session_goal_paused">បានផ្អាកគោលដៅ</string>
+    <string name="session_goal_reached">បានដល់គោលដៅ</string>
+    <string name="session_goal_pause">ផ្អាក</string>
+    <string name="session_goal_resume">បន្ត</string>
+    <string name="session_goal_clear">ជម្រះ</string>
+    <string name="session_goal_command_failed">មិនអាចធ្វើបច្ចុប្បន្នភាពគោលដៅបាន</string>
+    <string name="session_btw_show_label">បង្ហាញសំណួរដោយឡែក</string>
+    <string name="session_btw_summary">សំណួរដោយឡែក</string>
+    <string name="session_btw_summary_answering">កំពុងឆ្លើយសំណួរដោយឡែក</string>
+    <string name="session_btw_summary_unread">ចម្លើយថ្មីសម្រាប់សំណួរដោយឡែក</string>
+    <string name="session_btw_summary_failed">មិនអាចឆ្លើយសំណួរដោយឡែកបាន</string>
+    <string name="session_btw_show_answer">បង្ហាញចម្លើយ</string>
+    <string name="session_btw_answering">កំពុងឆ្លើយ</string>
+    <string name="session_btw_failed">មិនអាចឆ្លើយសំណួរនោះបាន</string>
+    <string name="session_btw_empty">ម៉ូដែលបានឆ្លើយតបដោយគ្មានអត្ថបទ។</string>
+    <string name="session_btw_copy">ចម្លងចម្លើយ</string>
+    <string name="session_btw_forget">បំភ្លេចសំណួរនេះ</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">រូបភាពដែលបានភ្ជាប់</string>
     <string name="session_visual_tool_image">រូបភាពពីឧបករណ៍</string>
@@ -71,9 +91,6 @@
     <string name="session_sheet_cost">តម្លៃ</string>
     <string name="session_sheet_media">មេឌៀ</string>
     <string name="session_sheet_media_value">ឯកសារ និងតំណ</string>
-    <string name="session_always_notify">ជូនដំណឹងជានិច្ច</string>
-    <string name="session_always_notify_message_phone">ជូនដំណឹងលើទូរសព្ទនេះរាល់ពេលការឆ្លើយតបបញ្ចប់ ទោះបីអ្នកមិនបានផ្ញើសារពីទីនេះក៏ដោយ។</string>
-    <string name="session_always_notify_message_tablet">ជូនដំណឹងលើថេប្លេតនេះរាល់ពេលការឆ្លើយតបបញ្ចប់ ទោះបីអ្នកមិនបានផ្ញើសារពីទីនេះក៏ដោយ។</string>
     <string name="session_delete_session">លុបសម័យ</string>
     <string name="session_rename_placeholder">ចំណងជើង</string>
     <string name="session_auto_rename">ប្តូរឈ្មោះដោយស្វ័យប្រវត្តិ</string>
@@ -92,6 +109,8 @@
     <string name="session_attachment_open_photo_label">បើករូបថតពេញអេក្រង់</string>
     <string name="session_attachment_image_description">រូបភាពភ្ជាប់ %1$d</string>
     <string name="session_attachment_video_description">វីដេអូភ្ជាប់ %1$d</string>
+    <string name="session_attachment_video_file_description">វីដេអូភ្ជាប់ %1$s</string>
+    <string name="session_attachment_open_video_label">ចាក់វីដេអូពេញអេក្រង់</string>
     <!-- Composer controls -->
     <string name="session_answer_own_description">ចម្លើយផ្ទាល់ខ្លួនរបស់អ្នក</string>
     <string name="session_answer_own_type_label">វាយ ឬនិយាយបញ្ចូលចម្លើយផ្ទាល់ខ្លួន</string>
@@ -119,6 +138,7 @@
     <string name="session_message_placeholder">សារ</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
+    <string name="session_subagent_main_session">សម័យមេ</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
     <string name="session_header_idle_description">ទំនេរ</string>
@@ -147,9 +167,8 @@
     <string name="session_shell_load_earlier">ផ្ទុកលទ្ធផលមុន</string>
     <string name="session_shell_output_unavailable_title">មិនមានលទ្ធផល</string>
     <string name="session_shell_output_unavailable_message">ម៉ាស៊ីនមេលែងមានលទ្ធផលរបស់សែលនេះហើយ។</string>
-    <string name="session_shell_no_output_yet_title">មិនទាន់មានលទ្ធផល</string>
     <string name="session_shell_no_output_title">គ្មានលទ្ធផល</string>
-    <string name="session_shell_no_output_yet_message">លទ្ធផលបង្ហាញនៅទីនេះ ពេលពាក្យបញ្ជាបញ្ចេញវា។</string>
+    <string name="session_shell_waiting_for_output">កំពុងរង់ចាំលទ្ធផល…</string>
     <string name="session_shell_status_stopping">កំពុងឈប់…</string>
     <string name="session_shell_status_unavailable">មិនមាន</string>
     <string name="session_shell_status_interrupted">រំខាន</string>
@@ -250,9 +269,6 @@
     <string name="session_sheet_fork_failed_title">មិនអាចបំបែកទៅសម័យថ្មីបាន</string>
     <string name="session_sheet_save_export_failed">មិនអាចរក្សាទុកឯកសារនាំចេញបាន</string>
     <string name="session_sheet_export_failed_title">មិនអាចនាំចេញសម័យបាន</string>
-    <string name="session_sheet_notifications_off_message">បើកការជូនដំណឹងក្នុងការកំណត់ជាមុនសិន។</string>
-    <string name="session_sheet_always_notify_on_failed_title">មិនអាចបើក «ជូនដំណឹងជានិច្ច» បាន</string>
-    <string name="session_sheet_always_notify_off_failed_title">មិនអាចបិទ «ជូនដំណឹងជានិច្ច» បាន</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">ម៉ាស៊ីនមេមិនគាំទ្រឯកសារ</string>
@@ -281,6 +297,9 @@
     <string name="session_starter_project_purpose">តើគម្រោងនេះធ្វើអ្វី?</string>
     <string name="session_starter_code_tour">ជួយណែនាំខ្ញុំអំពីកូដនេះដោយសង្ខេប</string>
     <string name="session_starter_recent_changes">តើថ្មីៗនេះមានអ្វីផ្លាស់ប្តូរនៅទីនេះ?</string>
+    <string name="session_starter_get_set_up">ជួយខ្ញុំរៀបចំ OpenCode</string>
+    <string name="session_starter_what_can_you_do">តើអ្នកអាចជួយខ្ញុំអ្វីបានខ្លះ?</string>
+    <string name="session_starter_organize_plan">ជួយខ្ញុំរៀបចំបញ្ជី ឬផែនការ</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">មិនអាចធ្វើឱ្យលទ្ធផលថ្មីឡើងវិញបាន</string>
