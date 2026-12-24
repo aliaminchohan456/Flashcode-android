@@ -24,6 +24,8 @@ import java.security.SecureRandom
 import java.util.Base64
 import java.util.concurrent.atomic.AtomicReference
 
+const val LOCAL_RUNTIME_SERVER_NAME = "This Phone"
+
 interface LocalRuntimeClient {
     data class State(
         val status: Status = Status.Stopped,
@@ -257,7 +259,7 @@ private class AndroidLocalRuntimeClient(
                 url = "http://127.0.0.1:$PORT",
                 username = "opencode",
                 password = password,
-                name = "On this phone",
+                name = LOCAL_RUNTIME_SERVER_NAME,
             )
             try {
                 awaitHealthy(started, server)
@@ -307,7 +309,7 @@ private class AndroidLocalRuntimeClient(
             url = "http://127.0.0.1:$PORT",
             username = "opencode",
             password = password,
-            name = "On this phone",
+            name = LOCAL_RUNTIME_SERVER_NAME,
         )
     }
 

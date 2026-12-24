@@ -15,6 +15,8 @@ import ai.opencode.feature.settings.whatsnew.all
 import ai.opencode.feature.transcript.SessionSeenWatermarks
 import ai.opencode.feature.transcript.sessionSeenWatermarks
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.runtime.LOCAL_RUNTIME_SERVER_NAME
 
 // Preferences saved by earlier builds, moved once at launch.
 
@@ -55,7 +57,26 @@ private fun recordInstallHistory(store: SharedStore, savedServers: List<OpenCode
 
 /** Runs in [AppFeature.State.initial], before Home restores the saved server. */
 internal fun migrateBeforeRestore() {
-    retireNewMessagesDivider(dependency(SharedStore))
+    val store = dependency(SharedStore)
+    renameLegacyLocalServer(store)
+    retireNewMessagesDivider(store)
+}
+
+private const val LEGACY_LOCAL_SERVER_NAME = "On this phone"
+
+/** Earlier builds saved the bundled server as "On this phone"; its display name is now "This Phone". */
+internal fun renameLegacyLocalServer(store: SharedStore) {
+    fun OpenCodeServer.currentName(): OpenCodeServer =
+        if (url == "http://127.0.0.1:4099" && username == "opencode" && name == LEGACY_LOCAL_SERVER_NAME) copy(name = LOCAL_RUNTIME_SERVER_NAME) else this
+
+    val saved = store.reference(ServerSharedKeys.savedServer)
+    val current = saved.value
+    val renamed = current?.currentName()
+    if (renamed != current) saved.set(renamed)
+    val servers = store.reference(ServerSharedKeys.savedServers)
+    val list = servers.value
+    val updated = list.map { it.currentName() }
+    if (updated != list) servers.set(updated)
 }
 
 /** Clears the stale seen watermarks once, so they fall back to the server's viewed time. */

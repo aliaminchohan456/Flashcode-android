@@ -1564,6 +1564,20 @@ class AppFeatureTests {
     }
 
     @Test
+    fun legacyOnThisPhoneNameBecomesThisPhoneWithoutTouchingCustomOrRemoteNames() {
+        shared.run {
+            val legacy = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "secret", name = "On this phone")
+            val custom = legacy.copy(name = "My Phone")
+            val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "On this phone")
+            shared(ServerSharedKeys.savedServer).set(legacy)
+            shared(ServerSharedKeys.savedServers).set(listOf(legacy, custom, remote))
+            migrateBeforeRestore()
+            assertEquals("This Phone", shared(ServerSharedKeys.savedServer).value?.name)
+            assertEquals(listOf("This Phone", "My Phone", "On this phone"), shared(ServerSharedKeys.savedServers).value.map { it.name })
+        }
+    }
+
+    @Test
     fun updateCheckCanRunAgainAfterAnIdleCheckAndFindsANewerRelease() {
         assertTrue(AppUpdateFeature.State(checked = true).canStartCheck)
         assertTrue(AppUpdateFeature.State(checked = true, status = AppUpdateFeature.State.Status.Available).canStartCheck.not())
@@ -1606,7 +1620,7 @@ class AppFeatureTests {
 
     @Test
     fun switchingToStoppedLocalServerStartsRuntimeAndKeepsRemoteHomeUntilReady() = runTest {
-        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "This Phone")
         val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
         val runtime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Stopped), local)
         val initial = shared.appState().load(remote).copy(
@@ -1631,7 +1645,7 @@ class AppFeatureTests {
 
     @Test
     fun whenLocalRuntimeBecomesReadyTheSwitchProbesItsHomeAndCanReturnToRemote() = runTest {
-        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "This Phone")
         val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
         val stopped = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Stopped), local)
         val initial = shared.appState().load(remote).copy(
@@ -1668,7 +1682,7 @@ class AppFeatureTests {
 
     @Test
     fun localRuntimeFailureDuringALocalSwitchReturnsToRemoteHomeWithNote() = runTest {
-        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "This Phone")
         val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
         val runtime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Starting), local)
         val initial = shared.appState().load(remote).copy(
@@ -1695,7 +1709,7 @@ class AppFeatureTests {
 
     @Test
     fun addServerCanUseTheOnDeviceEngineAfterItsSavedServerWasRemoved() = runTest {
-        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "This Phone")
         val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
         shared.run {
             shared(ServerSharedKeys.savedServer).set(remote)

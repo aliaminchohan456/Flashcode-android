@@ -329,7 +329,7 @@ private fun LocalRuntimeRow(state: LocalRuntimeClient.State, storageAccessGrante
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OpenCodeIcon(SFSymbol.ServerRack, contentDescription = null, size = 20.dp)
-            Text("On this phone", style = MaterialTheme.typography.bodyLarge)
+            Text("This Phone", style = MaterialTheme.typography.bodyLarge)
         }
         Text(detail, style = MaterialTheme.typography.bodySmall, color = OpenCodeTheme.colors.secondaryText)
         state.detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = if (state.status == LocalRuntimeClient.State.Status.Failed) MaterialTheme.colorScheme.error else OpenCodeTheme.colors.secondaryText) }
