@@ -338,8 +338,8 @@ private fun ResonanceOnboardingPage(
                     onClick = { send(ResonanceFeature.Action.ScanTapped) },
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             }
+            ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
         }
     }
     val cancel = stringResource(CoreR.string.common_cancel)
@@ -380,8 +380,8 @@ private fun ResonanceOnboardingPage(
                         onClick = { send(ResonanceFeature.Action.ScanTapped) },
                         symbol = SFSymbol.QrcodeViewfinder,
                     )
-                    ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
                 }
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             },
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
