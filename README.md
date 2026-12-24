@@ -61,18 +61,19 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 ## Feature tour
 
 - **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
-- **Transcript** - bottom-anchored streaming, reasoning and tool disclosure, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels (Low, Medium, High with separate Expanded/Collapsed selectors for Shell commands, Edits and Thoughts), and RTL layouts.
+- **Transcript** - bottom-anchored streaming, expanded thinking between folded tool-run summaries with per-tool counts (for example “3 edits, 1 write, 1 shell, 3 searches”), inline viewed images at the exact tool that saw them, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels (Low, Medium, High with separate Expanded/Collapsed selectors for Shell commands, Edits and Thoughts), and RTL layouts.
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
-- **Settings** - providers and Connections, custom providers, MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
-- **Surfaces** — Resonance onboarding (scan, paste link or add manually), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
+- **Settings** - Connections for provider accounts and API keys/OAuth (the duplicate Providers row is removed), custom providers (Experimental > Server Details), MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
+- **Servers** — Resume or switch to the bundled server with **Use on This Phone**, even after removing its saved entry; switching to it starts or restarts the local engine before probing it.
+- **Surfaces** — Resonance onboarding (scan, paste link, add manually or use on this phone), home-screen widgets (Ask, Needs You, Sessions), keyboard shortcuts, and tablet layouts.
 - **Voice & media** — agent voice calls, call log, audio playback, in-app browser, full-screen media viewer with drag-to-dismiss, video first-frame previews.
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.1), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.2), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.1.apk
+adb install -r flashcode-v1.1.2.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -126,7 +127,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.1** ? `flashcode-v1.1.1.apk`, 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC`. It is signed and directly installable (versionCode `102`, versionName `1.1.1`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch moves Runtime, Toolchain and Folders into Developer ? Runtime & tools ? Local Engine, adds independent High-verbosity Expanded/Collapsed selectors for Shell commands, Edits and Thoughts (and removes the Show Thinking switch), and locks the app to phone portrait.
+**FlashCode v1.1.2** - `flashcode-v1.1.2.apk`, 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`. It is signed and directly installable (versionCode `103`, versionName `1.1.2`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch groups tool calls after each thought into one expandable count breakdown at High and Low verbosity, keeps viewed images visible at the tool that saw them, removes the duplicate Providers row from Settings in favor of Connections, and lets switching or adding a server start the on-device engine with a **Use on This Phone** option.
+
+Previous release: **v1.1.1** - `flashcode-v1.1.1.apk`, 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC` (moved Runtime, Toolchain and Folders into Local Engine, added the High-verbosity selectors, removed Show Thinking and locked portrait).
 
 > **Signing key notice:** v1.0.0 was signed with the original local-first key, which is no longer available on the build machine. v1.1.1 is signed with a new FlashCode production key. Uninstall FlashCode v1.0.0 once before installing v1.1.1 or newer; future updates signed with the new key install in place.
 

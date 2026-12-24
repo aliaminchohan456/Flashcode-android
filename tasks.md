@@ -1,7 +1,19 @@
 # Tasks and Milestones — OpenCode Android
 
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
+
+## Milestone 20 — Folded tool runs, inline images, cleaner Settings and local server recovery (2026-12-25)
+
+- [x] Transcript: reasoning is rendered as its own expanded/collapsed thought row in order. Consecutive tools/notices after a thought fold into one summary line with per-kind counts in first-use order (for example `3 edits, 1 write, 1 shell, 3 searches`; repeats, script calls, aliases and unknown tools counted); Low and High start folded, Medium lists rows, and tapping a High fold opens rows with Shell/Edits detail per selector. Updated Sessions settings copy.
+- [x] Viewed tool images stay visible under a folded run and move under the exact tool row that returned them when expanded; Code Mode script images follow the first row the script becomes.
+- [x] Settings root: removed the duplicate **Providers** row; provider accounts/API keys/OAuth stay in **Connections**, while MCP Servers and Skills remain in the server-tools group. Custom providers remain under Experimental > Server Details.
+- [x] Fixed "On this phone" switches: saved local server now always goes through `ensureStarted`, keeps the remote Home while starting, arms the switch timeout after ready, and returns to the remote Home with a note if the local engine fails. Local runtime exposes its server credentials even before/without a running process.
+- [x] Resonance **Add Server** now offers **Use on This Phone** when the on-device engine is available and not already current, so the local server can be re-added after removing its saved entry (and switches from an open remote Home).
+- [x] Tests: `:feature:transcript:testDebugUnitTest`, `:feature:session:testDebugUnitTest`, `:feature:settings:testDebugUnitTest`, `:app:testDebugUnitTest` all green; release build with R8/lint passed.
+- [x] Visual QA on WSA: deterministic High transcript showed expanded Thoughts, folded `3 edits, 1 write, 1 shell, 3 searches` and `1 read, 2 searches` lines, row expansion and image under the Read row; Settings root shows Connections then MCP Servers/Skills with no Providers; removing On this phone showed the new Use on This Phone button and tapping it returned to On this phone Home.
+- [x] Built and verified signed production `flashcode-v1.1.2.apk`: 159,220,884 bytes, SHA-256 `078B9985C52E987D25E8C352F5FEF343ABC4041D4FD44B090826BA9B0AADCC8`, versionCode `103`, versionName `1.1.2`, v3 signature by `CN=FlashCode Production` (SHA-256 `ab6aa5c6a14afe4b4664ee42bcf93bd1941f73589ff45fd6c47fd2a976350986`), zipalign passed, portrait manifest verified. Installed signed APK on WSA and positioned its 416×810 window at `(1108,33)-(1524,843)`.
+- [ ] Commit/push `v1.1.2`, publish latest GitHub release, and record the release URL.
 
 ## Milestone 19 — Settings cleanup and v1.1.1 (2026-12-24)
 
