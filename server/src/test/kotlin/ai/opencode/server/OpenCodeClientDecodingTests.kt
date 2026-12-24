@@ -923,7 +923,7 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
-    fun decodesThoughtsOnlyWhileThinkingIsShown() {
+    fun decodesThoughtsAlongsideTheAnswer() {
         val page = """
             {"data":[
               {"id":"msg_a","type":"assistant","content":[
@@ -933,17 +933,13 @@ class OpenCodeClientDecodingTests {
               ]}
             ]}
         """.trimIndent()
-        assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
-        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
-            shared(SharedKeys.showThinking).set(true)
-            assertEquals(
-                listOf(
-                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
-                    OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done"),
-                ),
-                decode(page),
-            )
-        }
+        assertEquals(
+            listOf(
+                OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
+                OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done"),
+            ),
+            decode(page),
+        )
     }
 
     @Test
@@ -962,7 +958,8 @@ class OpenCodeClientDecodingTests {
             """.trimIndent(),
         )
 
-        assertEquals(4, items.size)
+        assertEquals(5, items.size)
+        assertTrue(OpenCodeTranscriptItem.Reasoning("msg_assistant-reasoning-0", "Thinking") in items)
         val calls = toolCalls(items)
         val shell = calls.firstOrNull { it.callID == "sh_1" }
         val failedShell = calls.firstOrNull { it.callID == "sh_2" }

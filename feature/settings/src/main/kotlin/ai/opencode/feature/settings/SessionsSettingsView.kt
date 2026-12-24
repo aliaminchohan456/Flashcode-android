@@ -40,7 +40,6 @@ fun SessionsSettingsView(store: SettingsStore) {
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
     val sendVoiceAsAudio by remember { shared(SharedKeys.sendVoiceAsAudio).flow }.collectAsState()
     val audioFooter = stringResource(R.string.settings_sessions_audio_footer)
-    val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val shellCommandsExpanded by remember { shared(SharedKeys.transcriptShellCommandsExpanded).flow }.collectAsState()
     val editsExpanded by remember { shared(SharedKeys.transcriptEditsExpanded).flow }.collectAsState()
@@ -122,12 +121,6 @@ fun SessionsSettingsView(store: SettingsStore) {
                     expanded = thoughtsExpanded,
                 ) { send(HomeSettingsFeature.Action.ThoughtsExpandedChanged(it)) }
             }
-            SettingsDivider()
-            SettingsToggleRow(
-                stringResource(R.string.settings_sessions_show_thinking),
-                checked = showThinking,
-                onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
-            )
         }
         if (ExperimentalFeature.sessionList.isActive(sessionList)) {
             settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {

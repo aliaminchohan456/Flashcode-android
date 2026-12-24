@@ -604,7 +604,7 @@ internal data class ContentPartPayload(
                 )
                 "reasoning" -> ContentPartPayload(
                     type,
-                    text = if (shared(SharedKeys.showThinking).value) c.opt("text") { it.str() } else null,
+                    text = c.opt("text") { it.str() },
                 )
                 else -> ContentPartPayload(type)
             }

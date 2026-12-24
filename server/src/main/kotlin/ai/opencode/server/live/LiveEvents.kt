@@ -604,11 +604,11 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         }
         "session.reasoning.started" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningStarted)
         "session.reasoning.delta" -> {
-            val delta = if (shared(SharedKeys.showThinking).value) data?.delta else null
+            val delta = data?.delta
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningDelta(id, ordinal, delta) }
         }
         "session.reasoning.ended" -> {
-            val text = if (shared(SharedKeys.showThinking).value) data?.text else null
+            val text = data?.text
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningEnded(id, ordinal, text) }
         }
         "session.tool.input.started" -> {

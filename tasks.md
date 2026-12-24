@@ -3,6 +3,15 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-24
 
+## Milestone 19 — Settings cleanup and v1.1.1 (2026-12-24)
+
+- [x] Removed the raw Runtime, Toolchain and Folders blocks from the top of Settings. The main Settings page now matches the clean production layout: connection card, preferences, server tools, What's New, Experimental and Developer.
+- [x] Added a polished **Settings › Developer › Runtime & tools › Local Engine** page with grouped cards for Runtime, Toolchain and Folders, readable status labels, contextual actions and short explanations of what each device-only tool does.
+- [x] Sessions › Transcript: when Verbosity is **High**, show separate Expanded/Collapsed selectors for **Shell commands**, **Edits** and **Thoughts**; each one independently controls whether that kind of detail starts expanded. Removed the overlapping old Thoughts dropdown, Open Tool Groups switch and the Show Thinking switch. Thoughts are always decoded now; visibility and expansion are controlled by the Transcript controls (Thoughts selector at High).
+- [x] Locked the main activity to phone portrait orientation so the app always opens in portrait.
+- [x] Verified on the WSA device: Settings is clean, Sessions shows the three independent selectors under High, and Local Engine opens from Developer with Runtime/Toolchain/Folders cards.
+- [ ] Build, sign, push and publish production `v1.1.1` with the Settings and verbosity fixes.
+
 ## Milestone 18 — Single production app and v1.1.0 release (2026-12-24)
 
 - [x] Removed the `dev` and `prod` product flavors, the `dev`/`prod` package suffixes and the DEV launcher icon sources. One app remains: `ai.flashcode.android`, label FlashCode, production icon for every build type.

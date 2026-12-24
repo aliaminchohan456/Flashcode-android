@@ -313,11 +313,11 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun reasoningFramesDecodeWithoutTheirText() {
-        val thinking = "hmm ".repeat(10_000)
+    fun reasoningFramesCarryTheirText() {
+        val thinking = "Think carefully"
         val cases = listOf(
-            Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
-            Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
+            Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2, thinking)),
+            Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2, thinking)),
         )
         for ((type, key, event) in cases) {
             val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
