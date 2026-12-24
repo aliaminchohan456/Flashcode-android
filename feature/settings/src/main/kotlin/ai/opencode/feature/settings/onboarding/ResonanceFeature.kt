@@ -59,8 +59,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         val landedName: String? = null,
     )
 
-    /** Where OpenCode runs on the computer: which steps the page lists. */
-    enum class Mode { desktop, cli }
+    /** Where OpenCode runs: which steps the page lists. */
+    enum class Mode { desktop, cli, phone }
 
     /** What the Add Server sheet asks for: a pairing link, or a server's address and how to sign in. */
     enum class ManualMethod { link, address }

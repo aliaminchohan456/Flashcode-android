@@ -56,9 +56,11 @@ class ResonanceFeatureTests {
         val store = resonanceStore(haptics)
         store.send(Action.ModeTapped(Mode.cli)) { it.copy(mode = Mode.cli) }
         store.send(Action.ModeTapped(Mode.cli))
+        store.send(Action.ModeTapped(Mode.phone)) { it.copy(mode = Mode.phone) }
+        store.send(Action.ModeTapped(Mode.phone))
         store.send(Action.ModeTapped(Mode.desktop)) { it.copy(mode = Mode.desktop) }
         store.finish()
-        assertEquals(listOf("selection", "selection"), haptics.value)
+        assertEquals(listOf("selection", "selection", "selection"), haptics.value)
     }
 
     @Test

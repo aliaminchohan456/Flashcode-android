@@ -312,9 +312,10 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
             else -> credentialNamePrompt
         }
         val pending = pendingPairing
+        val onDeviceAvailable = dependency(LocalRuntimeClient).isAvailable
         val screen = ResonanceScreen(
             canDismiss = resonance.isPresented && savedServers.value.isNotEmpty(),
-            mode = resonance.mode,
+            mode = if (resonance.mode == ResonanceFeature.Mode.phone && !onDeviceAvailable) ResonanceFeature.Mode.desktop else resonance.mode,
             camera = resonance.camera,
             isLocked = resonance.lockedCode != null,
             isManualOpen = resonance.isManualOpen,
@@ -327,10 +328,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
                 (resonance.manualMethod == ResonanceFeature.ManualMethod.link || headerProblem == null),
             namePrompt = namePrompt,
             deepLink = pending?.let { ResonanceScreen.DeepLink(id = it.id, title = it.title, message = it.message) },
-            canUseOnDevice = dependency(LocalRuntimeClient).let { runtime ->
-                runtime.isAvailable && localRuntime.status != LocalRuntimeClient.State.Status.Starting &&
-                    home?.server?.let(runtime::isLocal) != true
-            },
+            canUseOnDevice = onDeviceAvailable,
         )
         // The sheet's own attempt shows on its Connect button, over the page it opened from.
         if (resonance.isManualOpen && resonance.manualAttempt) return screen.copy(manualProgress = connectionProgressLabel)

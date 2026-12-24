@@ -324,16 +324,22 @@ private fun ResonanceOnboardingPage(
 ) {
     val actions: @Composable () -> Unit = {
         ResonanceActions {
-            ResonancePrimaryButton(
-                stringResource(R.string.settings_resonance_scan_code),
-                palette,
-                onClick = { send(ResonanceFeature.Action.ScanTapped) },
-                symbol = SFSymbol.QrcodeViewfinder,
-            )
-            if (screen.canUseOnDevice) {
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_use_on_device), palette, onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) })
+            if (screen.mode == ResonanceFeature.Mode.phone) {
+                ResonancePrimaryButton(
+                    stringResource(R.string.settings_resonance_use_on_device),
+                    palette,
+                    onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) },
+                    symbol = SFSymbol.Phone,
+                )
+            } else {
+                ResonancePrimaryButton(
+                    stringResource(R.string.settings_resonance_scan_code),
+                    palette,
+                    onClick = { send(ResonanceFeature.Action.ScanTapped) },
+                    symbol = SFSymbol.QrcodeViewfinder,
+                )
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             }
-            ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
         }
     }
     val cancel = stringResource(CoreR.string.common_cancel)
@@ -350,7 +356,7 @@ private fun ResonanceOnboardingPage(
             actions = actions,
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ResonanceOnboardingWords(screen.mode, palette, layout, send, onCopy)
+                ResonanceOnboardingWords(screen, palette, layout, send, onCopy)
             }
         }
     } else {
@@ -360,20 +366,26 @@ private fun ResonanceOnboardingPage(
             reservesMark = true,
             top = { if (screen.canDismiss) ResonancePillButton(cancel, palette, onClick = onDismiss) },
             actions = {
-                ResonancePrimaryButton(
-                    stringResource(R.string.settings_resonance_scan_code),
-                    palette,
-                    onClick = { send(ResonanceFeature.Action.ScanTapped) },
-                    symbol = SFSymbol.QrcodeViewfinder,
-                )
-                if (screen.canUseOnDevice) {
-                    ResonanceQuietButton(stringResource(R.string.settings_resonance_use_on_device), palette, onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) })
+                if (screen.mode == ResonanceFeature.Mode.phone) {
+                    ResonancePrimaryButton(
+                        stringResource(R.string.settings_resonance_use_on_device),
+                        palette,
+                        onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) },
+                        symbol = SFSymbol.Phone,
+                    )
+                } else {
+                    ResonancePrimaryButton(
+                        stringResource(R.string.settings_resonance_scan_code),
+                        palette,
+                        onClick = { send(ResonanceFeature.Action.ScanTapped) },
+                        symbol = SFSymbol.QrcodeViewfinder,
+                    )
+                    ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
                 }
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             },
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ResonanceOnboardingWords(screen.mode, palette, layout, send, onCopy)
+                ResonanceOnboardingWords(screen, palette, layout, send, onCopy)
             }
         }
     }
@@ -381,44 +393,48 @@ private fun ResonanceOnboardingPage(
 
 @Composable
 private fun ResonanceOnboardingWords(
-    mode: ResonanceFeature.Mode,
+    screen: ResonanceScreen,
     palette: ResonancePalette,
     layout: ResonancePageLayout,
     send: (ResonanceFeature.Action) -> Unit,
     onCopy: (String) -> Unit,
 ) {
+    val title = if (screen.mode == ResonanceFeature.Mode.phone) R.string.settings_resonance_phone_title else R.string.settings_resonance_title
     Text(
-        stringResource(R.string.settings_resonance_title),
+        stringResource(title),
         style = ResonanceText.title,
         color = palette.fg,
         textAlign = TextAlign.Center,
         modifier = Modifier.semantics { heading() },
     )
     Spacer(Modifier.height(7.dp))
-    ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
+    ResonanceModePicker(screen.mode, includePhone = screen.canUseOnDevice, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
     Spacer(Modifier.height(15.dp))
-    ResonanceSteps(mode, palette, layout, onCopy)
+    ResonanceSteps(screen.mode, palette, layout, onCopy)
 }
 
-/** Desktop or CLI: a two-segment control whose thumb slides. */
+/** Desktop, CLI and (when available) Phone: a segmented control whose thumb slides. */
 @Composable
 private fun ResonanceModePicker(
     mode: ResonanceFeature.Mode,
+    includePhone: Boolean,
     palette: ResonancePalette,
     reduceMotion: Boolean,
     onSelect: (ResonanceFeature.Mode) -> Unit,
 ) {
-    val target = if (mode == ResonanceFeature.Mode.cli) 1f else 0f
+    val options = buildList {
+        add(ResonanceFeature.Mode.desktop to stringResource(R.string.settings_resonance_mode_desktop))
+        add(ResonanceFeature.Mode.cli to stringResource(R.string.settings_resonance_mode_cli))
+        if (includePhone) add(ResonanceFeature.Mode.phone to stringResource(R.string.settings_resonance_mode_phone))
+    }
+    val selectedIndex = options.indexOfFirst { it.first == mode }.coerceAtLeast(0)
+    val target = selectedIndex.toFloat()
     val position = remember { Animatable(target) }
     LaunchedEffect(target, reduceMotion) {
         if (reduceMotion) position.snapTo(target) else position.animateTo(target, ResonanceTunables.thumb.spec())
     }
     val label = stringResource(R.string.settings_resonance_mode_label)
     val edge = if (palette.canvas.luminanceIsDark()) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.08f)
-    val options = listOf(
-        ResonanceFeature.Mode.desktop to stringResource(R.string.settings_resonance_mode_desktop),
-        ResonanceFeature.Mode.cli to stringResource(R.string.settings_resonance_mode_cli),
-    )
     Layout(
         modifier = Modifier.semantics { contentDescription = label }.selectableGroup(),
         content = {
@@ -443,40 +459,39 @@ private fun ResonanceModePicker(
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                         color = if (selected) palette.fg else palette.fg2,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 14.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp),
                     )
                 }
             }
         },
     ) { measurables, constraints ->
+        val count = options.size
         val inset = 2.dp.roundToPx()
-        val maxHalf = ((constraints.maxWidth - 2 * inset) / 2).coerceAtLeast(0)
+        val maxSegment = ((constraints.maxWidth - 2 * inset) / count).coerceAtLeast(0)
         var textWidth = 0
-        for (i in 2..3) textWidth = max(textWidth, measurables[i].maxIntrinsicWidth(Constraints.Infinity))
-        val half = max(84.dp.roundToPx(), textWidth + 4.dp.roundToPx()).coerceAtMost(maxHalf)
+        for (i in 0 until count) textWidth = max(textWidth, measurables[2 + i].maxIntrinsicWidth(Constraints.Infinity))
+        val segment = max(68.dp.roundToPx(), textWidth + 4.dp.roundToPx()).coerceAtMost(maxSegment)
         var textHeight = 0
-        for (i in 2..3) textHeight = max(textHeight, measurables[i].minIntrinsicHeight(half))
+        for (i in 0 until count) textHeight = max(textHeight, measurables[2 + i].minIntrinsicHeight(segment))
         val thumbHeight = max(28.dp.roundToPx(), textHeight + 8.dp.roundToPx())
-        val trackWidth = 2 * half + 2 * inset
+        val trackWidth = count * segment + 2 * inset
         val trackHeight = thumbHeight + 2 * inset
         val height = max(48.dp.roundToPx(), trackHeight)
         val track = measurables[0].measure(Constraints.fixed(trackWidth, trackHeight))
-        val thumb = measurables[1].measure(Constraints.fixed(half, thumbHeight))
-        val first = measurables[2].measure(Constraints.fixed(half, height))
-        val second = measurables[3].measure(Constraints.fixed(half, height))
+        val thumb = measurables[1].measure(Constraints.fixed(segment, thumbHeight))
+        val tabs = List(count) { measurables[2 + it].measure(Constraints.fixed(segment, height)) }
         layout(trackWidth, height) {
             val trackY = (height - trackHeight) / 2
             track.placeRelative(0, trackY)
-            thumb.placeRelative(inset + (position.value * half).roundToInt(), trackY + inset)
-            first.placeRelative(inset, 0)
-            second.placeRelative(inset + half, 0)
+            thumb.placeRelative(inset + (position.value * segment).roundToInt(), trackY + inset)
+            tabs.forEachIndexed { index, tab -> tab.placeRelative(inset + index * segment, 0) }
         }
     }
 }
 
 private fun Color.luminanceIsDark(): Boolean = (red * 0.2126f + green * 0.7152f + blue * 0.0722f) < 0.5f
 
-/** Both lists stay laid out, so the block keeps the taller one's height while they cross. */
+/** Every mode's steps stay laid out, so the block keeps the tallest one's height while they cross-fade. */
 @Composable
 private fun ResonanceSteps(
     mode: ResonanceFeature.Mode,
@@ -484,25 +499,21 @@ private fun ResonanceSteps(
     layout: ResonancePageLayout,
     onCopy: (String) -> Unit,
 ) {
-    val target = if (mode == ResonanceFeature.Mode.cli) 1f else 0f
-    val progress = remember { Animatable(target) }
     val reduceMotion = layout.reduceMotion
-    LaunchedEffect(target, reduceMotion) {
-        progress.animateTo(target, ResonanceTunables.steps.animation(reduceMotion))
-    }
-    val sign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
-    val travel = with(LocalDensity.current) { 18.dp.toPx() } * sign
+    val motion = ResonanceTunables.steps.animation<Float>(reduceMotion)
     val desktopShown = mode == ResonanceFeature.Mode.desktop
+    val cliShown = mode == ResonanceFeature.Mode.cli
+    val phoneShown = mode == ResonanceFeature.Mode.phone
+    val desktopAlpha by animateFloatAsState(if (desktopShown) 1f else 0f, motion, label = "resonance.steps.desktop")
+    val cliAlpha by animateFloatAsState(if (cliShown) 1f else 0f, motion, label = "resonance.steps.cli")
+    val phoneAlpha by animateFloatAsState(if (phoneShown) 1f else 0f, motion, label = "resonance.steps.phone")
     Box(
         Modifier.then(if (layout.flowing) Modifier.fillMaxWidth() else Modifier).heightIn(min = 100.dp),
         contentAlignment = if (layout.flowing) Alignment.TopStart else Alignment.Center,
     ) {
         Column(
             Modifier
-                .graphicsLayer {
-                    alpha = 1f - progress.value
-                    translationX = if (reduceMotion) 0f else -travel * progress.value
-                }
+                .graphicsLayer { alpha = desktopAlpha }
                 .then(if (desktopShown) Modifier else Modifier.clearAndSetSemantics {}),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -512,24 +523,31 @@ private fun ResonanceSteps(
         }
         Column(
             Modifier
-                .graphicsLayer {
-                    alpha = progress.value
-                    translationX = if (reduceMotion) 0f else travel * (1f - progress.value)
-                }
-                .then(if (!desktopShown) Modifier else Modifier.clearAndSetSemantics {}),
+                .graphicsLayer { alpha = cliAlpha }
+                .then(if (cliShown) Modifier else Modifier.clearAndSetSemantics {}),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ResonanceStep(1, stringResource(R.string.settings_resonance_cli_step_run), palette) {
                 ResonanceCommandButton(
                     command = PAIR_COMMAND,
                     palette = palette,
-                    enabled = !desktopShown,
+                    enabled = cliShown,
                     reduceMotion = reduceMotion,
                     onCopy = onCopy,
                     modifier = Modifier.padding(top = 5.dp),
                 )
             }
             ResonanceStep(2, stringResource(R.string.settings_resonance_cli_step_scan), palette)
+        }
+        Column(
+            Modifier
+                .graphicsLayer { alpha = phoneAlpha }
+                .then(if (phoneShown) Modifier else Modifier.clearAndSetSemantics {}),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ResonanceStep(1, stringResource(R.string.settings_resonance_phone_step_engine), palette)
+            ResonanceStep(2, stringResource(R.string.settings_resonance_phone_step_private), palette)
+            ResonanceStep(3, stringResource(R.string.settings_resonance_phone_step_start), palette)
         }
     }
 }
