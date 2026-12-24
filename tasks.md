@@ -3,6 +3,17 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-25
 
+## Milestone 25 — Simply model and persistent history, v1.1.7 (2026-12-25)
+
+- [x] Confirmed from the bundled runtime's `Session.generate` / `SessionGenerate.generate` implementation that a generate request with no `model` override resolves `context.select(sessionID).session` and the selected agent. `SessionSimply` sends only the prompt to the session-scoped `/api/session/:id/generate` endpoint, so Simply uses the same model the session currently uses.
+- [x] Fixed lost Simply history on session switch: `SwitchSnapshot` now carries `SimplyState` (closed page, unread count, settled updates and signature). An in-flight update is normalized to `isUpdating=false` with no signature so it regenerates on return instead of being silently lost. `SessionSwitchTests.simplyHistoryTravelsInTheSessionSnapshot` covers the Home switch snapshot path.
+- [x] Fixed family-member switching: `familyPicked` no longer carries the previous session's Simply state; it resets and restores that session's own saved history (`BackgroundWorkTests.switchingFamilyMemberUsesThatSessionsSimplyHistory`).
+- [x] Persisted Simply history across relaunch: `PersistedSimplyState` (updates, lastSignature, unread) is stored in the existing per-session record in `composer-state.json`; only settled, non-failed updates overwrite saved history, and older records decode with `simply=null`. `SessionFeature.restorePersistedSimply` and `HomeFeature.seedingSessionSnapshot` restore it on opening/rebuilt screens, including after `Task`. `SessionStatePersistenceTests.simplyHistorySurvivesARelaunchAlongsideTheOtherSessionState` and `BackgroundWorkTests.simplyHistorySurvivesSwitchingSessionsAndRelaunch` cover in-memory + disk paths.
+- [x] Live WSA debug QA: generated two Hinglish updates during/following `sleep 25`; closed Simply, opened a new session, returned to the session and opened Simply: both old updates appeared immediately with no Reading row and no additional model call. After force-stop and cold relaunch, opening Simply showed the saved update with no auto-generated duplicate; a new Hinglish message then produced one unread update that appended to the old card rather than replacing it.
+- [x] Targeted tests passed: `:feature:composer:testDebugUnitTest --tests SessionStatePersistenceTests`; `:feature:session:testDebugUnitTest` Simply and family-switch tests; `:feature:drawer:testDebugUnitTest --tests SessionSwitchTests`.
+- [x] Built and verified signed production `flashcode-v1.1.7.apk`: 159,261,844 bytes, SHA-256 `D546F96D148181239E2DCCF9DBB4AC4A0220699A253A4AA43963D4E462FE243A`, versionCode `108`, versionName `1.1.7`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Signed release installed on WSA and launched on fresh app data (`versionName=1.1.7`, `versionCode=108`).
+- [ ] Publish `v1.1.7` (main, tag, GitHub latest), verify API digest/size and CI green.
+
 ## Milestone 24 — Simply observer, live auto-follow and v1.1.6 (2026-12-25)
 
 - [x] Added a **Simply** capsule beside existing activity capsules above the composer (root sessions only) with unread count in accessibility and an accent dot.
