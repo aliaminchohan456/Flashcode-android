@@ -638,6 +638,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object PairServerRequested : DelegateAction
         /** Opens the form for a server entered by address. */
         data object AddServerRequested : DelegateAction
+        /** Settings asked to check GitHub releases again. */
+        data object CheckUpdatesRequested : DelegateAction
     }
 
     sealed interface Action {

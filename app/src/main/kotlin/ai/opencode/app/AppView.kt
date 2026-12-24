@@ -149,8 +149,12 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import ai.opencode.core.motion.MotionPhase
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.input.pointer.pointerInput
 import ai.opencode.feature.settings.onboarding.ResonanceView
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
@@ -175,6 +179,14 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
         // The system action inbox is started by `AppWideWork`, in the window that owns it.
         store.send(AppFeature.Action.PendingSharesRequested)
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(store, lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val hasHome by store.observe { it.home != null }
     val updateState by store.observe { it.update }

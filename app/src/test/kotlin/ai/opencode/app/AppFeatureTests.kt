@@ -1563,6 +1563,29 @@ class AppFeatureTests {
         store.finish()
     }
 
+    @Test
+    fun updateCheckCanRunAgainAfterAnIdleCheckAndFindsANewerRelease() {
+        assertTrue(AppUpdateFeature.State(checked = true).canStartCheck)
+        assertTrue(AppUpdateFeature.State(checked = true, status = AppUpdateFeature.State.Status.Available).canStartCheck.not())
+        assertFalse(AppUpdateFeature.State(status = AppUpdateFeature.State.Status.Checking).canStartCheck)
+        assertFalse(AppUpdateFeature.State(status = AppUpdateFeature.State.Status.Downloading).canStartCheck)
+        assertFalse(AppUpdateFeature.State(status = AppUpdateFeature.State.Status.Ready).canStartCheck)
+        val release = AppUpdateFeature.Release("v1.1.3", "1.1.3", "https://example.invalid/flashcode-v1.1.3.apk", 159_224_980L, "sha256:test")
+        val checked = AppUpdateFeature().reduce(
+            AppUpdateFeature.State(checked = true, status = AppUpdateFeature.State.Status.Idle),
+            AppUpdateFeature.Action.Checked(Result.success(release)),
+        ).state
+        assertEquals(AppUpdateFeature.State.Status.Available, checked.status)
+        assertEquals("v1.1.3", checked.release?.tag)
+        assertTrue(checked.showsBar)
+        val older = AppUpdateFeature().reduce(
+            AppUpdateFeature.State(),
+            AppUpdateFeature.Action.Checked(Result.success(release.copy(tag = "v0.0.1", version = "0.0.1"))),
+        ).state
+        assertEquals(AppUpdateFeature.State.Status.Idle, older.status)
+        assertFalse(older.showsBar)
+    }
+
     private class FakeLocalRuntime(
         initial: LocalRuntimeClient.State,
         private val local: OpenCodeServer? = initial.server,

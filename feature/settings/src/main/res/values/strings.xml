@@ -56,6 +56,7 @@
 
     <!-- Sessions -->
     <string name="settings_sessions_title">Sessions</string>
+    <string name="settings_check_updates_title">Check for Updates</string>
     <string name="settings_providers_title">Providers</string>
     <string name="settings_mcp_title">MCP Servers</string>
     <string name="settings_skills_title">Skills</string>

@@ -873,6 +873,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> serverDeleted(state, action.server)
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(openAddServerResonance(state))
+        HomeFeature.DelegateAction.CheckUpdatesRequested -> Reduced(state, Effect.send(Action.Update(AppUpdateFeature.Action.Check)))
     }
 
     // MARK: Notifications and system actions

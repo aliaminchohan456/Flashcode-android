@@ -171,6 +171,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 if (state.sessionDetail == null) Effect.none() else Effect.send(Action.detail(SessionFeature.Action.ModelPicked(delegate.model))),
             )
             is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, delegate.entryID, state)
+            SettingsDelegate.CheckUpdates -> Reduced(state, Effect.send(Action.Delegate(DelegateAction.CheckUpdatesRequested)))
         }
         else -> Reduced(state)
     }

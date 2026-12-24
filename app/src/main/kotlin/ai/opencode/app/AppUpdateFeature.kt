@@ -50,6 +50,9 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             Status.Available, Status.Downloading, Status.Ready, Status.Failed -> release != null && dismissedTag != release!!.tag
             else -> false
         }
+
+        /** A finished check may run again on the next foreground or manual request; work in flight may not. */
+        internal val canStartCheck: Boolean get() = status == Status.Idle
     }
 
     sealed interface Action {
@@ -64,10 +67,10 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Check -> {
-            if (state.checked) return Reduced(state)
+            if (!state.canStartCheck) return Reduced(state)
             val context = dependency(AppContext)
             Reduced(
-                state.copy(checked = true, status = State.Status.Checking),
+                state.copy(checked = true, status = State.Status.Checking, error = null),
                 Effect.run { send -> send(Action.Checked(withContext(Dispatchers.IO) { checkLatest(context) })) },
             )
         }

@@ -228,6 +228,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
+        /** Check the latest stable GitHub release again. */
+        data object CheckUpdates : SettingsDelegate
     }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
