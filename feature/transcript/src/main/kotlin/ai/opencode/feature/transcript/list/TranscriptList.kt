@@ -309,6 +309,8 @@ private fun TranscriptListContent(
     }
     // Rows replacing the Working line appear at full height, or the list dips as it leaves.
     val previousBuild = remember { PreviousBuild() }
+    val contentChanged = previousBuild.snapshot !== snapshot
+    previousBuild.snapshot = snapshot
     val workingLeft = previousBuild.showedWorking && !showsWorking
     previousBuild.showedWorking = showsWorking
     // A queued message being sent keeps its key and moves up, so no new key arrives.
@@ -317,9 +319,10 @@ private fun TranscriptListContent(
     previousBuild.endKey = endKey
     // Rows under an undecided New mark appear at full height, so the decision measures them.
     val marksArrivals = mark != null && newDivider.decidedGeneration != mark.generation
-    if (!firstBuild && (newKeys.isNotEmpty() || endRowMoved) && scroller.isFollowing) {
+    if (!firstBuild && contentChanged && scroller.isFollowing) {
+        // Streamed thoughts and tool rows grow in place; local disclosure toggles keep the same snapshot and their row hold.
         listState.requestScrollToItem(0)
-        val animates = newKeys.size <= MAX_ARRIVING_ROWS && !marksArrivals && !workingLeft && !reduceMotion
+        val animates = (newKeys.isNotEmpty() || endRowMoved) && newKeys.size <= MAX_ARRIVING_ROWS && !marksArrivals && !workingLeft && !reduceMotion
         if (animates) arrivingKeys.addAll(newKeys)
         for (item in items) {
             if (item.key !in newKeys || item !is TranscriptItemID.Message) continue
@@ -876,6 +879,7 @@ private const val ARRIVAL_FADE_SECONDS = 0.2
 private const val MAX_ARRIVING_ROWS = 3
 
 private class PreviousBuild {
+    var snapshot: TranscriptListSnapshot? = null
     var showedWorking = false
     var endKey: Any? = null
 }
