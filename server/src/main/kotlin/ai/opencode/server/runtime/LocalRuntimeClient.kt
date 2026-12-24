@@ -50,6 +50,9 @@ interface LocalRuntimeClient {
 
     fun stop()
 
+    /** The on-device server's address and credentials, minting its password if needed; null when this device cannot run it. */
+    fun localServer(): OpenCodeServer? = null
+
     fun isLocal(server: OpenCodeServer): Boolean
 
     companion object Key : DependencyKey<LocalRuntimeClient> {
@@ -293,6 +296,19 @@ private class AndroidLocalRuntimeClient(
             current.destroyForcibly()
             Thread.currentThread().interrupt()
         }
+    }
+
+    override fun localServer(): OpenCodeServer? {
+        if (!isAvailable) return null
+        val password = shared(LocalRuntimeKeys.password).value ?: newPassword().also {
+            shared(LocalRuntimeKeys.password).set(it)
+        }
+        return OpenCodeServer(
+            url = "http://127.0.0.1:$PORT",
+            username = "opencode",
+            password = password,
+            name = "On this phone",
+        )
     }
 
     override fun isLocal(server: OpenCodeServer): Boolean =

@@ -94,6 +94,9 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         /** Open the Add Server sheet: its fields blank, or the last failed entry. */
         data object OpenManual : Request
 
+        /** Run on this phone instead of pairing with a computer. */
+        data object UseOnDevice : Request
+
         /** Paste into the sheet's link field. */
         data class PasteLink(val text: String) : Request
 
@@ -126,6 +129,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data class CodeFound(val text: String) : Action
         data object LockHeld : Action
         data object AddManuallyTapped : Action
+        data object UseOnDeviceTapped : Action
         data object ManualCancelTapped : Action
         data object ManualLinkEdited : Action
         data class ManualMethodTapped(val method: ManualMethod) : Action
@@ -239,6 +243,14 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             state.copy(isManualOpen = true, manualMethod = ManualMethod.link, manualProblem = null, linkPasted = false),
             Effect.send(Action.Delegate(Request.OpenManual)),
         )
+
+        Action.UseOnDeviceTapped -> {
+            dependency(HapticsClient).play(Haptic.tap)
+            Reduced(
+                state.copy(isPresented = false, isManualOpen = false, manualProblem = null),
+                Effect.send(Action.Delegate(Request.UseOnDevice)),
+            )
+        }
 
         // Cancel also stops the sheet's own connection.
         Action.ManualCancelTapped -> Reduced(

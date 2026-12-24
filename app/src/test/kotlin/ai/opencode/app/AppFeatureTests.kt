@@ -16,6 +16,7 @@ import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.LinkPreviewPolicy
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.liveactivity.DictationActivityAttributes
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
@@ -1562,7 +1563,10 @@ class AppFeatureTests {
         store.finish()
     }
 
-    private class FakeLocalRuntime(initial: LocalRuntimeClient.State) : LocalRuntimeClient {
+    private class FakeLocalRuntime(
+        initial: LocalRuntimeClient.State,
+        private val local: OpenCodeServer? = initial.server,
+    ) : LocalRuntimeClient {
         private val mutableState = MutableStateFlow(initial)
         override val state: StateFlow<LocalRuntimeClient.State> = mutableState.asStateFlow()
         override val isAvailable: Boolean = true
@@ -1572,8 +1576,131 @@ class AppFeatureTests {
         override suspend fun createWorkspace(name: String): Result<String> = Result.failure(IllegalStateException("Not used in reducer tests"))
         override suspend fun ensureStarted(): OpenCodeServer = error("Not used in reducer tests")
         override fun stop() = Unit
+        override fun localServer(): OpenCodeServer? = local
         override fun isLocal(server: OpenCodeServer): Boolean =
             server.url == "http://127.0.0.1:4099" && server.username == "opencode"
+    }
+
+    @Test
+    fun switchingToStoppedLocalServerStartsRuntimeAndKeepsRemoteHomeUntilReady() = runTest {
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
+        val runtime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Stopped), local)
+        val initial = shared.appState().load(remote).copy(
+            connection = AppFeature.State.Connection.Connected,
+            localRuntime = runtime.state.value,
+            home = home(remote, emptySnapshot),
+        )
+        val store = store(initial) { this[LocalRuntimeClient] = runtime }
+        val started = store.withDependencies {
+            AppFeature().reduce(initial, AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.ServerSwitchTapped(local))))
+        }.state
+        assertEquals(local, started.server)
+        assertEquals("The remote Home stays up while the engine starts", remote, started.home?.server)
+        assertEquals(local, started.home?.switchingTo)
+        assertEquals(remote, started.returnServer)
+        assertEquals(AppFeature.State.Connection.Connecting, started.connection)
+        assertEquals(local, started.connectionAttempt?.server)
+        assertEquals(true, started.connectionAttempt?.switchesBack)
+        assertEquals(LocalRuntimeClient.State.Status.Starting, started.localRuntime.status)
+        store.finish()
+    }
+
+    @Test
+    fun whenLocalRuntimeBecomesReadyTheSwitchProbesItsHomeAndCanReturnToRemote() = runTest {
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
+        val stopped = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Stopped), local)
+        val initial = shared.appState().load(remote).copy(
+            connection = AppFeature.State.Connection.Connected,
+            localRuntime = stopped.state.value,
+            home = home(remote, emptySnapshot),
+        )
+        val store = store(initial) { this[LocalRuntimeClient] = stopped }
+        val starting = store.withDependencies {
+            AppFeature().reduce(initial, AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.ServerSwitchTapped(local))))
+        }.state
+        val healthyRuntime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Healthy, version = "2.4.1", server = local), local)
+        val probing = store.withDependencies {
+            AppFeature().reduce(starting, AppFeature.Action.LocalRuntimeReady(local, "2.4.1"))
+        }.state
+        assertEquals("The local server is saved for later", local, shared.run { shared(ServerSharedKeys.savedServers).value }.firstOrNull { it.url == local.url })
+        assertEquals(remote, probing.home?.server)
+        assertEquals(local, probing.home?.switchingTo)
+        assertEquals(local, probing.connectionAttempt?.server)
+        assertEquals(true, probing.connectionAttempt?.switchesBack)
+        assertEquals(LocalRuntimeClient.State.Status.Healthy, probing.localRuntime.status)
+
+        val backed = store.withDependencies {
+            AppFeature().reduce(probing, AppFeature.Action.HealthResponse(probing.connectionAttempt!!.id, Result.failure(OpenCodeClientError("Offline"))))
+        }.state
+        assertEquals(remote, backed.home?.server)
+        assertNull(backed.home?.switchingTo)
+        assertEquals(AppFeature.State.Connection.Connected, backed.connection)
+        assertEquals("Switched back to Ali HP", backed.home?.serverSwitchNote?.title)
+        assertEquals(local, backed.home?.serverSwitchNote?.server)
+        assertEquals(healthyRuntime.state.value, backed.localRuntime)
+        store.finish()
+    }
+
+    @Test
+    fun localRuntimeFailureDuringALocalSwitchReturnsToRemoteHomeWithNote() = runTest {
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
+        val runtime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Starting), local)
+        val initial = shared.appState().load(remote).copy(
+            connection = AppFeature.State.Connection.Connected,
+            localRuntime = runtime.state.value,
+            home = home(remote, emptySnapshot),
+        )
+        val store = store(initial) { this[LocalRuntimeClient] = runtime }
+        val starting = store.withDependencies {
+            AppFeature().reduce(initial, AppFeature.Action.Home(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.ServerSwitchTapped(local))))
+        }.state
+        val failed = store.withDependencies {
+            AppFeature().reduce(starting, AppFeature.Action.LocalRuntimeFailed("Engine stopped"))
+        }.state
+        assertEquals(remote, failed.home?.server)
+        assertNull(failed.home?.switchingTo)
+        assertEquals(AppFeature.State.Connection.Connected, failed.connection)
+        assertEquals(local, failed.home?.serverSwitchNote?.server)
+        assertEquals("Switched back to Ali HP", failed.home?.serverSwitchNote?.title)
+        assertEquals(LocalRuntimeClient.State.Status.Failed, failed.localRuntime.status)
+        assertEquals("Engine stopped", failed.localRuntime.detail)
+        store.finish()
+    }
+
+    @Test
+    fun addServerCanUseTheOnDeviceEngineAfterItsSavedServerWasRemoved() = runTest {
+        val local = OpenCodeServer(url = "http://127.0.0.1:4099", username = "opencode", password = "local-secret", name = "On this phone")
+        val remote = OpenCodeServer(url = "https://saved.example", username = "kit", password = "secret", name = "Ali HP")
+        shared.run {
+            shared(ServerSharedKeys.savedServer).set(remote)
+            shared(ServerSharedKeys.savedServers).set(listOf(remote))
+        }
+        val runtime = FakeLocalRuntime(LocalRuntimeClient.State(LocalRuntimeClient.State.Status.Stopped), local)
+        val initial = shared.appState().load(remote).copy(
+            connection = AppFeature.State.Connection.Connected,
+            localRuntime = runtime.state.value,
+            home = home(remote, emptySnapshot),
+            resonance = ResonanceFeature.State(isPresented = true, isShowing = true),
+        )
+        val store = store(initial) { this[LocalRuntimeClient] = runtime }
+        assertTrue("Add Server offers the phone's own engine", store.withDependencies { initial.resonanceScreen }.canUseOnDevice)
+        val started = store.withDependencies {
+            AppFeature().reduce(
+                initial,
+                AppFeature.Action.Resonance(ResonanceFeature.Action.Delegate(ResonanceFeature.Request.UseOnDevice)),
+            )
+        }.state
+        assertFalse(started.showsResonance)
+        assertFalse(started.resonance.isManualOpen)
+        assertEquals(remote, started.home?.server)
+        assertEquals(local, started.home?.switchingTo)
+        assertEquals(local, started.connectionAttempt?.server)
+        assertEquals(AppFeature.State.Connection.Connecting, started.connection)
+        assertEquals(LocalRuntimeClient.State.Status.Starting, started.localRuntime.status)
+        store.finish()
     }
 
     @Test

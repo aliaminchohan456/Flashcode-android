@@ -51,6 +51,8 @@ data class ResonanceScreen(
     val isConnectEnabled: Boolean = false,
     /** The server name field's placeholder: the name the typed link suggests, or empty. */
     val namePrompt: String = "",
+    /** Android: the on-device engine can run here and isn't already the connected server. */
+    val canUseOnDevice: Boolean = false,
 ) {
     sealed interface Page {
         /** Pair with your computer: Desktop or CLI steps, Scan Code, Add Server Manually. */

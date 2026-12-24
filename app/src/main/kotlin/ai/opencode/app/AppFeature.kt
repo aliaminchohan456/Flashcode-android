@@ -28,6 +28,7 @@ import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeSnapshotDate
+import ai.opencode.feature.drawer.ServerSwitchNote
 import ai.opencode.feature.drawer.InboxSidebarFeature
 import ai.opencode.feature.drawer.keepingSettings
 import ai.opencode.feature.drawer.persistingSnapshot
@@ -664,16 +665,28 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.LocalRuntimeReady -> {
             action.server.remember()
-            connect(state.copy(localRuntime = LocalRuntimeClient.State(
+            val ready = state.copy(localRuntime = LocalRuntimeClient.State(
                 status = LocalRuntimeClient.State.Status.Healthy,
                 version = action.version,
                 server = action.server,
-            )).load(action.server), keepingHome = true)
+            )).load(action.server)
+            val openHome = state.home
+            val switching = openHome != null && openHome.switchingTo?.persistenceID == action.server.persistenceID &&
+                openHome.server.persistenceID != action.server.persistenceID
+            if (switching) continueLocalSwitch(action.server, ready)
+            else connect(ready, keepingHome = true)
         }
-        is Action.LocalRuntimeFailed -> Reduced(state.copy(
-            localRuntime = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Failed, detail = action.message),
-            connection = State.Connection.Failed(action.message),
-        ).withoutHome())
+        is Action.LocalRuntimeFailed -> {
+            val failed = LocalRuntimeClient.State(status = LocalRuntimeClient.State.Status.Failed, detail = action.message)
+            if (state.home?.switchingTo != null && state.returnServer != null) {
+                switchBack(state.copy(localRuntime = failed), reason = ServerSwitchNote.Reason.Unreachable)
+            } else {
+                Reduced(state.copy(
+                    localRuntime = failed,
+                    connection = State.Connection.Failed(action.message),
+                ).withoutHome())
+            }
+        }
         is Action.LocalRuntimeStateChanged -> localRuntimeStateChanged(state, action.state)
         Action.LocalRuntimeRetryTapped -> startLocal(state)
         Action.LocalStorageAccessTapped -> Reduced(state, Effect.run { dependency(LocalRuntimeClient).requestAllFilesAccess() })
@@ -1269,7 +1282,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         return Reduced(state.copy(localRuntime = runtime))
     }
 
-    private fun startLocal(state: State): Reduced<State, Action> {
+    internal fun startLocal(state: State): Reduced<State, Action> {
         val runtime = dependency(LocalRuntimeClient)
         val notifications = dependency(NotificationPermissionClient)
         val notificationPermission = Effect.run<Action> {

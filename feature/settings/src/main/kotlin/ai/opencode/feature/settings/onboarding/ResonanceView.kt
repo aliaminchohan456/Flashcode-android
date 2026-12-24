@@ -330,6 +330,9 @@ private fun ResonanceOnboardingPage(
                 onClick = { send(ResonanceFeature.Action.ScanTapped) },
                 symbol = SFSymbol.QrcodeViewfinder,
             )
+            if (screen.canUseOnDevice) {
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_use_on_device), palette, onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) })
+            }
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
         }
     }
@@ -363,6 +366,9 @@ private fun ResonanceOnboardingPage(
                     onClick = { send(ResonanceFeature.Action.ScanTapped) },
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
+                if (screen.canUseOnDevice) {
+                    ResonanceQuietButton(stringResource(R.string.settings_resonance_use_on_device), palette, onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) })
+                }
                 ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             },
         ) {

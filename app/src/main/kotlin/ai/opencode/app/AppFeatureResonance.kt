@@ -12,6 +12,7 @@ import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.settings.onboarding.ResonanceScreen
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.friendlyName
+import ai.opencode.server.runtime.LocalRuntimeClient
 import java.net.URI
 import ai.opencode.feature.settings.R as SettingsR
 
@@ -87,6 +88,8 @@ private fun AppFeature.resonanceRequest(
         is ResonanceFeature.Request.PasteLink ->
             return Reduced(state.copy(serverURL = request.text))
 
+        ResonanceFeature.Request.UseOnDevice -> return useOnDevice(state)
+
         ResonanceFeature.Request.Connect -> return resonanceConnect(state)
 
         ResonanceFeature.Request.CancelPairing -> {
@@ -149,6 +152,27 @@ private fun AppFeature.resonanceRequest(
             )
             return cancelResonanceAttempt(cleared)
         }
+    }
+}
+
+/** Leaves pairing for the on-device engine, switching from an open Home or starting it as the first server. */
+private fun AppFeature.useOnDevice(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
+    val runtime = dependency(LocalRuntimeClient)
+    val cleared = state.copy(
+        isScanningPairingCode = false,
+        pasteError = null,
+        pairingError = null,
+        pendingPairing = null,
+        resonanceRetryArrival = null,
+        resonancePreviousHome = null,
+        resonance = state.resonance.copy(isPresented = false, isManualOpen = false, manualProblem = null, manualAttempt = false, linkPasted = false),
+    )
+    if (!runtime.isAvailable) return Reduced(cleared)
+    val server = runtime.state.value.server ?: runtime.localServer() ?: return Reduced(cleared)
+    return if (cleared.home != null) {
+        switchServer(server, cleared)
+    } else {
+        startLocal(cleared.load(server))
     }
 }
 
@@ -303,6 +327,10 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
                 (resonance.manualMethod == ResonanceFeature.ManualMethod.link || headerProblem == null),
             namePrompt = namePrompt,
             deepLink = pending?.let { ResonanceScreen.DeepLink(id = it.id, title = it.title, message = it.message) },
+            canUseOnDevice = dependency(LocalRuntimeClient).let { runtime ->
+                runtime.isAvailable && localRuntime.status != LocalRuntimeClient.State.Status.Starting &&
+                    home?.server?.let(runtime::isLocal) != true
+            },
         )
         // The sheet's own attempt shows on its Connect button, over the page it opened from.
         if (resonance.isManualOpen && resonance.manualAttempt) return screen.copy(manualProgress = connectionProgressLabel)
