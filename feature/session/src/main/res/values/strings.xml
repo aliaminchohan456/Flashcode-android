@@ -29,6 +29,17 @@
     <string name="session_btw_empty">The model replied without any text.</string>
     <string name="session_btw_copy">Copy answer</string>
     <string name="session_btw_forget">Forget this question</string>
+    <!-- Simply: a separate plain-language observer of the session -->
+    <string name="session_simply_title">Simply</string>
+    <string name="session_simply_subtitle">Simple updates from this session</string>
+    <string name="session_simply_open_description">Open Simply</string>
+    <string name="session_simply_updating">Reading the session and writing an update…</string>
+    <string name="session_simply_waiting">Simply will post a simple update as this session makes progress.</string>
+    <string name="session_simply_failed">Couldn’t write an update. %1$s</string>
+    <plurals name="session_simply_unread">
+        <item quantity="one">Simply, %1$d unread update</item>
+        <item quantity="other">Simply, %1$d unread updates</item>
+    </plurals>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Attached image</string>
     <string name="session_visual_tool_image">Tool image</string>

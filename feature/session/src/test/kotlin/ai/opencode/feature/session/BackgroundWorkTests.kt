@@ -1062,6 +1062,153 @@ class BackgroundWorkTests {
         }
     }
 
+    @Test fun simplyReadsThoughtsToolsAndKeepsTheUsersLanguage() {
+        val items = listOf(
+            OpenCodeTranscriptItem.UserText("u1", "Mujhe Hinglish mein simple update do."),
+            OpenCodeTranscriptItem.Reasoning("r1", "Pehle shell se build check karna hai."),
+            runningTool(key = "t1", name = "shell", status = OpenCodeToolCall.Status.Completed).let { item ->
+                val tool = item as OpenCodeTranscriptItem.Tool
+                tool.copy(call = tool.call.copy(output = listOf("BUILD SUCCESSFUL")))
+            },
+            OpenCodeTranscriptItem.AssistantMarkdown("a1", "Build pass ho gaya."),
+        )
+        val digest = simplyDigest(items)
+        assertTrue(digest.contains("User: Mujhe Hinglish"))
+        assertTrue(digest.contains("private thinking: Pehle shell se build check karna hai."))
+        assertTrue(digest.contains("Tool Shell (completed)"))
+        assertTrue(digest.contains("BUILD SUCCESSFUL"))
+        assertTrue(digest.contains("Assistant: Build pass ho gaya."))
+        val prompt = simplyPrompt(digest, listOf("Pehla update: kaam shuru hai."))
+        assertTrue(prompt.contains("SAME language and the SAME script"))
+        assertTrue(prompt.contains("Hinglish or Roman Urdu"))
+        assertTrue(prompt.contains("Previous Simply updates:"))
+        assertTrue(prompt.contains("Pehla update: kaam shuru hai."))
+        assertTrue(prompt.contains("Latest session details"))
+        val first = simplyPrompt("", emptyList())
+        assertFalse(first.contains("Previous Simply updates:"))
+        assertTrue("An old session gets a current-state summary first", first.contains("first Simply update") && first.contains("very long and old") && first.contains("what is happening right now"))
+        val longSession = listOf(OpenCodeTranscriptItem.UserText("u0", "Purani request: app ka release banao.")) +
+            (1..30).flatMap { index ->
+                listOf(
+                    OpenCodeTranscriptItem.AssistantMarkdown("a$index", "Step $index done."),
+                    OpenCodeTranscriptItem.Tool(
+                        id = "t$index",
+                        call = OpenCodeToolCall(
+                            callID = "c$index", messageID = "m$index", name = "shell", status = OpenCodeToolCall.Status.Completed,
+                            input = OpenCodeJSONValue.Object(mapOf("command" to OpenCodeJSONValue.Str("gradlew build"))),
+                            output = listOf("ok"), error = null, metadata = emptyMap(), startedAt = null,
+                        ),
+                    ),
+                )
+            } + OpenCodeTranscriptItem.UserText("u2", "Ab signed APK upload karo.")
+        val opening = simplyDigest(longSession, includeEarlierRequests = true)
+        assertTrue("A large old session keeps earlier user requests for its first update", opening.contains("Earlier user requests") && opening.contains("Purani request") && opening.contains("Ab signed APK upload karo"))
+        assertFalse(simplyDigest(longSession).contains("Earlier user requests"))
+    }
+
+    @Test fun simplyStartsOnTapFollowsUpdatesAndStaysSilentWhileIdle() = sessionTest { h ->
+        val firstItems: List<OpenCodeTranscriptItem> = listOf(OpenCodeTranscriptItem.UserText("u1", "Pehla kaam Hinglish mein karo."))
+        val currentItems = LockIsolated(firstItems)
+        val limits = LockIsolated(listOf<Int>())
+        val prompts = LockIsolated(listOf<String>())
+        val generated = LockIsolated(0)
+        val store = h.store(h.state(cachedItems = firstItems)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, id, limit ->
+                    assertEquals(session.id, id)
+                    limits.append(limit)
+                    currentItems.value
+                },
+                generate = { _, id, generation ->
+                    assertEquals(session.id, id)
+                    prompts.append(generation.text)
+                    "Update ${generated.increment()}: kaam chal raha hai."
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.SimplyTapped) {
+            assertTrue(it.simply.isOpen && it.simply.started && it.simply.isUpdating)
+            assertEquals(1, it.simply.generation)
+            assertEquals(0, it.simply.unread)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class)
+        assertEquals(1, generated.value)
+        assertEquals(1, store.state.simply.updates.size)
+        assertEquals("Update 1: kaam chal raha hai.", store.state.simply.updates.single().text)
+        assertFalse(store.state.simply.isUpdating)
+        assertEquals(0, store.state.simply.unread)
+        assertEquals(listOf(80), limits.value)
+        assertTrue(prompts.value.single().contains("Pehla kaam Hinglish mein karo."))
+        assertEquals(simplySignature(store.state), store.state.simply.lastSignature)
+
+        store.send(Action.SimplyWake)
+        store.send(Action.SimplyTick(1))
+        assertFalse(store.state.simply.isUpdating)
+        assertEquals("Idle ticks and wakes never call the model", 1, generated.value)
+
+        store.send(Action.SimplyClosed) { it.copy(simply = it.simply.copy(isOpen = false)) }
+        val secondItems = firstItems + OpenCodeTranscriptItem.AssistantMarkdown("a2", "Dusra kaam ho gaya.")
+        currentItems.setValue(secondItems)
+        show(secondItems, store)
+        store.send(Action.SimplyWake) {
+            assertTrue(it.simply.isUpdating)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class)
+        assertEquals(2, generated.value)
+        assertEquals(2, store.state.simply.updates.size)
+        assertEquals("A closed Simply page remembers what arrived", 1, store.state.simply.unread)
+        assertEquals(listOf(80, 30), limits.value)
+        assertTrue(prompts.value[1].contains("Previous Simply updates:") && prompts.value[1].contains("Update 1"))
+        assertTrue(prompts.value[1].contains("Dusra kaam ho gaya."))
+        assertEquals(simplySignature(store.state), store.state.simply.lastSignature)
+
+        store.send(Action.SimplyWake)
+        store.send(Action.SimplyTick(1))
+        assertEquals("A finished idle session stays silent", 2, generated.value)
+        assertFalse(store.state.simply.isUpdating)
+    }
+
+    @Test fun simplyReportsProgressWhileBusyAndSettlingCountsAsNewContent() = sessionTest { h ->
+        val firstItems: List<OpenCodeTranscriptItem> = listOf(OpenCodeTranscriptItem.UserText("u1", "Kaam chalao."), runningTool())
+        val generated = LockIsolated(0)
+        val store = h.store(h.state(cachedItems = firstItems, isRunning = true)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> firstItems },
+                generate = { _, _, _ -> "Update ${generated.increment()}." },
+            )
+        }
+        store.exhaustive = false
+        assertTrue(store.state.isBusy)
+        val runningSignature = simplySignature(store.state)
+        store.send(Action.SimplyTapped) {
+            assertTrue(it.simply.isUpdating)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class)
+        assertEquals(1, generated.value)
+        assertEquals(runningSignature, store.state.simply.lastSignature)
+
+        store.send(Action.SimplyTick(1)) {
+            assertTrue("A running session reports progress on the 30-second tick even without new text", it.simply.isUpdating)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class)
+        assertEquals(2, generated.value)
+        assertEquals(2, store.state.simply.updates.size)
+
+        store.send(Action.SimplyTick(99))
+        assertEquals("A stale timer generation does nothing", 2, generated.value)
+
+        val settled = store.state.copy(isExternallyActive = false, isAwaitingReply = false)
+        assertFalse(settled.isBusy)
+        assertTrue("Settling changes the signature so the last update can report completion", simplySignature(settled) != simplySignature(store.state))
+    }
+
     @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->
         val asked = SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)
         val prompt = OpenCodeGeneration("Why?", listOf(OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png")))

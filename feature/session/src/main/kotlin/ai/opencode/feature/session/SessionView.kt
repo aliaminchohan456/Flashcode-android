@@ -496,6 +496,7 @@ fun SessionView(
         if (!isInertPreview) {
             SessionAttachmentMenu(store, composerHost, importer, attachmentMenu)
             SessionMediaPage(store, Modifier.matchParentSize())
+            SimplyOverlay(store, Modifier.matchParentSize())
         }
         }
         if (!isInertPreview) {

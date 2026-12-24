@@ -361,6 +361,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val isSendingGoalCommand: Boolean = false,
         /** The session's `/btw` questions, oldest first. */
         val sideQuestions: List<SideQuestion> = emptyList(),
+        /** Simply: the separate plain-language observer opened from the composer pill. */
+        val simply: SimplyState = SimplyState(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
@@ -724,6 +726,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SideQuestionCopyTapped(val id: String) : Action
         /** Forgets the question, stopping it if it is still being answered. */
         data class SideQuestionForgetTapped(val id: String) : Action
+        /** Opens the Simply observer for this session and starts its 30-second updates. */
+        data object SimplyTapped : Action
+        data object SimplyClosed : Action
+        data object SimplyRetryTapped : Action
+        /** The main session started running, answered, or stopped: wake Simply without waiting for the next tick. */
+        data object SimplyWake : Action
+        data class SimplyTick(val generation: Int) : Action
+        data class SimplyUpdated(val sessionID: String, val generation: Int, val signature: String, val result: Result<String>) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */
@@ -1002,6 +1012,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object Jobs : CancelID
         data object Goal : CancelID
         data class SideQuestion(val id: String) : CancelID
+        data object SimplyUpdate : CancelID
         data object Revert : CancelID
         data object MissingFolderMove : CancelID
         data class Interrupt(val generation: Int) : CancelID
@@ -1057,6 +1068,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,
             SessionFeature::reduceSideQuestions,
+            SessionFeature::reduceSimply,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
             SessionFeature::reduceHistory,
