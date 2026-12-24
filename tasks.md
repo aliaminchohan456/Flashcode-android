@@ -11,7 +11,8 @@
 - [x] Locked the main activity to phone portrait orientation so the app always opens in portrait.
 - [x] Verified on the WSA device: Settings is clean, Sessions shows the three independent selectors under High, and Local Engine opens from Developer with Runtime/Toolchain/Folders cards.
 - [x] Built and verified signed production `flashcode-v1.1.1.apk`: 159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC`, versionCode `102`, versionName `1.1.1`; signed with the FlashCode production key, portrait manifest verified, both bundled runtimes match the pinned manifest hashes.
-- [ ] Push `main` and tag `v1.1.1`, publish the GitHub release and install the signed production APK on the right-side portrait WSA window for review.
+- [x] Pushed `main` (`7f58d17f`) and tag `v1.1.1`, published GitHub release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.1` as latest (159,241,364 bytes, SHA-256 `C6BCBC2C0AC80E88C3040B83C277DE58DB9D9DC69A985F587FCF48CDBE6AF9DC`).
+- [x] Installed the signed production APK on WSA and moved its window to the right end of the 1536×864 desktop at 416×810 px, showing the phone-portrait layout.
 
 ## Milestone 18 — Single production app and v1.1.0 release (2026-12-24)
 
