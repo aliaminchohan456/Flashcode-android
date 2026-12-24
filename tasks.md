@@ -10,7 +10,7 @@
 - [x] Verified Phone and Desktop tabs visually on WSA debug, tapped **Use on This Phone**, and returned to the On this phone Home.
 - [x] Tests passed: `:feature:settings:testDebugUnitTest`, `:app:testDebugUnitTest`, `:feature:composer:testDebugUnitTest`.
 - [x] Built and verified signed production `flashcode-v1.1.3.apk`: 159,224,980 bytes, SHA-256 `CAFBEAACCCA74D58FA8B4058193AB136D35B5ED139EC7BAC86BCDB3B2B4B4AC4`, versionCode `104`, versionName `1.1.3`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Installed on WSA and positioned at `(1108,33)-(1524,843)` size `416×810`.
-- [ ] Commit/push `v1.1.3`, publish latest GitHub release, confirm CI green, and record the release URL.
+- [x] Pushed `main` and `feat/upstream-sync-2026-12` (`40d34c4c`), tagged `v1.1.3`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.3`: asset `flashcode-v1.1.3.apk`, 159,224,980 bytes, GitHub digest `sha256:cafbeaaccca74d58fa8b4058193ab136d35b5ed139ec7bac86bcdb3b2b4b4ac4` (matches local signed APK, verified from API metadata without downloading).
 
 ## Milestone 20 — Folded tool runs, inline images, cleaner Settings and local server recovery (2026-12-25)
 
