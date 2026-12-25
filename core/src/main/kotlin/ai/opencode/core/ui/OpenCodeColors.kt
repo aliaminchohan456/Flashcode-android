@@ -258,7 +258,8 @@ fun OpenCodeColors.toColorScheme(): ColorScheme {
         surfaceDim = surfaceDim.color,
         surfaceContainer = (if (system) container else floatingSurface).color,
         surfaceContainerHigh = v.userBubble.color,
-        surfaceContainerHighest = v.surfaceStrong.color,
+        // Antigravity's circular controls and raised chips: graphite, a step below the brightest border fill.
+        surfaceContainerHighest = (if (system) v.surfaceStrong else v.userBubble.mixedInOklab(v.surfaceStrong, 0.45)).color,
         surfaceContainerLow = (if (system) v.canvasWeak else floatingSurface).color,
         surfaceContainerLowest = canvas.color,
         scrim = Color.Black,

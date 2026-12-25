@@ -69,22 +69,24 @@ internal object ResonanceText {
         weight: FontWeight = FontWeight.Normal,
         tracking: Float = 0f,
         mono: Boolean = false,
+        display: Boolean = false,
     ) = TextStyle(
-        fontFamily = if (mono) OpenCodeFonts.monospace else OpenCodeFonts.system,
+        fontFamily = if (mono) OpenCodeFonts.monospace else if (display) OpenCodeFonts.display else OpenCodeFonts.system,
         fontWeight = weight,
         fontSize = size.sp,
         lineHeight = lineHeight?.sp ?: TextUnit.Unspecified,
         letterSpacing = if (tracking == 0f) TextUnit.Unspecified else tracking.sp,
     )
 
-    val title = style(25f, 31f, FontWeight.SemiBold, -0.72f).copy(lineBreak = LineBreak.Heading)
+    // Antigravity-like display heading: Outfit semibold, large and tightly tracked.
+    val title = style(27f, 33f, FontWeight.SemiBold, -0.45f, display = true).copy(lineBreak = LineBreak.Heading)
     val navTitle = style(16f, 22f, FontWeight.SemiBold)
     val body = style(15f, 22f)
     val sub = style(15f, 21f).copy(lineBreak = LineBreak.Heading)
     val host = style(12.5f, 18f, FontWeight.Medium, mono = true)
-    val stepNumber = style(11.5f, 22f, FontWeight.Medium, mono = true)
+    val stepNumber = style(12f, 22f, FontWeight.SemiBold, mono = true)
     val command = style(12.5f, 18f, FontWeight.Medium, mono = true)
-    val segment = style(13f, 18f, FontWeight.Medium)
+    val segment = style(14f, 20f, FontWeight.Medium)
     val cta = style(16f, 22f, FontWeight.SemiBold)
     val quiet = style(14.5f, 20f, FontWeight.Medium)
     val pill = style(15f, 20f, FontWeight.Medium)
@@ -186,7 +188,7 @@ internal fun ResonancePrimaryButton(
             .heightIn(min = 50.dp)
             .motionPress(interaction)
             .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
-            .clip(OpenCodeShape.control)
+            .clip(OpenCodeShape.capsule)
             .background(palette.ctaBackground)
             .clickable(interactionSource = interaction, indication = ripple(color = palette.ctaForeground), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -236,9 +238,9 @@ internal fun ResonancePillButton(
             Modifier
                 .motionPress(interaction)
                 .heightIn(min = if (symbol != null) 40.dp else 34.dp)
-                .clip(OpenCodeShape.control)
+                .clip(OpenCodeShape.capsule)
                 .background(palette.glass)
-                .border(1.dp, palette.hair, OpenCodeShape.control)
+                .border(1.dp, palette.hair, OpenCodeShape.capsule)
                 .padding(start = if (symbol != null) 13.dp else 14.dp, end = if (symbol != null) 16.dp else 14.dp, top = 6.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(7.dp),
             verticalAlignment = Alignment.CenterVertically,

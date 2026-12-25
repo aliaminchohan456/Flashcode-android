@@ -52,6 +52,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -90,6 +91,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -555,17 +557,31 @@ private fun ResonanceSteps(
 @Composable
 private fun ResonanceStep(number: Int, text: String, palette: ResonancePalette, extra: @Composable () -> Unit = {}) {
     val rich = remember(text, palette) {
-        resonanceRichText(text, SpanStyle(fontWeight = FontWeight.SemiBold, color = palette.fg), codeSpan(palette.fg))
+        resonanceRichText(text, SpanStyle(fontWeight = FontWeight.Medium, color = palette.fg), codeSpan(palette.fg))
     }
     val spoken = stringResource(R.string.settings_resonance_step, number, rich.text)
-    Row {
-        Text(
-            number.toString(),
-            style = ResonanceText.stepNumber,
-            color = palette.fg3,
-            modifier = Modifier.widthIn(min = 25.dp).clearAndSetSemantics {},
-        )
-        Column {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(palette.well)
+            .border(1.dp, palette.hair, shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(
+            Modifier.size(24.dp).clip(RoundedCornerShape(8.dp)).background(palette.group).clearAndSetSemantics {},
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                number.toString(),
+                style = ResonanceText.stepNumber.copy(lineHeight = 15.sp),
+                color = palette.fg2,
+            )
+        }
+        Column(Modifier.weight(1f)) {
             Text(rich, style = ResonanceText.body, color = palette.fg2, modifier = Modifier.semantics { contentDescription = spoken })
             extra()
         }

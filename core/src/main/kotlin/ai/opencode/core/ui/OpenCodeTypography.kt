@@ -18,21 +18,44 @@ import androidx.compose.ui.unit.sp
  */
 object OpenCodeFonts {
     /**
-     * Inter at the desktop's weights: Normal → 440 (`--font-weight-regular`), Medium → 530
-     * (`--font-weight-medium`), SemiBold → 600, Bold → 670 (`--font-weight-bold`).
+     * Inter with Antigravity's light weight ladder (reference `compiled_tailwind.css`:
+     * light 250, normal 350, medium 450, semibold 550, bold 650). Inter's optical weight runs
+     * slightly heavier, so the same axis ladder keeps large copy airy and body prose calm.
      */
     @OptIn(ExperimentalTextApi::class)
     val system: FontFamily = FontFamily(
         listOf(
-            FontWeight.Light to 340,
-            FontWeight.Normal to 400,
-            FontWeight.Medium to 500,
-            FontWeight.SemiBold to 600,
-            FontWeight.Bold to 700,
-            FontWeight.ExtraBold to 760,
+            FontWeight.Light to 280,
+            FontWeight.Normal to 350,
+            FontWeight.Medium to 450,
+            FontWeight.SemiBold to 550,
+            FontWeight.Bold to 650,
+            FontWeight.ExtraBold to 780,
         ).map { (weight, axis) ->
             Font(
                 R.font.inter,
+                weight = weight,
+                variationSettings = FontVariation.Settings(FontVariation.weight(axis)),
+            )
+        },
+    )
+
+    /**
+     * Outfit (variable, OFL) for display titles and onboarding headings: a geometric, rounder
+     * counterpart to Google Sans Display used by Antigravity, with Inter carrying UI/body text.
+     */
+    @OptIn(ExperimentalTextApi::class)
+    val display: FontFamily = FontFamily(
+        listOf(
+            FontWeight.Light to 280,
+            FontWeight.Normal to 350,
+            FontWeight.Medium to 450,
+            FontWeight.SemiBold to 550,
+            FontWeight.Bold to 650,
+            FontWeight.ExtraBold to 780,
+        ).map { (weight, axis) ->
+            Font(
+                R.font.outfit,
                 weight = weight,
                 variationSettings = FontVariation.Settings(FontVariation.weight(axis)),
             )
@@ -54,8 +77,14 @@ object OpenCodeFonts {
 
 /** The text styles under Dynamic Type names, sized to the desktop scale. */
 object OpenCodeTextStyles {
-    private fun style(size: Int, lineHeight: Int, weight: FontWeight = FontWeight.Normal, tracking: Double = 0.0) = TextStyle(
-        fontFamily = OpenCodeFonts.system,
+    private fun style(
+        size: Int,
+        lineHeight: Int,
+        weight: FontWeight = FontWeight.Normal,
+        tracking: Double = 0.0,
+        font: FontFamily = OpenCodeFonts.system,
+    ) = TextStyle(
+        fontFamily = font,
         fontWeight = weight,
         fontSize = size.sp,
         lineHeight = lineHeight.sp,
@@ -67,14 +96,14 @@ object OpenCodeTextStyles {
     // closer than a monitor: body text one step up (15 sp), titles medium-weight and tightly
     // tracked like the desktop's `text-16/20-medium`. Everything stays in sp, so font scaling works.
 
-    /** Large welcome and page titles: airy and lightly weighted, Antigravity style. */
-    val largeTitle = style(30, 38, FontWeight.Normal, -0.5)
-    /** Section titles: 26/32. */
-    val title1 = style(26, 32, FontWeight.Normal, -0.35)
-    /** Card and page titles: 22/28. */
-    val title2 = style(22, 28, FontWeight.Medium, -0.25)
-    /** Prominent row titles: 19/26. */
-    val title3 = style(19, 26, FontWeight.Medium, -0.12)
+    /** Large welcome and page titles: Outfit display, airy and lightly weighted like Antigravity. */
+    val largeTitle = style(30, 38, FontWeight.Normal, -0.3, OpenCodeFonts.display)
+    /** Section titles: Outfit 26/32. */
+    val title1 = style(26, 32, FontWeight.Normal, -0.25, OpenCodeFonts.display)
+    /** Card and page titles: Outfit 22/28. */
+    val title2 = style(22, 28, FontWeight.Medium, -0.15, OpenCodeFonts.display)
+    /** Prominent row titles: Outfit 19/26. */
+    val title3 = style(19, 26, FontWeight.Medium, -0.05, OpenCodeFonts.display)
     /** Compact headings and top bars: 17/24. */
     val headline = style(17, 24, FontWeight.Medium, -0.1)
     /** Readable conversation prose: generous line height. */

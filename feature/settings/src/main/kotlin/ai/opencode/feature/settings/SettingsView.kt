@@ -17,6 +17,10 @@ import ai.opencode.core.ui.LocalUpdateBarInfo
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
+import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeIconButton
+import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.AccessibilityFocusRequest
@@ -30,6 +34,7 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -42,6 +47,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -78,6 +84,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -187,6 +194,8 @@ fun SettingsPageScaffold(
     title: String,
     store: SettingsStore,
     modifier: Modifier = Modifier,
+    /** True on Settings' root page: its leading control closes Settings with an X, as in Antigravity. */
+    isRoot: Boolean = false,
     /** False hides the bar's title (fading on the swap role), as What's New's entry page does until its own title scrolls under the bar. */
     titleVisible: Boolean = true,
     /** Whether the page draws its own title, so the bar stays small (What's New's entry page). */
@@ -196,7 +205,8 @@ fun SettingsPageScaffold(
     bottomBar: @Composable () -> Unit = {},
     content: LazyListScope.() -> Unit,
 ) {
-    val canvas = OpenCodeTheme.colors.groupedCanvas
+    val colors = OpenCodeTheme.colors
+    val canvas = colors.groupedCanvas
     val scrollBehavior = if (drawsOwnTitle) {
         TopAppBarDefaults.pinnedScrollBehavior()
     } else {
@@ -236,13 +246,36 @@ fun SettingsPageScaffold(
                         containerColor = canvas,
                     )
                 } else {
-                    OpenCodeLargeTopBar(
-                        title = title,
-                        scrollBehavior = scrollBehavior,
-                        navigation = back,
-                        actions = actions,
-                        containerColor = canvas,
-                    )
+                    // Antigravity's compact centered header: circular back (or X on the root), 17 sp title.
+                    Box(
+                        Modifier.fillMaxWidth().statusBarsPadding().height(56.dp).background(canvas),
+                    ) {
+                        OpenCodeIconButton(
+                            symbol = if (isRoot) SFSymbol.Xmark else SFSymbol.ChevronBackward,
+                            contentDescription = stringResource(if (isRoot) CoreR.string.common_close else CoreR.string.common_back),
+                            onClick = { store.send(SettingsFeature.Action.BackTapped) },
+                            style = OpenCodeIconButtonStyle.Circle,
+                            size = 40.dp,
+                            iconSize = 19.dp,
+                            modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp),
+                        )
+                        Text(
+                            title,
+                            style = OpenCodeTextStyles.headline.copy(fontWeight = FontWeight.SemiBold),
+                            color = colors.text,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(horizontal = 64.dp)
+                                .semantics { heading() },
+                        )
+                        Row(
+                            Modifier.align(Alignment.CenterEnd).padding(end = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            content = actions,
+                        )
+                    }
                 }
             },
             bottomBar = bottomBar,
@@ -304,7 +337,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     }
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
-        SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
+        SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store, isRoot = true) {
             item(key = "update", contentType = "update") { SettingsUpdateBar() }
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(

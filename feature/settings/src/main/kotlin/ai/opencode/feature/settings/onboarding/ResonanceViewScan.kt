@@ -172,10 +172,10 @@ internal fun ResonanceNavRow(title: String, cancel: String, palette: ResonancePa
     )
 }
 
-/** Cancel alone at the leading edge. */
+/** Cancel alone at the trailing edge, as Antigravity's Skip / Maybe later pill. */
 @Composable
 internal fun ResonanceCancelRow(cancel: String, palette: ResonancePalette, onCancel: () -> Unit) {
-    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterEnd) {
         ResonancePillButton(cancel, palette, onClick = onCancel)
     }
 }
