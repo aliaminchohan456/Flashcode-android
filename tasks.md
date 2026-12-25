@@ -3,6 +3,19 @@
 **Legend:** TODO · IN PROGRESS · BLOCKED · DONE  
 **Last updated:** 2026-12-25
 
+## Milestone 27 — Antigravity-inspired UI refresh, v1.2.0 (2026-12-25)
+
+- [x] Studied the reference app Yhoanes/antigravity-android (official app session/connected/Settings screenshots, workspace subagents, host dashboard) as visual direction only; implemented an original Compose refresh without copying reference code/assets/branding or changing any FlashCode feature/flow.
+- [x] Default palette (`BrandPalette` / OpenCode theme): near-black canvas `#08090B`, graphite `groupedCard/userBubble #181B21`, strong surface `#252A33`, bright type `#F1F3F5`, white primary/send accent `#F4F6F8`, blue selection/signal/focus (`#4C8DF6`, `#79A9FF`, link `#8AB4FF`), updated light counterpart, syntax/diff colors; new installs default to Dark (`ThemeSharedKeys.appearanceColorScheme`) while Appearance options remain.
+- [x] Soft radii: `OpenCodeRadius` xs 6 / sm 10 / fill 14 / control 20 / card 24 / tile 16 / panel 24 / sheet 28; Material shapes and `OpenCodeShapes` mapped accordingly. Typography: Inter axis 400/500/600/700; largeTitle 30/38 normal, title1 26/32 normal, title2 22/28 medium, title3 19/26, headline 17/24, body 16/25, callout 16/23, subheadline 15/22, footnote 13/19.
+- [x] Session composer (`ComposerTunables` and voice `ComposerMetrics`): 26 dp rounded card, 16 dp side margin, 8 dp inner padding, 18 dp expanded top inset, 14 dp row gap, circular send/voice control. Placeholder now `Ask anything, @ to mention, / for actions`.
+- [x] Empty New Session home (`DraftWelcomeView`): quiet rounded Sparkles brand tile with dark gradient, subtle blue radial bloom, large centered greeting `Good to see you. What’s next?` in upper-middle; hidden for real sessions/inert Catch Up previews.
+- [x] Starter prompts (`StarterPrompts.kt`): rounded 20 dp graphite suggestion cards with blue sparkle tile, chevron and medium callout text; same actions/tags/accessibility.
+- [x] Settings (`SettingsRows.kt`): graphite rounded cards inherited from tokens, white leading icons, muted section headers, blue links/selection, chevrons on navigation rows; all pages/values unchanged.
+- [x] Verification: `:core:testDebugUnitTest` (ThemePaletteTests adjusted palette swatches pass), `:app:testDebugUnitTest`, `:feature:settings:testDebugUnitTest`, `:feature:session:testDebugUnitTest --tests BackgroundWorkTests.simply*`, `:app:assembleDebug`; live WSA debug QA with screenshots: home hero/composer, real Hinglish session transcript/bubble/Simply capsule/composer, drawer and Settings graphite cards all rendered correctly on 416×810.
+- [x] Built and verified signed production `flashcode-v1.2.0.apk`: 159,270,036 bytes, SHA-256 `4E509DAAC1E322FA4A4940CC32CE08DEC26F6DE7C0A2235F91FCD5306088AECB`, versionCode `110`, versionName `1.2.0`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Signed release installed fresh on WSA and launched (`versionName=1.2.0`, `versionCode=110`) with the new hero/placeholder visible.
+- [ ] Publish `v1.2.0` (main, tag, GitHub latest), verify API digest/size and CI green.
+
 ## Milestone 26 — Simply idle silence and empty-reply recovery, v1.1.8 (2026-12-25)
 
 - [x] Diagnosed repeated idle Simply messages after returning from another session: the old signature included `state.items.size`, volatile row/tool IDs and busy/hasBackgroundWork/thinking progress flags. Reloading the same transcript (different IDs, prepended rows, Show Thinking toggles, notices/model rows, busy flips) changed the signature and looked like new activity, so every return generated another "nothing new" update.

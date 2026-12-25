@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.1.8"><img src="https://img.shields.io/badge/release-v1.1.8-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -41,7 +41,7 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 | **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, inline diffs and file previews, question forms, todos, skills, MCP and MCP Apps, goals, and real `rpc.opencode.goal` APIs. |
 | **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity with per-detail Expanded/Collapsed choices at High, and inline tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
-| **Android-native UI** | Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser, media viewer. |
+| **Android-native UI** | Antigravity-inspired dark visual refresh: near-black canvas, graphite rounded cards, airy Inter typography, circular send/voice controls and blue accents. Empty New Session opens with a quiet brand mark, “Good to see you. What’s next?” greeting, suggestion cards and a large rounded “Ask anything, @ to mention, / for actions” composer. Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser and media viewer all stay FlashCode-native. |
 | **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
 
 ## Architecture
@@ -71,10 +71,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.8), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.2.0), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.8.apk
+adb install -r flashcode-v1.2.0.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -128,7 +128,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.8** - `flashcode-v1.1.8.apk`, 159,265,940 bytes, SHA-256 `D5EE187AFC0E9B53F255669ADF2925FCBC0B686683AF39C49E2CFEDBA06B3BB2`. It is signed and directly installable (versionCode `109`, versionName `1.1.8`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch stops Simply from posting repeated "session idle / nothing new" updates after reloading or switching sessions: its activity signature now uses a canonical tail of real work without volatile row/tool IDs, window size, thinking flags or busy flags, and only a changed activity or a single settle after an active run can wake an idle observer. Older saved signatures migrate without an extra idle update. Empty model replies retry automatically twice with a stricter plain-text prompt; during active work an exhausted empty reply stays clean and retries on the next tick.
+**FlashCode v1.2.0** - `flashcode-v1.2.0.apk`, 159,270,036 bytes, SHA-256 `4E509DAAC1E322FA4A4940CC32CE08DEC26F6DE7C0A2235F91FCD5306088AECB` (versionCode `110`, versionName `1.2.0`). Antigravity-inspired visual refresh with all FlashCode functions unchanged: near-black canvas, graphite rounded cards, airy Inter typography, blue selection/links, circular composer controls, large 26 dp rounded “Ask anything, @ to mention, / for actions” composer, New Session welcome hero (“Good to see you. What’s next?”), rounded suggestion cards and restyled graphite Settings rows with chevrons. New installs default to dark; existing appearance options stay available.
+
+**v1.1.8** - `flashcode-v1.1.8.apk`, 159,265,940 bytes, SHA-256 `D5EE187AFC0E9B53F255669ADF2925FCBC0B686683AF39C49E2CFEDBA06B3BB2` (canonical Simply activity detection stops repeated idle updates; bounded retries recover empty model replies).
 
 **v1.1.7** - `flashcode-v1.1.7.apk`, 159,261,844 bytes, SHA-256 `D546F96D148181239E2DCCF9DBB4AC4A0220699A253A4AA43963D4E462FE243A` (Simply uses the session's own selected model and agent; update history, unread count and last settled state survive session switches and relaunches).
 
