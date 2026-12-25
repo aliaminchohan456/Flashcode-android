@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.2.1"><img src="https://img.shields.io/badge/release-v1.2.1-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.2.2"><img src="https://img.shields.io/badge/release-v1.2.2-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -41,7 +41,7 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 | **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, inline diffs and file previews, question forms, todos, skills, MCP and MCP Apps, goals, and real `rpc.opencode.goal` APIs. |
 | **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity with per-detail Expanded/Collapsed choices at High, and inline tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
-| **Android-native UI** | Antigravity-inspired dark visual refresh: near-black canvas, graphite rounded cards, Outfit display titles with airy Inter body copy at Antigravity’s lighter weight ladder, circular send/voice controls and blue accents. Empty New Session opens with a quiet brand mark, “Good to see you. What’s next?” greeting, rounded suggestion cards and a large rounded “Ask anything, @ to mention, / for actions” composer. Settings uses compact centered titles with circular back/X controls and graphite navigation cards; Resonance onboarding uses an Outfit heading, graphite numbered step cards, white capsule CTA and top-right Cancel pill. Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser and media viewer all stay FlashCode-native. |
+| **Android-native UI** | Antigravity-inspired dark visual refresh: near-black canvas, graphite rounded cards, Outfit display titles with airy Inter body copy at Antigravity’s lighter weight ladder, circular send/voice controls and blue accents. Empty New Session opens on Antigravity’s near-black-to-midnight-navy gradient with a quiet brand mark, “Good to see you. What’s next?” Outfit greeting, raised graphite suggestion cards and a large rounded “Ask anything, @ to mention, / for actions” composer. Settings uses Antigravity’s deeper #070708 canvas, #131317 graphite cards, compact 48 dp rows with centered titles and circular back/X controls; Resonance onboarding layers a midnight-blue backdrop, a 30 sp Outfit Bold heading, graphite numbered step cards, a bordered dark-glass capsule CTA and a top-right glass Cancel pill. Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser and media viewer all stay FlashCode-native. |
 | **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
 
 ## Architecture
@@ -71,10 +71,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.2.1), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.2.2), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.2.1.apk
+adb install -r flashcode-v1.2.2.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -128,7 +128,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.2.1** - `flashcode-v1.2.1.apk`, 159,327,512 bytes, SHA-256 `C76227CF755A2A575FBD13A2B4DD0A36EFFEF9C0BDF23055E6F62FC27C9224FB` (versionCode `111`, versionName `1.2.1`). Antigravity comparison pass: OFL Outfit display font + lighter Inter weight ladder (280/350/450/550/650/780), compact centered Settings titles with circular back/X, darker graphite raised controls, and premium Resonance onboarding with graphite numbered step cards, capsule CTA and top-right Cancel pill. Restores the 13/18 footnote baseline for code blocks (fixes v1.2.0’s MarkdownBlockTests failure).
+**FlashCode v1.2.2** - `flashcode-v1.2.2.apk`, 159,327,512 bytes, SHA-256 `217C2044A15F75A05E2B1F1E396FC533E6BFEA03EA83BE5D2868A8B01E468101` (versionCode `112`, versionName `1.2.2`). Antigravity deep comparison pass: sampled dark palette (#111115 home/session, #1D1E24 raised tiles, #070708 settings canvas with #131317 cards, zinc secondary type, #2F71E3 action blue), compact 48 dp Settings rows, new-session near-black-to-midnight-navy backdrop with softer blue bloom, and premium Resonance onboarding with midnight-blue backdrop, 30 sp Outfit Bold heading and bordered dark-glass CTA. Includes the OFL Outfit display font (v1.2.1) and fixes the stale floating-call sheet radius assertion exposed by v1.2.1’s CI.
+
+**v1.2.1** - `flashcode-v1.2.1.apk`, 159,327,512 bytes, SHA-256 `C76227CF755A2A575FBD13A2B4DD0A36EFFEF9C0BDF23055E6F62FC27C9224FB` (versionCode `111`, versionName `1.2.1`). Antigravity comparison pass: OFL Outfit display font + lighter Inter weight ladder (280/350/450/550/650/780), compact centered Settings titles with circular back/X, darker graphite raised controls, and premium Resonance onboarding with graphite numbered step cards, capsule CTA and top-right Cancel pill. Restores the 13/18 footnote baseline for code blocks (fixes v1.2.0’s MarkdownBlockTests failure).
 
 **v1.2.0** - `flashcode-v1.2.0.apk`, 159,270,036 bytes, SHA-256 `4E509DAAC1E322FA4A4940CC32CE08DEC26F6DE7C0A2235F91FCD5306088AECB` (versionCode `110`, versionName `1.2.0`). Antigravity-inspired visual refresh with all FlashCode functions unchanged: near-black canvas, graphite rounded cards, airy Inter typography, blue selection/links, circular composer controls, large 26 dp rounded “Ask anything, @ to mention, / for actions” composer, New Session welcome hero (“Good to see you. What’s next?”), rounded suggestion cards and restyled graphite Settings rows with chevrons. New installs default to dark; existing appearance options stay available.
 
