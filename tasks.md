@@ -14,7 +14,7 @@
 - [x] Targeted tests passed: `:feature:session` BackgroundWorkTests `simply*` + family switch, `:feature:composer` SessionStatePersistenceTests, `:feature:drawer` SessionSwitchTests.
 - [x] Built and verified signed production `flashcode-v1.1.8.apk`: 159,265,940 bytes, SHA-256 `D5EE187AFC0E9B53F255669ADF2925FCBC0B686683AF39C49E2CFEDBA06B3BB2`, versionCode `109`, versionName `1.1.8`, v3 signed by `CN=FlashCode Production`, zipalign passed, portrait manifest verified. Signed release installed fresh on WSA and launched (`versionName=1.1.8`, `versionCode=109`).
 - [x] CI failure email investigation: the screenshot's `main (3c81441)` run `51657683221` (`docs: mark FlashCode v1.1.2 released and verified`, 2026-12-24T20:01Z) was an old failure from `ComposerKeyboardProgressTests.twoFieldsSurviveTheWindowGainingControlOfTheKeys`; it was fixed in v1.1.3 (`e244806b`) and all later main runs including v1.1.7 runs `51685954605` and `51687137058` are green. GitHub emails are automatic workflow-failure notifications for the repo; the latest main commit is green.
-- [ ] Publish `v1.1.8` (main, tag, GitHub latest), verify API digest/size and CI green.
+- [x] Pushed `main`, `feat/upstream-sync-2026-12`, `fix/simply-history` and `fix/simply-idle-repeat` (`023a2a44`), tagged `v1.1.8`, and published latest stable release `https://github.com/aliaminchohan456/Flashcode-android/releases/tag/v1.1.8`: asset `flashcode-v1.1.8.apk`, 159,265,940 bytes, GitHub API digest `sha256:d5ee187afc0e9b53f255669adf2925fcbc0b686683af39c49e2cfedba06b3bb2` (matches local signed APK, verified from API metadata without downloading). CI run `51746317594` (`check`) completed with `success`.
 
 ## Milestone 25 — Simply model and persistent history, v1.1.7 (2026-12-25)
 
