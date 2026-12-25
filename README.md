@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.2.4"><img src="https://img.shields.io/badge/release-v1.2.4-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.2.5"><img src="https://img.shields.io/badge/release-v1.2.5-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -71,10 +71,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.2.4), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.2.5), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.2.4.apk
+adb install -r flashcode-v1.2.5.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -128,7 +128,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.2.4** - `flashcode-v1.2.4.apk`, 159,327,568 bytes, SHA-256 `7F24CD6F45B8A2712AFE8D2230626E5AF4B0A8966172BBE92BEEE401F8259069` (versionCode `114`, versionName `1.2.4`). Green build of the Antigravity new-session pass: FlashCode's own logo centred in a blue glow over the near-black-to-midnight-navy backdrop, time-aware “Evening, Ali” greeting with “What should we work on?”, navy-glass project capsules (`home` + `All Projects`), navy translucent composer with visible hairline and no black container behind it, round model capsule with coloured sparkle + compact model name + reasoning level (e.g. `DeepSeek V4.1 Max`) and no chevron, and the Build/Plan agent selector moved from the prompt box to Settings › Agent. Also fixes agent-list refresh after the chip removal (`AgentSelectionComposerTests`).
+**FlashCode v1.2.5** - `flashcode-v1.2.5.apk`, 159,327,568 bytes, SHA-256 `37AE7A44D85A96A718C500596D1FE07610DAFB689319237E97D17D1B368C814A` (versionCode `115`, versionName `1.2.5`). Restores scrolling on every compact-header Settings page by attaching Material's collapsible large-top-bar nested-scroll connection only where that bar is actually drawn; Settings root now scrolls down to Experimental/Developer/version and Sessions scrolls to its footer. Includes all v1.2.4 new-session UI and agent-setting changes.
+
+**v1.2.4** - `flashcode-v1.2.4.apk`, 159,327,568 bytes, SHA-256 `7F24CD6F45B8A2712AFE8D2230626E5AF4B0A8966172BBE92BEEE401F8259069` (versionCode `114`, versionName `1.2.4`). Green build of the Antigravity new-session pass: FlashCode's own logo centred in a blue glow over the near-black-to-midnight-navy backdrop, time-aware “Evening, Ali” greeting with “What should we work on?”, navy-glass project capsules (`home` + `All Projects`), navy translucent composer with visible hairline and no black container behind it, round model capsule with coloured sparkle + compact model name + reasoning level (e.g. `DeepSeek V4.1 Max`) and no chevron, and the Build/Plan agent selector moved from the prompt box to Settings › Agent. Also fixes agent-list refresh after the chip removal (`AgentSelectionComposerTests`).
 
 **v1.2.3** - `flashcode-v1.2.3.apk`, 159,327,568 bytes, SHA-256 `DA203104DEF722F1D8EE7E63CC860D88D61F7C4254B2832557364F6BCE678C04` (versionCode `113`, versionName `1.2.3`). Same UI changes as v1.2.4 before the `AgentSelectionComposerTests` regression fix; superseded by v1.2.4.
 
