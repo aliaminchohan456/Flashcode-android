@@ -615,6 +615,11 @@ fun SessionComposer(
         onMainSession = onMainSession,
     )
 
+    // The agent chip now lives in Settings, but the composer still owns the server's agent list: a
+    // draft needs it for its default model and for Settings' choices, and a replaced draft on another
+    // server needs that server's list. The reducer caches per directory, so repeats are free.
+    LaunchedEffect(store, snapshot.taskIdentity) { store.send(Action.AgentsRequested) }
+
     SyncComposerAutocomplete(
         state = autocomplete,
         isEnabled = true,
