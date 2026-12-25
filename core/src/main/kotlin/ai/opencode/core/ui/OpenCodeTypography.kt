@@ -83,8 +83,8 @@ object OpenCodeTextStyles {
     val callout = style(16, 23)
     /** Secondary rows and chips: 15/22. */
     val subheadline = style(15, 22)
-    /** Captions and metadata: 13/19. */
-    val footnote = style(13, 19)
+    /** Captions and metadata: 13/18, shared with the code block's baseline line height. */
+    val footnote = style(13, 18)
     val caption1 = style(12, 17)
     val caption2 = style(11, 15)
 }
