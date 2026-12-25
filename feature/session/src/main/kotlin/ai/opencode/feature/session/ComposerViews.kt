@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LocalContentColor
@@ -122,25 +123,25 @@ enum class ComposerTextStyle(val rawValue: String) {
  */
 object ComposerTunables {
     const val barHeight = 56f
-    /** The desktop dock's 12. */
-    const val cornerRadius = 12f
+    /** Large Antigravity-style rounded composer card. */
+    const val cornerRadius = 26f
     val textStyle = ComposerTextStyle.body
 
-    const val horizontalMargin = 20f
+    const val horizontalMargin = 16f
 
     /**
      * With the keyboard up the composer widens to this margin, the same as its gap above the
      * keys, so a tiny even margin rings it.
      */
     const val keyboardHorizontalMargin = 8f
-    const val bottomGap = 0f
+    const val bottomGap = 2f
     const val keyboardGap = 8f
-    const val innerHorizontal = 6f
-    const val innerVertical = 6f
+    const val innerHorizontal = 8f
+    const val innerVertical = 8f
     const val textLeading = 52f
-    const val expandedTextLeading = 11f
-    const val expandedTopInset = 16f
-    const val expandedRowGap = 12f
+    const val expandedTextLeading = 12f
+    const val expandedTopInset = 18f
+    const val expandedRowGap = 14f
     const val pillGap = 10f
     /** New Plus Menu: the attachment tiles sit this far from the surface's top and leading edges. */
     const val attachmentInset = 19f
@@ -163,8 +164,8 @@ object ComposerTunables {
     /** A filled control's visible face (Send, Stop, Call); its target stays 48. */
     const val faceDiameter = 40f
     const val trailingGap = 11f
-    const val trailingSpacing = 4f
-    const val leadingSpacing = 9f
+    const val trailingSpacing = 6f
+    const val leadingSpacing = 8f
     const val swipeUpDistance = 18f
     const val swipeUpVelocity = 260f
 
@@ -602,8 +603,8 @@ fun ComposerControlLabel(
         modifier
             .offset(x = visualOffsetX.dp)
             .size(diameter.dp)
-            // The desktop's submit button: a rounded square, not a circle.
-            .clip(RoundedCornerShape(8.dp))
+            // Antigravity's round send / voice control.
+            .clip(CircleShape)
             .background(background),
         contentAlignment = Alignment.Center,
     ) {

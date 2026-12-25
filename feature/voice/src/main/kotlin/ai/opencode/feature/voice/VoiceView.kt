@@ -142,11 +142,11 @@ object ComposerMetrics {
     /** `composer.size.barHeight`. */
     const val barHeight = 56f
 
-    /** `composer.size.cornerRadius`; on this branch the desktop dock's 12. */
-    const val cornerRadius = 12f
+    /** `composer.size.cornerRadius`; matches Session's large Antigravity-style composer card. */
+    const val cornerRadius = 26f
 
     /** `composer.spacing.innerHorizontal`. */
-    const val innerHorizontal = 6f
+    const val innerHorizontal = 8f
 }
 
 /** The call's surfaces as Material 3 tonal surfaces: no blur or glass imitation. */

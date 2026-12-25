@@ -10,6 +10,6 @@ object ThemeSharedKeys {
     /** The chosen theme; [AppTheme.OpenCode] (the desktop brand palette) by default on this branch. */
     val appTheme = SharedKey.appStorage("appearance-theme", AppTheme.OpenCode)
 
-    /** System / Light / Dark override; [AppearanceColorScheme.System] by default. */
-    val appearanceColorScheme = SharedKey.appStorage("appearance-color-scheme", AppearanceColorScheme.System)
+    /** System / Light / Dark override; the Antigravity-style dark appearance is the default. */
+    val appearanceColorScheme = SharedKey.appStorage("appearance-color-scheme", AppearanceColorScheme.Dark)
 }

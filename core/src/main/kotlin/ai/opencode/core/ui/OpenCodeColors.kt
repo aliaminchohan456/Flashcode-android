@@ -175,13 +175,13 @@ class OpenCodeColors(
     }
 }
 
-/** Exact desktop tokens (`packages/ui/src/styles/tokens/theme.css`), the same in light and dark. */
+/** Accent tokens shared by the app's default Antigravity-inspired palette. */
 internal object DesktopAccent {
-    /** `--v2-background-bg-accent`: blue-600. */
-    val bgAccent = Color(0xFF3B5CF6)
+    /** Selection, switches and the active send/voice control: Antigravity blue. */
+    val bgAccent = Color(0xFF4C8DF6)
 
-    /** `--v2-border-border-focus`: blue-500. */
-    val borderFocus = Color(0xFF7698FD)
+    /** Focus rings: a lighter blue for dark surfaces. */
+    val borderFocus = Color(0xFF79A9FF)
 
     /** `--v2-border-border-base`: black at 10% (light), white at 10% (dark). */
     val borderBaseLight = Color(0x1A000000)

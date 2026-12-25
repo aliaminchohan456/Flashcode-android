@@ -9,34 +9,34 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Corner radii from the OpenCode desktop (`--radius-sm` 4 … `-xl` 10). Sheets keep a 16 dp top
- * radius.
+ * Generous, soft radii in the Antigravity style: pill-like controls, 20–24 dp cards and 28 dp
+ * sheets, with tiny marks still compact enough for inline code.
  */
 object OpenCodeRadius {
-    /** Tiny marks: inline code, checkbox insets (desktop 4). */
-    val xs: Dp = 4.dp
-    /** Small fills and thumbnails (desktop 6). */
-    val sm: Dp = 6.dp
-    /** Tertiary-fill fields and rows (`tertiarySystemFill` boxes, desktop 8). */
-    val fill: Dp = 8.dp
-    /** Inline controls and trays (desktop 8). */
-    val control: Dp = 8.dp
-    /** Cards and glass cards (server list, error report, desktop 10). */
-    val card: Dp = 10.dp
-    /** Attachment chips, clipped media, settings tiles (desktop 10). */
-    val tile: Dp = 10.dp
-    /** Large panels: connect, server details, What's New cards (desktop dock 12). */
-    val panel: Dp = 12.dp
-    /** Sheets, scanner frame, model list, voice panel (16). */
-    val sheet: Dp = 16.dp
+    /** Tiny marks: inline code, checkbox insets. */
+    val xs: Dp = 6.dp
+    /** Small fills and thumbnails. */
+    val sm: Dp = 10.dp
+    /** Text fields and compact fills. */
+    val fill: Dp = 14.dp
+    /** Buttons, chips and small controls. */
+    val control: Dp = 20.dp
+    /** Grouped cards and settings sections. */
+    val card: Dp = 24.dp
+    /** Attachment chips, clipped media and tiles. */
+    val tile: Dp = 16.dp
+    /** Large panels: connect, server details, dialogs and pickers. */
+    val panel: Dp = 24.dp
+    /** Bottom sheets, scanner frame, model list, voice panel. */
+    val sheet: Dp = 28.dp
 }
 
 /** [capsule] and [circle] stay true. */
 object OpenCodeShape {
     val capsule = RoundedCornerShape(percent = 50)
 
-    /** Buttons, pills and fields (desktop `--radius-md`/`-lg` at phone size). */
-    val control = RoundedCornerShape(OpenCodeRadius.fill)
+    /** Buttons, pills and fields: soft Antigravity corners. */
+    val control = RoundedCornerShape(OpenCodeRadius.control)
     val circle = CircleShape
     val card = RoundedCornerShape(OpenCodeRadius.card)
     val panel = RoundedCornerShape(OpenCodeRadius.panel)
@@ -47,15 +47,11 @@ object OpenCodeShape {
     val sheetTop = RoundedCornerShape(topStart = OpenCodeRadius.sheet, topEnd = OpenCodeRadius.sheet)
 }
 
-/**
- * Material shape scale from the desktop radii: extraSmall 6, small 6, medium 8, large 10,
- * extraLarge 16.
- */
+/** Material shape scale carrying the soft card and sheet radii into Material components. */
 val OpenCodeShapes = Shapes(
-    // Text fields and menus: the desktop's 6 px input and context-menu radius.
     extraSmall = RoundedCornerShape(OpenCodeRadius.sm),
-    small = RoundedCornerShape(OpenCodeRadius.sm),
-    medium = RoundedCornerShape(OpenCodeRadius.fill),
+    small = RoundedCornerShape(OpenCodeRadius.fill),
+    medium = RoundedCornerShape(OpenCodeRadius.control),
     large = RoundedCornerShape(OpenCodeRadius.card),
     extraLarge = RoundedCornerShape(OpenCodeRadius.sheet),
 )

@@ -128,7 +128,7 @@ enum class SettingsTint(private val light: Long, private val dark: Long) {
 @Composable
 fun SettingsIcon(symbol: String, tint: SettingsTint, modifier: Modifier = Modifier) {
     if (!LocalSettingsRowIcons.current) return
-    OpenCodeIcon(symbol, contentDescription = null, modifier = modifier, size = SettingsIconSize, tint = OpenCodeTheme.colors.secondaryText)
+    OpenCodeIcon(symbol, contentDescription = null, modifier = modifier, size = SettingsIconSize, tint = OpenCodeTheme.colors.text)
 }
 
 /**
@@ -207,16 +207,16 @@ fun SettingsSection(
             Text(
                 header,
                 style = SettingsText.header,
-                color = MaterialTheme.colorScheme.primary,
+                color = OpenCodeTheme.colors.secondaryText,
                 modifier = Modifier
-                    .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = if (description != null) 2.dp else 8.dp)
+                    .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = if (description != null) 2.dp else 10.dp)
                     .semantics { heading() },
             )
         }
         if (description != null) {
             SettingsFooterText(description, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
         }
-        // The desktop's card: flat fill inside a hairline border, small radius.
+        // Antigravity-style graphite card with a soft hairline and large rounded corners.
         Surface(
             color = OpenCodeTheme.colors.groupedCard,
             shape = RoundedCornerShape(OpenCodeRadius.card),
@@ -312,6 +312,9 @@ fun SettingsRow(
         if (symbol != null) SettingsIcon(symbol, tint)
         SettingsRowText(title, value, Modifier.weight(1f))
         if (badge != null) SettingsBadge(badge)
+        if (onClick != null && showsChevron) {
+            OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.tertiaryText)
+        }
     }
 }
 

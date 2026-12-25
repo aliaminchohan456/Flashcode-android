@@ -383,6 +383,7 @@ fun SessionView(
                 },
             ) {
             Box(Modifier.fillMaxSize().background(colors.canvas)) {
+                if (!isInertPreview && onCatchUpOpen == null) DraftWelcomeHero(store, Modifier.matchParentSize())
                 ComposedAfterComposer {
                     // Read while measuring, after the header has laid out: the first frame rests the
                     // transcript under the header's real height, not the default's.

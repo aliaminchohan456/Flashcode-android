@@ -5,6 +5,8 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,12 +15,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -68,30 +71,47 @@ val SessionFeature.State.composingRetiresStarterPrompts: Boolean
  */
 @Composable
 fun StarterPromptList(prompts: List<String>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
-    val iconWidth = with(LocalDensity.current) { (22 * fontScale).dp }
-    Column(modifier.testTag("starter-prompts"), verticalArrangement = Arrangement.spacedBy(StarterPromptTunables.headerGap.dp)) {
+    val colors = OpenCodeTheme.colors
+    Column(modifier.testTag("starter-prompts").padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             stringResource(R.string.session_starter_prompts_title),
-            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
-            color = OpenCodeTheme.colors.secondaryText,
-            modifier = Modifier.padding(start = 17.dp).semantics { heading() },
+            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+            color = colors.secondaryText,
+            modifier = Modifier.padding(start = 6.dp, bottom = 2.dp).semantics { heading() },
         )
         for (prompt in prompts) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClickLabel = stringResource(R.string.session_starter_prompt_pick_label)) { onPick(prompt) }
-                    // The bubble lines up with the project folders and the composer's +.
-                    .padding(start = 17.dp, end = 16.dp)
-                    .testTag("starter-prompt"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Surface(
+                color = colors.groupedCard,
+                shape = RoundedCornerShape(20.dp),
+                border = BorderStroke(1.dp, colors.border),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
-                    OpenCodeIcon(SFSymbol.TextBubble, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clickable(role = Role.Button, onClickLabel = stringResource(R.string.session_starter_prompt_pick_label)) { onPick(prompt) }
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                        .testTag("starter-prompt"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        Modifier.size(34.dp).background(colors.inlineCodeFill, RoundedCornerShape(12.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        OpenCodeIcon(SFSymbol.Sparkles, contentDescription = null, size = 17.dp, tint = colors.link)
+                    }
+                    Text(
+                        prompt,
+                        style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.Medium),
+                        color = colors.text,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 14.dp, tint = colors.tertiaryText)
                 }
-                Text(prompt, style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

@@ -154,7 +154,8 @@
         <item quantity="other">%1$d queued messages</item>
     </plurals>
     <string name="session_dictation_preparing">Preparing dictation…</string>
-    <string name="session_message_placeholder">Message</string>
+    <string name="session_message_placeholder">Ask anything, @ to mention, / for actions</string>
+    <string name="session_home_greeting">Good to see you. What’s next?</string>
     <!-- Session header -->
     <string name="session_back_to_main_description">Back to main session</string>
     <string name="session_header_open_from_catch_up_label">Open the session and leave Catch Up</string>

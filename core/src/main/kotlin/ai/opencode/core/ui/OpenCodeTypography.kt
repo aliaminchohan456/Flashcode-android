@@ -25,10 +25,10 @@ object OpenCodeFonts {
     val system: FontFamily = FontFamily(
         listOf(
             FontWeight.Light to 340,
-            FontWeight.Normal to 440,
-            FontWeight.Medium to 530,
+            FontWeight.Normal to 400,
+            FontWeight.Medium to 500,
             FontWeight.SemiBold to 600,
-            FontWeight.Bold to 670,
+            FontWeight.Bold to 700,
             FontWeight.ExtraBold to 760,
         ).map { (weight, axis) ->
             Font(
@@ -67,28 +67,26 @@ object OpenCodeTextStyles {
     // closer than a monitor: body text one step up (15 sp), titles medium-weight and tightly
     // tracked like the desktop's `text-16/20-medium`. Everything stays in sp, so font scaling works.
 
-    /** `.largeTitle`: 28/34 medium. */
-    val largeTitle = style(28, 34, FontWeight.Medium, -0.4)
-    /** `.title` (title1): 24/30 medium. */
-    val title1 = style(24, 30, FontWeight.Medium, -0.32)
-    /** `.title2`: 20/26 medium (desktop `text-20-medium`). */
-    val title2 = style(20, 26, FontWeight.Medium, -0.32)
-    /** `.title3`: 18/24 medium. */
-    val title3 = style(18, 24, FontWeight.Medium, -0.16)
-    /** `.headline`: 16/22 medium (desktop `text-16-medium`). */
-    val headline = style(16, 22, FontWeight.Medium, -0.16)
-    /** `.body`: 15/23 (desktop markdown 14 px / 160 %). */
-    val body = style(15, 23)
-    /** `.callout`: 15/21. */
-    val callout = style(15, 21)
-    /** `.subheadline`: 14/20 (desktop `text-14`). */
-    val subheadline = style(14, 20)
-    /** `.footnote`: 13/18 (desktop `text-12`, 13 px). */
-    val footnote = style(13, 18)
-    /** `.caption` (caption1): 12/16. */
-    val caption1 = style(12, 16)
-    /** `.caption2`: 11/13. */
-    val caption2 = style(11, 13)
+    /** Large welcome and page titles: airy and lightly weighted, Antigravity style. */
+    val largeTitle = style(30, 38, FontWeight.Normal, -0.5)
+    /** Section titles: 26/32. */
+    val title1 = style(26, 32, FontWeight.Normal, -0.35)
+    /** Card and page titles: 22/28. */
+    val title2 = style(22, 28, FontWeight.Medium, -0.25)
+    /** Prominent row titles: 19/26. */
+    val title3 = style(19, 26, FontWeight.Medium, -0.12)
+    /** Compact headings and top bars: 17/24. */
+    val headline = style(17, 24, FontWeight.Medium, -0.1)
+    /** Readable conversation prose: generous line height. */
+    val body = style(16, 25)
+    /** Controls and list copy. */
+    val callout = style(16, 23)
+    /** Secondary rows and chips: 15/22. */
+    val subheadline = style(15, 22)
+    /** Captions and metadata: 13/19. */
+    val footnote = style(13, 19)
+    val caption1 = style(12, 17)
+    val caption2 = style(11, 15)
 }
 
 /** Material 3 type roles mapped onto the text styles. */
