@@ -733,7 +733,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The main session started running, answered, or stopped: wake Simply without waiting for the next tick. */
         data object SimplyWake : Action
         data class SimplyTick(val generation: Int) : Action
-        data class SimplyUpdated(val sessionID: String, val generation: Int, val signature: String, val result: Result<String>) : Action
+        data class SimplyUpdated(val sessionID: String, val generation: Int, val signature: String, val busy: Boolean, val result: Result<String>) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */

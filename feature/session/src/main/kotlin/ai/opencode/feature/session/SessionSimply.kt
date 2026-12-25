@@ -30,7 +30,12 @@ data class SimplyState(
     val unread: Int = 0,
     val failure: String? = null,
     val generation: Int = 0,
+    /** Canonical identity of the session activity the last settled update covered; null before the first success. */
     val lastSignature: String? = null,
+    /** Whether the last settled update was written while the session was running or doing background work. */
+    val lastBusy: Boolean = false,
+    /** Automatic retries already spent for an empty model reply on the current attempt. */
+    val emptyRetries: Int = 0,
 )
 
 internal const val simplyIntervalSeconds = 30L
@@ -66,11 +71,11 @@ internal fun SessionFeature.reduceSimply(state: State, action: Action): Reduced<
         }
     }
 
-    Action.SimplyWake -> simplyUpdateIfDue(state)
+    Action.SimplyWake -> simplyUpdateIfDue(state, fromTick = false)
 
     is Action.SimplyTick -> {
         val simply = state.simply
-        if (!simply.started || simply.generation != action.generation) Reduced(state) else simplyUpdateIfDue(state)
+        if (!simply.started || simply.generation != action.generation) Reduced(state) else simplyUpdateIfDue(state, fromTick = true)
     }
 
     is Action.SimplyUpdated -> {
@@ -82,7 +87,19 @@ internal fun SessionFeature.reduceSimply(state: State, action: Action): Reduced<
                 onSuccess = { raw ->
                     val text = raw.trim()
                     if (text.isEmpty()) {
-                        failedSimply(state, "Empty update")
+                        val foreground = state.isSceneActive && !state.isBackgrounded && !state.isPollingPaused
+                        val retries = simply.emptyRetries
+                        val active = state.isBusy || state.hasBackgroundWork
+                        val session = state.session
+                        if (retries < SIMPLY_EMPTY_RETRIES && foreground) {
+                            val retrying = state.copy(simply = simply.copy(isUpdating = false, failure = null, emptyRetries = retries + 1))
+                            startSimplyUpdate(retrying, session, emptyRetries = retries + 1)
+                        } else if (active) {
+                            // A busy model sometimes emits no text; keep the observer ready for the next tick instead of showing a dead error.
+                            Reduced(state.copy(simply = simply.copy(isUpdating = false, failure = null, emptyRetries = 0)))
+                        } else {
+                            failedSimply(state, "Empty update")
+                        }
                     } else {
                         val update = SimplyUpdate(uuid.next().toString(), text)
                         Reduced(
@@ -93,6 +110,8 @@ internal fun SessionFeature.reduceSimply(state: State, action: Action): Reduced<
                                     failure = null,
                                     unread = if (simply.isOpen) simply.unread else simply.unread + 1,
                                     lastSignature = action.signature,
+                                    lastBusy = action.busy,
+                                    emptyRetries = 0,
                                 ),
                             ),
                         )
@@ -111,27 +130,34 @@ private fun failedSimply(state: State, reason: String): Reduced<State, Action> {
     return Reduced(state.copy(simply = state.simply.copy(isUpdating = false, failure = text)))
 }
 
-/** One update at a time; while the session runs, periodic ticks report progress; idle sessions stay silent. */
-private fun SessionFeature.simplyUpdateIfDue(state: State): Reduced<State, Action> {
+/**
+ * One update at a time. Active runs report on each 30-second tick; waking writes only when the activity
+ * tail changed or a run just settled after an active update. An idle session with nothing new never calls the model.
+ */
+private fun SessionFeature.simplyUpdateIfDue(state: State, fromTick: Boolean): Reduced<State, Action> {
     val simply = state.simply
     if (!simply.started || simply.isUpdating) return Reduced(state)
-    val busy = state.isBusy || state.hasBackgroundWork
+    val active = state.isBusy || state.hasBackgroundWork
     val changed = simplySignature(state) != simply.lastSignature
+    val due = when {
+        fromTick -> active
+        active -> changed || !simply.lastBusy
+        else -> changed || simply.lastBusy
+    }
     val foreground = state.isSceneActive && !state.isBackgrounded && !state.isPollingPaused
-    if (!foreground || (!busy && !changed)) return Reduced(state)
+    if (!foreground || !due) return Reduced(state)
     return state.session?.let { startSimplyUpdate(state, it) } ?: Reduced(state)
 }
 
-private fun SessionFeature.startSimplyUpdate(state: State, session: OpenCodeSession): Reduced<State, Action> {
+private fun SessionFeature.startSimplyUpdate(state: State, session: OpenCodeSession, emptyRetries: Int = 0): Reduced<State, Action> {
     if (state.simply.isUpdating) return Reduced(state)
     val signature = simplySignature(state)
-    val next = state.copy(
-        simply = state.simply.copy(isUpdating = true, failure = null, lastSignature = signature),
-    )
-    return Reduced(next, simplyUpdateEffect(next, session, signature))
+    val busy = state.isBusy || state.hasBackgroundWork
+    val next = state.copy(simply = state.simply.copy(isUpdating = true, failure = null, emptyRetries = emptyRetries))
+    return Reduced(next, simplyUpdateEffect(next, session, signature, busy))
 }
 
-private fun SessionFeature.simplyUpdateEffect(state: State, session: OpenCodeSession, signature: String): Effect<Action> {
+private fun SessionFeature.simplyUpdateEffect(state: State, session: OpenCodeSession, signature: String, busy: Boolean): Effect<Action> {
     val server = state.server
     val client = openCodeClient
     val generation = state.simply.generation
@@ -141,7 +167,7 @@ private fun SessionFeature.simplyUpdateEffect(state: State, session: OpenCodeSes
     return Effect.run<Action> { send ->
         val result: Result<String> = try {
             val recent = client.transcript(server, session.id, historyWindow)
-            val prompt = simplyPrompt(simplyDigest(recent, includeEarlierRequests = firstUpdate), previous)
+            val prompt = simplyPrompt(simplyDigest(recent, includeEarlierRequests = firstUpdate), previous, retryEmpty = state.simply.emptyRetries > 0)
             // No model override: the server resolves the session's own selected model and agent for this transient call.
             Result.success(client.generate(server, session.id, OpenCodeGeneration(text = prompt)))
         } catch (cancelled: CancellationException) {
@@ -153,26 +179,38 @@ private fun SessionFeature.simplyUpdateEffect(state: State, session: OpenCodeSes
             AppLog.network.notice { "Simply update failed before a reply arrived" }
             Result.failure(error)
         }
-        send(Action.SimplyUpdated(session.id, generation, signature, result))
+        send(Action.SimplyUpdated(session.id, generation, signature, busy, result))
     }.cancellable(CancelID.SimplyUpdate, cancelInFlight = true)
 }
 
-/** What changed or arrived recently, stable enough to tell a final update from a repeated idle tick. */
-internal fun simplySignature(state: State): String {
-    val tail = state.items.takeLast(4).joinToString("|") { item ->
-        when (item) {
-            is OpenCodeTranscriptItem.UserText -> "${item.id}:${item.text.length}"
-            is OpenCodeTranscriptItem.AssistantMarkdown -> "${item.id}:${item.text.length}"
-            is OpenCodeTranscriptItem.Reasoning -> "${item.id}:${item.text.length}"
-            is OpenCodeTranscriptItem.Tool -> "${item.id}:${item.call.status}:${item.call.output.sumOf { it.length }}:${item.call.error?.length ?: 0}"
-            is OpenCodeTranscriptItem.Notice -> "${item.id}:${item.text.length}:${item.isError}"
-            is OpenCodeTranscriptItem.RunError -> "${item.id}:${item.error.message.length}"
-            else -> item.id
-        }
+private fun stableTextFingerprint(text: String): String = "${text.length}:${text.hashCode()}"
+
+private fun OpenCodeTranscriptItem.activityFingerprint(): String? = when (this) {
+    is OpenCodeTranscriptItem.UserText -> "user:${stableTextFingerprint(text)}"
+    is OpenCodeTranscriptItem.UserImages -> "user-images:${images.size}"
+    is OpenCodeTranscriptItem.UserFiles -> "user-files:${files.size}"
+    is OpenCodeTranscriptItem.AssistantMarkdown -> "assistant:${stableTextFingerprint(text)}"
+    is OpenCodeTranscriptItem.Tool -> {
+        val output = call.output.joinToString("\n")
+        "tool:${call.name}:${call.status}:${stableTextFingerprint(call.input.toString())}:${stableTextFingerprint(output)}:${call.error?.let(::stableTextFingerprint) ?: "-"}"
     }
-    // A run starting or settling is itself worth a final update even when the transcript text is unchanged.
-    return "${state.isBusy}|${state.hasBackgroundWork}|${state.items.size}|$tail"
+    is OpenCodeTranscriptItem.RunError -> "error:${stableTextFingerprint(error.message)}"
+    is OpenCodeTranscriptItem.Compaction -> "compaction"
+    // Reasoning/notices/model rows depend on display settings or reconnect noise; they must not wake an idle observer.
+    else -> null
 }
+
+/**
+ * Canonical activity tail (last [SIMPLY_ACTIVITY_TAIL] work items) that survives session switches and reloads:
+ * no row IDs, no transcript window size and no transient busy/thinking flags, so only real new work changes it.
+ */
+internal fun simplySignature(state: State): String {
+    val tail = state.items.mapNotNull { it.activityFingerprint() }.takeLast(SIMPLY_ACTIVITY_TAIL)
+    return "v2:${tail.joinToString("|")}"
+}
+
+private const val SIMPLY_ACTIVITY_TAIL = 6
+private const val SIMPLY_EMPTY_RETRIES = 2
 
 private fun clipped(text: String, limit: Int): String {
     val trimmed = text.trim()
@@ -223,7 +261,7 @@ internal fun simplyDigest(items: List<OpenCodeTranscriptItem>, includeEarlierReq
     return if (digest.length <= 9_000) digest else digest.takeLast(9_000)
 }
 
-internal fun simplyPrompt(digest: String, previous: List<String>): String = buildString {
+internal fun simplyPrompt(digest: String, previous: List<String>, retryEmpty: Boolean = false): String = buildString {
     appendLine("You are Simply, a separate quiet observer of this OpenCode session. Your only job is to explain to the user, in simple everyday words, what is happening or what has happened in this session.")
     appendLine("Do not edit files, run tools, give commands, or ask the user to do anything. Reply with only one short update (2 to 5 short sentences, or a few tiny bullets).")
     appendLine("Language: write ONLY in the SAME language and the SAME script as the user's own messages in this session. For example, if the user wrote Hinglish or Roman Urdu, reply in Hinglish/Roman Urdu; if they wrote English, reply in English. Never switch to another language or mix in characters from other scripts just because this instruction is in English.")
@@ -236,6 +274,12 @@ internal fun simplyPrompt(digest: String, previous: List<String>): String = buil
         previous.forEach { appendLine("- ${clipped(it, 900)}") }
     }
     appendLine()
+    if (retryEmpty) {
+        appendLine("Your previous attempt produced an empty reply. Write the update now as plain text only: no tool calls, no code block, no empty answer. Even one short sentence about the current work is enough.")
+        appendLine()
+    }
     appendLine("Latest session details (includes the user's messages, assistant mindset, tool calls and results):")
     append(digest.ifBlank { "(No transcript details were returned; use the conversation context you already have.)" })
+    appendLine()
+    appendLine("Reply now with only the plain-text update for the user. Do not call any tool.")
 }

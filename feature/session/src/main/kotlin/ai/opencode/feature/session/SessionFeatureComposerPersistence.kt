@@ -75,6 +75,7 @@ private fun SimplyState.persistedHistoryOrNull(): PersistedSimplyState? {
     return PersistedSimplyState(
         updates = updates.map { PersistedSimplyUpdate(it.id, it.text) },
         lastSignature = lastSignature,
+        lastBusy = lastBusy,
         unread = unread,
     )
 }
@@ -94,12 +95,18 @@ fun SessionFeature.State.restoringPersistedSimply(persistence: ComposerPersisten
     if (simply.started || simply.updates.isNotEmpty() || simply.isUpdating) return this
     val saved = persistence.loadSessionState(server.persistenceID, session.id)?.simply ?: return this
     if (saved.updates.isEmpty() && saved.lastSignature == null) return this
+    val legacy = saved.lastBusy == null || saved.lastSignature?.startsWith("v2:") != true
+    val signature = if (legacy) simplySignature(this) else saved.lastSignature
+    // Older saves only recorded whether the last update was written during a run (old signature's first two fields).
+    val wasActive = saved.lastSignature?.let { it.startsWith("true|") || it.startsWith("false|true|") } == true
+    val lastBusy = if (legacy) wasActive else saved.lastBusy == true
     return copy(
         simply = SimplyState(
             started = true,
             updates = saved.updates.map { SimplyUpdate(it.id, it.text) },
             unread = saved.unread.coerceAtLeast(0),
-            lastSignature = saved.lastSignature,
+            lastSignature = signature,
+            lastBusy = lastBusy,
         ),
     )
 }

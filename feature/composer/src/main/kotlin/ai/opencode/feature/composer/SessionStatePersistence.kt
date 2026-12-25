@@ -48,6 +48,7 @@ data class PersistedSessionState(
 data class PersistedSimplyState(
     val updates: List<PersistedSimplyUpdate> = emptyList(),
     val lastSignature: String? = null,
+    val lastBusy: Boolean? = null,
     val unread: Int = 0,
 )
 

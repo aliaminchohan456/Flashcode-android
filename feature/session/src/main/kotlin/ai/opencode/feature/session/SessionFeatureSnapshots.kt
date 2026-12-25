@@ -33,12 +33,9 @@ fun SessionFeature.SwitchSnapshot.Companion.from(state: State): SessionFeature.S
         seenItemIDs = SessionFeature.SwitchSnapshot.seenTail(state.items)
     }
     val simply = state.simply.let { current ->
-        if (current.isUpdating) {
-            // Its effect ends with this screen; the next visit regenerates the interrupted update.
-            current.copy(isOpen = false, isUpdating = false, failure = null, lastSignature = null)
-        } else {
-            current.copy(isOpen = false, isUpdating = false)
-        }
+        // An in-flight update dies with this screen; the last settled signature stays so a return
+        // regenerates only when real activity changed or the interrupted update was during a run.
+        current.copy(isOpen = false, isUpdating = false, failure = if (current.isUpdating) null else current.failure)
     }
     return SessionFeature.SwitchSnapshot(
         session = session,

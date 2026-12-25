@@ -31,6 +31,7 @@ import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeModelCatalog
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeSession
@@ -1216,11 +1217,13 @@ class BackgroundWorkTests {
         assertTrue(switched.simply.started)
         assertFalse(switched.simply.isOpen)
 
-        val interrupted = store.state.copy(simply = original.copy(isOpen = true, isUpdating = true, lastSignature = "interrupted"))
+        assertFalse(original.lastBusy)
+        val interrupted = store.state.copy(simply = original.copy(isOpen = true, isUpdating = true))
         val interruptedSnapshot = SessionFeature.SwitchSnapshot.from(interrupted)!!
         assertFalse(interruptedSnapshot.simply.isUpdating)
         assertFalse(interruptedSnapshot.simply.isOpen)
-        assertNull("An interrupted update has no signature and is regenerated on return", interruptedSnapshot.simply.lastSignature)
+        assertEquals("An interrupted update keeps the last settled signature", original.lastSignature, interruptedSnapshot.simply.lastSignature)
+        assertFalse(interruptedSnapshot.simply.lastBusy)
 
         val relaunched = h.state(cachedItems = firstItems)
         val restoredFromDisk = DependencyValues.withValues(store.dependencies) {
@@ -1260,7 +1263,8 @@ class BackgroundWorkTests {
             PersistedSessionState.Update(
                 simply = PersistedSimplyState(
                     updates = listOf(PersistedSimplyUpdate("old", "Dusri session ki purani update.")),
-                    lastSignature = "other-sig",
+                    lastSignature = "v2:",
+                    lastBusy = false,
                     unread = 2,
                 ),
             ),
@@ -1286,13 +1290,248 @@ class BackgroundWorkTests {
         store.send(Action.FamilyPicked(other.id)) {
             assertEquals(other.id, it.session?.id)
             assertEquals(listOf("Dusri session ki purani update."), it.simply.updates.map { update -> update.text })
-            assertEquals("other-sig", it.simply.lastSignature)
+            assertEquals("v2:", it.simply.lastSignature)
             assertEquals(2, it.simply.unread)
             assertTrue(it.simply.started)
             assertFalse(it.simply.isOpen)
             it
         }
         h.skipInFlightEffects()
+    }
+
+    @Test fun simplyOnlyWakesForRealNewActivityNotReloadedRowsOrDisplayChanges() = sessionTest { h ->
+        val user = OpenCodeTranscriptItem.UserText("msg_user_live", "Project build karo aur Hinglish mein batao.")
+        val thought = OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-0", "Pehle shell se build check karna hai.", inProgress = true)
+        val tool = runningTool(key = "msg_a-tool-live-uuid-1", status = OpenCodeToolCall.Status.Completed).let { item ->
+            val t = item as OpenCodeTranscriptItem.Tool
+            t.copy(call = t.call.copy(output = listOf("BUILD SUCCESSFUL"), error = null))
+        }
+        val answer = OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Build pass ho gaya.")
+        val liveItems: List<OpenCodeTranscriptItem> = listOf(user, thought, tool, answer)
+        val items = LockIsolated(liveItems)
+        val calls = LockIsolated(0)
+        val store = h.store(h.state(cachedItems = liveItems)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> items.value },
+                generate = { _, _, _ ->
+                    calls.increment()
+                    "Build pass ho gaya, abhi session idle hai."
+                },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.SimplyTapped) { assertTrue(it.simply.isUpdating); it }
+        store.receive(Action.SimplyUpdated::class)
+        assertEquals(1, calls.value)
+        assertFalse(store.state.simply.lastBusy)
+        val settled = store.state.simply.lastSignature
+        assertNotNull(settled)
+        assertTrue(settled!!.startsWith("v2:"))
+
+        // Returning/reloading can change row IDs, tool IDs, transcript window size, thinking progress
+        // flags and display-only rows (notices/model switches). None of these is new work.
+        val reloaded: List<OpenCodeTranscriptItem> = listOf(
+            OpenCodeTranscriptItem.Info("info-earlier", "Earlier history page"),
+            OpenCodeTranscriptItem.UserText("msg_user_server_renamed", "Project build karo aur Hinglish mein batao."),
+            OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-server", "Pehle shell se build check karna hai.", inProgress = false),
+            tool.copy(id = "msg_a-tool-server-uuid-completely-different", call = tool.call.copy(callID = "server_call_99", startedAt = null)),
+            OpenCodeTranscriptItem.Notice("notice-reconnect", "Reconnected", isError = false),
+            answer.copy(id = "msg_a-text-server-key", inProgress = false),
+            OpenCodeTranscriptItem.ModelSwitch("model-switch", OpenCodeModelRef(id = "m", providerID = "p")),
+        )
+        val reloadedState = h.state(cachedItems = reloaded).copy(simply = store.state.simply)
+        assertEquals(
+            "Canonical signature ignores volatile IDs, window rows, thinking/display flags and busy flags",
+            simplySignature(store.state),
+            simplySignature(reloadedState),
+        )
+
+        // Returning/reopening gives a fresh screen state with reloaded rows and restored Simply state.
+        val reloadCalls = LockIsolated(0)
+        val reloadedStore = h.store(reloadedState) {
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> reloaded },
+                generate = { _, _, _ -> reloadCalls.increment(); "Unexpected reload update" },
+            )
+        }
+        reloadedStore.exhaustive = false
+        reloadedStore.send(Action.SimplyWake)
+        reloadedStore.send(Action.SimplyTick(1))
+        assertEquals("A reloaded idle session must not call Simply again", 0, reloadCalls.value)
+        assertFalse(reloadedStore.state.simply.isUpdating)
+
+        // A genuinely new user message or assistant/tool result changes the activity and wakes once.
+        val newMessage = OpenCodeTranscriptItem.UserText("msg_user_new", "Ab release publish karo.")
+        val withNew: List<OpenCodeTranscriptItem> = reloaded + newMessage
+        val newCalls = LockIsolated(0)
+        val newStore = h.store(h.state(cachedItems = withNew).copy(simply = store.state.simply)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> withNew },
+                generate = { _, _, _ -> newCalls.increment(); "Release publish shuru ho gaya." },
+            )
+        }
+        newStore.exhaustive = false
+        newStore.send(Action.SimplyWake) { assertTrue(it.simply.isUpdating); it }
+        newStore.receive(Action.SimplyUpdated::class)
+        assertEquals(1, newCalls.value)
+        assertEquals(2, newStore.state.simply.updates.size)
+        assertEquals(simplySignature(newStore.state), newStore.state.simply.lastSignature)
+        newStore.send(Action.SimplyWake)
+        assertEquals("The same new message is reported only once", 1, newCalls.value)
+
+        // Repeating the same content as a fresh row is still new activity because the tail moves.
+        val duplicate = newMessage.copy(id = "msg_user_new_again")
+        val duplicated = withNew + duplicate
+        val duplicateCalls = LockIsolated(0)
+        val duplicateStore = h.store(h.state(cachedItems = duplicated).copy(simply = newStore.state.simply)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> duplicated },
+                generate = { _, _, _ -> duplicateCalls.increment(); "Naya message mila." },
+            )
+        }
+        duplicateStore.exhaustive = false
+        duplicateStore.send(Action.SimplyWake) { assertTrue(it.simply.isUpdating); it }
+        duplicateStore.receive(Action.SimplyUpdated::class)
+        assertEquals(1, duplicateCalls.value)
+        assertEquals(3, duplicateStore.state.simply.updates.size)
+    }
+
+    @Test fun simplyRetriesEmptyRepliesAndRecoversOrFailsAfterBoundedAttempts() = sessionTest { h ->
+        val items: List<OpenCodeTranscriptItem> = listOf(OpenCodeTranscriptItem.UserText("u1", "Kaam chalao."))
+        val replies = ArrayDeque(listOf("", "  ", "Recovered Hinglish update."))
+        val calls = LockIsolated(0)
+        val store = h.store(h.state(cachedItems = items)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> items },
+                generate = { _, _, _ -> calls.increment(); replies.removeFirstOrNull().orEmpty() },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.SimplyTapped) {
+            assertTrue(it.simply.isUpdating)
+            assertNull(it.simply.failure)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class) {
+            assertTrue("First empty reply retries automatically", it.simply.isUpdating)
+            assertNull(it.simply.failure)
+            assertEquals(1, it.simply.emptyRetries)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class) {
+            assertTrue("Second empty reply also retries", it.simply.isUpdating)
+            assertNull(it.simply.failure)
+            assertEquals(2, it.simply.emptyRetries)
+            it
+        }
+        store.receive(Action.SimplyUpdated::class) {
+            assertFalse(it.simply.isUpdating)
+            assertNull(it.simply.failure)
+            assertEquals(0, it.simply.emptyRetries)
+            it
+        }
+        assertEquals(3, calls.value)
+        assertEquals(listOf("Recovered Hinglish update."), store.state.simply.updates.map { it.text })
+
+        val alwaysEmpty = LockIsolated(0)
+        val failing = h.store(h.state(cachedItems = items)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> items },
+                generate = { _, _, _ -> alwaysEmpty.increment(); "" },
+            )
+        }
+        failing.exhaustive = false
+        failing.send(Action.SimplyTapped) { it }
+        failing.receive(Action.SimplyUpdated::class) { it }
+        failing.receive(Action.SimplyUpdated::class) { it }
+        failing.receive(Action.SimplyUpdated::class) { state ->
+            assertFalse(state.simply.isUpdating)
+            assertNotNull(state.simply.failure)
+            assertTrue(state.simply.failure!!.contains("Empty update"))
+            assertTrue(state.simply.updates.isEmpty())
+            state
+        }
+        assertEquals("Initial attempt plus two bounded retries", 3, alwaysEmpty.value)
+        failing.send(Action.SimplyTick(1))
+        assertEquals("An idle failure does not loop model calls", 3, alwaysEmpty.value)
+
+        // While the session is still working, an exhausted empty reply is soft: no red failure card,
+        // and the next 30-second tick tries again.
+        val busyEmptyCalls = LockIsolated(0)
+        val busyItems: List<OpenCodeTranscriptItem> = listOf(OpenCodeTranscriptItem.UserText("u1", "Kaam chalao."), runningTool())
+        val busyEmpty = h.store(h.state(cachedItems = busyItems, isRunning = true)) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> busyItems },
+                generate = { _, _, _ -> busyEmptyCalls.increment(); "" },
+            )
+        }
+        busyEmpty.exhaustive = false
+        busyEmpty.send(Action.SimplyTapped) { it }
+        busyEmpty.receive(Action.SimplyUpdated::class)
+        busyEmpty.receive(Action.SimplyUpdated::class)
+        busyEmpty.receive(Action.SimplyUpdated::class) {
+            assertFalse(it.simply.isUpdating)
+            assertNull("A busy session keeps the page clean while the model returns empty text", it.simply.failure)
+            assertTrue(it.simply.updates.isEmpty())
+            it
+        }
+        assertEquals(3, busyEmptyCalls.value)
+        busyEmpty.send(Action.SimplyTick(1)) {
+            assertTrue("The next active tick retries after an exhausted empty reply", it.simply.isUpdating)
+            it
+        }
+        h.skipInFlightEffects()
+    }
+
+    @Test fun legacySimplyHistoryMigratesWithoutAnIdleDuplicateUpdate() = sessionTest { h ->
+        val items: List<OpenCodeTranscriptItem> = listOf(
+            OpenCodeTranscriptItem.UserText("u1", "Purana kaam."),
+            OpenCodeTranscriptItem.AssistantMarkdown("a1", "Purana kaam ho gaya."),
+        )
+        val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)
+        persistence.scheduleSessionState(
+            server.persistenceID,
+            session.id,
+            PersistedSessionState.Update(
+                simply = PersistedSimplyState(
+                    updates = listOf(PersistedSimplyUpdate("old", "Purani Simply update.")),
+                    lastSignature = "false|false|2|u1:11|a1:16", // v1.1.7 idle-era format, no lastBusy field
+                    unread = 0,
+                ),
+            ),
+        )
+        val fresh = h.state(cachedItems = items)
+        val restored = DependencyValues.withValues(h.store(fresh) { this[ComposerPersistence] = persistence }.dependencies) {
+            SessionFeature().restorePersistedSimply(fresh)
+        }
+        assertEquals("Purani Simply update.", restored.simply.updates.single().text)
+        assertEquals(simplySignature(restored), restored.simply.lastSignature)
+        assertFalse(restored.simply.lastBusy)
+        val calls = LockIsolated(0)
+        val reopened = h.store(restored) {
+            this[ComposerPersistence] = persistence
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> items },
+                generate = { _, _, _ -> calls.increment(); "Unexpected" },
+            )
+        }
+        reopened.exhaustive = false
+        reopened.send(Action.SimplyWake)
+        assertEquals("An upgrade must not emit an idle 'nothing new' update", 0, calls.value)
+        assertFalse(reopened.state.simply.isUpdating)
     }
 
     @Test fun simplyReportsProgressWhileBusyAndSettlingCountsAsNewContent() = sessionTest { h ->
@@ -1315,6 +1554,7 @@ class BackgroundWorkTests {
         store.receive(Action.SimplyUpdated::class)
         assertEquals(1, generated.value)
         assertEquals(runningSignature, store.state.simply.lastSignature)
+        assertTrue("An update written during the run is marked active", store.state.simply.lastBusy)
 
         store.send(Action.SimplyTick(1)) {
             assertTrue("A running session reports progress on the 30-second tick even without new text", it.simply.isUpdating)
@@ -1323,13 +1563,38 @@ class BackgroundWorkTests {
         store.receive(Action.SimplyUpdated::class)
         assertEquals(2, generated.value)
         assertEquals(2, store.state.simply.updates.size)
+        assertTrue(store.state.simply.lastBusy)
 
         store.send(Action.SimplyTick(99))
         assertEquals("A stale timer generation does nothing", 2, generated.value)
 
         val settled = store.state.copy(isExternallyActive = false, isAwaitingReply = false)
         assertFalse(settled.isBusy)
-        assertTrue("Settling changes the signature so the last update can report completion", simplySignature(settled) != simplySignature(store.state))
+        assertFalse(settled.hasBackgroundWork)
+        assertEquals("Settling alone does not change the canonical activity", runningSignature, simplySignature(settled))
+
+        val finalCalls = LockIsolated(0)
+        val finalStore = h.store(settled) {
+            this[UuidClient] = UuidClient.incrementing()
+            this[ComposerPersistence] = ComposerPersistence.inMemory(debounce = 60.seconds)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                transcript = { _, _, _ -> firstItems },
+                generate = { _, _, _ -> "Final update ${finalCalls.increment()}." },
+            )
+        }
+        finalStore.exhaustive = false
+        finalStore.send(Action.SimplyWake) {
+            assertTrue("An active-last update gives one final update when the run settles", it.simply.isUpdating)
+            it
+        }
+        finalStore.receive(Action.SimplyUpdated::class)
+        assertEquals(1, finalCalls.value)
+        assertEquals(3, finalStore.state.simply.updates.size)
+        assertFalse(finalStore.state.simply.lastBusy)
+        finalStore.send(Action.SimplyWake)
+        finalStore.send(Action.SimplyTick(1))
+        assertEquals("After the final update the idle session stays silent", 1, finalCalls.value)
+        assertFalse(finalStore.state.simply.isUpdating)
     }
 
     @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->

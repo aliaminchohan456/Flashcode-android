@@ -52,7 +52,8 @@ class SessionStatePersistenceTests {
             val first = ComposerPersistence.make(ComposerPersistenceStorage.live(directory), debounce = 60.seconds)
             val simply = PersistedSimplyState(
                 updates = listOf(PersistedSimplyUpdate(id = "u1", text = "Pehla update Hinglish mein.")),
-                lastSignature = "sig-1",
+                lastSignature = "v2:user:5:123|assistant:10:456",
+                lastBusy = false,
                 unread = 2,
             )
             first.scheduleSessionState(server.persistenceID, sessionID, PersistedSessionState.Update(pendingModel = pick, requests = answers(), simply = simply))
