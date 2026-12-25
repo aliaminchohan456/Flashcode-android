@@ -91,8 +91,8 @@ object OnePickerTunables {
     /** "Level word on chip". */
     const val CHIP_SHOWS_LEVEL_WORD = true
 
-    /** "Chevron on chip". */
-    const val CHIP_SHOWS_CHEVRON = true
+    /** "Chevron on chip": none, as Antigravity's round model capsule. */
+    const val CHIP_SHOWS_CHEVRON = false
 }
 
 /**

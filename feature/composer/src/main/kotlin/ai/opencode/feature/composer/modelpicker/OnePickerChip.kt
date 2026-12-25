@@ -4,10 +4,10 @@ import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionRollDirection
 import ai.opencode.core.motion.MotionTransition
 import ai.opencode.core.motion.rememberReduceMotion
-import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.AppTheme
+import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.excludedFromDrawerPan
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.R
@@ -18,12 +18,22 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,26 +55,26 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 /**
- * One Picker's composer chip, the provider's mark, the short model name and the level word dimmed
- * ([OnePickerTunables.LEVEL_ALPHA]), left off at the model's default level and whenever the name and
- * the model's longest level word don't fit together, so the name is never cut off for it. A tap
- * opens One Picker. The name rolls (a few dp of travel, a slight scale and blur) only when [ModelKey] changes, so a level change rolls the word alone, and
- * the chip's width eases with them; neither animates while the picker is shown. Its root-dp frame
- * goes to [OnePickerController.chipFrame].
+ * One Picker's composer chip, styled after Antigravity's round model capsule: a raised graphite
+ * pill with a blue-teal sparkle, the compact model name in bright type and its chosen reasoning
+ * level beside it in muted secondary type (for example "DeepSeek V4.1 Max"). The full name stays in
+ * TalkBack; no chevron is drawn because the whole capsule is the picker target.
  *
- * TalkBack: one "Choose model" button whose value is the name and level, shown or not; on an
- * adjustable model it is also a slider whose steps send [ModelPickerEvent.ModelRowLevelChanged]. Material 3 Expressive:
- * no button chrome of its own, as the composer's other chips.
+ * A tap opens One Picker. The name rolls (a few dp of travel, a slight scale and blur) only when
+ * [ModelKey] changes, so a level change rolls the word alone, and the chip's width eases with them;
+ * neither animates while the picker is shown. Its root-dp frame goes to
+ * [OnePickerController.chipFrame].
+ *
+ * TalkBack: one "Choose model" button whose value is the name and level; on an adjustable model it
+ * is also a slider whose steps send [ModelPickerEvent.ModelRowLevelChanged].
  *
  * [targetDrop]: how far its target sits below its ink (the composer's `pickerTargetDrop`).
- * [besideAgent]: the chip shares the row with the agent chip and leaves its effort level off.
  */
 @Composable
 fun OnePickerChip(
@@ -75,7 +85,6 @@ fun OnePickerChip(
     modifier: Modifier = Modifier,
     isEnabled: Boolean = true,
     targetDrop: Dp = 0.dp,
-    besideAgent: Boolean = false,
 ) {
     val reduceMotion = rememberReduceMotion()
     val density = LocalDensity.current
@@ -87,7 +96,13 @@ fun OnePickerChip(
     val model = state.currentModelInfo
     val level = state.currentLevel
     val value = listOfNotNull(key.shortName, scale?.let { ModelLevelScale.label(level) }).joinToString(", ")
-    val textMeasurer = rememberTextMeasurer()
+    val colors = OpenCodeTheme.colors
+    val chipFill = when {
+        colors.isDark && colors.theme == AppTheme.OpenCode -> Color(0xFF222227)
+        colors.isDark -> colors.variant.surfaceStrong.color
+        else -> colors.userBubble
+    }
+    val chipBorder = if (colors.isDark && colors.theme == AppTheme.OpenCode) Color(0xFF2E3038) else colors.border
 
     BoxWithConstraints(
         modifier
@@ -130,66 +145,69 @@ fun OnePickerChip(
             .offset(y = -targetDrop),
         contentAlignment = Alignment.CenterStart,
     ) {
-        // iOS `LevelWordFit`: the word shows only if the model's longest level word fits beside the
-        // whole name, so stepping through the levels keeps it shown or dropped for all of them.
-        var showsLevelWord = OnePickerTunables.CHIP_SHOWS_LEVEL_WORD && scale != null && levelLabel != null && !besideAgent
-        if (showsLevelWord && scale != null) {
-            var widestWord = 0
-            for (variant in scale.variants) {
-                val width = textMeasurer.measure(ModelLevelScale.label(variant), ChipTextStyle, maxLines = 1, softWrap = false).size.width
-                if (width > widestWord) widestWord = width
-            }
-            val nameWidth = textMeasurer.measure(key.shortName, ChipTextStyle, maxLines = 1, softWrap = false).size.width
-            var needed = nameWidth + with(density) { ChipGap.roundToPx() } + widestWord
-            if (OnePickerTunables.CHIP_SHOWS_CHEVRON) needed += with(density) { (ChipGap + ChevronSize).roundToPx() }
-            showsLevelWord = needed <= constraints.maxWidth
-        }
+        // Antigravity's model chip: a raised capsule with a coloured mark, the model's short name in
+        // bright type and its chosen reasoning level beside it in muted type. No chevron: the whole
+        // capsule is the picker target.
         Row(
+            Modifier
+                .heightIn(min = 34.dp)
+                .clip(OpenCodeShape.capsule)
+                .background(chipFill)
+                .border(1.dp, chipBorder, OpenCodeShape.capsule)
+                .padding(start = 9.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(ChipGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // When the name alone doesn't fit, it's measured after the chevron and ellipsizes into
-            // what's left.
+            ModelChipSparkle(Modifier.size(15.dp))
             OnePickerChipRoll(key, animates, reduceMotion, label = "onePickerName", modifier = Modifier.weight(1f, fill = false)) { rolled ->
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (OnePickerTunables.CHIP_SHOWS_LOGO && (state.currentModel != null || model != null)) {
-                        OnePickerProviderMark(
-                            providerID = state.currentModel?.providerID ?: "opencode",
-                            canonical = model?.canonicalProviderID,
-                            size = 15.dp,
-                            tint = OpenCodeTheme.colors.secondaryText,
-                        )
-                    }
+                Text(
+                    compactChipName(rolled.shortName),
+                    style = ChipTextStyle,
+                    color = colors.text,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
+            if (scale != null && levelLabel != null) {
+                OnePickerChipRoll(levelLabel, animates, reduceMotion, label = "onePickerLevel") { word ->
                     Text(
-                        rolled.shortName,
+                        word,
                         style = ChipTextStyle,
-                        color = OpenCodeTheme.colors.text,
+                        color = colors.secondaryText,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                        softWrap = false,
                     )
                 }
             }
-            if (scale != null && !besideAgent) {
-                if (OnePickerTunables.CHIP_SHOWS_ARC) {
-                    AnimatedLevelArc(scale, level, size = 14.5.dp, color = OpenCodeTheme.colors.text.copy(alpha = 0.78f))
-                }
-                if (showsLevelWord && levelLabel != null) {
-                    OnePickerChipRoll(levelLabel, animates, reduceMotion, label = "onePickerLevel") { word ->
-                        Text(
-                            word,
-                            style = ChipTextStyle,
-                            color = OpenCodeTheme.colors.text.copy(alpha = OnePickerTunables.LEVEL_ALPHA.toFloat()),
-                            maxLines = 1,
-                            softWrap = false,
-                        )
-                    }
-                }
-            }
-            if (OnePickerTunables.CHIP_SHOWS_CHEVRON) {
-                OpenCodeIcon(SFSymbol.ChevronDown, null, size = ChevronSize, tint = OpenCodeTheme.colors.secondaryText)
-            }
         }
+    }
+}
+
+/** FlashCode's blue-teal model mark, echoing the coloured star on Antigravity's model capsule. */
+@Composable
+private fun ModelChipSparkle(modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val cx = w / 2f
+        val cy = h / 2f
+        val path = Path().apply {
+            moveTo(cx, 0f)
+            quadraticTo(cx + w * 0.07f, cy - h * 0.09f, w, cy)
+            quadraticTo(cx + w * 0.07f, cy + h * 0.09f, cx, h)
+            quadraticTo(cx - w * 0.07f, cy + h * 0.09f, 0f, cy)
+            quadraticTo(cx - w * 0.07f, cy - h * 0.09f, cx, 0f)
+            close()
+        }
+        drawPath(
+            path = path,
+            brush = Brush.linearGradient(
+                listOf(Color(0xFF4CD9FF), Color(0xFF4FD1B5), Color(0xFF4C8DF6)),
+                start = Offset(0f, 0f),
+                end = Offset(w, h),
+            ),
+        )
     }
 }
 
@@ -212,8 +230,32 @@ object OnePickerChip {
 }
 
 private val ChipTextStyle: TextStyle get() = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium)
-private val ChipGap = 6.dp
+private val ChipGap = 5.dp
 private val ChevronSize = 11.dp
+
+private val ChipNoiseTokens = setOf("free", "preview", "experimental", "latest", "build")
+private val ChipTierTokens = setOf(
+    "flash", "pro", "mini", "nano", "lite", "fast", "ultrafast", "ultra", "max", "plus", "turbo",
+    "large", "medium", "small", "coder", "instruct", "chat", "thinking", "reasoning",
+)
+
+/**
+ * The capsule's compact model name. Antigravity's chip pairs a short model alias with its level
+ * ("Helium High"); real catalogue names can be much longer ("DeepSeek V4.1 Flash 1214 Free"), so
+ * trailing build/free noise and, only while the name is still long, a trailing tier word are
+ * dropped to keep room for the reasoning word beside it. The full name stays in semantics.
+ */
+internal fun compactChipName(raw: String): String {
+    val tokens = raw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.toMutableList()
+    if (tokens.size <= 1) return tokens.firstOrNull().orEmpty()
+    while (tokens.size > 1 && (tokens.last().lowercase() in ChipNoiseTokens || tokens.last().all { it.isDigit() || it in "-_./" })) {
+        tokens.removeAt(tokens.lastIndex)
+    }
+    while (tokens.size > 1 && tokens.last().lowercase() in ChipTierTokens && tokens.joinToString(" ").length > 16) {
+        tokens.removeAt(tokens.lastIndex)
+    }
+    return tokens.joinToString(" ")
+}
 
 /**
  * The incoming label rolls up from below on the frame the outgoing one rolls away
