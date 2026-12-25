@@ -7,16 +7,16 @@ import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeTextField
-import ai.opencode.core.motion.transitionBlur
 
 import ai.opencode.core.motion.Motion
-import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRollDirection
 import ai.opencode.core.motion.MotionTransition
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.collectState
+import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -24,8 +24,6 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.feature.composer.OpenCodeBottomSheet
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -33,7 +31,10 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,9 +74,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -176,12 +176,10 @@ fun ProjectHeaderSubtitle(
 }
 
 /**
- * A draft's recent projects, listed above the composer. The chosen one carries a filled
- * folder, its name in semibold primary, and a quiet highlight. All Projects opens the Project
- * sheet, which also browses the server's folders. Composing, the list folds down to the chosen row,
- * which then opens the sheet: the other rows fade and blur out where they are, riding up with the
- * composer, while the chosen one glides down to sit on it ([DraftProjectStack]). Reduce Motion
- * cross-fades.
+ * A draft's projects, set as a horizontal row of Antigravity-style navy pills above the composer:
+ * recent projects first (the chosen one bright with a filled folder), then All Projects, which
+ * opens the Project sheet and browses the server's folders. While composing, only the chosen
+ * project pill stays; with no project chosen, only All Projects stays. Each pill is a 48 dp target.
  *
  * Values the SessionView group passes from `SessionFeature.State`:
  * @param identity `state.taskIdentity` (a new visit or server restarts the screen order).
@@ -201,223 +199,121 @@ fun DraftProjectList(
     onAll: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val reducedMotion = rememberReduceMotion()
     var order by remember { mutableStateOf(DraftProjectOrder()) }
     val visible = order.update(projects, chosen, identity)
     SideEffect { if (visible != order) order = visible }
     val shown = visible.projects
-    val chosenIndex = shown.indexOfFirst { isChosen(it, chosen) }.takeIf { it >= 0 }
-    // Folded, the chosen row stays; without one, All Projects (the last) does.
-    val kept = chosenIndex ?: shown.size
-    val iconWidth = with(LocalDensity.current) { (22 * fontScale).dp }
-
-    // Under Reduce Motion the folded and full lists are separate views that cross-fade.
-    val fold by animateFloatAsState(
-        targetValue = if (isComposing) 1f else 0f,
-        animationSpec = if (reducedMotion) snap() else Motion.layout.animation(if (isComposing) MotionPhase.Exit else MotionPhase.Enter),
-        label = "draftProjectFold",
-    )
-    // One highlight that slides between rows. Its position is a fractional row index the stack
-    // resolves against the rows' live placement, so it rides the fold with the chosen row. Folded,
-    // a pick swaps in place.
-    val highlightIndex = remember { Animatable(chosenIndex?.toFloat() ?: 0f) }
-    var highlightShown by remember { mutableStateOf(chosenIndex != null) }
-    LaunchedEffect(chosenIndex, isComposing, reducedMotion) {
-        val target = chosenIndex ?: return@LaunchedEffect
-        if (isComposing || reducedMotion || !highlightShown) highlightIndex.snapTo(target.toFloat())
-        else highlightIndex.animateTo(target.toFloat(), Motion.layout.animation())
-    }
-    LaunchedEffect(chosenIndex != null) { highlightShown = chosenIndex != null }
-    val highlightAlpha by animateFloatAsState(
-        targetValue = if (chosenIndex != null) 1f else 0f,
-        animationSpec = if (isComposing) snap() else Motion.layout.animation(reduceMotion = reducedMotion),
-        label = "draftProjectHighlightAlpha",
-    )
-    AnimatedContent(
-        targetState = reducedMotion && isComposing,
-        transitionSpec = { fadeIn(Motion.reduced.animation(reduceMotion = true)) togetherWith fadeOut(Motion.reduced.animation(reduceMotion = true)) },
-        label = "draftProjectsReduced",
-        modifier = modifier.testTag("draft-projects"),
-    ) { onlyKept ->
-        DraftProjectStack(
-            folded = if (isComposing) kept else null,
-            fold = if (onlyKept) 1f else fold,
-            // Under Reduce Motion the highlight cross-fades in place on its row instead.
-            highlightIndex = if (reducedMotion) null else { { highlightIndex.value } },
-            highlight = {
-                Box(
-                    Modifier
-                        .alpha(highlightAlpha)
-                        .background(OpenCodeTheme.colors.text.copy(alpha = 0.06f), RoundedCornerShape(8.dp)),
+    val chosenIndex = shown.indexOfFirst { isChosen(it, chosen) }
+    val composing = isComposing
+    val scroll = rememberScrollState()
+    Row(
+        modifier
+            .testTag("draft-projects")
+            .fillMaxWidth()
+            .horizontalScroll(scroll)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (composing) {
+            // Composing keeps only the chosen project pill, or All Projects when none is chosen.
+            if (chosenIndex >= 0) {
+                val project = shown[chosenIndex]
+                DraftProjectPill(
+                    title = project.name,
+                    symbol = SFSymbol.FolderFill,
+                    highlighted = true,
+                    onClick = onAll,
+                    hint = stringResource(R.string.session_draft_project_choose_label),
+                    tag = "draft-project-row",
                 )
-            },
-        ) {
-            shown.forEachIndexed { index, project ->
-                val rowIsChosen = index == chosenIndex
-                if (!onlyKept || index == kept) {
-                    DraftProjectFade(isHidden = isComposing && index != kept, reducedMotion = reducedMotion) { hidden ->
-                        DraftProjectRow(
-                            title = project.name,
-                            symbol = if (rowIsChosen) SFSymbol.FolderFill else SFSymbol.Folder,
-                            chosen = rowIsChosen,
-                            ownHighlight = reducedMotion,
-                            iconWidth = iconWidth,
-                            hint = if (isComposing) stringResource(R.string.session_draft_project_choose_label) else null,
-                            onClick = { if (isComposing) onAll() else onPick(project) },
-                            tag = "draft-project-row",
-                            takesTouches = !hidden,
-                        )
-                    }
-                } else {
-                    Box(Modifier)
-                }
-            }
-            if (!onlyKept || kept == shown.size) {
-                DraftProjectFade(isHidden = isComposing && kept != shown.size, reducedMotion = reducedMotion) { hidden ->
-                    DraftProjectRow(
-                        title = if (shown.isEmpty()) stringResource(R.string.session_project_choose_folder) else stringResource(R.string.session_project_all_projects),
-                        symbol = if (shown.isEmpty()) SFSymbol.FolderBadgePlus else SFSymbol.Magnifyingglass,
-                        chosen = false,
-                        ownHighlight = reducedMotion,
-                        iconWidth = iconWidth,
-                        hint = null,
-                        onClick = onAll,
-                        tag = "draft-projects-all",
-                        takesTouches = !hidden,
-                    )
-                }
             } else {
-                Box(Modifier)
+                DraftProjectPill(
+                    title = if (shown.isEmpty()) stringResource(R.string.session_project_choose_folder) else stringResource(R.string.session_project_all_projects),
+                    symbol = if (shown.isEmpty()) SFSymbol.FolderBadgePlus else SFSymbol.Magnifyingglass,
+                    highlighted = false,
+                    onClick = onAll,
+                    hint = null,
+                    tag = "draft-projects-all",
+                )
             }
+        } else {
+            shown.forEachIndexed { index, project ->
+                val selected = index == chosenIndex
+                DraftProjectPill(
+                    title = project.name,
+                    symbol = if (selected) SFSymbol.FolderFill else SFSymbol.Folder,
+                    highlighted = selected,
+                    onClick = if (selected) onAll else ({ onPick(project) }),
+                    hint = null,
+                    tag = "draft-project-row",
+                )
+            }
+            DraftProjectPill(
+                title = if (shown.isEmpty()) stringResource(R.string.session_project_choose_folder) else stringResource(R.string.session_project_all_projects),
+                symbol = if (shown.isEmpty()) SFSymbol.FolderBadgePlus else SFSymbol.Magnifyingglass,
+                highlighted = false,
+                onClick = onAll,
+                hint = null,
+                tag = "draft-projects-all",
+            )
+        }
+    }
+}
+
+/** Antigravity's project pill: a compact navy-glass capsule with a leading glyph and a chevron. */
+@Composable
+private fun DraftProjectPill(
+    title: String,
+    symbol: SFSymbol,
+    highlighted: Boolean,
+    onClick: () -> Unit,
+    hint: String?,
+    tag: String,
+) {
+    val colors = OpenCodeTheme.colors
+    val navy = colors.isDark && colors.theme == AppTheme.OpenCode
+    val fill = if (navy) Color(0xFF1A1C24) else colors.userBubble
+    val edge = if (navy) Color(0xFF2C2E35) else colors.border
+    val content = if (highlighted) colors.text else colors.secondaryText
+    val selectedDescription = stringResource(R.string.session_project_selected_description)
+    Box(
+        Modifier
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClickLabel = hint, onClick = onClick)
+            .testTag(tag)
+            .clearAndSetSemantics {
+                if (highlighted) stateDescription = selectedDescription
+                contentDescription = title
+                role = Role.Button
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 34.dp)
+                .clip(OpenCodeShape.capsule)
+                .background(fill)
+                .border(1.dp, edge, OpenCodeShape.capsule)
+                .padding(start = 11.dp, end = 11.dp, top = 6.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OpenCodeIcon(symbol, contentDescription = null, size = 16.dp, tint = content.copy(alpha = if (highlighted) 0.9f else 0.72f))
+            Text(
+                title,
+                style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
+                color = content,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            OpenCodeIcon(SFSymbol.ChevronDown, contentDescription = null, size = 12.dp, tint = content.copy(alpha = 0.62f))
         }
     }
 }
 
 private fun isChosen(project: OpenCodeProject, chosen: OpenCodeProject?): Boolean =
     chosen != null && (project.id == chosen.id || project.directory == chosen.directory)
-
-@Composable
-private fun DraftProjectRow(
-    title: String,
-    symbol: SFSymbol,
-    chosen: Boolean,
-    ownHighlight: Boolean,
-    iconWidth: androidx.compose.ui.unit.Dp,
-    hint: String?,
-    onClick: () -> Unit,
-    tag: String,
-    takesTouches: Boolean,
-) {
-    // Reduce Motion: the row's own highlight cross-fades in place.
-    val highlight by animateFloatAsState(if (chosen && ownHighlight) 1f else 0f, Motion.reduced.animation(reduceMotion = true), label = "draftProjectHighlight")
-    val selectedDescription = stringResource(R.string.session_project_selected_description)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .background(OpenCodeTheme.colors.text.copy(alpha = 0.06f * highlight), RoundedCornerShape(8.dp))
-            // A hidden row has no pointer node at all: a disabled one would still be hit and end
-            // the search, eating taps meant for the chosen row folded under it.
-            .then(if (takesTouches) Modifier.clickable(role = Role.Button, onClickLabel = hint, onClick = onClick) else Modifier)
-            .padding(start = 17.dp, end = 16.dp)
-            .testTag(tag)
-            .clearAndSetSemantics {
-                // `selected` would make the row checkable, and TalkBack would offer "double-tap to
-                // toggle" on a row that picks.
-                if (chosen) stateDescription = selectedDescription
-                contentDescription = title
-            },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
-            OpenCodeIcon(symbol, contentDescription = null, size = 22.dp, tint = if (chosen) OpenCodeTheme.colors.accent else OpenCodeTheme.colors.secondaryText)
-        }
-        Text(
-            title,
-            style = OpenCodeTextStyles.body.copy(fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal),
-            color = if (chosen) OpenCodeTheme.colors.text else OpenCodeTheme.colors.secondaryText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/**
- * A row folded away: it fades and blurs out where it is, quickly, so it's gone before the chosen
- * row glides past; unfolding, it comes back just behind. Hidden rows leave TalkBack, and [content]
- * gets `hidden` to drop its touch handling: taps pass through to the chosen row, which sits in the
- * last row's slot when folded.
- */
-@Composable
-private fun DraftProjectFade(isHidden: Boolean, reducedMotion: Boolean, content: @Composable (hidden: Boolean) -> Unit) {
-    val alpha by animateFloatAsState(
-        targetValue = if (isHidden) 0f else 1f,
-        animationSpec = if (isHidden) Motion.swap.animation(MotionPhase.Exit, reducedMotion)
-        else Motion.swap.animation(reduceMotion = reducedMotion, delaySeconds = Motion.contentDelay),
-        label = "draftProjectFade",
-    )
-    val blur = if (reducedMotion) 0f else (1f - alpha) * 6f
-    Box(
-        Modifier
-            .alpha(alpha)
-            .transitionBlur(blur.dp)
-            .then(if (isHidden) Modifier.clearAndSetSemantics { hideFromAccessibility() } else Modifier),
-    ) {
-        content(isHidden)
-    }
-}
-
-/**
- * The list's rows, stacked from the bottom (the composer's edge). Folded to one row, it's that
- * row's height and that row sits at the bottom; the rest keep the places they had, measured from
- * the bottom, so while they fade they ride with the composer instead of being left behind or
- * dropping. [fold] (0…1) animates between the two.
- *
- * [highlight] is drawn behind the rows at the fractional row index [highlightIndex] reads: between
- * two rows it interpolates their live frames. A null [highlightIndex] leaves it out.
- */
-@Composable
-fun DraftProjectStack(
-    folded: Int?,
-    fold: Float,
-    modifier: Modifier = Modifier,
-    highlightIndex: (() -> Float)? = null,
-    highlight: @Composable () -> Unit = {},
-    content: @Composable () -> Unit,
-) {
-    Layout(contents = listOf(highlight, content), modifier = modifier) { (highlightMeasurables, measurables), constraints ->
-        val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeables.maxOfOrNull { it.width } ?: 0
-        val full = placeables.sumOf { it.height }
-        val keptIndex = folded?.takeIf { it in placeables.indices }
-        val progress = if (keptIndex == null) 0f else fold
-        val height = if (keptIndex == null) full else lerpFloat(full.toFloat(), placeables[keptIndex].height.toFloat(), progress).roundToInt()
-        val tops = IntArray(placeables.size)
-        var below = 0
-        for (index in placeables.indices.reversed()) {
-            val placeable = placeables[index]
-            val fromBottom = if (index == keptIndex) lerpFloat(below.toFloat(), 0f, progress).roundToInt() else below
-            tops[index] = height - fromBottom - placeable.height
-            below += placeable.height
-        }
-        val at = highlightIndex?.invoke()?.takeIf { placeables.isNotEmpty() }?.coerceIn(0f, placeables.lastIndex.toFloat())
-        val highlightPlaceable = at?.let {
-            val lower = it.toInt()
-            val upper = minOf(lower + 1, placeables.lastIndex)
-            val fraction = it - lower
-            val top = lerpFloat(tops[lower].toFloat(), tops[upper].toFloat(), fraction).roundToInt()
-            val rowHeight = lerpFloat(placeables[lower].height.toFloat(), placeables[upper].height.toFloat(), fraction).roundToInt()
-            highlightMeasurables.firstOrNull()?.measure(Constraints.fixed(width, rowHeight))?.let { placeable -> placeable to top }
-        }
-        layout(width, height) {
-            highlightPlaceable?.let { (placeable, top) -> placeable.place(0, top) }
-            placeables.forEachIndexed { index, placeable -> placeable.place(0, tops[index]) }
-        }
-    }
-}
-
-private fun lerpFloat(start: Float, stop: Float, fraction: Float): Float = start + (stop - start) * fraction
 
 /**
  * Search, Choose Folder… (the server's folders), then every project, the chosen one checked. One

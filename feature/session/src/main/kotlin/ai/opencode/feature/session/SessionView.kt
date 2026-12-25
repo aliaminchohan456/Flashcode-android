@@ -4,6 +4,7 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.strings.localized
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeButtonMenu
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.inContainer
@@ -115,6 +116,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
@@ -382,6 +384,8 @@ fun SessionView(
                     attachmentMenu.closeAttachmentMenu()
                 },
             ) {
+            val welcomeDraft by store.observe { it.isWelcomeDraft }
+            val welcomeNavy = welcomeDraft && colors.isDark && colors.theme == AppTheme.OpenCode
             Box(Modifier.fillMaxSize().background(colors.canvas)) {
                 if (!isInertPreview && onCatchUpOpen == null) DraftWelcomeHero(store, Modifier.matchParentSize())
                 ComposedAfterComposer {
@@ -415,6 +419,7 @@ fun SessionView(
                 )
                 SessionBottomScrollEdge(
                     surfaceTopInWindow = { composerHost.surfaceTopInWindow },
+                    fill = if (welcomeNavy) WelcomeDraftNavy else colors.canvas,
                     modifier = Modifier.matchParentSize(),
                 )
                 // Behind the composer, so its × stays reachable: a tap anywhere else or a downward
@@ -525,8 +530,8 @@ internal val WindowInsets.Companion.bottomSafeArea: WindowInsets
  * navigation bar.
  */
 @Composable
-private fun SessionBottomScrollEdge(surfaceTopInWindow: () -> Float, modifier: Modifier) {
-    val canvas = OpenCodeTheme.colors.canvas
+private fun SessionBottomScrollEdge(surfaceTopInWindow: () -> Float, fill: Color, modifier: Modifier) {
+    val canvas = fill
     var originInWindow by remember { mutableFloatStateOf(0f) }
     Spacer(
         modifier

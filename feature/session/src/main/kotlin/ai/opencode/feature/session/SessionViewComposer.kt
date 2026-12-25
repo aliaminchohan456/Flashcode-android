@@ -16,7 +16,9 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeNotice
 import ai.opencode.core.ui.OpenCodeNoticePresence
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.AppTheme
 import ai.opencode.core.ui.OpenCodeTheme
+import androidx.compose.ui.graphics.Color
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.composer.AttachmentMenuAnchors
 import ai.opencode.feature.composer.ComposerAutocompleteAction
@@ -434,6 +436,7 @@ internal data class ComposerSnapshot(
     val hasPromptContent: Boolean,
     val canSendPrompt: Boolean,
     val hasPendingRequests: Boolean,
+    val isWelcomeDraft: Boolean,
     val isUploadingFiles: Boolean,
     val isWaitingForUploads: Boolean,
     val hasFailedFiles: Boolean,
@@ -498,6 +501,7 @@ internal data class ComposerSnapshot(
                 hasPromptContent = state.hasPromptContent,
                 canSendPrompt = state.canSendPrompt,
                 hasPendingRequests = state.hasPendingRequests,
+                isWelcomeDraft = state.isWelcomeDraft,
                 isUploadingFiles = state.isUploadingFiles,
                 isWaitingForUploads = state.isWaitingForUploads,
                 hasFailedFiles = state.pendingFiles.any { it.isFailed },
@@ -1569,7 +1573,11 @@ private fun SessionComposerEnv.ComposerCapsule() {
             if (room.isNaN()) autocompleteHeight.value else min(autocompleteHeight.value, fit)
         }
         val autocompleteExtent = { if (showsAutocomplete) autocompleteShown() else 0f }
+        val colors = OpenCodeTheme.colors
+        val welcomeNavy = s.isWelcomeDraft && colors.isDark && colors.theme == AppTheme.OpenCode
         ComposerSurface(
+            surfaceColorOverride = if (welcomeNavy) WelcomeDraftComposerFill else null,
+            surfaceBorderOverride = if (welcomeNavy) WelcomeDraftComposerBorder else null,
             panel = when {
                 showsRequestPanel || docksRequest -> {
                     { RequestPanelContent(isShown = docksRequest, cap = cap()) }
@@ -1730,6 +1738,8 @@ private fun SessionComposerEnv.ComposerSurface(
     panelExtent: () -> Float,
     panelReveal: () -> Float,
     panelShown: Boolean,
+    surfaceColorOverride: Color? = null,
+    surfaceBorderOverride: Color? = null,
 ) {
     val density = LocalDensity.current
     val current by rememberUpdatedState(this)
@@ -1748,6 +1758,8 @@ private fun SessionComposerEnv.ComposerSurface(
                 }
                 .composerSwipes({ current }, density.density)
                 .semantics { testTag = "session-composer" },
+            surfaceColorOverride = surfaceColorOverride,
+            surfaceBorderOverride = surfaceBorderOverride,
             panel = panel,
             panelExtent = panelExtent,
             panelReveal = panelReveal,

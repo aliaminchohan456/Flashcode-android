@@ -499,7 +499,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     val intro: @Composable () -> Unit = {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Image(
-                                painter = painterResource(R.drawable.flashcode_logo),
+                                painter = painterResource(CoreR.drawable.flashcode_logo),
                                 contentDescription = "FlashCode",
                                 modifier = Modifier.size(width = 200.dp, height = 36.dp),
                                 alignment = Alignment.CenterStart,

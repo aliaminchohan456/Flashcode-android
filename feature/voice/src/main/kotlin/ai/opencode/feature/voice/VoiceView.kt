@@ -361,6 +361,9 @@ private fun Modifier.reachFade(
 @Composable
 fun ComposerSurface(
     modifier: Modifier = Modifier,
+    /** The empty-draft Antigravity navy surface; null keeps the theme's floating fill. */
+    surfaceColorOverride: Color? = null,
+    surfaceBorderOverride: Color? = null,
     panel: (@Composable () -> Unit)? = null,
     panelExtent: () -> Float = { 0f },
     panelReveal: () -> Float = { 0f },
@@ -445,8 +448,8 @@ fun ComposerSurface(
         Motion.dim.animation(reduceMotion = reduceMotion),
         label = "expansionDim",
     )
-    val surfaceColor = VoiceCallSurfaceDefaults.color
-    val surfaceBorder = VoiceCallSurfaceDefaults.border
+    val surfaceColor = surfaceColorOverride ?: VoiceCallSurfaceDefaults.color
+    val surfaceBorder = surfaceBorderOverride ?: VoiceCallSurfaceDefaults.border
     val cornerRadius = ComposerMetrics.cornerRadius
     val showsExpansion = activeExpansion?.isShown == true || (activeExpansion != null && expansionReach > 0)
     val glassFullAlpha by animateFloatAsState(if (surfaceExpanded) 1f else 0f, Motion.reducedFadeSpec(), label = "surfaceFull")
