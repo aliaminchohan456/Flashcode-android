@@ -22,6 +22,7 @@ import org.robolectric.shadows.ShadowChoreographer
 import java.time.Duration
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeSession
 import androidx.compose.ui.geometry.Offset
@@ -282,11 +283,12 @@ class FloatingCallStageTests {
     @Test fun cornersRoundAsTheOrbThenSquareAtTheSheetsFoot() {
         val orb = geometry.radii(geometry.frame(0.0))
         assertTrue(orb.top == 32.0 && orb.bottom == 32.0)
-        // The design system's sheet radius here.
+        // The design system's sheet radius here (28 dp in the Antigravity-inspired shape scale).
+        val sheetRadius = OpenCodeRadius.sheet.value.toDouble()
         val card = geometry.radii(geometry.frame(1.0))
-        assertTrue(card.top == 16.0 && card.bottom == 16.0)
+        assertTrue(card.top == sheetRadius && card.bottom == sheetRadius)
         val sheet = geometry.radii(geometry.frame(2.0))
-        assertTrue(sheet.top == 16.0 && sheet.bottom == 0.0)
+        assertTrue(sheet.top == sheetRadius && sheet.bottom == 0.0)
     }
 
     @Test fun theBloomFillsTheOrbThenSettlesAtTheTop() {
