@@ -223,7 +223,10 @@ fun SettingsPageScaffold(
         typography = SettingsText.typography,
     ) {
         Scaffold(
-            modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            // Only the collapsible title bar (drawsOwnTitle) owns a nested-scroll connection. The
+            // compact Antigravity header is static; attaching a large-bar connection without that
+            // bar laid out consumed every drag and froze the Settings list.
+            modifier = if (drawsOwnTitle) modifier.nestedScroll(scrollBehavior.nestedScrollConnection) else modifier,
             containerColor = canvas,
             topBar = {
                 if (drawsOwnTitle) {
