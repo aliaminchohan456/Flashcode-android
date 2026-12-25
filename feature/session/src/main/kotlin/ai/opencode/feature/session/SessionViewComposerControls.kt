@@ -99,8 +99,9 @@ private const val SLOT = 48f
 
 /**
  * iOS `composerLeadingControls(expanded:recording:fading:)`: + (the recording's × while
- * dictating), then the expanded row's agent and model chips, revealed with the keyboard morph's
- * expansion ([ComposerKeyboardReveal]). The secondary mic stays beside Send in either pose.
+ * dictating), then the model capsule, revealed with the keyboard morph's expansion
+ * ([ComposerKeyboardReveal]). Agents live in Settings instead of the prompt box. The secondary mic
+ * stays beside Send in either pose.
  */
 @Composable
 internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recording: Boolean) {
@@ -120,10 +121,8 @@ internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recor
         // While dictating, the same + turns into the recording's ×.
         AttachmentButton()
         val chips = @Composable {
-            val chipSpacing = ComposerTunables.leadingSpacing.dp + if (agentSelection) 8.dp else 0.dp
-            Row(horizontalArrangement = Arrangement.spacedBy(chipSpacing), verticalAlignment = Alignment.CenterVertically) {
-                // The composer survives a server switch; the new detail needs its own chip mount to request agents.
-                if (agentSelection) key(s.taskIdentity) { AgentButton() }
+            // The agent lives in Settings › Agent; the composer keeps only the model capsule.
+            Row(horizontalArrangement = Arrangement.spacedBy(ComposerTunables.leadingSpacing.dp), verticalAlignment = Alignment.CenterVertically) {
                 ModelButton(enabled = expanded && !recording)
             }
         }
@@ -133,30 +132,6 @@ internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recor
             chips()
         }
         Spacer(Modifier.weight(1f))
-    }
-}
-
-/**
- * iOS `ComposerAgentChip` (Agent Selection): the current agent's name, opening a
- * menu of the server's primary agents; mounted as the composer expands, which refreshes the list.
- */
-@Composable
-private fun SessionComposerEnv.AgentButton() {
-    // A pick in a session changes only the shared `sessionAgents`, which the store's states don't follow.
-    val picks by remember(store) { store.state.agentSelection.sessionAgents.flow }.collectAsState(store.state.sessionAgents)
-    val name by key(picks) { store.observe { it.currentAgentName } }
-    val currentID by key(picks) { store.observe { it.currentAgentID } }
-    val agents by store.observe { it.primaryAgents }
-    ComposerHidden(foldsComposerControls) {
-        ComposerAgentChip(
-            isEnabled = true,
-            name = name,
-            currentID = currentID,
-            agents = agents,
-            onOpen = { store.send(Action.AgentsRequested) },
-            onPick = { store.send(Action.AgentPicked(it)) },
-            targetDrop = ComposerLayoutMetrics.pickerTargetDrop.dp,
-        )
     }
 }
 
@@ -186,7 +161,6 @@ private fun SessionComposerEnv.ModelButton(enabled: Boolean) {
             },
             isEnabled = enabled && panels?.onePicker?.isOpen != true,
             targetDrop = ComposerLayoutMetrics.pickerTargetDrop.dp,
-            besideAgent = agentSelection,
         )
     }
 }

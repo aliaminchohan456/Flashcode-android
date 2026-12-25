@@ -147,6 +147,11 @@
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
+    <string name="settings_agent_title">Agent</string>
+    <string name="settings_agent_default_header">Default agent</string>
+    <string name="settings_agent_default_footer">New sessions start with this agent. You can change it any time.</string>
+    <string name="settings_agent_selection_header">Composer</string>
+    <string name="settings_agent_selection_footer">Keep the agent in Settings instead of the prompt box. New sessions use the default agent below.</string>
 
 
     <!-- Shared values -->
