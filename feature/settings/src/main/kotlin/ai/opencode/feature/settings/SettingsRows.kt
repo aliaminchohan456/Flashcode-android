@@ -149,8 +149,8 @@ fun SettingsIcon(symbol: SFSymbol, tint: SettingsTint, modifier: Modifier = Modi
 @Composable
 internal fun isAccessibilitySize(): Boolean = LocalDensity.current.fontScale >= 28f / 17f
 
-/** Minimum row height. */
-val SettingsRowMinHeight = 56.dp
+/** Minimum row height: Antigravity's compact 48 dp settings rows, still a full touch target. */
+val SettingsRowMinHeight = 48.dp
 
 /**
  * One section of an inset-grouped Settings list: a header (sentence case, in the accent colour as
@@ -241,7 +241,7 @@ fun SettingsSection(
  */
 @Composable
 fun SettingsDivider(inset: Boolean = false) {
-    val start = if (inset && LocalSettingsRowIcons.current) 16.dp + SettingsIconSize + 16.dp else 16.dp
+    val start = if (inset && LocalSettingsRowIcons.current) 14.dp + SettingsIconSize + 14.dp else 16.dp
     HorizontalDivider(
         Modifier.padding(start = start, end = 16.dp),
         thickness = 0.5.dp,
@@ -264,9 +264,9 @@ fun SettingsRowFrame(
             .fillMaxWidth()
             .then(clickable)
             .heightIn(min = SettingsRowMinHeight)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
         content = content,
     )
 }

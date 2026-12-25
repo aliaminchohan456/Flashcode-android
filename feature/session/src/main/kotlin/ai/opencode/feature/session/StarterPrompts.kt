@@ -81,7 +81,7 @@ fun StarterPromptList(prompts: List<String>, onPick: (String) -> Unit, modifier:
         )
         for (prompt in prompts) {
             Surface(
-                color = colors.groupedCard,
+                color = colors.userBubble,
                 shape = RoundedCornerShape(20.dp),
                 border = BorderStroke(1.dp, colors.border),
                 modifier = Modifier.fillMaxWidth(),

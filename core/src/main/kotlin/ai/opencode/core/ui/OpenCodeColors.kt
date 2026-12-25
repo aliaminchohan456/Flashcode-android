@@ -114,6 +114,9 @@ class OpenCodeColors(
                     else -> v.canvas.mixedInOklab(v.text, tone).color
                 }
             }
+            // Antigravity's settings use a deeper #070708 canvas with #131317 graphite cards,
+            // while home and sessions sit on #111115 with lighter #1D1E24 raised tiles.
+            val graphiteSettings = theme == AppTheme.OpenCode && isDark && !highContrast
             return OpenCodeColors(
                 theme = theme,
                 isDark = isDark,
@@ -121,12 +124,17 @@ class OpenCodeColors(
                 strongBorders = strongBorders || highContrast,
                 variant = v,
                 canvas = v.canvas.color,
-                groupedCanvas = (if (isDark) v.canvas else v.canvasWeak).color,
+                groupedCanvas = when {
+                    graphiteSettings -> Color(0xFF070708)
+                    isDark -> v.canvas.color
+                    else -> v.canvasWeak.color
+                },
                 groupedCard = when {
-                    !isDark -> v.canvas
-                    !system && highContrast -> v.surfaceStrong
-                    else -> v.userBubble
-                }.color,
+                    !isDark -> v.canvas.color
+                    !system && highContrast -> v.surfaceStrong.color
+                    graphiteSettings -> Color(0xFF131317)
+                    else -> v.userBubble.color
+                },
                 codeBand = if (system) label.withAlpha(if (isDark) 0.035 else 0.025).color else v.codeBand.color,
                 userBubble = (if (!system && highContrast) v.surfaceStrong else v.userBubble).color,
                 inlineCodeFill = if (system) SystemColors.tertiarySystemFill(isDark).color else v.surfaceStrong.color,
@@ -177,8 +185,8 @@ class OpenCodeColors(
 
 /** Accent tokens shared by the app's default Antigravity-inspired palette. */
 internal object DesktopAccent {
-    /** Selection, switches and the active send/voice control: Antigravity blue. */
-    val bgAccent = Color(0xFF4C8DF6)
+    /** Selection, switches and the active send/voice control: Antigravity's #2F71E3 action blue. */
+    val bgAccent = Color(0xFF2F71E3)
 
     /** Focus rings: a lighter blue for dark surfaces. */
     val borderFocus = Color(0xFF79A9FF)

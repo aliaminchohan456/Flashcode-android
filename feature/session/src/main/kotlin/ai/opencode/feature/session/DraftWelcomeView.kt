@@ -41,14 +41,27 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
     }
     if (!show) return
     val colors = OpenCodeTheme.colors
-    Box(modifier.fillMaxSize().testTag("draft-welcome"), contentAlignment = Alignment.TopCenter) {
-        // A barely-there blue bloom gives the black canvas depth without becoming glass.
+    // Antigravity's new-session canvas: near-black overhead sinking into midnight navy at the composer.
+    val backdrop = if (colors.isDark) {
+        Modifier.background(
+            Brush.verticalGradient(
+                0.0f to Color(0xFF070708),
+                0.45f to Color(0xFF08090D),
+                0.72f to Color(0xFF0A0E17),
+                1.0f to Color(0xFF0B121F),
+            ),
+        )
+    } else {
+        Modifier
+    }
+    Box(modifier.fillMaxSize().then(backdrop).testTag("draft-welcome"), contentAlignment = Alignment.TopCenter) {
+        // A barely-there blue bloom gives the dark canvas depth without becoming glass.
         Box(
             Modifier
                 .size(360.dp)
                 .background(
                     Brush.radialGradient(
-                        listOf(if (colors.isDark) Color(0xFF4C8DF6).copy(alpha = 0.10f) else Color(0xFF4C8DF6).copy(alpha = 0.07f), Color.Transparent),
+                        listOf(if (colors.isDark) Color(0xFF4C8DF6).copy(alpha = 0.08f) else Color(0xFF4C8DF6).copy(alpha = 0.07f), Color.Transparent),
                     ),
                 ),
         )
@@ -61,7 +74,7 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
                 Modifier
                     .size(66.dp)
                     .clip(OpenCodeShape.panel)
-                    .background(colors.groupedCard)
+                    .background(colors.userBubble)
                     .padding(1.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -71,7 +84,7 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
                         .clip(OpenCodeShape.panel)
                         .background(
                             Brush.linearGradient(
-                                if (colors.isDark) listOf(Color(0xFF252A33), Color(0xFF12151A))
+                                if (colors.isDark) listOf(Color(0xFF25262D), Color(0xFF15161B))
                                 else listOf(Color(0xFFFFFFFF), Color(0xFFE9ECF1)),
                             ),
                         ),

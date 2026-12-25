@@ -723,7 +723,7 @@ private val combiningMarks = Regex("\\p{Mn}+")
 private fun folded(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD).replace(combiningMarks, "").lowercase()
 
 @Composable
-private fun sessionGroupedCard(): Color = OpenCodeTheme.colors.groupedCard
+private fun sessionGroupedCard(): Color = OpenCodeTheme.colors.userBubble
 
 @Composable
 internal fun SheetTitleBar(
