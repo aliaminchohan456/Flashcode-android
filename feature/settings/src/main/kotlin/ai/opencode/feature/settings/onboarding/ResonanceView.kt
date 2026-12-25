@@ -69,6 +69,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
@@ -212,6 +213,20 @@ fun ResonanceView(
             onCode = { currentSend(ResonanceFeature.Action.CodeFound(it)) },
         )
         ResonanceFieldView(scene, input, Modifier.fillMaxSize().clearAndSetSemantics {})
+        if (dark && screen.page == ResonanceScreen.Page.Onboarding && !highContrast) {
+            // Antigravity's onboarding backdrop: midnight blue overhead, sinking to black behind the actions.
+            Box(
+                Modifier.fillMaxSize().background(
+                    Brush.verticalGradient(
+                        0.0f to Color(0xFF131C35).copy(alpha = 0.9f),
+                        0.3f to Color(0xFF0B1120).copy(alpha = 0.58f),
+                        0.56f to Color.Transparent,
+                        0.78f to Color.Transparent,
+                        1.0f to Color.Black.copy(alpha = 0.62f),
+                    ),
+                ),
+            )
+        }
         Box(Modifier.fillMaxSize().then(if (touchable) Modifier.resonanceFieldTouches(input) else Modifier))
 
         val enterOffset = with(density) { 10.dp.roundToPx() }
@@ -326,12 +341,14 @@ private fun ResonanceOnboardingPage(
 ) {
     val actions: @Composable () -> Unit = {
         ResonanceActions {
+            val glass = palette.canvas.luminanceIsDark()
             if (screen.mode == ResonanceFeature.Mode.phone) {
                 ResonancePrimaryButton(
                     stringResource(R.string.settings_resonance_use_on_device),
                     palette,
                     onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) },
                     symbol = SFSymbol.Phone,
+                    glass = glass,
                 )
             } else {
                 ResonancePrimaryButton(
@@ -339,6 +356,7 @@ private fun ResonanceOnboardingPage(
                     palette,
                     onClick = { send(ResonanceFeature.Action.ScanTapped) },
                     symbol = SFSymbol.QrcodeViewfinder,
+                    glass = glass,
                 )
             }
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
@@ -368,12 +386,14 @@ private fun ResonanceOnboardingPage(
             reservesMark = true,
             top = { if (screen.canDismiss) ResonancePillButton(cancel, palette, onClick = onDismiss) },
             actions = {
+                val glass = palette.canvas.luminanceIsDark()
                 if (screen.mode == ResonanceFeature.Mode.phone) {
                     ResonancePrimaryButton(
                         stringResource(R.string.settings_resonance_use_on_device),
                         palette,
                         onClick = { send(ResonanceFeature.Action.UseOnDeviceTapped) },
                         symbol = SFSymbol.Phone,
+                        glass = glass,
                     )
                 } else {
                     ResonancePrimaryButton(
@@ -381,6 +401,7 @@ private fun ResonanceOnboardingPage(
                         palette,
                         onClick = { send(ResonanceFeature.Action.ScanTapped) },
                         symbol = SFSymbol.QrcodeViewfinder,
+                        glass = glass,
                     )
                 }
                 ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
@@ -491,7 +512,7 @@ private fun ResonanceModePicker(
     }
 }
 
-private fun Color.luminanceIsDark(): Boolean = (red * 0.2126f + green * 0.7152f + blue * 0.0722f) < 0.5f
+internal fun Color.luminanceIsDark(): Boolean = (red * 0.2126f + green * 0.7152f + blue * 0.0722f) < 0.5f
 
 /** Every mode's steps stay laid out, so the block keeps the tallest one's height while they cross-fade. */
 @Composable

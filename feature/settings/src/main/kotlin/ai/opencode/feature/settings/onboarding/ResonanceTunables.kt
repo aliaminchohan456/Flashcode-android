@@ -93,10 +93,10 @@ data class ResonancePalette(
                     well = Color(0xFF13161B),
                     ctaBackground = Color(0xFFF4F6F8),
                     ctaForeground = Color(0xFF0A0C10),
-                    sheet = Color(0xFF181B21),
-                    group = Color(0xFF1D2128),
+                    sheet = Color(0xFF15161B),
+                    group = Color(0xFF222227),
                     scrim = Color.Black.copy(alpha = 0.55f),
-                    glass = Color(0xFF1B1F26).copy(alpha = 0.9f),
+                    glass = Color(0xFF1C1D22).copy(alpha = 0.9f),
                     ember = Color(0xFF7AA9FF),
                     problem = Color(0xFFF5A524),
                 )

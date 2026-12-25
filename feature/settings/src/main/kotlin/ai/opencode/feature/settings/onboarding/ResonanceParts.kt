@@ -78,8 +78,8 @@ internal object ResonanceText {
         letterSpacing = if (tracking == 0f) TextUnit.Unspecified else tracking.sp,
     )
 
-    // Antigravity-like display heading: Outfit semibold, large and tightly tracked.
-    val title = style(27f, 33f, FontWeight.SemiBold, -0.45f, display = true).copy(lineBreak = LineBreak.Heading)
+    // Antigravity's onboarding display heading: large, heavy and tightly tracked.
+    val title = style(30f, 36f, FontWeight.Bold, -0.45f, display = true).copy(lineBreak = LineBreak.Heading)
     val navTitle = style(16f, 22f, FontWeight.SemiBold)
     val body = style(15f, 22f)
     val sub = style(15f, 21f).copy(lineBreak = LineBreak.Heading)
@@ -180,8 +180,10 @@ internal fun ResonancePrimaryButton(
     modifier: Modifier = Modifier,
     symbol: SFSymbol? = null,
     enabled: Boolean = true,
+    glass: Boolean = false,
 ) {
     val interaction = remember { MutableInteractionSource() }
+    val content = if (glass) palette.fg else palette.ctaForeground
     Row(
         modifier
             .fillMaxWidth()
@@ -189,14 +191,15 @@ internal fun ResonancePrimaryButton(
             .motionPress(interaction)
             .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
             .clip(OpenCodeShape.capsule)
-            .background(palette.ctaBackground)
-            .clickable(interactionSource = interaction, indication = ripple(color = palette.ctaForeground), enabled = enabled, role = Role.Button, onClick = onClick)
+            .background(if (glass) palette.glass else palette.ctaBackground)
+            .then(if (glass) Modifier.border(1.dp, palette.hair, OpenCodeShape.capsule) else Modifier)
+            .clickable(interactionSource = interaction, indication = ripple(color = content), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (symbol != null) OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = palette.ctaForeground)
-        Text(text, style = ResonanceText.cta, color = palette.ctaForeground, textAlign = TextAlign.Center)
+        if (symbol != null) OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = content)
+        Text(text, style = ResonanceText.cta, color = content, textAlign = TextAlign.Center)
     }
 }
 
