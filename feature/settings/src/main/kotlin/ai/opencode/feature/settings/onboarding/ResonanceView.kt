@@ -218,8 +218,10 @@ fun ResonanceView(
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.verticalGradient(
-                        0.0f to Color(0xFF131C35).copy(alpha = 0.9f),
-                        0.3f to Color(0xFF0B1120).copy(alpha = 0.58f),
+                        0.0f to Color(0xFF131C35).copy(alpha = 0.92f),
+                        0.14f to Color(0xFF111A30).copy(alpha = 0.72f),
+                        0.25f to Color(0xFF0C1324).copy(alpha = 0.3f),
+                        0.38f to Color(0xFF0A0F1C).copy(alpha = 0.1f),
                         0.56f to Color.Transparent,
                         0.78f to Color.Transparent,
                         1.0f to Color.Black.copy(alpha = 0.62f),
