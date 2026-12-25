@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.1.7"><img src="https://img.shields.io/badge/release-v1.1.7-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.1.8"><img src="https://img.shields.io/badge/release-v1.1.8-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -62,7 +62,7 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 - **Sessions drawer** — Home, Archive, Search, Catch Up, pin/mute, rename, export, fork, compact, goal, session media, session info.
 - **Transcript** - bottom-anchored streaming with live auto-follow when at the end (and no auto-scroll while reading higher up), expanded thinking between folded tool-run summaries with per-tool counts (for example “3 edits, 1 write, 1 shell, 3 searches”), inline viewed images at the exact tool that saw them, folded inline diffs, written-file and script previews, question forms with selectable options, verbosity levels (Low, Medium, High with separate Expanded/Collapsed selectors for Shell commands, Edits and Thoughts), and RTL layouts.
-- **Simply** - a pill beside the composer's activity capsules opens a dedicated observer page with its own model-written plain-language updates every 30 seconds while work is active, plus a final update when the run settles. Simply calls the session's transient generate endpoint without a model override, so the bundled runtime uses the session's own selected model and agent. Its first update on an old, long session explains the user's goal, what is done, and what is happening now; later updates cover only new activity. Updates follow the user's own language/script (including Hinglish and Roman Urdu). While the session is idle Simply stays silent with no timer polling, wakes immediately when the session starts again or a new response arrives, and remembers unread updates while its page is closed. Its settled update history and unread count survive switching sessions and app relaunches, so returning to Simply shows the old updates and appends only new ones.
+- **Simply** - a pill beside the composer's activity capsules opens a dedicated observer page with its own model-written plain-language updates every 30 seconds while work is active, plus a final update when the run settles. Simply calls the session's transient generate endpoint without a model override, so the bundled runtime uses the session's own selected model and agent. Its first update on an old, long session explains the user's goal, what is done, and what is happening now; later updates cover only new activity. Updates follow the user's own language/script (including Hinglish and Roman Urdu). While the session is idle Simply stays silent with no timer polling and wakes only for genuinely new work (a stable activity tail ignores row/tool IDs, transcript window size, thinking/display flags and reconnect noise); a settled active run gets one final update. Returning to an unchanged idle session never posts a duplicate "nothing new" message. Empty model replies are retried twice with a stricter plain-text prompt, and while work is still active an exhausted empty attempt stays ready for the next 30-second tick instead of leaving a dead error card. Simply remembers unread updates while its page is closed, and its settled history and unread count survive switching sessions and app relaunches, so returning shows the old updates and appends only new ones.
 - **Composer** — + attachments, agent/model chips, slash commands, skills, subagents, dictation, image/file import, keyboard-preserving menus.
 - **Settings** - Connections for provider accounts and API keys/OAuth (the duplicate Providers row is removed), custom providers (Experimental > Server Details), MCP servers, skills CRUD, global skills, themes, appearance, language, sessions options, experimental flags, What's New and **Check for Updates**. Runtime updates, command-line tools and shared folders live under **Developer › Runtime & tools › Local Engine** instead of cluttering the main Settings page.
 - **Servers** — Resume or switch to the bundled server with **Use on This Phone**, even after removing its saved entry; switching to it starts or restarts the local engine before probing it.
@@ -71,10 +71,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.1.7), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.1.8), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.1.7.apk
+adb install -r flashcode-v1.1.8.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -128,7 +128,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.1.7** - `flashcode-v1.1.7.apk`, 159,261,844 bytes, SHA-256 `D546F96D148181239E2DCCF9DBB4AC4A0220699A253A4AA43963D4E462FE243A`. It is signed and directly installable (versionCode `108`, versionName `1.1.7`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This fix keeps Simply's update history, last settled state and unread count with the session when switching sessions or after a relaunch, so returning to Simply shows the old updates and appends new ones instead of starting blank. An interrupted in-flight update is regenerated on return; a settled idle session makes no extra call. Simply's transient call deliberately passes no model override, so the runtime resolves the session's own selected model and agent.
+**FlashCode v1.1.8** - `flashcode-v1.1.8.apk`, 159,265,940 bytes, SHA-256 `D5EE187AFC0E9B53F255669ADF2925FCBC0B686683AF39C49E2CFEDBA06B3BB2`. It is signed and directly installable (versionCode `109`, versionName `1.1.8`), R8-minified, and contains the bundled runtimes for `arm64-v8a` and `x86_64`. This patch stops Simply from posting repeated "session idle / nothing new" updates after reloading or switching sessions: its activity signature now uses a canonical tail of real work without volatile row/tool IDs, window size, thinking flags or busy flags, and only a changed activity or a single settle after an active run can wake an idle observer. Older saved signatures migrate without an extra idle update. Empty model replies retry automatically twice with a stricter plain-text prompt; during active work an exhausted empty reply stays clean and retries on the next tick.
+
+**v1.1.7** - `flashcode-v1.1.7.apk`, 159,261,844 bytes, SHA-256 `D546F96D148181239E2DCCF9DBB4AC4A0220699A253A4AA43963D4E462FE243A` (Simply uses the session's own selected model and agent; update history, unread count and last settled state survive session switches and relaunches).
 
 **v1.1.6** - `flashcode-v1.1.6.apk`, 159,257,748 bytes, SHA-256 `BC274328FCAD03BB8E9A2EEA86A63994B0E65A179C9E9A16C56DA7497A5DDD4A` (Simply observer pill/page with same-language updates, active-run cadence, idle silence and opening summary for old sessions; live transcript follow for streamed thoughts and growing rows).
 
