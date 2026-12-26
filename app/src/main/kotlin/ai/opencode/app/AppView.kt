@@ -551,7 +551,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                             Image(
                                 painter = painterResource(CoreR.drawable.flashcode_logo),
                                 contentDescription = "FlashCode",
-                                modifier = Modifier.size(width = 200.dp, height = 36.dp),
+                                modifier = Modifier.size(72.dp),
                                 alignment = Alignment.CenterStart,
                             )
                             Text(

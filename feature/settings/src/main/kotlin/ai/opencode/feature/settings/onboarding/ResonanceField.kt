@@ -291,12 +291,13 @@ internal class ResonanceFieldProbe(
  * a touch still wakes it. Over the camera only the needles draw.
  */
 @Composable
-fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, modifier: Modifier = Modifier) {
+fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, modifier: Modifier = Modifier, drawMark: Boolean = true) {
     val reduceMotion = rememberReduceMotion()
     val isDark = OpenCodeTheme.colors.isDark
     val renderer = remember { ResonanceFieldRenderer() }
     val currentScene by rememberUpdatedState(scene)
     val currentDark by rememberUpdatedState(isDark)
+    val currentDrawMark by rememberUpdatedState(drawMark)
     // The latest frame's time (ns), written by the loop and read only while drawing.
     val frameNanos = remember { mutableLongStateOf(0L) }
     val wake = remember { Channel<Unit>(Channel.CONFLATED) }
@@ -343,6 +344,7 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
                         size.width,
                         size.height,
                         density,
+                        drawMark = currentDrawMark,
                     )
                 }
             },

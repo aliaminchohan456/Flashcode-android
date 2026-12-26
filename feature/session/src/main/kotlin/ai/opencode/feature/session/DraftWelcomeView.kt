@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -76,17 +78,24 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
                         .background(
                             Brush.radialGradient(
                                 listOf(
-                                    (if (colors.isDark) Color(0xFF2F71E3).copy(alpha = 0.36f) else Color(0xFF2F71E3).copy(alpha = 0.12f)),
-                                    Color(0xFF4C8DF6).copy(alpha = if (colors.isDark) 0.13f else 0.05f),
+                                    (if (colors.isDark) Color(0xFF2F71E3).copy(alpha = 0.24f) else Color(0xFF2F71E3).copy(alpha = 0.08f)),
+                                    Color(0xFF4C8DF6).copy(alpha = if (colors.isDark) 0.07f else 0.03f),
                                     Color.Transparent,
                                 ),
                             ),
                         ),
                 )
+                // The neon mark is emitted for dark glass; on the light canvas it sits on a rounded
+                // black tile like the launcher icon instead of leaving a grey halo on white.
+                val markModifier = if (colors.isDark) {
+                    Modifier.size(120.dp)
+                } else {
+                    Modifier.size(132.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xFF070708)).padding(6.dp)
+                }
                 Image(
                     painter = painterResource(CoreR.drawable.flashcode_logo),
                     contentDescription = "FlashCode",
-                    modifier = Modifier.size(112.dp),
+                    modifier = markModifier,
                 )
             }
             Text(

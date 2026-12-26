@@ -375,6 +375,7 @@ internal class ResonanceFieldRenderer {
         width: Float,
         height: Float,
         density: Float,
+        drawMark: Boolean = true,
     ) {
         if (density <= 0f || width <= density || height <= density) return
         advance(scene, now)
@@ -405,7 +406,7 @@ internal class ResonanceFieldRenderer {
             }
         }
         val frame = shown
-        if (frame.hasContent) drawFrame(canvas, frame, ground, mark, width, height)
+        if (frame.hasContent) drawFrame(canvas, frame, ground, mark, width, height, drawMark)
     }
 
     /** Stops the worker thread. */
@@ -414,7 +415,7 @@ internal class ResonanceFieldRenderer {
         worker = null
     }
 
-    private fun drawFrame(canvas: Canvas, frame: ResonanceFieldFrame, ground: RuntimeShader, mark: RuntimeShader, width: Float, height: Float) {
+    private fun drawFrame(canvas: Canvas, frame: ResonanceFieldFrame, ground: RuntimeShader, mark: RuntimeShader, width: Float, height: Float, drawMark: Boolean) {
         val c = frame.cells
         val k = frame.density
         val dark = frame.dark
@@ -452,7 +453,7 @@ internal class ResonanceFieldRenderer {
         }
 
         val markAlpha = frame.visible * (1f - frame.over)
-        if (markAlpha > 0.002f) {
+        if (drawMark && markAlpha > 0.002f) {
             mark.setFloatUniform("k", k)
             mark.setFloatUniform("mc", c.markX, c.markY)
             mark.setFloatUniform("mu", MU.toFloat())

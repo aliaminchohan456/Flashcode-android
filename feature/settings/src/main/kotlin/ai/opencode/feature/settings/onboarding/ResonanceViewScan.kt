@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -172,10 +173,16 @@ internal fun ResonanceNavRow(title: String, cancel: String, palette: ResonancePa
     )
 }
 
-/** Cancel alone at the trailing edge, as Antigravity's Skip / Maybe later pill. */
+/**
+ * Cancel alone at the trailing edge, as Antigravity's Skip / Maybe later pill. [lift] draws and
+ * hit-tests it nearer the top edge than the field's mark band, without moving the mark below.
+ */
 @Composable
-internal fun ResonanceCancelRow(cancel: String, palette: ResonancePalette, onCancel: () -> Unit) {
-    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterEnd) {
+internal fun ResonanceCancelRow(cancel: String, palette: ResonancePalette, onCancel: () -> Unit, lift: Dp = 0.dp) {
+    Box(
+        Modifier.offset(y = lift).fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 24.dp),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
         ResonancePillButton(cancel, palette, onClick = onCancel)
     }
 }

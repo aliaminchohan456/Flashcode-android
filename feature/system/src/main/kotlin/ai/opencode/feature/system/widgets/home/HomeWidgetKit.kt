@@ -287,14 +287,15 @@ fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxL
     }
 }
 
-/** The pixel wordmark, muted. */
+/** The FlashCode neon mark's silhouette, muted for widget surfaces and centred in [width]. */
 @Composable
 fun HomeWidgetWordmark(width: Dp = 156.dp) {
+    val height = width * 0.24f
     Image(
-        provider = ImageProvider(R.drawable.ic_opencode_wordmark),
+        provider = ImageProvider(R.drawable.ic_opencode_mark),
         contentDescription = null,
-        modifier = GlanceModifier.size(width, width * 7 / 39),
-        colorFilter = ColorFilter.tint(ColorProvider(day = Color(0xFFD2D2D2), night = Color(0xFF4E4E4E))),
+        modifier = GlanceModifier.size(height * 1.43f, height),
+        colorFilter = ColorFilter.tint(ColorProvider(day = Color(0xFFB8B8C0), night = Color(0xFF6E6E78))),
     )
 }
 

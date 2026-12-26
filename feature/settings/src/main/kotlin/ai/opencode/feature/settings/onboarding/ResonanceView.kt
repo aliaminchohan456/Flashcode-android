@@ -27,6 +27,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +46,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -75,6 +77,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -203,6 +206,8 @@ fun ResonanceView(
 
         val measured = textTop.floatValue.takeIf { !it.isNaN() && screen.page == ResonanceScreen.Page.Onboarding && !flowing }
         val scene = ResonanceFieldScene.make(screen, geometry, measured, isAccessibilitySize = flowing, highContrast = highContrast)
+        val onboarding = screen.page == ResonanceScreen.Page.Onboarding
+        val onboardingMarkY = if (onboarding) geometry.placement(ResonanceFieldPage.onboarding, measured).markY else 0f
 
         ResonanceStatusBarEffect(lightIcons = !dark && !screen.isOverCamera)
         ResonanceCameraLayer(
@@ -212,8 +217,10 @@ fun ResonanceView(
             reduceMotion = reduceMotion,
             onCode = { currentSend(ResonanceFeature.Action.CodeFound(it)) },
         )
-        ResonanceFieldView(scene, input, Modifier.fillMaxSize().clearAndSetSemantics {})
-        if (dark && screen.page == ResonanceScreen.Page.Onboarding && !highContrast) {
+        // The onboarding keeps the animated dot field but shows the new neon FlashCode mark instead
+        // of the legacy shader mark. Other pairing pages keep the field's own mark.
+        ResonanceFieldView(scene, input, Modifier.fillMaxSize().clearAndSetSemantics {}, drawMark = !onboarding)
+        if (dark && onboarding && !highContrast) {
             // Antigravity's onboarding backdrop: midnight blue overhead, sinking to black behind the actions.
             Box(
                 Modifier.fillMaxSize().background(
@@ -227,6 +234,16 @@ fun ResonanceView(
                         1.0f to Color.Black.copy(alpha = 0.62f),
                     ),
                 ),
+            )
+        }
+        if (onboarding) {
+            val markSize = 116f
+            Image(
+                painter = painterResource(CoreR.drawable.flashcode_logo),
+                contentDescription = null,
+                modifier = Modifier
+                    .offset(x = (geometry.midX - markSize / 2f).dp, y = (onboardingMarkY - markSize / 2f).dp)
+                    .size(markSize.dp),
             )
         }
         Box(Modifier.fillMaxSize().then(if (touchable) Modifier.resonanceFieldTouches(input) else Modifier))
@@ -374,7 +391,7 @@ private fun ResonanceOnboardingPage(
             onOverflow = onOverflow,
             onBodyTop = onTextTop,
             bodyGap = 23.dp,
-            top = { if (screen.canDismiss) ResonanceCancelRow(cancel, palette, onDismiss) },
+            top = { if (screen.canDismiss) ResonanceCancelRow(cancel, palette, onDismiss, lift = (-55).dp) },
             actions = actions,
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
