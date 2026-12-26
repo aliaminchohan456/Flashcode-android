@@ -112,26 +112,25 @@ internal fun SessionComposerEnv.ComposerLeadingControls(expanded: Boolean, recor
     } else {
         Motion.easeOut<Float>(Motion.fadeStandard, if (reducedMotion) 0.0 else Motion.contentDelay, reducedMotion)
     }
-    // A resting session composer is Antigravity's slim field: only “Steer or ask” and the mic.
-    // Tapping opens the row, revealing + and the model capsule together; the dictation's × stays at
-    // hand in either pose.
+    // 9 dp from the + leaves as much air after its ink as the mic leaves before the trailing circle.
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ComposerTunables.leadingSpacing.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val openControls = @Composable {
+        // While dictating, the same + turns into the recording's ×. The + stays visible in the slim
+        // resting session field; only the model capsule waits for the field to open.
+        AttachmentButton()
+        val chips = @Composable {
+            // The agent lives in Settings › Agent; the composer keeps only the model capsule.
             Row(horizontalArrangement = Arrangement.spacedBy(ComposerTunables.leadingSpacing.dp), verticalAlignment = Alignment.CenterVertically) {
-                // While dictating, the same + turns into the recording's ×.
-                AttachmentButton()
-                // The agent lives in Settings › Agent; the composer keeps only the model capsule.
                 ModelButton(enabled = expanded && !recording)
             }
         }
-        when {
-            recording -> openControls()
-            morph != null -> ComposerKeyboardReveal(morph, recording = false, fade = fade) { openControls() }
-            expanded -> openControls()
+        if (morph != null) {
+            ComposerKeyboardReveal(morph, recording = recording, fade = fade) { chips() }
+        } else if (expanded) {
+            chips()
         }
         Spacer(Modifier.weight(1f))
     }

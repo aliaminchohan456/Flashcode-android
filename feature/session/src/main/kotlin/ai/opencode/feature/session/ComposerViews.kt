@@ -141,8 +141,7 @@ object ComposerTunables {
     const val keyboardGap = 8f
     const val innerHorizontal = 8f
     const val innerVertical = 8f
-    /** Antigravity's slim resting field pads like the open card; + and the model appear only when it opens. */
-    const val textLeading = 12f
+    const val textLeading = 52f
     const val expandedTextLeading = 12f
     const val expandedTopInset = 18f
     const val expandedRowGap = 14f
