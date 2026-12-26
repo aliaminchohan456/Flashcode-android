@@ -100,4 +100,19 @@ class NewMessagesTests {
             NewMessagesMark.resolve(NewMessagesMark(itemID = "m4", generation = 1), listOf(reply("m3"), user("m4")), dated)?.entryID,
         )
     }
+
+    @Test
+    fun aSeenNewMarkNeverPullsAReaderBackFromTheNewestRows() {
+        // First arrival at the bottom with the mark not yet seen: land on it.
+        assertEquals(NewMessagesDecision.Land, newMessagesDecision(isAtEnd = true, fits = false, alreadySeenMark = false))
+        // The reader already had this mark on screen and scrolled back to the newest rows: a later
+        // generation of the same mark (another streamed row/tool call) counts as passed, never lands.
+        assertEquals(NewMessagesDecision.Passed, newMessagesDecision(isAtEnd = true, fits = false, alreadySeenMark = true))
+        // Browsing older rows: wait, don't scroll.
+        assertEquals(NewMessagesDecision.Wait, newMessagesDecision(isAtEnd = false, fits = false, alreadySeenMark = false))
+        assertEquals(NewMessagesDecision.Wait, newMessagesDecision(isAtEnd = false, fits = false, alreadySeenMark = true))
+        // The whole mark fits on screen at the bottom: absorb it.
+        assertEquals(NewMessagesDecision.Fit, newMessagesDecision(isAtEnd = true, fits = true, alreadySeenMark = false))
+        assertEquals(NewMessagesDecision.Fit, newMessagesDecision(isAtEnd = true, fits = true, alreadySeenMark = true))
+    }
 }

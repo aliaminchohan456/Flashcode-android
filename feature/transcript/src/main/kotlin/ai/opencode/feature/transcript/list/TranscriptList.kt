@@ -217,6 +217,9 @@ private class NewDividerState {
 
     var passedGeneration: Int? = null
 
+    /** The mark entry the reader has already had on screen: a later generation of it must not pull them back. */
+    var seenEntryID: String? = null
+
     var landing: Job? = null
 
     var glowStart: Double? by mutableStateOf(null)
@@ -503,8 +506,21 @@ private fun TranscriptListContent(
         snapshotFlow { Triple(listState.layoutInfo, listState.isScrollInProgress, replySelection.isSelected) }.collect { (info) ->
             val current = currentConfiguration.newMessages ?: return@collect
             if (!currentResumed || !hasLaidOutContent) return@collect
+            val markKey = builder.messageItemKey(current.entryID)
+            val markOnScreen = info.visibleItemsInfo.any { it.key == markKey || it.key == TranscriptItemID.NewDivider.key }
+            val seenBefore = newDivider.seenEntryID == current.entryID
+            if (markOnScreen) newDivider.seenEntryID = current.entryID
             if (newDivider.decidedGeneration != current.generation) {
-                decideNewMessages(current.entryID, current.generation, info, newDivider, builder, scroller, currentSend)
+                decideNewMessages(
+                    current.entryID,
+                    current.generation,
+                    info,
+                    newDivider,
+                    builder,
+                    scroller,
+                    currentSend,
+                    alreadySeenMark = seenBefore,
+                )
                 return@collect
             }
             if (newDivider.passedGeneration == current.generation || newDivider.landing?.isActive == true || !scroller.isAtEnd) return@collect
@@ -800,6 +816,21 @@ private fun TranscriptListContent(
 
 private fun currentItems(builder: TranscriptSnapshotBuilder): List<TranscriptItemID> = builder.snapshot.items.asReversed()
 
+internal enum class NewMessagesDecision { Fit, Wait, Passed, Land }
+
+/**
+ * What the list does for a newly placed (or moved) New mark. Once the reader has already had
+ * the mark on screen and is back at the newest rows (bottom), a later generation of the same
+ * mark (another streamed row or tool call) must count as passed instead of pulling the viewport
+ * back up to the divider.
+ */
+internal fun newMessagesDecision(isAtEnd: Boolean, fits: Boolean, alreadySeenMark: Boolean): NewMessagesDecision = when {
+    fits -> NewMessagesDecision.Fit
+    !isAtEnd -> NewMessagesDecision.Wait
+    alreadySeenMark -> NewMessagesDecision.Passed
+    else -> NewMessagesDecision.Land
+}
+
 private fun decideNewMessages(
     entryID: String,
     generation: Int,
@@ -808,6 +839,7 @@ private fun decideNewMessages(
     builder: TranscriptSnapshotBuilder,
     scroller: TranscriptListScroller,
     send: (TranscriptAction) -> Unit,
+    alreadySeenMark: Boolean = false,
 ) {
     val markKey = builder.messageItemKey(entryID)
     val items = currentItems(builder)
@@ -819,14 +851,20 @@ private fun decideNewMessages(
     val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
     val fits = scroller.isAtEnd && markRow != null && markRow.offset + markRow.size <= visibleHeight
     state.decidedGeneration = generation
-    if (fits) {
-        state.fitGeneration = generation
-        state.passedGeneration = generation
-        send(TranscriptAction.NewMessagesFit(generation))
-        return
+    when (newMessagesDecision(isAtEnd = scroller.isAtEnd, fits = fits, alreadySeenMark = alreadySeenMark)) {
+        NewMessagesDecision.Fit -> {
+            state.fitGeneration = generation
+            state.passedGeneration = generation
+            send(TranscriptAction.NewMessagesFit(generation))
+        }
+        NewMessagesDecision.Wait -> Unit
+        NewMessagesDecision.Passed -> {
+            state.fitGeneration = generation
+            state.passedGeneration = generation
+            send(TranscriptAction.NewMessagesPassed(generation))
+        }
+        NewMessagesDecision.Land -> state.landing = scroller.showRowTop(markIndex + 1)
     }
-    if (!scroller.isAtEnd) return
-    state.landing = scroller.showRowTop(markIndex + 1)
 }
 
 @Composable
