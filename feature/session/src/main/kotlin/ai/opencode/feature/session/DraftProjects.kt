@@ -30,6 +30,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import ai.opencode.core.ui.excludedFromDrawerPan
+import ai.opencode.core.ui.openCodeSelectorLayer
+import ai.opencode.core.ui.openCodeTapTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -176,88 +180,32 @@ fun ProjectHeaderSubtitle(
 }
 
 /**
- * A draft's projects, set as a horizontal row of Antigravity-style navy pills above the composer:
- * recent projects first (the chosen one bright with a filled folder), then All Projects, which
- * opens the Project sheet and browses the server's folders. While composing, only the chosen
- * project pill stays; with no project chosen, only All Projects stays. Each pill is a 48 dp target.
- *
- * Values the SessionView group passes from `SessionFeature.State`:
- * @param identity `state.taskIdentity` (a new visit or server restarts the screen order).
- * @param projects `state.recentProjects` (recency order).
- * @param chosen `state.draftProject`; a listed one at its folder counts as it.
- * @param isComposing the composer has text or attachments.
- * @param onPick `.projectPicked(project)`.
- * @param onAll opens the Project sheet (`.projectButtonTapped`).
+ * The draft's single project selector pill above the composer. It names the chosen project (or
+ * offers Choose Folder? when none is chosen); a tap opens the Project sheet, which lists every
+ * project, searches, chooses a folder or browses the server. The All Projects pill is intentionally
+ * gone: both used to open the same sheet. Composing keeps this one pill, and the 48 dp target's
+ * selector layer is clipped to the visible capsule.
  */
 @Composable
 fun DraftProjectList(
-    identity: Any?,
-    projects: List<OpenCodeProject>,
     chosen: OpenCodeProject?,
-    isComposing: Boolean,
-    onPick: (OpenCodeProject) -> Unit,
     onAll: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var order by remember { mutableStateOf(DraftProjectOrder()) }
-    val visible = order.update(projects, chosen, identity)
-    SideEffect { if (visible != order) order = visible }
-    val shown = visible.projects
-    val chosenIndex = shown.indexOfFirst { isChosen(it, chosen) }
-    val composing = isComposing
-    val scroll = rememberScrollState()
+    val selected = chosen
     Row(
-        modifier
-            .testTag("draft-projects")
-            .fillMaxWidth()
-            .horizontalScroll(scroll)
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier.testTag("draft-projects").fillMaxWidth().padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (composing) {
-            // Composing keeps only the chosen project pill, or All Projects when none is chosen.
-            if (chosenIndex >= 0) {
-                val project = shown[chosenIndex]
-                DraftProjectPill(
-                    title = project.name,
-                    symbol = SFSymbol.FolderFill,
-                    highlighted = true,
-                    onClick = onAll,
-                    hint = stringResource(R.string.session_draft_project_choose_label),
-                    tag = "draft-project-row",
-                )
-            } else {
-                DraftProjectPill(
-                    title = if (shown.isEmpty()) stringResource(R.string.session_project_choose_folder) else stringResource(R.string.session_project_all_projects),
-                    symbol = if (shown.isEmpty()) SFSymbol.FolderBadgePlus else SFSymbol.Magnifyingglass,
-                    highlighted = false,
-                    onClick = onAll,
-                    hint = null,
-                    tag = "draft-projects-all",
-                )
-            }
-        } else {
-            shown.forEachIndexed { index, project ->
-                val selected = index == chosenIndex
-                DraftProjectPill(
-                    title = project.name,
-                    symbol = if (selected) SFSymbol.FolderFill else SFSymbol.Folder,
-                    highlighted = selected,
-                    onClick = if (selected) onAll else ({ onPick(project) }),
-                    hint = null,
-                    tag = "draft-project-row",
-                )
-            }
-            DraftProjectPill(
-                title = if (shown.isEmpty()) stringResource(R.string.session_project_choose_folder) else stringResource(R.string.session_project_all_projects),
-                symbol = if (shown.isEmpty()) SFSymbol.FolderBadgePlus else SFSymbol.Magnifyingglass,
-                highlighted = false,
-                onClick = onAll,
-                hint = null,
-                tag = "draft-projects-all",
-            )
-        }
+        DraftProjectPill(
+            title = selected?.name ?: stringResource(R.string.session_project_no_project),
+            symbol = if (selected != null) SFSymbol.Folder else SFSymbol.FolderBadgePlus,
+            highlighted = selected != null,
+            onClick = onAll,
+            hint = stringResource(R.string.session_draft_project_choose_label),
+            tag = if (selected != null) "draft-project-row" else "draft-projects-all",
+        )
     }
 }
 
@@ -272,34 +220,48 @@ private fun DraftProjectPill(
     tag: String,
 ) {
     val colors = OpenCodeTheme.colors
+    val interactions = remember { MutableInteractionSource() }
     val navy = colors.isDark && colors.theme == AppTheme.OpenCode
     val fill = if (navy) Color(0xFF1A1C24) else colors.userBubble
     val edge = if (navy) Color(0xFF2C2E35) else colors.border
-    val content = if (highlighted) colors.text else colors.secondaryText
+    // Antigravity's quiet project pills: muted grey label, outline glyph and chevron; never white or glowing.
+    val content = if (navy) Color(0xFF87888F) else colors.secondaryText
     val selectedDescription = stringResource(R.string.session_project_selected_description)
+    val shape = OpenCodeShape.capsule
     Box(
         Modifier
             .heightIn(min = 48.dp)
-            .clickable(role = Role.Button, onClickLabel = hint, onClick = onClick)
+            // A rightward drag belongs to the project pill (its target), never the session drawer.
+            .excludedFromDrawerPan()
+            .clickable(
+                interactionSource = interactions,
+                indication = null,
+                role = Role.Button,
+                onClickLabel = hint,
+                onClick = onClick,
+            )
+            .openCodeTapTarget()
             .testTag(tag)
             .clearAndSetSemantics {
                 if (highlighted) stateDescription = selectedDescription
                 contentDescription = title
                 role = Role.Button
             },
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.CenterStart,
     ) {
+        // 34 dp visual capsule inside the 48 dp target, like Antigravity's thin pills.
         Row(
             Modifier
                 .heightIn(min = 34.dp)
-                .clip(OpenCodeShape.capsule)
+                .clip(shape)
                 .background(fill)
-                .border(1.dp, edge, OpenCodeShape.capsule)
+                .openCodeSelectorLayer(shape, interactions, tint = colors.text)
+                .border(1.dp, edge, shape)
                 .padding(start = 11.dp, end = 11.dp, top = 6.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OpenCodeIcon(symbol, contentDescription = null, size = 16.dp, tint = content.copy(alpha = if (highlighted) 0.9f else 0.72f))
+            OpenCodeIcon(symbol, contentDescription = null, size = 16.dp, tint = content)
             Text(
                 title,
                 style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
@@ -307,7 +269,7 @@ private fun DraftProjectPill(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            OpenCodeIcon(SFSymbol.ChevronDown, contentDescription = null, size = 12.dp, tint = content.copy(alpha = 0.62f))
+            OpenCodeIcon(SFSymbol.ChevronDown, contentDescription = null, size = 12.dp, tint = content.copy(alpha = 0.78f))
         }
     }
 }

@@ -62,6 +62,7 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choose where the session starts</string>
     <string name="session_project_choose_folder">Choose Folder…</string>
+    <string name="session_project_no_project">No project</string>
     <string name="session_project_all_projects">All Projects</string>
     <string name="session_project_selected_description">Selected</string>
     <string name="session_project_picker_title">Project</string>
@@ -154,7 +155,8 @@
         <item quantity="other">%1$d queued messages</item>
     </plurals>
     <string name="session_dictation_preparing">Preparing dictation…</string>
-    <string name="session_message_placeholder">Ask anything, @ to mention, / for actions</string>
+    <string name="session_message_placeholder">Describe a task or ask a question</string>
+    <string name="session_steer_placeholder">Steer or ask</string>
     <string name="session_home_greeting_morning">Morning, Ali</string>
     <string name="session_home_greeting_afternoon">Afternoon, Ali</string>
     <string name="session_home_greeting_evening">Evening, Ali</string>

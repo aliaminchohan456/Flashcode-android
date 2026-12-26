@@ -24,6 +24,7 @@ import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.system.R
 import androidx.compose.animation.AnimatedContent
@@ -916,7 +917,13 @@ private fun SendButton(state: ShareModel.State, onSend: () -> Unit, reduceMotion
                 // The shared press (a dim under Reduce Motion), times the Sent pop.
                 .motionPressEffect(pressed, reduceMotion)
                 .scale(pop.value)
-                .background(if (lit) colors.text else colors.inlineCodeFill, OpenCodeShape.circle),
+                .background(if (lit) colors.text else colors.inlineCodeFill, OpenCodeShape.circle)
+                .openCodeSelectorLayer(
+                    OpenCodeShape.circle,
+                    interaction,
+                    enabled = state.canSend && !state.isBusy,
+                    tint = if (lit) colors.canvas else colors.text,
+                ),
             contentAlignment = Alignment.Center,
         ) {
             AnimatedContent(

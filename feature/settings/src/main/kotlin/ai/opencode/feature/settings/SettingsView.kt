@@ -287,13 +287,25 @@ fun SettingsPageScaffold(
             },
             bottomBar = bottomBar,
         ) { padding ->
-            LazyColumn(
-                state = listState,
-                contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
-                modifier = Modifier.fillMaxSize(),
-                overscrollEffect = rememberOverscrollIfContentScrolls(listState),
-                content = content,
-            )
+            if (drawsOwnTitle) {
+                LazyColumn(
+                    state = listState,
+                    contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    overscrollEffect = rememberOverscrollIfContentScrolls(listState),
+                    content = content,
+                )
+            } else {
+                // Clip the scrolling list's viewport below the static compact header: content scrolls
+                // up under nothing and can never draw over the Settings title or the status bar.
+                LazyColumn(
+                    state = listState,
+                    contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 24.dp),
+                    modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
+                    overscrollEffect = rememberOverscrollIfContentScrolls(listState),
+                    content = content,
+                )
+            }
         }
     }
 }

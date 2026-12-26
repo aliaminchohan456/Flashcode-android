@@ -74,6 +74,7 @@ fun SessionsSettingsView(store: SettingsStore) {
             }
         }
         NewSessionStart.RecentProject -> stringResource(R.string.settings_sessions_start_in_recent_project_footer)
+        NewSessionStart.NoProject -> stringResource(R.string.settings_sessions_start_in_no_project_footer)
     }
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import java.time.LocalTime
 
 /** Antigravity's new-session canvas bottom, shared by the hero, scroll edge and composer chrome. */
-internal val WelcomeDraftNavy = Color(0xFF0B121F)
+internal val WelcomeDraftNavy = Color(0xFF0F1D3A)
 internal val WelcomeDraftComposerFill = Color(0xFF181B25)
 internal val WelcomeDraftComposerBorder = Color(0xFF2B2E39)
 
@@ -56,8 +57,9 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
         Modifier.background(
             Brush.verticalGradient(
                 0.0f to Color(0xFF070708),
-                0.45f to Color(0xFF08090D),
-                0.72f to Color(0xFF0A0E17),
+                0.42f to Color(0xFF080A0F),
+                0.64f to Color(0xFF0A1223),
+                0.82f to Color(0xFF0D1830),
                 1.0f to WelcomeDraftNavy,
             ),
         )
@@ -66,38 +68,23 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
     }
     Box(modifier.fillMaxSize().then(backdrop).testTag("draft-welcome"), contentAlignment = Alignment.TopCenter) {
         Column(
-            Modifier.fillMaxWidth().padding(top = 142.dp, start = 24.dp, end = 24.dp),
+            Modifier.fillMaxWidth().padding(top = 250.dp, start = 24.dp, end = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Box(Modifier.size(232.dp), contentAlignment = Alignment.Center) {
-                // Antigravity's coloured glow around its mark: a soft blue bloom behind our brand mark.
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.radialGradient(
-                                listOf(
-                                    (if (colors.isDark) Color(0xFF2F71E3).copy(alpha = 0.24f) else Color(0xFF2F71E3).copy(alpha = 0.08f)),
-                                    Color(0xFF4C8DF6).copy(alpha = if (colors.isDark) 0.07f else 0.03f),
-                                    Color.Transparent,
-                                ),
-                            ),
-                        ),
-                )
-                // The neon mark is emitted for dark glass; on the light canvas it sits on a rounded
-                // black tile like the launcher icon instead of leaving a grey halo on white.
-                val markModifier = if (colors.isDark) {
-                    Modifier.size(120.dp)
-                } else {
-                    Modifier.size(132.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xFF070708)).padding(6.dp)
-                }
-                Image(
-                    painter = painterResource(CoreR.drawable.flashcode_logo),
-                    contentDescription = "FlashCode",
-                    modifier = markModifier,
-                )
+            // No added bloom: the neon artwork carries its own edge glow, and the greeting sits
+            // directly under the mark as in Antigravity's new-session screen. On the light canvas the
+            // mark sits on a rounded black tile like the launcher icon instead of greying on white.
+            val markModifier = if (colors.isDark) {
+                Modifier.size(80.dp)
+            } else {
+                Modifier.size(88.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF070708)).padding(4.dp)
             }
+            Image(
+                painter = painterResource(CoreR.drawable.flashcode_logo),
+                contentDescription = "FlashCode",
+                modifier = markModifier,
+            )
             Text(
                 welcomeGreeting(),
                 style = OpenCodeTextStyles.largeTitle.copy(
@@ -108,14 +95,15 @@ internal fun DraftWelcomeHero(store: StoreOf<SessionFeature.State, SessionFeatur
                 ),
                 color = colors.strongText,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
+                // Antigravity keeps the greeting close under the mark.
+                modifier = Modifier.fillMaxWidth().offset(y = 8.dp),
             )
             Text(
                 stringResource(R.string.session_home_subtitle),
                 style = OpenCodeTextStyles.callout,
                 color = colors.secondaryText,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                modifier = Modifier.fillMaxWidth().offset(y = 8.dp).padding(top = 4.dp),
             )
         }
     }

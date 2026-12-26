@@ -1016,7 +1016,11 @@ fun HomeFeature.State.openingDetail(
 
 /** Settings › Sessions › Start In: the folder a draft that names none starts in; null is the most recent project. */
 internal val HomeFeature.State.newSessionDirectory: String?
-    get() = if (shared(SharedKeys.newSessionStart).value == NewSessionStart.DefaultDirectory) defaultDirectory else null
+    get() = when (shared(SharedKeys.newSessionStart).value) {
+        NewSessionStart.NoProject -> null
+        NewSessionStart.DefaultDirectory -> defaultDirectory
+        NewSessionStart.RecentProject -> null
+    }
 
 fun HomeFeature.State.makeDraft(
     directory: String? = null,
@@ -1028,20 +1032,29 @@ fun HomeFeature.State.makeDraft(
     var s = begun
     var projects = s.projectsByRecency
     // The voice agent can ask for a draft in a particular project, or in a folder no project holds yet.
+    val preference = shared(SharedKeys.newSessionStart).value
     val start = directory ?: s.newSessionDirectory
-    if (start != null) {
-        val index = projects.indexOfFirst { it.directory == start }
+    // No project is the default: the pill starts empty. Start In's other choices still pre-select
+    // their folder (Recent project, or Default directory with the most recent project as its fallback).
+    val startDirectory = start ?: if (directory == null && preference != NewSessionStart.NoProject) {
+        projects.firstOrNull()?.directory
+    } else {
+        null
+    }
+    if (startDirectory != null) {
+        val index = projects.indexOfFirst { it.directory == startDirectory }
         if (index >= 0) projects = listOf(projects[index]) + projects.filterIndexed { i, _ -> i != index }
     }
     var draft = SessionFeature.State.draft(
         server = s.server,
-        draftProject = start?.let { OpenCodeProject.folder(it, projects) } ?: projects.firstOrNull(),
+        draftProject = startDirectory?.let { OpenCodeProject.folder(it, projects) },
         projects = projects,
         navigationID = transition.navID,
         visit = transition.visit,
     ).copy(outboxDraftID = outboxDraftID)
     val voice = transition.activeVoice?.let { current ->
-        val callDirectory = draft.draftProject?.directory ?: outgoingDirectory ?: current.target.directory
+        // A live call follows the folder the draft's first send or call would use.
+        val callDirectory = draft.draftProject?.directory ?: draft.resolvedDraftProject?.directory ?: outgoingDirectory ?: current.target.directory
         current.retargetToDraft(directory = callDirectory, model = draft.currentModel, reason = transition.reason)
     }
     draft = s.finishingDetailTransition(draft, voice, transition.keepsIdentity)

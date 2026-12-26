@@ -42,6 +42,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -229,14 +232,17 @@ fun LinkPreviewMoreButton(count: Int, key: String, entryID: String) {
     )
     val label = if (open) stringResource(R.string.transcript_link_preview_show_fewer) else stringResource(R.string.transcript_link_preview_show_all)
     val value = if (open) pluralStringResource(R.plurals.transcript_link_preview_shown, count, count, count) else pluralStringResource(R.plurals.transcript_link_preview_shown, count, LinkPreviewEntries.shown, count)
-    val color = OpenCodeTheme.colors.secondaryText
+    val interactions = remember { MutableInteractionSource() }
+    val hovered by interactions.collectIsHoveredAsState()
+    val focused by interactions.collectIsFocusedAsState()
+    val color = if (hovered || focused) OpenCodeTheme.colors.text else OpenCodeTheme.colors.secondaryText
     Row(
         Modifier
             .rowHitTarget(
                 top = TranscriptMetrics.flowHalf,
                 bottom = ReplyCopyGlyph.targetBottom,
                 target = Modifier
-                    .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = toggle)
+                    .clickable(interactionSource = interactions, indication = null, role = Role.Button, onClick = toggle)
                     .clearAndSetSemantics {
                         contentDescription = label
                         stateDescription = value

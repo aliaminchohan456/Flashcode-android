@@ -136,6 +136,8 @@ class HomeFeatureTestsNavigation {
 
     @Test
     fun draftOpenedBeforeTheFirstSnapshotLearnsItsProjects() = homeTest { h ->
+        // Start In: Recent Project pre-selects the newest folder once the snapshot lists it.
+        h.setShared(ai.opencode.core.sharing.SharedKeys.newSessionStart, ai.opencode.core.sharing.NewSessionStart.RecentProject)
         val recent = OpenCodeProject(id = "proj_recent", name = "recent", directory = "/tmp/recent")
         val other = OpenCodeProject(id = "proj_other", name = "other", directory = "/tmp/other")
         val session = OpenCodeSession(id = "ses_1", serverTitle = "Latest work", projectID = "proj_recent", directory = "/tmp/recent", updatedAt = date(1_000))
@@ -257,6 +259,7 @@ class HomeFeatureTestsNavigation {
 
     @Test
     fun newSessionOpensDraftWithMostRecentProject() = homeTest { h ->
+        h.setShared(ai.opencode.core.sharing.SharedKeys.newSessionStart, ai.opencode.core.sharing.NewSessionStart.RecentProject)
         val server = testServer
         val recent = OpenCodeProject(id = "proj_recent", name = "recent", directory = "/tmp/recent")
         val other = OpenCodeProject(id = "proj_other", name = "other", directory = "/tmp/other")

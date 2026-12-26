@@ -154,12 +154,15 @@ object SharedKeys {
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
 
     /** Settings › Sessions › Start In: where a new session that names no folder starts. */
-    val newSessionStart = SharedKey.appStorage("new-session-start", NewSessionStart.DefaultDirectory)
+    val newSessionStart = SharedKey.appStorage("new-session-start", NewSessionStart.NoProject)
 }
 
 /** Settings › Sessions › Start In. */
 @Serializable
 enum class NewSessionStart(@StringRes private val titleRes: Int) {
+    /** No project chosen until the person picks one (or the first send falls back to the home folder). */
+    @SerialName("no-project") NoProject(R.string.core_new_session_start_no_project_title),
+
     /** The folder the server was started in. */
     @SerialName("default-directory") DefaultDirectory(R.string.core_new_session_start_default_directory_title),
 

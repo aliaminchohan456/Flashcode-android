@@ -59,9 +59,18 @@ class ProjectIconTests {
             directory = "/code/voice-control",
             updatedAt = Instant.ofEpochSecond(1_700_000_000),
         )
+        // The open draft must have chosen a project for the update to reach it (Start In › Recent Project).
+        ai.opencode.core.sharing.shared(ai.opencode.core.sharing.SharedKeys.newSessionStart)
+            .set(ai.opencode.core.sharing.NewSessionStart.RecentProject)
         val state = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(initialProject), sessions = listOf(session), activeSessionIDs = emptySet()))
+        ai.opencode.core.sharing.shared(ai.opencode.core.sharing.SharedKeys.newSessionStart)
+            .set(ai.opencode.core.sharing.NewSessionStart.NoProject)
         val store = TestStore(state, HomeFeature(), this) {
             this[HomeSnapshotDate] = DateClient.constant(Instant.EPOCH)
+        }
+        store.withDependencies {
+            ai.opencode.core.sharing.shared(ai.opencode.core.sharing.SharedKeys.newSessionStart)
+                .set(ai.opencode.core.sharing.NewSessionStart.RecentProject)
         }
 
         val updatedProject = OpenCodeProject(

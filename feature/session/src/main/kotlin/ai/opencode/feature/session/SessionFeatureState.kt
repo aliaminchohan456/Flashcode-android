@@ -178,6 +178,16 @@ fun State.withErrorMessage(value: String?): State = copy(loadError = value)
 
 val State.effectiveDirectory: String? get() = session?.directory ?: draftProject?.directory
 
+/**
+ * The folder a draft's action (send, voice call, browser question) starts in. A chosen project wins;
+ * with the default No project the server's home project is used, else the most recent project.
+ * Null only when the server lists no project to start one in.
+ */
+val State.resolvedDraftProject: OpenCodeProject?
+    get() = draftProject
+        ?: projects.firstOrNull { it.name.equals("home", ignoreCase = true) }
+        ?: projects.firstOrNull()
+
 // endregion
 
 // region Dictation (forwarding to `dictation`)

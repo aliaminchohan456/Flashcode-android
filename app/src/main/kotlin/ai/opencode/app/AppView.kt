@@ -229,7 +229,9 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 AppUpdateFeature.State.Status.Ready,
                 AppUpdateFeature.State.Status.Installing -> stringResource(R.string.app_update_install)
                 AppUpdateFeature.State.Status.Failed -> stringResource(R.string.app_update_retry)
-                else -> stringResource(R.string.app_update_download)
+                // Checking, downloading and idle have no button: Settings must not offer Download
+                // while the progress line is already running.
+                else -> null
             },
             progress = updateState.progress,
             isDownloading = updateState.status == AppUpdateFeature.State.Status.Downloading,

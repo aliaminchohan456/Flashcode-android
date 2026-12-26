@@ -145,8 +145,18 @@ class OpenCodeColors(
                 defaultBodyText = bodyResolver(0.92),
                 border = (if ((!system && highContrast) || strongBorders) v.borderStrong else v.border).color,
                 accent = v.accent.color,
-                sendButtonBackground = (if (system) label else v.accent).color,
-                sendButtonForeground = (if (system) v.canvas else v.accent.highContrastForeground).color,
+                // Antigravity's active Send is the blue action circle with a white arrow; disabled
+                // Send stays the quiet neutral face in the composer.
+                sendButtonBackground = when {
+                    system -> label.color
+                    theme == AppTheme.OpenCode -> DesktopAccent.bgAccent
+                    else -> v.accent.color
+                },
+                sendButtonForeground = when {
+                    system -> v.canvas.color
+                    theme == AppTheme.OpenCode -> Color.White
+                    else -> v.accent.highContrastForeground.color
+                },
                 link = v.link.color,
                 signal = v.link.color,
                 selection = when {

@@ -85,7 +85,7 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             // A move on its way sends it again once the session has moved.
             if (state.movingFailedSendID != null) return Reduced(state)
             val failed = state.failedSends.withID(action.id) ?: return Reduced(state)
-            if (state.session == null && state.draftProject == null) return Reduced(state)
+            if (state.session == null && state.resolvedDraftProject == null) return Reduced(state)
             haptics.play(Haptic.tap)
             return retry(failed, state)
         }
@@ -384,7 +384,13 @@ internal fun SessionFeature.sendComposer(
         if (isSideQuestion) haptics.play(Haptic.error)
         return Reduced(forgetSharedSend(next))
     }
-    if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPickerForServer())
+    if (next.session == null && next.draftProject == null) {
+        // No project is the default draft pill; sending starts the session in the home folder (or
+        // the most recent project), which then shows as the session's project once the chat exists.
+        // With no projects at all, choose a folder first.
+        val fallback = next.resolvedDraftProject ?: return Reduced(forgetSharedSend(next).openProjectPickerForServer())
+        next = next.copy(draftProject = fallback)
+    }
     if (command?.name == compactCommand && next.session == null) {
         haptics.play(Haptic.error)
         return Reduced(next)

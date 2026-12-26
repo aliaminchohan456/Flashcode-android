@@ -9,6 +9,8 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.excludedFromDrawerPan
+import ai.opencode.core.ui.openCodeSelectorLayer
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -156,9 +158,11 @@ fun AttachmentPickerButton(
         }
     }
 
+    val diameter = minOf(34f * fontScale * (PlusButtonComposerTunables.BUTTON_DIAMETER / 34f), 44f)
     Box(
         modifier
             .size(48.dp)
+            .excludedFromDrawerPan()
             .then(tap)
             .clearAndSetSemantics {
                 role = Role.Button
@@ -175,10 +179,11 @@ fun AttachmentPickerButton(
         Box(
             Modifier
                 .offset(x = visualOffsetX.dp)
-                .motionPressEffect(isTouching && !showsX, reduceMotion),
+                .size(diameter.dp)
+                .motionPressEffect(isTouching && !showsX, reduceMotion)
+                .openCodeSelectorLayer(CircleShape, enabled = enabled, tint = Color.White),
             contentAlignment = Alignment.Center,
         ) {
-            val diameter = minOf(34f * fontScale * (PlusButtonComposerTunables.BUTTON_DIAMETER / 34f), 44f)
             // Decoration under the mic, which owns the touch.
             Box(
                 Modifier

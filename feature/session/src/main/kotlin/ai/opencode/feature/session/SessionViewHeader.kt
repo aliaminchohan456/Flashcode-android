@@ -16,6 +16,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeIconSize
+import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.accessibilityFocusRequest
@@ -86,9 +87,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.PopupProperties
 import kotlin.math.max
 
@@ -267,9 +270,27 @@ internal fun FloatingControl(symbol: SFSymbol, label: String, onClick: () -> Uni
     OpenCodeIconButton(symbol = symbol, contentDescription = label, onClick = onClick, size = headerButtonSize, style = OpenCodeIconButtonStyle.Standard)
 }
 
-/** Secondary under high contrast, else primary at 75 %. */
-internal fun headerProjectColor(colors: OpenCodeColors): Color =
-    if (colors.highContrast) colors.secondaryText else colors.text.copy(alpha = 0.75f)
+/** Antigravity's session title: Outfit bold and white, larger than the old Inter medium capsule. */
+internal val SessionHeaderTitleStyle = OpenCodeTextStyles.title3.copy(
+    fontWeight = FontWeight.Bold,
+    fontSize = 20.sp,
+    lineHeight = 25.sp,
+    letterSpacing = (-0.1).sp,
+)
+
+/** The muted project line under it: Inter regular, a step larger than the old 12 sp medium label. */
+internal val SessionHeaderSubtitleStyle = OpenCodeTextStyles.footnote.copy(
+    fontWeight = FontWeight.Normal,
+    fontSize = 13.sp,
+    lineHeight = 18.sp,
+)
+
+/** Secondary under high contrast; otherwise Antigravity's muted grey project line. */
+internal fun headerProjectColor(colors: OpenCodeColors): Color = when {
+    colors.highContrast -> colors.secondaryText
+    colors.theme == ai.opencode.core.ui.AppTheme.OpenCode -> colors.tertiaryText
+    else -> colors.secondaryText
+}
 
 /**
  * The header's one title capsule. A draft and the session it becomes share it, so creating the
@@ -286,7 +307,10 @@ private fun HeaderTitle(
 ) {
     val latestTitle = model.titleText ?: return
     // The capsule's second line: the project, which a draft knows before the session list does.
-    val project = listContext.project?.name ?: model.draftProjectName
+    // A new draft on the default "home" project shows only its title; once the chat becomes a real
+    // session (or another project is chosen), the project line returns.
+    val rawProject = listContext.project?.name ?: model.draftProjectName
+    val project = rawProject?.takeUnless { model.isDraft && it.equals("home", ignoreCase = true) }
     val projectColor = headerProjectColor(OpenCodeTheme.colors)
     val fontScale = LocalDensity.current.fontScale
     // TalkBack goes back to the title once Session Info, opened from it, closes, as VoiceOver
@@ -357,7 +381,7 @@ private fun HeaderTitle(
                         isSyncing = model.isSyncing,
                         isLastKnown = model.isLastKnown,
                         animates = animates,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = SessionHeaderTitleStyle,
                         modifier = Modifier.weight(1f, fill = false),
                     )
                     if (onCatchUpOpen != null) {
@@ -373,7 +397,7 @@ private fun HeaderTitle(
                     if (model.autoRenameFailed) {
                         Text(
                             shown,
-                            style = MaterialTheme.typography.labelMedium,
+                            style = SessionHeaderSubtitleStyle,
                             color = projectColor,
                             maxLines = 1,
                         )
@@ -381,7 +405,7 @@ private fun HeaderTitle(
                         ProjectHeaderSubtitle(shown, animates = animates) {
                             Text(
                                 it,
-                                style = MaterialTheme.typography.labelMedium,
+                                style = SessionHeaderSubtitleStyle,
                                 color = projectColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -410,6 +434,8 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
     // button behind an alert; with the keyboard up it landed on the title.
     var returnsFocusAfterDialog by remember { mutableStateOf(false) }
     val showsDialog by store.observe { it.sessionSheet?.let { sheet -> sheet.isRenaming || sheet.confirmsDeletion } == true }
+    val canSimply by store.observe { it.session != null && !it.isSubagentSession }
+    val simplyUnread by store.observe { it.simply.unread }
     LaunchedEffect(showsDialog) {
         if (showsDialog || !returnsFocusAfterDialog) return@LaunchedEffect
         returnsFocusAfterDialog = false
@@ -447,6 +473,8 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             renameTitle = model.renameTitle,
             listContext = listContext,
             more = more,
+            canSimply = canSimply,
+            simplyUnread = simplyUnread,
             send = {
                 expanded = false
                 if (it == Action.SessionInfoTapped) returnsFocusAfterInfo = true
@@ -470,6 +498,8 @@ private fun SessionMenu(
     renameTitle: String,
     listContext: SessionListContext,
     more: AccessibilityFocusTarget,
+    canSimply: Boolean,
+    simplyUnread: Int,
     send: (Action) -> Unit,
 ) {
     val developerMode by remember { shared(SharedKeys.developerMode) }.flow.collectAsState()
@@ -533,6 +563,14 @@ private fun SessionMenu(
             }
         }
         HorizontalDivider()
+        if (canSimply) {
+            val simplyTitle = stringResource(R.string.session_simply_title)
+            MenuItem(
+                if (simplyUnread > 0) "$simplyTitle · $simplyUnread" else simplyTitle,
+                SFSymbol.Sparkles,
+                Modifier.testTag("session-menu-simply"),
+            ) { send(Action.SimplyTapped) }
+        }
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)

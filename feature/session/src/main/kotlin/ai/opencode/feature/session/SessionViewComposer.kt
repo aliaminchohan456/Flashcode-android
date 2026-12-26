@@ -188,10 +188,13 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 
 // Port of iOS `Session/SessionView+Composer.swift`: the composer area (pills, banners, the composer's
 // surface, the dictation bar) and its presentation rules. The controls live in
@@ -647,6 +650,13 @@ fun SessionComposer(
         view.handledFocusRequest = request
         env.focus()
     }
+    // Another session opened in place rests like Antigravity's: nothing of the last one's focus carries over.
+    var shownComposerTask by remember { mutableStateOf(snapshot.taskIdentity) }
+    LaunchedEffect(snapshot.taskIdentity) {
+        if (shownComposerTask == snapshot.taskIdentity) return@LaunchedEffect
+        shownComposerTask = snapshot.taskIdentity
+        env.dismissKeyboard()
+    }
     // A dark/light or text size switch recreates the activity, where iOS's field only redraws and
     // keeps the keyboard: the field that had it (a draft, or a question's answer) takes it back once.
     val keyboardRestore = rememberSaveable(saver = ComposerKeyboardRestore.Saver) { ComposerKeyboardRestore() }
@@ -664,6 +674,17 @@ fun SessionComposer(
     keyboardRestore.keepsRestoredFocus = { host.messageFieldFocused && drawerHold?.holdsCardField != true }
     keyboardRestore.changingConfigurations = { activity?.isChangingConfigurations == true }
     keyboardRestore.identity = snapshot.taskIdentity
+    // Android's Back hides the keyboard without dropping the field's focus. Once the keys are down
+    // the empty session composer settles to its resting pill; typed text or attachments still hold it open.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(ime, density, lifecycle) {
+        var wasUp = ime.getBottom(density) > 0
+        snapshotFlow { ime.getBottom(density) > 0 }.distinctUntilChanged().collect { up ->
+            val resumed = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+            if (wasUp && !up && resumed && host.messageFieldFocused) env.dismissKeyboard()
+            wasUp = up
+        }
+    }
     LaunchedEffect(keyboardRestore) {
         if (!keyboardRestore.takeRestore(snapshot.taskIdentity) || host.isCatchUpCard) return@LaunchedEffect
         env.focus()
@@ -1065,7 +1086,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
         ai.opencode.feature.composer.RequestDockPrewarm()
         // These float under the column, so a panel grown out of the composer takes the taps over them.        // Without pills, the jump button floats where their row would be, so showing it never
         // changes the transcript's insets.
-        if (!s.hasCapsules && s.queuedMessages.isEmpty() && !s.canSimply) {
+        if (!s.hasCapsules && s.queuedMessages.isEmpty()) {
             HiddenUnderComposerPanel(
                 host.composerPanelCovers,
                 Modifier
@@ -1102,7 +1123,7 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
             // The pill row joining or leaving moves the composer's top, and the transcript riding
             // it, on the row's own curve.
             AnimatedVisibility(
-                visible = (s.hasCapsules || s.queuedMessages.isNotEmpty() || s.canSimply) && pillsFit,
+                visible = (s.hasCapsules || s.queuedMessages.isNotEmpty()) && pillsFit,
                 enter = expandVertically(composerColumnAnimation(opening = true, IntSize.VisibilityThreshold), Alignment.Bottom, clip = false),
                 exit = shrinkVertically(composerColumnAnimation(opening = false, IntSize.VisibilityThreshold), Alignment.Bottom, clip = false),
             ) {
@@ -1193,11 +1214,7 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                                 StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
                             }
                             DraftProjectList(
-                                identity = s.taskIdentity,
-                                projects = s.recentProjects,
                                 chosen = s.draftProject,
-                                isComposing = isComposingDraft,
-                                onPick = { store.send(Action.DraftProjectTapped(it)) },
                                 onAll = { store.send(Action.ProjectButtonTapped) },
                             )
                         }
@@ -1227,9 +1244,10 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
 private fun SessionComposerEnv.ComposerPills() {
     val hasActivity = s.hasBackgroundWork
     val hasQueued = s.queuedMessages.isNotEmpty()
-    if (!s.hasCapsules && !hasQueued && !s.canSimply) return
+    if (!s.hasCapsules && !hasQueued) return
     val showsJump = host.showsJumpButton && !holdsClientToolCard
-    val simply: @Composable () -> Unit = { if (s.canSimply) SimplyActivity() }
+    // Simply lives in the header's ⋮ menu now, not as a floating composer pill.
+    val simply: @Composable () -> Unit = {}
     val activity: @Composable () -> Unit = { if (hasActivity) BackgroundActivity() }
     val goal: @Composable () -> Unit = { GoalActivity() }
     val sideQuestions: @Composable () -> Unit = { SideQuestionActivity() }
@@ -2337,7 +2355,7 @@ private fun Modifier.composerCardHeight(
  */
 @Composable
 private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boolean, bar: RequestBar?) {
-    val placeholder = bar?.placeholder ?: stringResource(R.string.session_message_placeholder)
+    val placeholder = bar?.placeholder ?: stringResource(if (s.isDraft) R.string.session_message_placeholder else R.string.session_steer_placeholder)
     // iOS `ComposerFieldScope`: the text is read here alone, so a keystroke recomposes
     // the field and not the composer around it.
     val draft by store.observe { it.draft }
@@ -2396,7 +2414,7 @@ private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boole
             returnKeySends = returnKeySends,
             autocompleteBridge = view.autocompleteBridge,
             lineLimit = if (bar == null) null else 4,
-            accessibilityLabel = bar?.fieldLabel ?: stringResource(R.string.session_message_placeholder),
+            accessibilityLabel = bar?.fieldLabel ?: stringResource(if (s.isDraft) R.string.session_message_placeholder else R.string.session_steer_placeholder),
             isHoldingMic = s.dictationHold != null,
             fieldLink = host.fieldLink,
             // One Picker in the keyboard's place keeps the field from taking it back.

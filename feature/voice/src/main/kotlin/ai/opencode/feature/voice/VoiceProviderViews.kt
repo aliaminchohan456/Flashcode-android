@@ -9,10 +9,12 @@ import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -280,6 +283,7 @@ fun VoiceProviderFailureCard(
 @Composable
 fun VoiceFailureCloseButton(action: () -> Unit, modifier: Modifier = Modifier) {
     val closeDescription = stringResource(CoreR.string.common_close)
+    val interaction = remember { MutableInteractionSource() }
     Box(
         modifier
             // The target reaches into the card's corner without making its row taller.
@@ -291,12 +295,17 @@ fun VoiceFailureCloseButton(action: () -> Unit, modifier: Modifier = Modifier) {
                     placeable.placeRelative(0, -vertical)
                 }
             }
-            .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = action)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = action)
             .openCodeTapTarget()
             .semantics { contentDescription = closeDescription; role = Role.Button },
         contentAlignment = Alignment.Center,
     ) {
-        OpenCodeIcon(SFSymbol.Xmark, null, tint = OpenCodeTheme.colors.secondaryText, size = 18.dp)
+        Box(
+            Modifier.size(32.dp).openCodeSelectorLayer(CircleShape, interaction, tint = OpenCodeTheme.colors.text),
+            contentAlignment = Alignment.Center,
+        ) {
+            OpenCodeIcon(SFSymbol.Xmark, null, tint = OpenCodeTheme.colors.secondaryText, size = 18.dp)
+        }
     }
 }
 

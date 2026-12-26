@@ -91,23 +91,31 @@ class NewSessionDraftTests {
             OpenCodeProject(id = "folder:/srv/scratch", name = "scratch", directory = "/srv/scratch"),
             folder.draftProject,
         )
-        assertEquals(project, home.makeDraft().second.draftProject)
+        assertNull("The default draft has no project", home.makeDraft().second.draftProject)
+        shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject)
+        assertEquals("Start In › Recent Project still pre-selects", project, home.makeDraft().second.draftProject)
+        shared(SharedKeys.newSessionStart).set(NewSessionStart.NoProject)
     }
 
     @Test
-    fun newSessionsStartInTheServersDefaultDirectoryUnlessSetOtherwise() {
+    fun newSessionsStartWithNoProjectUnlessSetOtherwise() {
         val snapshot = OpenCodeHomeSnapshot(projects = projects, sessions = emptyList(), activeSessionIDs = emptySet(), defaultDirectory = "/home/me")
         val home = HomeFeature.State(server, snapshot)
         val draft = home.makeDraft().second
-        assertEquals("/home/me", draft.draftProject?.directory)
-        assertEquals("/home/me", draft.recentProjects.first().directory)
+        assertNull("No project is selected by default", draft.draftProject)
         assertEquals("A folder asked for still wins", projects[3], home.makeDraft(directory = projects[3].directory).second.draftProject)
 
         shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject)
         assertEquals(projects[0], home.makeDraft().second.draftProject)
 
         shared(SharedKeys.newSessionStart).set(NewSessionStart.DefaultDirectory)
+        val serverDefault = home.makeDraft().second
+        assertEquals("/home/me", serverDefault.draftProject?.directory)
+        assertEquals("/home/me", serverDefault.recentProjects.first().directory)
         assertEquals("Until the server says", projects[0], home.copy(defaultDirectory = null).makeDraft().second.draftProject)
+
+        shared(SharedKeys.newSessionStart).set(NewSessionStart.NoProject)
+        assertNull(home.makeDraft().second.draftProject)
     }
 
     /**
@@ -131,6 +139,8 @@ class NewSessionDraftTests {
         val store = TestStore(home, HomeFeature(), this) {
             this[OpenCodeClient] = noSends(OpenCodeClient.testValue).copy(modelCatalog = { _, _ -> catalog })
         }
+        // These paths keep pre-selecting a project under Start In › Recent Project.
+        store.withDependencies { shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject) }
         fun HomeFeature.State.detail(update: (SessionFeature.State) -> SessionFeature.State) = copy(sessionDetail = update(sessionDetail!!))
         suspend fun runTaskAndLoadModels() {
             val directory = store.state.sessionDetail?.effectiveDirectory ?: ""
@@ -241,6 +251,7 @@ class NewSessionDraftTests {
         val store = TestStore(home, HomeFeature(), backgroundScope) {
             this[OpenCodeClient] = noSends(OpenCodeClient.testValue).copy(modelCatalog = { _, _ -> catalog })
         }
+        store.withDependencies { shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject) }
         store.exhaustive = false
         store.send(HomeFeature.Action.NewSessionTapped)
         assertEquals(2, store.state.detailGeneration)
@@ -274,6 +285,7 @@ class NewSessionDraftTests {
             this[OpenCodeClient] = noSends(OpenCodeClient.testValue).copy(modelCatalog = { _, _ -> catalog })
             this[DateClient] = DateClient.constant(Instant.EPOCH)
         }
+        createdStore.withDependencies { shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject) }
         createdStore.exhaustive = false
         createdStore.send(HomeFeature.Action.NewSessionTapped)
         assertEquals(3, createdStore.state.detailGeneration)
@@ -305,6 +317,7 @@ class NewSessionDraftTests {
             this[OpenCodeClient] = noSends(OpenCodeClient.testValue).copy(modelCatalog = { _, _ -> catalog })
             this[DateClient] = DateClient.constant(Instant.EPOCH)
         }
+        callStore.withDependencies { shared(SharedKeys.newSessionStart).set(NewSessionStart.RecentProject) }
         callStore.exhaustive = false
         callStore.send(HomeFeature.Action.NewSessionTapped)
         assertEquals("The ifLet identity stays 1 so the live call's effects survive", 1, callStore.state.sessionDetail?.navigationID)

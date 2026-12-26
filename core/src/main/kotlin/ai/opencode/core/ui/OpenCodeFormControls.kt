@@ -104,6 +104,7 @@ fun OpenCodeSwitch(
             .requiredSize(SwitchMetrics.trackWidth, SwitchMetrics.trackHeight)
             .alpha(if (enabled) 1f else SwitchMetrics.DISABLED_ALPHA)
             .background(trackColor, trackShape)
+            .openCodeSelectorLayer(trackShape, source, enabled = enabled && onCheckedChange != null, tint = if (checked) colors.checkedThumb else OpenCodeTheme.colors.text)
             .border(SwitchMetrics.borderWidth, borderColor, trackShape),
         contentAlignment = Alignment.CenterStart,
     ) {

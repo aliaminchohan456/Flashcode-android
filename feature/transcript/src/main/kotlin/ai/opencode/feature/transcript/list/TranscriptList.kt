@@ -69,6 +69,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -668,6 +669,9 @@ private fun TranscriptListContent(
                 LazyColumn(
                     state = listState,
                     reverseLayout = true,
+                    // With a reversed list, Top lays a short transcript from the top under the header
+                    // like Antigravity's first message; once it fills the screen it anchors at the newest row.
+                    verticalArrangement = Arrangement.Top,
                     modifier = Modifier.fillMaxSize().testTag("transcript-list")
                         .semantics { customActions = listOf(CustomAccessibilityAction(scrollToTopLabel, scroller::scrollToTop)) }
                         .graphicsLayer { alpha = if (restoreHide.hides) 0f else 1f }

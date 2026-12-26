@@ -829,7 +829,7 @@ fun SyncingSessionTitle(
     val reducedMotion = rememberReduceMotion()
     val density = LocalDensity.current
     val colors = OpenCodeTheme.colors
-    val color = if (isLastKnown && !isSyncing) colors.secondaryText else colors.text
+    val color = if (isLastKnown && !isSyncing) colors.secondaryText else colors.strongText
     AnimatedContent(
         targetState = title,
         modifier = modifier.titleBreathing(isSyncing),

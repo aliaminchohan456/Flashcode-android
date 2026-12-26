@@ -371,6 +371,7 @@
     <string name="settings_sessions_verbosity_high_summary">Tool calls fold into one summary line. Choose what starts expanded inside them below.</string>
     <string name="settings_sessions_show_thinking">Show Thinking</string>
     <string name="settings_sessions_start_in">Start In</string>
+    <string name="settings_sessions_start_in_no_project_footer">New sessions start with no project selected. Pick one from the project pill when you want it, or the first message uses the home folder.</string>
     <string name="settings_sessions_start_in_default_directory_footer">New sessions start in %1$s, where the server was started.</string>
     <string name="settings_sessions_start_in_default_directory_unknown_footer">New sessions start in the folder the server was started in.</string>
     <string name="settings_sessions_start_in_recent_project_footer">New sessions start in the project you used most recently.</string>

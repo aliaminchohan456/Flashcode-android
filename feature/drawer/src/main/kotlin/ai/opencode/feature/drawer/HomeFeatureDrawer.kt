@@ -60,7 +60,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             // asks the root, which owns the call. No haptic here: the call's start plays it. The
             // drawer stays open under the orb.
             val detail = state.sessionDetail
-            if (detail != null && (detail.session != null || detail.draftProject != null)) {
+            if (detail != null && (detail.session != null || detail.resolvedDraftProject != null)) {
                 var s = state
                 if (detail.voice?.phase?.isTerminal == true) s = s.updatingDetail { it.copy(voice = null) }
                 CallTrigger.Drawer.log()
@@ -646,7 +646,7 @@ val HomeFeature.State.drawerOffersCall: Boolean
     get() {
         val detail = sessionDetail ?: return lastViewedOrNewestSession != null
         if (!detail.isVoiceAvailable) return false
-        return detail.session != null || detail.draftProject != null || lastViewedOrNewestSession != null
+        return detail.session != null || detail.resolvedDraftProject != null || lastViewedOrNewestSession != null
     }
 
 /** The drawer's call button: offered, and never while a call is live (the orb is the call then). */

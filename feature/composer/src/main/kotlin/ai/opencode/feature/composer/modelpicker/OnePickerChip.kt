@@ -9,6 +9,7 @@ import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.excludedFromDrawerPan
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.R
 import androidx.compose.animation.AnimatedContent
@@ -36,6 +37,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -103,6 +106,7 @@ fun OnePickerChip(
         else -> colors.userBubble
     }
     val chipBorder = if (colors.isDark && colors.theme == AppTheme.OpenCode) Color(0xFF2E3038) else colors.border
+    val interactions = remember { MutableInteractionSource() }
 
     BoxWithConstraints(
         modifier
@@ -121,7 +125,7 @@ fun OnePickerChip(
             // The target sits [targetDrop] below the ink: the chip's touch and TalkBack bounds move
             // down and its ink moves back up.
             .offset(y = targetDrop)
-            .clickable(enabled = isEnabled, role = Role.Button) { onOpen() }
+            .clickable(interactionSource = interactions, indication = null, enabled = isEnabled, role = Role.Button) { onOpen() }
             .openCodeTapTarget()
             .heightIn(min = 48.dp)
             .animateContentSize(if (animates) Motion.layout.animation(reduceMotion = reduceMotion) else snap())
@@ -153,6 +157,7 @@ fun OnePickerChip(
                 .heightIn(min = 34.dp)
                 .clip(OpenCodeShape.capsule)
                 .background(chipFill)
+                .openCodeSelectorLayer(OpenCodeShape.capsule, interactions, enabled = isEnabled, tint = colors.text)
                 .border(1.dp, chipBorder, OpenCodeShape.capsule)
                 .padding(start = 9.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(ChipGap),
@@ -162,7 +167,7 @@ fun OnePickerChip(
             OnePickerChipRoll(key, animates, reduceMotion, label = "onePickerName", modifier = Modifier.weight(1f, fill = false)) { rolled ->
                 Text(
                     compactChipName(rolled.shortName),
-                    style = ChipTextStyle,
+                    style = ChipTextStyle.copy(fontWeight = FontWeight.Bold),
                     color = colors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

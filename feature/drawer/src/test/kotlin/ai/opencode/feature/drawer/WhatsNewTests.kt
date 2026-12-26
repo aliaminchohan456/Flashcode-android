@@ -180,7 +180,7 @@ class WhatsNewTests {
         store.send(Action.SettingsShownChanged(false)) { it.copy(settings = null) }
     }
 
-    /** Try It opens a new session on this server, in the most recent project, with the prompt typed in and nothing sent. */
+    /** Try It opens a new session on this server, with No project chosen and the prompt typed in, nothing sent. */
     @Test
     fun tryItTypesThePromptInANewSessionOnThisServerWithoutSendingIt() = homeTest { h ->
         val projects = listOf(
@@ -194,7 +194,7 @@ class WhatsNewTests {
         store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
-                SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
+                SessionFeature.State.draft(server = server, draftProject = null, projects = projects, navigationID = generation + 1)
                     .setTyped("List my sessions")
             }
             home.copy(settings = null, drawerCloseRequests = 1, detailGeneration = generation + 1, sessionDetail = draft)
@@ -260,7 +260,7 @@ class WhatsNewTests {
         store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
-                SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
+                SessionFeature.State.draft(server = server, draftProject = null, projects = projects, navigationID = generation + 1)
                     .withDraft("List my sessions")
             }
             home.copy(settings = null, drawerCloseRequests = 1, detailGeneration = generation + 1, sessionDetail = draft)
@@ -282,7 +282,7 @@ class WhatsNewTests {
         store.send(tryTapped(WhatsNewEntry.Destination.Prompt("List my sessions"), "a"))
         store.receiveTryWhatsNew { home ->
             val draft = store.withDependencies {
-                SessionFeature.State.draft(server = server, draftProject = projects[0], projects = projects, navigationID = generation + 1)
+                SessionFeature.State.draft(server = server, draftProject = null, projects = projects, navigationID = generation + 1)
                     .withDraft("Half a thought\n\nList my sessions")
             }
             home.copy(settings = null, drawerCloseRequests = 1, detailGeneration = generation + 1, sessionDetail = draft)

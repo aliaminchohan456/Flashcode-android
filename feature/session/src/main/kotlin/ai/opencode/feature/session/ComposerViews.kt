@@ -13,7 +13,10 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.excludedFromDrawerPan
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
+import androidx.compose.ui.graphics.luminance
 import ai.opencode.feature.composer.ComposerTextInputTunables
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -138,7 +141,8 @@ object ComposerTunables {
     const val keyboardGap = 8f
     const val innerHorizontal = 8f
     const val innerVertical = 8f
-    const val textLeading = 52f
+    /** Antigravity's slim resting field pads like the open card; + and the model appear only when it opens. */
+    const val textLeading = 12f
     const val expandedTextLeading = 12f
     const val expandedTopInset = 18f
     const val expandedRowGap = 14f
@@ -507,11 +511,14 @@ data class ComposerControls(
             val trailing: ComposerTrailingControl = when {
                 canSend -> ComposerTrailingControl.Send(enabled = true)
                 isRunning -> ComposerTrailingControl.Stop
+                // Antigravity's resting session composer is a slim pill: +, "Steer or ask", mic.
+                // No Send (and no Call) shows until the field is tapped and expands.
+                !expanded && dictation == null -> ComposerTrailingControl.Mic
                 // The tray owns call controls. Keep the composer's Send slot available for typing
                 // instead of choosing a Call button the tray then hides.
                 isInCall && dictation == null -> ComposerTrailingControl.Send(enabled = false)
                 canCall && dictation == null -> ComposerTrailingControl.Call
-                keepsSendVisible && dictation == null -> ComposerTrailingControl.Send(enabled = false)
+                keepsSendVisible && expanded && dictation == null -> ComposerTrailingControl.Send(enabled = false)
                 else -> ComposerTrailingControl.Mic
             }
             val secondaryMic = when {
@@ -592,6 +599,7 @@ fun ComposerControlLabel(
     visualOffsetX: Float = 0f,
     glyphRise: Float = 0f,
     faceDiameter: Float = ComposerTunables.buttonDiameter,
+    selectorEnabled: Boolean = true,
 ) {
     val reduceMotion = rememberReduceMotion()
     val fontScale = LocalDensity.current.fontScale
@@ -599,13 +607,16 @@ fun ComposerControlLabel(
     val diameter = min(fontScale * faceDiameter, max(44f, faceDiameter + 6f))
     // Body grows 28/17 by Accessibility 1, where the glyph stops.
     val textScale = min(fontScale, 28f / 17f)
+    val selectorTint = if (background.luminance() > 0.5f) Color.Black else Color.White
     Box(
         modifier
             .offset(x = visualOffsetX.dp)
             .size(diameter.dp)
+            .excludedFromDrawerPan()
             // Antigravity's round send / voice control.
             .clip(CircleShape)
-            .background(background),
+            .background(background)
+            .openCodeSelectorLayer(CircleShape, enabled = selectorEnabled, tint = selectorTint),
         contentAlignment = Alignment.Center,
     ) {
         AnimatedContent(
@@ -710,6 +721,7 @@ fun ComposerTrailingLabel(
         // The mic's stand and base weigh its mass low: lifted, its optical centre sits on the end-cap's centre.
         glyphRise = if (isMic) ComposerTunables.micInkRise else 0f,
         faceDiameter = diameter,
+        selectorEnabled = !dimmedSend,
     )
 }
 

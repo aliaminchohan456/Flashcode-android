@@ -309,10 +309,12 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
  * capsule.
  */
 private fun SessionFeature.askSent(state: State): Reduced<State, Action> {
-    if (state.session == null && state.draftProject == null) return Reduced(state)
+    if (state.session == null && state.resolvedDraftProject == null) return Reduced(state)
     val serverID = serverID
     val ask = state.browser.takeAsk { serverID.messageID() } ?: return Reduced(state)
     haptics.play(Haptic.tap)
+    var next = state.copy(browser = ask.state)
+    if (next.session == null && next.draftProject == null) next = next.copy(draftProject = next.resolvedDraftProject)
     return submit(
         messageID = ask.messageID,
         text = ask.text,
@@ -321,7 +323,7 @@ private fun SessionFeature.askSent(state: State): Reduced<State, Action> {
         delivery = OpenCodeDelivery.Steer,
         page = ask.page,
         isRetry = false,
-        state = state.copy(browser = ask.state),
+        state = next,
     )
 }
 

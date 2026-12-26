@@ -26,6 +26,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -299,6 +302,11 @@ private fun AutocompleteRow(
     val colors = OpenCodeTheme.colors
     val highlight = if (colors.isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.05f)
     val activatable = item.isSelectable && isActive
+    // Pointer and keyboard focus answer on the row's own rounded face, like the highlighted row.
+    val interactions = remember { MutableInteractionSource() }
+    val hovered by interactions.collectIsHoveredAsState()
+    val focused by interactions.collectIsFocusedAsState()
+    val lit = isHighlighted || (activatable && (hovered || focused))
     val description = remember(item.payload) {
         val text = when (val payload = item.payload) {
             is AutocompleteItem.Payload.Skill -> payload.skill.description
@@ -313,7 +321,7 @@ private fun AutocompleteRow(
         Modifier
             .fillMaxWidth()
             .height(ComposerAutocompleteTunables.rowHeight.dp)
-            .background(if (isHighlighted) highlight else Color.Transparent, MaterialTheme.shapes.small)
+            .background(if (lit) highlight else Color.Transparent, MaterialTheme.shapes.small)
             .clearAndSetSemantics {
                 this[SemanticsProperties.ContentDescription] = listOfNotNull(accessibilityLabel, description)
                 if (activatable) {
@@ -322,7 +330,7 @@ private fun AutocompleteRow(
                     onClick { onSelect(); true }
                 }
             }
-            .clickable(enabled = activatable, interactionSource = null, indication = null, onClick = onSelect)
+            .clickable(enabled = activatable, interactionSource = interactions, indication = null, onClick = onSelect)
             .testTag("autocomplete-row-${item.id}")
             .padding(horizontal = ComposerAutocompleteTunables.rowInset.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -14,6 +14,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.drawerPanHorizontalScroller
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.composer.AttachmentCameraView
 import ai.opencode.feature.composer.AttachmentMenuItem
@@ -57,6 +58,7 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
@@ -975,6 +977,7 @@ private fun AttachmentThumbnail(
             if (loaded is MediaImageResult.Success) value = loaded.image.asImageBitmap()
         }
     }
+    val interactions = remember { MutableInteractionSource() }
     Box(
         modifier
             .width(PendingAttachmentMetrics.slotSide)
@@ -986,12 +989,13 @@ private fun AttachmentThumbnail(
             }
             .clip(RoundedCornerShape(radius))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .openCodeSelectorLayer(RoundedCornerShape(radius), interactions, enabled = onOpen != null, tint = Color.White)
             .then(
                 if (onOpen == null) {
                     Modifier
                 } else {
                     Modifier.clickable(
-                        interactionSource = null,
+                        interactionSource = interactions,
                         indication = null,
                         role = Role.Image,
                         onClickLabel = openPhotoLabel,
@@ -1037,6 +1041,7 @@ private fun PendingVideoTile(
     }
     val duration = file.videoDuration?.let(::formatVideoDuration)
     val status = if (file.isUploading) ComposerFileChip.statusDescription(file) else null
+    val interactions = remember { MutableInteractionSource() }
     Box(
         modifier
             .width(PendingAttachmentMetrics.slotSide)
@@ -1047,11 +1052,12 @@ private fun PendingVideoTile(
             }
             .clip(RoundedCornerShape(radius))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .openCodeSelectorLayer(RoundedCornerShape(radius), interactions, enabled = onOpen != null, tint = Color.White)
             .then(
                 if (onOpen == null) {
                     Modifier
                 } else {
-                    Modifier.clickable(interactionSource = null, indication = null, role = Role.Image, onClickLabel = openLabel, onClick = onOpen)
+                    Modifier.clickable(interactionSource = interactions, indication = null, role = Role.Image, onClickLabel = openLabel, onClick = onOpen)
                 },
             )
             .semantics {

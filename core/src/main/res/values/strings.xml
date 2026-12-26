@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">None</string>
     <string name="core_session_list_grouping_date_title">Date</string>
     <string name="core_session_list_grouping_project_title">Project</string>
+    <string name="core_new_session_start_no_project_title">No Project</string>
     <string name="core_new_session_start_default_directory_title">Default Directory</string>
     <string name="core_new_session_start_recent_project_title">Recent Project</string>
     <!-- Experimental features -->

@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.feature.transcript.R
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
@@ -68,6 +69,7 @@ fun CodeCopyButton(code: String, firstLineBottom: () -> Float, onCopy: (String) 
     if (pressed) {
         face = face.background(colors.text.copy(alpha = 0.08f), shape)
     }
+    face = face.openCodeSelectorLayer(shape, interaction, tint = colors.text)
     Box(
         Modifier
             .size(OpenCodeMinTapTarget)

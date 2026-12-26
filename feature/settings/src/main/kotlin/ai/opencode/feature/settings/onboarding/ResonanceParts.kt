@@ -5,6 +5,7 @@ import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeSelectorLayer
 import ai.opencode.core.ui.openCodeTapTarget
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -243,6 +244,7 @@ internal fun ResonancePillButton(
                 .heightIn(min = if (symbol != null) 40.dp else 34.dp)
                 .clip(OpenCodeShape.capsule)
                 .background(palette.glass)
+                .openCodeSelectorLayer(OpenCodeShape.capsule, interaction, tint = palette.fg)
                 .border(1.dp, palette.hair, OpenCodeShape.capsule)
                 .padding(start = if (symbol != null) 13.dp else 14.dp, end = if (symbol != null) 16.dp else 14.dp, top = 6.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(7.dp),

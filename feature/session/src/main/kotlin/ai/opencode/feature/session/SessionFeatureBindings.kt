@@ -318,7 +318,7 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
  */
 private fun SessionFeature.callAfterDictation(state: State, atEar: Boolean): Reduced<State, Action>? {
     if (state.dictationPhase == DictationFeature.Phase.Idle && !dictation.holdsAudio()) return null
-    if (!(state.callsFromRoot || state.session != null || state.draftProject != null)) return null
+    if (!(state.callsFromRoot || state.session != null || state.resolvedDraftProject != null)) return null
     val yielded = yieldDictation(state)
     return Reduced(yielded.state, Effect.concatenate(yielded.effect, Effect.send(Action.CallAudioYielded(atEar))))
 }
@@ -354,11 +354,12 @@ private fun SessionFeature.startOwnCall(state: State): Reduced<State, Action> {
         ) }
         return Reduced(stopped.copy(voice = voice).syncVoiceTarget(), yielded.effect)
     }
-    // On a draft the call starts at once and an empty session is created in the draft's project for
-    // it; the call moves onto it when it lands. Should that fail, the call's first request creates it.
-    val project = state.draftProject ?: return Reduced(state.openProjectPickerForServer())
+    // On a draft the call starts at once and an empty session is created in the draft's project (or
+    // the home fallback when No project is chosen) for it; the call moves onto it when it lands.
+    // Should that fail, the call's first request creates it.
+    val project = state.resolvedDraftProject ?: return Reduced(state.openProjectPickerForServer())
     val yielded = yieldDictation(state)
-    var next = yielded.state
+    var next = yielded.state.copy(draftProject = project)
     val voice = VoiceFeature.State(next.server, project.directory, next.currentModel).let { it.copy(
         replyWatch = it.replyWatch.copy(activeSessionIDs = next.activeFamilySessionIDs),
         viewing = next.browser.viewing,

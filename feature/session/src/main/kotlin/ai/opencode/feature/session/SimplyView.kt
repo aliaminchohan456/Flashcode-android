@@ -39,7 +39,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,8 +88,17 @@ internal fun SimplyOverlay(store: StoreOf<SessionFeature.State, SessionFeature.A
     BackHandler { store.send(SessionFeature.Action.SimplyClosed) }
     val colors = OpenCodeTheme.colors
     val listState = rememberLazyListState()
+    // Follow new updates only while the reader is already at the newest one. Scrolling up to read
+    // an earlier update pauses following until they return to the bottom themselves.
+    var followsLatest by remember { mutableStateOf(true) }
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.isScrollInProgress to listState.canScrollForward }
+            .collect { (scrolling, moreBelow) ->
+                if (scrolling) followsLatest = !moreBelow
+            }
+    }
     LaunchedEffect(simply.updates.size) {
-        if (simply.updates.isNotEmpty()) listState.scrollToItem(simply.updates.lastIndex)
+        if (simply.updates.isNotEmpty() && followsLatest) listState.scrollToItem(simply.updates.lastIndex)
     }
     Surface(modifier.fillMaxSize().testTag("simply-page"), color = colors.canvas) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {

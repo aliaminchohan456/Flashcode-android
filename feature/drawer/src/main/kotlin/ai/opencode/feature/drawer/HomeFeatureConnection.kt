@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.NewSessionStart
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.sharing.shared
@@ -313,8 +314,14 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         // live server.
         val recents = s.projectsByRecency
         val start = s.newSessionDirectory
+        val chosen = when (shared(SharedKeys.newSessionStart).value) {
+            NewSessionStart.NoProject -> null
+            // Default directory falls back to the most recent project until the server names one.
+            NewSessionStart.DefaultDirectory -> start?.let { dir -> OpenCodeProject.folder(dir, recents) } ?: recents.firstOrNull()
+            NewSessionStart.RecentProject -> recents.firstOrNull()
+        }
         s = s.updatingDetail {
-            it.copy(projects = recents, draftProject = it.draftProject ?: start?.let { dir -> OpenCodeProject.folder(dir, recents) } ?: recents.firstOrNull())
+            it.copy(projects = recents, draftProject = it.draftProject ?: chosen)
         }
     } else if (s.sessionDetail != null && s.sessionDetail?.projects != s.projects) {
         // A session finds its project's folder here (Move to).
