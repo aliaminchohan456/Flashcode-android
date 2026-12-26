@@ -232,7 +232,8 @@ class SystemIntegrationTests {
 
     @Test
     fun aCallInANewSessionCreatesAnEmptySessionForIt() = runTest {
-        val store = homeStore(backgroundScope, { home(voiceConfigured = true) }) {
+        // No project is the default draft; a voice call on a draft needs a chosen project (or it opens the picker).
+        val store = homeStore(backgroundScope, { home(voiceConfigured = true).let { it.copy(sessionDetail = it.sessionDetail?.copy(draftProject = project)) } }) {
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(1_000))
             this[Clock] = TestClock()
             this[UuidClient] = UuidClient.incrementing()
