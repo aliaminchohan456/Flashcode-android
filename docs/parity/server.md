@@ -144,3 +144,10 @@ queries encoded `/` as `%2F`; transport failures recorded no failure phase
 (`DiagnosticsNetworkPhases`, found by the core `DiagnosticsRecorderTests`).
 
 Total: 321 `:server` tests (`./gradlew :server:testDebugUnitTest`; 2 skipped: opt-in live checks), all passing.
+
+## Android-native: Agent Groups wire
+
+No iOS counterpart; FlashCode-only additions in `server/src/main/kotlin/ai/opencode/server/group/`:
+`AgentGroupModels.kt` (`AgentGroupSnapshot` with `dmThreads: Map<String, List<AgentDirectMessage>>`, `GroupEnvelope.isDm`/`dmFromMemberID`, canonical `dmThreadKey`),
+`GroupToolsProtocol.kt` (`group_dm` tool schema and hosted-tool discovery),
+`AgentGroupRuntimeClient.kt` and `AgentGroupImageClient.kt`. Tests: `GroupToolsProtocolTests.kt` (8, including `dm` tool advertisement and DM thread snapshot round-trip).

@@ -163,3 +163,5 @@ and `TestStore` follows TCA (drops cancelled effects' sends, `skipInFlightEffect
 `finish`, effects inherit the sender's context).
 
 Total: 554 drawer tests (Gradle), all passing.
+
+Android-native: the drawer's **Agent Groups** row (`HomeViewDrawer.kt`, `HomeView.kt`) and the full-screen `AgentGroupHubOverlay` host (over `HomeLayout`) open FlashCode's own Agent Groups feature. No iOS source file maps to these rows; the group UI lives in `:feature:session` (`docs/parity/session.md`).

@@ -183,3 +183,15 @@ their synchronous parts run immediately), caller context, dropped sends from can
 action's synchronous `Effect.send`s before other effect output (TCA's order). It still reduces
 received actions when asked rather than as they arrive (TCA reduces them on arrival); a few tests
 call `skipReceivedActions()`/`settle()` before moving a clock or opening a gate for that reason.
+
+## Android-native: Agent Groups
+
+No iOS counterpart; FlashCode-only feature in `feature/session/src/main/kotlin/ai/opencode/feature/session/group/`:
+`AgentGroupFeature.kt` (group store, one-at-a-time scheduler with pacing and turn budget, inboxes, private DM threads, prompts),
+`AgentGroupToolsReducer.kt` (hosted `group_say`, `group_dm`, `group_request_agent`, `group_spawn_agent`, `group_spawn_team`, `group_send_image`, `group_finish`, `group_members`),
+`GroupPrompts.kt` (scenario-neutral personas, chat style, turn-taking, private-chat ownership and turn notes),
+`AgentGroupRoomView.kt` (`AgentGroupRoomView`, bubble rows, header activity subtitle, pill composer),
+`AgentGroupHubView.kt` (`AgentGroupHubOverlay` pages: list, New Group form, room, Group Info, real member session host),
+`MemberDmScreen.kt` (`MemberDmScreen`: each member's private 1:1 chats with teammates; the composer writes as that member),
+`AgentGroupUiSupport.kt` (`typingSubtitle`, sanitizers, avatars, model pickers), and `strings_group.xml`.
+Tests: `AgentGroupFeatureTests.kt` (30, including private DM routing, ghostwritten DMs owned by the member, budget resume and prompt ownership).
