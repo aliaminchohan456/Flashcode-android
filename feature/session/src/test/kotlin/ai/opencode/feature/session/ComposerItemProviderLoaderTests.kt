@@ -17,9 +17,10 @@ class ComposerItemProviderLoaderTests {
 
     @Test
     fun composerOffersACallWhenVoiceIsSetUp() {
-        // Voice set up: empty and idle shows the call with dictation beside it; text or a run replaces it.
+        // Voice set up: an open empty composer shows the call with dictation beside it; a resting
+        // collapsed session composer is Antigravity's mic-only pill. Text or a run replaces it.
         val cases = listOf(
-            Case(false, false, false, false, false, ComposerControls(ComposerTrailingControl.Call, MicPlacement.trailing, null)),
+            Case(false, false, false, false, false, ComposerControls(ComposerTrailingControl.Mic, MicPlacement.none, null)),
             Case(false, false, false, false, true, ComposerControls(ComposerTrailingControl.Call, MicPlacement.leading, null)),
             Case(false, false, false, true, true, ComposerControls(ComposerTrailingControl.Send(enabled = true), MicPlacement.leading, null)),
             Case(false, false, true, false, false, ComposerControls(ComposerTrailingControl.Stop, MicPlacement.trailing, null)),

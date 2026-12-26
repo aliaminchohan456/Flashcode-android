@@ -511,12 +511,12 @@ data class ComposerControls(
             val trailing: ComposerTrailingControl = when {
                 canSend -> ComposerTrailingControl.Send(enabled = true)
                 isRunning -> ComposerTrailingControl.Stop
-                // Antigravity's resting session composer is a slim pill: +, "Steer or ask", mic.
-                // No Send (and no Call) shows until the field is tapped and expands.
-                !expanded && dictation == null -> ComposerTrailingControl.Mic
                 // The tray owns call controls. Keep the composer's Send slot available for typing
                 // instead of choosing a Call button the tray then hides.
                 isInCall && dictation == null -> ComposerTrailingControl.Send(enabled = false)
+                // Antigravity's resting session composer is a slim pill: +, "Steer or ask", mic.
+                // No Send (and no Call) shows until the field is tapped and expands.
+                !expanded && dictation == null -> ComposerTrailingControl.Mic
                 canCall && dictation == null -> ComposerTrailingControl.Call
                 keepsSendVisible && expanded && dictation == null -> ComposerTrailingControl.Send(enabled = false)
                 else -> ComposerTrailingControl.Mic

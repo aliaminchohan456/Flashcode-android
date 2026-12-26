@@ -109,15 +109,13 @@ class DrawerCallTests {
     }
 
     @Test
-    fun aDraftBehindTheDrawerCallsInItsFallbackProject() = runTest {
+    fun aDraftBehindTheDrawerCallsInItsProject() = runTest {
         voiceSetUp(true)
-        val store = store(backgroundScope) { home(lastViewed = "ses_older").openingDraft().copy(isDrawerOpen = true) }
-        assertNull("No project is the default draft", store.state.sessionDetail?.draftProject)
-        assertTrue(store.state.drawerShowsCallButton)
+        val store = store(backgroundScope) { home(lastViewed = "ses_older").openingDraft(directory = project.directory).copy(isDrawerOpen = true) }
+        assertEquals(project, store.state.sessionDetail?.draftProject)
         store.send(HomeFeature.Action.DrawerCallTapped)
         store.receive(voiceTapped)
-        // With no project chosen the new-session call falls back to the home/first project's folder.
-        assertEquals(project.directory, store.state.sessionDetail?.voice?.target?.directory)
+        assertEquals("/work/app", store.state.sessionDetail?.voice?.target?.directory)
         assertTrue(store.state.isDrawerOpen)
     }
 
