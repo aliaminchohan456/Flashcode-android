@@ -13,6 +13,7 @@ data class UpdateBarInfo(
     val progress: Float,
     val isDownloading: Boolean,
     val isFailed: Boolean,
+    val isInstalling: Boolean = false,
     val onAction: () -> Unit,
 )
 

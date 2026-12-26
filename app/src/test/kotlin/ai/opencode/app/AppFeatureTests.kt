@@ -3,6 +3,8 @@ package ai.opencode.app
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.dependencies.withDependencies
+import java.io.File
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -1598,6 +1600,50 @@ class AppFeatureTests {
         ).state
         assertEquals(AppUpdateFeature.State.Status.Idle, older.status)
         assertFalse(older.showsBar)
+    }
+
+    @Test
+    fun installingUpdateKeepsTheOfferUntilTheInstallerReturnsOrTheUserDismissesIt() {
+        val release = AppUpdateFeature.Release("v1.2.6", "1.2.6", "https://example.invalid/flashcode-v1.2.6.apk", 159_327_568L, "sha256:test")
+        val file = File("flashcode-update-v1.2.6.apk")
+        var installs = 0
+        withDependencies({
+            this[UpdateInstaller] = UpdateInstaller { installs += 1 }
+        }) {
+            val reducer = AppUpdateFeature()
+            val ready = AppUpdateFeature.State(
+                checked = true,
+                status = AppUpdateFeature.State.Status.Ready,
+                release = release,
+                downloaded = file,
+                downloadedTag = release.tag,
+                progress = 1f,
+            )
+            assertTrue(ready.showsBar)
+
+            val installing = reducer.reduce(ready, AppUpdateFeature.Action.InstallTapped).state
+            assertEquals(AppUpdateFeature.State.Status.Installing, installing.status)
+            assertEquals(1, installs)
+            assertTrue("the offer stays while the installer is up", installing.showsBar)
+            assertFalse("a foreground check must not interrupt an install", installing.canStartCheck)
+
+            val secondTap = reducer.reduce(installing, AppUpdateFeature.Action.InstallTapped).state
+            assertEquals("a second tap while installing does not launch it again", 1, installs)
+            assertEquals(AppUpdateFeature.State.Status.Installing, secondTap.status)
+
+            val checkedWhileInstalling = reducer.reduce(installing, AppUpdateFeature.Action.Checked(Result.success(release))).state
+            assertEquals(AppUpdateFeature.State.Status.Installing, checkedWhileInstalling.status)
+
+            val returned = reducer.reduce(installing, AppUpdateFeature.Action.InstallerReturned).state
+            assertEquals("cancelling the installer returns to the downloaded Install offer", AppUpdateFeature.State.Status.Ready, returned.status)
+            assertTrue(returned.showsBar)
+            assertEquals(file, returned.downloaded)
+
+            val dismissed = reducer.reduce(installing, AppUpdateFeature.Action.Dismissed).state
+            assertEquals(AppUpdateFeature.State.Status.Idle, dismissed.status)
+            assertFalse("only the explicit dismiss removes it while installing", dismissed.showsBar)
+            assertFalse(reducer.reduce(dismissed, AppUpdateFeature.Action.InstallerReturned).state.showsBar)
+        }
     }
 
     private class FakeLocalRuntime(

@@ -108,8 +108,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
+import android.view.ViewTreeObserver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -183,10 +186,27 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(store, lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_START) store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
+            when (event) {
+                Lifecycle.Event.ON_START -> store.send(AppFeature.Action.Update(AppUpdateFeature.Action.Check))
+                // Back from the system installer without a replacement build: stop the busy spinner
+                // and keep the downloaded offer on screen, ready to install again.
+                Lifecycle.Event.ON_RESUME -> store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallerReturned))
+                else -> Unit
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    // Android's package chooser/installer can sit over this activity as a translucent window without
+    // pausing it (the WSA "Open with" sheet does), so window focus returning is the reliable signal
+    // that the user left the installer without this build being replaced.
+    val windowView = LocalView.current
+    DisposableEffect(store, windowView) {
+        val listener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+            if (hasFocus) store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallerReturned))
+        }
+        windowView.viewTreeObserver.addOnWindowFocusChangeListener(listener)
+        onDispose { windowView.viewTreeObserver.removeOnWindowFocusChangeListener(listener) }
     }
     val hasHome by store.observe { it.home != null }
     val updateState by store.observe { it.update }
@@ -198,23 +218,28 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 AppUpdateFeature.State.Status.Downloading ->
                     stringResource(R.string.app_update_downloading, (updateState.progress * 100).toInt())
                 AppUpdateFeature.State.Status.Ready -> release.version
+                AppUpdateFeature.State.Status.Installing ->
+                    stringResource(R.string.app_update_installing)
                 AppUpdateFeature.State.Status.Failed ->
                     stringResource(R.string.app_update_failed, updateState.error.orEmpty())
                 else -> stringResource(R.string.app_update_available_message, release.version)
             },
             actionLabel = when (updateState.status) {
                 AppUpdateFeature.State.Status.Available -> stringResource(R.string.app_update_download)
-                AppUpdateFeature.State.Status.Ready -> stringResource(R.string.app_update_install)
+                AppUpdateFeature.State.Status.Ready,
+                AppUpdateFeature.State.Status.Installing -> stringResource(R.string.app_update_install)
                 AppUpdateFeature.State.Status.Failed -> stringResource(R.string.app_update_retry)
                 else -> stringResource(R.string.app_update_download)
             },
             progress = updateState.progress,
             isDownloading = updateState.status == AppUpdateFeature.State.Status.Downloading,
             isFailed = updateState.status == AppUpdateFeature.State.Status.Failed,
+            isInstalling = updateState.status == AppUpdateFeature.State.Status.Installing,
             onAction = {
                 when (updateState.status) {
                     AppUpdateFeature.State.Status.Ready ->
                         store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped))
+                    AppUpdateFeature.State.Status.Installing -> Unit
                     else -> store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped))
                 }
             },
@@ -392,6 +417,13 @@ private fun UpdateBar(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                                 color = colors.secondaryText,
                                 maxLines = 1,
                             )
+                        AppUpdateFeature.State.Status.Installing ->
+                            Text(
+                                stringResource(R.string.app_update_installing),
+                                style = OpenCodeTextStyles.footnote,
+                                color = colors.secondaryText,
+                                maxLines = 1,
+                            )
                         AppUpdateFeature.State.Status.Failed ->
                             Text(
                                 stringResource(R.string.app_update_failed, update.error.orEmpty()),
@@ -420,11 +452,29 @@ private fun UpdateBar(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                         Text(stringResource(R.string.app_update_download))
                     }
                     AppUpdateFeature.State.Status.Downloading -> Unit
-                    AppUpdateFeature.State.Status.Ready -> Button(
-                        onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped)) },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
-                    ) {
-                        Text(stringResource(R.string.app_update_install))
+                    AppUpdateFeature.State.Status.Ready,
+                    AppUpdateFeature.State.Status.Installing -> {
+                        val installing = status == AppUpdateFeature.State.Status.Installing
+                        val installLabel = stringResource(R.string.app_update_install)
+                        val installingLabel = stringResource(R.string.app_update_installing)
+                        Button(
+                            onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.InstallTapped)) },
+                            enabled = !installing,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.White,
+                                contentColor = Color.Black,
+                                disabledContainerColor = Color.White,
+                                disabledContentColor = Color.Black,
+                            ),
+                            modifier = Modifier.semantics { if (installing) contentDescription = installingLabel },
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(installLabel, modifier = Modifier.alpha(if (installing) 0f else 1f))
+                                if (installing) {
+                                    CircularProgressIndicator(Modifier.size(18.dp), color = Color.Black, strokeWidth = 2.dp)
+                                }
+                            }
+                        }
                     }
                     AppUpdateFeature.State.Status.Failed -> Button(
                         onClick = { store.send(AppFeature.Action.Update(AppUpdateFeature.Action.DownloadTapped)) },

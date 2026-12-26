@@ -1,6 +1,7 @@
 package ai.opencode.app
 
 import ai.opencode.core.dependencies.AppContext
+import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
@@ -20,10 +21,22 @@ import okhttp3.Request
 import java.io.File
 import java.security.MessageDigest
 
+/** Hands a downloaded update APK to Android's package installer. */
+fun interface UpdateInstaller {
+    fun install(file: File)
+
+    companion object Key : DependencyKey<UpdateInstaller> {
+        override val liveValue: UpdateInstaller = UpdateInstaller { file -> launchInstaller(dependency(AppContext), file) }
+        override val testValue: UpdateInstaller = UpdateInstaller {}
+    }
+}
+
 /**
  * Checks the project's latest GitHub release once per process. When it is newer than the running
  * app, the user can download the APK in the app with progress and then hand it to Android's
  * installer. Nothing is fetched unless the check runs, and nothing is installed without a tap.
+ * Once handed off, the offer stays up with a busy Install button until the installer returns or
+ * the app is replaced; only the explicit dismiss or an updated build removes it on its own.
  */
 class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action> {
     data class Release(
@@ -44,10 +57,11 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         val error: String? = null,
         val dismissedTag: String? = null,
     ) {
-        enum class Status { Idle, Checking, Available, Downloading, Ready, Failed }
+        enum class Status { Idle, Checking, Available, Downloading, Ready, Installing, Failed }
 
         val showsBar: Boolean get() = when (status) {
-            Status.Available, Status.Downloading, Status.Ready, Status.Failed -> release != null && dismissedTag != release!!.tag
+            Status.Available, Status.Downloading, Status.Ready, Status.Installing, Status.Failed ->
+                release != null && dismissedTag != release!!.tag
             else -> false
         }
 
@@ -62,6 +76,8 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         data class Progress(val fraction: Float) : Action
         data class Downloaded(val result: Result<File>) : Action
         data object InstallTapped : Action
+        /** The system installer closed and this app came back to the foreground without being replaced. */
+        data object InstallerReturned : Action
         data object Dismissed : Action
     }
 
@@ -75,6 +91,7 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             )
         }
         is Action.Checked -> {
+            if (state.status == State.Status.Installing) return Reduced(state)
             val release = action.result.getOrNull()
             when {
                 action.result.isFailure -> Reduced(state.copy(status = State.Status.Idle, error = action.result.exceptionOrNull()?.message))
@@ -110,10 +127,19 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
             )
         }
         Action.InstallTapped -> {
+            if (state.status != State.Status.Ready) return Reduced(state)
             val file = state.downloaded ?: return Reduced(state)
-            install(file)
-            Reduced(state.copy(status = State.Status.Idle))
+            val launched = runCatching { dependency(UpdateInstaller).install(file) }
+            if (launched.isFailure) {
+                val error = launched.exceptionOrNull()
+                AppLog.app.notice("Couldn’t open update installer: ${error?.let { it::class.java.simpleName } ?: "unknown"}")
+                Reduced(state)
+            } else {
+                Reduced(state.copy(status = State.Status.Installing))
+            }
         }
+        Action.InstallerReturned ->
+            if (state.status == State.Status.Installing) Reduced(state.copy(status = State.Status.Ready)) else Reduced(state)
         Action.Dismissed -> Reduced(state.copy(dismissedTag = state.release?.tag, status = State.Status.Idle))
     }
 
@@ -194,16 +220,6 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         }
     }
 
-    private fun install(file: File) {
-        val context = dependency(AppContext)
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.devtools.files", file)
-        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/vnd.android.package-archive")
-            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
-    }
-
     private fun JsonObject.string(key: String): String? = this[key]?.jsonPrimitive?.content
 
     private fun isNewer(remote: String, current: String): Boolean {
@@ -222,4 +238,13 @@ class AppUpdateFeature : Reducer<AppUpdateFeature.State, AppUpdateFeature.Action
         /** The check and the download both run off the main thread. */
         suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) { block() }
     }
+}
+
+private fun launchInstaller(context: android.content.Context, file: File) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.devtools.files", file)
+    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW).apply {
+        setDataAndType(uri, "application/vnd.android.package-archive")
+        addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    context.startActivity(intent)
 }
