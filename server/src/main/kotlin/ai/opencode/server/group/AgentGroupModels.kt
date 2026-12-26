@@ -52,6 +52,9 @@ enum class SystemNoticeKind {
     @SerialName("member_removed") MemberRemoved,
     @SerialName("member_left") MemberLeft,
     @SerialName("interrupted") Interrupted,
+    @SerialName("team_forming") TeamForming,
+    @SerialName("image_failed") ImageFailed,
+    @SerialName("provider_error") ProviderError,
 }
 
 @Serializable
@@ -99,6 +102,17 @@ sealed interface AgentGroupTimelineItem {
     ) : AgentGroupTimelineItem
 
     @Serializable
+    @SerialName("image")
+    data class ImagePost(
+        override val id: String,
+        /** Null means the human user sent the image; non-null is the member's ID. */
+        val memberID: String?,
+        val path: String,
+        val caption: String? = null,
+        @Serializable(with = InstantSerializer::class) override val createdAt: Instant,
+    ) : AgentGroupTimelineItem
+
+    @Serializable
     @SerialName("member_joined")
     data class MemberJoined(
         override val id: String,
@@ -142,7 +156,25 @@ data class GroupEnvelope(
     val isUser: Boolean = false,
     val priority: Boolean = false,
     @Serializable(with = InstantSerializer::class) val createdAt: Instant,
+    val isBroadcast: Boolean = false,
+    val imagePaths: List<String> = emptyList(),
+    /** A private 1:1 message from another member: only [dmFromMemberID] and the recipient see it. */
+    val isDm: Boolean = false,
+    val dmFromMemberID: String? = null,
 )
+
+/** One private 1:1 DM between two members of a group. */
+@Serializable
+data class AgentDirectMessage(
+    val id: String,
+    /** The member who sent it; the thread's two members are derived from its key. */
+    val fromMemberID: String,
+    val text: String,
+    @Serializable(with = InstantSerializer::class) val createdAt: Instant,
+)
+
+/** Canonical key for the private thread between [a] and [b]. */
+fun dmThreadKey(a: String, b: String): String = if (a <= b) "$a|$b" else "$b|$a"
 
 @Serializable
 data class AgentGroup(
@@ -151,7 +183,7 @@ data class AgentGroup(
     val title: String,
     val directory: String,
     val originalRequest: String,
-    val autonomy: AgentGroupAutonomy = AgentGroupAutonomy.ApproveNewAgents,
+    val autonomy: AgentGroupAutonomy = AgentGroupAutonomy.FullAuto,
     val supervisorModel: OpenCodeModelRef? = null,
     val defaultModel: OpenCodeModelRef? = null,
     val maxMembers: Int = DEFAULT_MAX_MEMBERS,
@@ -165,7 +197,7 @@ data class AgentGroup(
     companion object {
         const val DEFAULT_MAX_MEMBERS = 8
         const val DEFAULT_MAX_TURNS_PER_GOAL = 40
-        const val DEFAULT_MAX_CONCURRENT_RUNS = 3
+        const val DEFAULT_MAX_CONCURRENT_RUNS = 1
     }
 }
 
@@ -176,6 +208,8 @@ data class AgentGroupSnapshot(
     val timeline: List<AgentGroupTimelineItem>,
     val inboxes: Map<String, List<GroupEnvelope>> = emptyMap(),
     val turnsUsed: Int = 0,
+    /** Private 1:1 chats, keyed by [dmThreadKey] of the two member IDs. */
+    val dmThreads: Map<String, List<AgentDirectMessage>> = emptyMap(),
 ) {
     val supervisor: AgentGroupMember? get() = members.firstOrNull { it.isSupervisor && it.isActive }
     val activeMembers: List<AgentGroupMember> get() = members.filter { it.isActive }

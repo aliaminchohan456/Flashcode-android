@@ -45,7 +45,7 @@ class GroupToolsProtocolTests {
             as GroupToolsProtocol.Step.Send
         val tools = json.parseToJsonElement(list.text).jsonObject["result"]!!.jsonObject["tools"]!!.jsonArray
         val names = tools.map { it.jsonObject["name"]!!.jsonPrimitive.content }
-        assertEquals(listOf("say", "request_agent", "spawn_agent", "finish", "members"), names)
+        assertEquals(listOf("say", "dm", "request_agent", "spawn_agent", "spawn_team", "send_image", "finish", "members"), names)
 
         val say = tools[0].jsonObject
         assertTrue(say.containsKey("description"))
@@ -193,6 +193,16 @@ class GroupToolsProtocolTests {
         val decoded = AgentGroupCodec.decode(encoded)
         assertNotNull(decoded)
         assertEquals(snapshot, decoded)
+        val withDm = snapshot.copy(
+            dmThreads = mapOf(
+                dmThreadKey("m_ali", "m_sana") to listOf(
+                    AgentDirectMessage("d1", "m_ali", "Suno baat karni hai", time),
+                    AgentDirectMessage("d2", "m_sana", "Bolo kya baat hai?", time),
+                ),
+            ),
+        )
+        assertEquals(withDm, AgentGroupCodec.decode(AgentGroupCodec.encode(withDm)))
+        assertEquals(dmThreadKey("m_ali", "m_sana"), dmThreadKey("m_sana", "m_ali"))
     }
 
     @Test

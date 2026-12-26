@@ -52,10 +52,10 @@ enum class GroupTool(
     say(
         rawValue = "say",
         description =
-            "Post a message in the group chat so teammates and the user can read it, like a WhatsApp group. " +
-                "Use simple, natural language matching the user's language, keep it short, and never paste raw logs or code dumps. " +
-                "Set `to` to the teammate names who should respond (or [\"all\"]). Names in `to` or @mentions in `message` are woken; " +
-                "everyone sees the bubble. Omit `to` when you only want to update the room without waking anyone.",
+            "Post a message in the group chat so everyone can read it, like a real WhatsApp group. " +
+                "Stay in character, match the user's language, keep it short and natural — no reports, lists, logs or AI talk. " +
+                "Set `to` to the member names who should respond (or [\"all\"]). Names in `to` or @mentions in `message` are woken; " +
+                "everyone sees the bubble. Omit `to` when you only want to speak to the room without waking anyone.",
         readOnly = false,
         inputSchema = buildJsonObject {
             put("type", "object")
@@ -77,11 +77,34 @@ enum class GroupTool(
         },
     ),
 
+    dm(
+        rawValue = "dm",
+        description =
+            "Send a PRIVATE 1:1 message to exactly one teammate — only they can see it, nothing appears in the group chat. " +
+                "Use it when you want to tell someone something privately (a secret, private feelings, a side chat). " +
+                "Keep it short and natural like a private WhatsApp message in the user's language. When you receive a `[PRIVATE DM from Name]`, reply privately with group_dm(to: \"Name\", message: \"...\") — never answer a private DM in the group chat.",
+        readOnly = false,
+        inputSchema = buildJsonObject {
+            put("type", "object")
+            putJsonObject("properties") {
+                putJsonObject("to") {
+                    put("type", "string")
+                    put("description", "Name of the ONE teammate to message privately.")
+                }
+                putJsonObject("message") {
+                    put("type", "string")
+                    put("description", "The private message text.")
+                }
+            }
+            putJsonArray("required") { add(JsonPrimitive("to")); add(JsonPrimitive("message")) }
+        },
+    ),
+
     request_agent(
         rawValue = "request_agent",
         description =
-            "Ask for a new specialist agent to join the group when the current team lacks a needed skill. " +
-                "Explain the concrete task only a new agent can do. Depending on group settings, the Supervisor or the user approves it.",
+            "Ask the Supervisor to add another character/member to the group when the scenario calls for someone new. " +
+                "Describe who is needed and why in the story. The Supervisor decides whether to add them.",
         readOnly = false,
         inputSchema = buildJsonObject {
             put("type", "object")
@@ -106,30 +129,30 @@ enum class GroupTool(
     spawn_agent(
         rawValue = "spawn_agent",
         description =
-            "Supervisor only: add a new AI agent to this group with a specific role and mission. " +
-                "Starts small (2-4 members usually), gives each member a distinct responsibility and non-overlapping file ownership.",
+            "Supervisor only: add a new character/member to this group with a name and a detailed character sheet " +
+                "(identity, age, background, personality, relationships, speech style, story).",
         readOnly = false,
         inputSchema = buildJsonObject {
             put("type", "object")
             putJsonObject("properties") {
                 putJsonObject("name") {
                     put("type", "string")
-                    put("description", "Short human first name for the member (e.g. \"Ali\", \"Sana\"). Must not already be in the group.")
+                    put("description", "Full character name (e.g. \"Ayesha\", \"Bilal\"). Must not already be in the group.")
                 }
                 putJsonObject("role") {
                     put("type", "string")
-                    put("description", "Role title, e.g. \"Android Developer\" or \"UI Designer\".")
+                    put("description", "Short character label, e.g. \"Childhood Friend\" or \"College Friend\".")
                 }
                 putJsonObject("instructions") {
                     put("type", "string")
                     put(
                         "description",
-                        "Detailed mission for this agent: responsibilities, what to build or check, file/folder ownership boundaries, and deliverables.",
+                        "Full character sheet: age, background, circumstances, face/expressions, personality, relationships, secrets, speech style and story.",
                     )
                 }
                 putJsonObject("first_task") {
                     put("type", "string")
-                    put("description", "The first concrete task this member should start right after joining.")
+                    put("description", "Optional first beat or angle for this character in the opening scene.")
                 }
                 putJsonObject("model") {
                     put("type", "object")
@@ -150,18 +173,96 @@ enum class GroupTool(
         },
     ),
 
+    spawn_team(
+        rawValue = "spawn_team",
+        description =
+            "Supervisor only: create the whole initial cast in ONE call by passing all characters together in `members`. " +
+                "Much faster than calling spawn_agent repeatedly. Give every character a distinct name and a rich character sheet matching the user's scenario.",
+        readOnly = false,
+        inputSchema = buildJsonObject {
+            put("type", "object")
+            putJsonObject("properties") {
+                putJsonObject("members") {
+                    put("type", "array")
+                    put("description", "All initial characters/members to add at once, each with a full persona.")
+                    putJsonObject("items") {
+                        put("type", "object")
+                        putJsonObject("properties") {
+                            putJsonObject("name") {
+                                put("type", "string")
+                                put("description", "Full character name (e.g. \"Ayesha\", \"Bilal\"). Must be unique.")
+                            }
+                            putJsonObject("role") {
+                                put("type", "string")
+                                put("description", "Short character label, e.g. \"Friend • Designer\" or \"Childhood Friend\".")
+                            }
+                            putJsonObject("instructions") {
+                                put("type", "string")
+                                put("description", "Full character sheet: age, background, circumstances, face/expressions, personality, relationships, secrets, speech style and story.")
+                            }
+                            putJsonObject("first_task") {
+                                put("type", "string")
+                                put("description", "Optional first beat or angle for this character in the opening scene.")
+                            }
+                            putJsonObject("model") {
+                                put("type", "object")
+                                putJsonObject("properties") {
+                                    putJsonObject("id") { put("type", "string") }
+                                    putJsonObject("providerID") { put("type", "string") }
+                                    putJsonObject("variant") { put("type", "string") }
+                                }
+                                putJsonArray("required") { add(JsonPrimitive("id")); add(JsonPrimitive("providerID")) }
+                            }
+                        }
+                        putJsonArray("required") {
+                            add(JsonPrimitive("name"))
+                            add(JsonPrimitive("role"))
+                            add(JsonPrimitive("instructions"))
+                        }
+                    }
+                }
+            }
+            putJsonArray("required") { add(JsonPrimitive("members")) }
+        },
+    ),
+
+    send_image(
+        rawValue = "send_image",
+        description =
+            "Share a picture or screenshot in the group chat. Pass `website_url` (local HTML path or http(s) URL) to render it on the phone and post a real screenshot, " +
+                "OR pass `image_path` to share an existing image file, plus an optional in-character `caption`.",
+        readOnly = false,
+        inputSchema = buildJsonObject {
+            put("type", "object")
+            putJsonObject("properties") {
+                putJsonObject("website_url") {
+                    put("type", "string")
+                    put("description", "Local HTML file path (e.g. index.html or absolute path) or http(s) URL to render and screenshot.")
+                }
+                putJsonObject("image_path") {
+                    put("type", "string")
+                    put("description", "Path to an existing image file to post.")
+                }
+                putJsonObject("caption") {
+                    put("type", "string")
+                    put("description", "Short casual caption to post under the image.")
+                }
+            }
+        },
+    ),
+
     finish(
         rawValue = "finish",
         description =
-            "Supervisor only: mark the group's current goal complete and deliver the final summary to the user. " +
-                "Stops further autonomous member-to-member turns until the user sends another message.",
+            "Supervisor only: close the current scene or goal when the user asks to wrap up, with a short in-character closing note. " +
+                "Stops further automatic member-to-member turns until the user sends another message.",
         readOnly = false,
         inputSchema = buildJsonObject {
             put("type", "object")
             putJsonObject("properties") {
                 putJsonObject("summary") {
                     put("type", "string")
-                    put("description", "Clear summary for the user of what was built or decided, and where the files are.")
+                    put("description", "Short in-character closing note for the user.")
                 }
             }
             putJsonArray("required") { add(JsonPrimitive("summary")) }
@@ -231,6 +332,11 @@ data class GroupToolCall(
         return array.mapNotNull { element ->
             (element as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.trim()?.ifEmpty { null }
         }
+    }
+
+    fun objectListArg(key: String): List<JsonObject> {
+        val array = arguments[key] as? JsonArray ?: return emptyList()
+        return array.mapNotNull { it as? JsonObject }
     }
 
     fun modelArg(key: String): OpenCodeModelRef? {

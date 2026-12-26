@@ -37,11 +37,14 @@ import ai.opencode.server.group.AgentGroupRuntimeClient
 import ai.opencode.server.group.AgentGroupSnapshot
 import ai.opencode.server.group.AgentGroupStoreClient
 import ai.opencode.server.group.AgentGroupTimelineItem
+import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.runtime.LocalRuntimeClient
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,7 +84,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -96,6 +102,7 @@ private sealed interface HubPage {
 }
 
 private data class MemberSessionPage(val groupID: String, val member: AgentGroupMember)
+private data class MemberDmPage(val groupID: String, val memberID: String)
 
 internal class AgentGroupHubHolder {
     val stores = mutableStateMapOf<String, Store<AgentGroupFeature.State, AgentGroupFeature.Action>>()
@@ -148,6 +155,7 @@ fun AgentGroupHubOverlay(
     val storeClient = remember { dependency(AgentGroupStoreClient) }
     val pages = remember { mutableStateListOf<HubPage>(HubPage.ListPage) }
     var memberPage by remember { mutableStateOf<MemberSessionPage?>(null) }
+    var dmPage by remember { mutableStateOf<MemberDmPage?>(null) }
     val currentServer by rememberUpdatedState(server)
 
     DisposableEffect(holder) {
@@ -161,24 +169,15 @@ fun AgentGroupHubOverlay(
     BackHandler(enabled = true) {
         when {
             memberPage != null -> memberPage = null
+            dmPage != null -> dmPage = null
             pages.size > 1 -> pages.removeAt(pages.lastIndex)
             else -> onClose()
         }
     }
 
     Surface(modifier = modifier.fillMaxSize(), color = colors.canvas) {
-        val inspected = memberPage
-        when {
-            inspected != null -> {
-                MemberSessionHost(
-                    server = currentServer,
-                    sessionID = inspected.member.sessionID,
-                    projects = projects,
-                    onBack = { memberPage = null },
-                )
-            }
-
-            else -> when (val top = pages.last()) {
+        Box(Modifier.fillMaxSize()) {
+            when (val top = pages.last()) {
                 HubPage.ListPage -> {
                     LaunchedEffect(top, currentServer) {
                         val all = try { storeClient.list() } catch (_: Exception) { emptyList() }
@@ -243,6 +242,7 @@ fun AgentGroupHubOverlay(
                         GroupInfoScreen(
                             store = store,
                             onBack = { popPage() },
+                            onOpenMemberDm = { member -> dmPage = MemberDmPage(top.groupID, member.id) },
                             onOpenMemberSession = { member -> memberPage = MemberSessionPage(top.groupID, member) },
                             onDeleted = {
                                 holder.remove(top.groupID)
@@ -252,6 +252,31 @@ fun AgentGroupHubOverlay(
                         )
                     }
                 }
+            }
+            val dm = dmPage
+            if (dm != null) {
+                val dmStore = holder.stores[dm.groupID]
+                if (dmStore == null) {
+                    LaunchedEffect(dm) { dmPage = null }
+                } else {
+                    MemberDmScreen(
+                        store = dmStore,
+                        ownerMemberID = dm.memberID,
+                        onBack = { dmPage = null },
+                        onOpenSession = { member -> memberPage = MemberSessionPage(dm.groupID, member) },
+                        modifier = Modifier.fillMaxSize().zIndex(2f).background(OpenCodeTheme.colors.canvas),
+                    )
+                }
+            }
+            val inspected = memberPage
+            if (inspected != null) {
+                MemberSessionHost(
+                    server = currentServer,
+                    sessionID = inspected.member.sessionID,
+                    projects = projects,
+                    onBack = { memberPage = null },
+                    modifier = Modifier.fillMaxSize().zIndex(3f).background(OpenCodeTheme.colors.canvas),
+                )
             }
         }
     }
@@ -328,8 +353,11 @@ private fun AgentGroupListScreen(
 private fun GroupSummaryCard(snapshot: AgentGroupSnapshot, onClick: () -> Unit) {
     val colors = OpenCodeTheme.colors
     val active = snapshot.activeMembers
-    val lastText = snapshot.timeline.lastOrNull { it is AgentGroupTimelineItem.AgentText || it is AgentGroupTimelineItem.UserText }
+    val lastText = snapshot.timeline.lastOrNull {
+        it is AgentGroupTimelineItem.AgentText || it is AgentGroupTimelineItem.UserText || it is AgentGroupTimelineItem.ImagePost
+    }
     val preview = when (lastText) {
+        is AgentGroupTimelineItem.ImagePost -> lastText.caption ?: stringResource(R.string.session_group_image_preview)
         is AgentGroupTimelineItem.AgentText -> {
             val sender = snapshot.members.firstOrNull { it.id == lastText.memberID }?.name
             if (sender != null) "$sender: ${lastText.text}" else lastText.text
@@ -393,15 +421,21 @@ private fun NewAgentGroupScreen(
     val date = remember { dependency(DateClient) }
 
     var name by remember { mutableStateOf("") }
-    var detail by remember { mutableStateOf("") }
-    var directory by remember { mutableStateOf(projects.firstOrNull()?.directory.orEmpty()) }
-    var approveNewAgents by remember { mutableStateOf(true) }
+    var detail by remember { mutableStateOf(TextFieldValue("")) }
+    var directory by remember { mutableStateOf("") }
     var folderPickerOpen by remember { mutableStateOf(false) }
     var projectFilter by remember { mutableStateOf("") }
+    var supervisorModel by remember { mutableStateOf<OpenCodeModelRef?>(null) }
+    var teamModel by remember { mutableStateOf<OpenCodeModelRef?>(null) }
+    var models by remember { mutableStateOf<List<OpenCodeModel>>(emptyList()) }
+    var catalogDefault by remember { mutableStateOf<OpenCodeModel?>(null) }
 
-    LaunchedEffect(server) {
-        if (directory.isBlank()) {
-            directory = try { openCodeClient.defaultDirectory(server).orEmpty() } catch (_: Exception) { "" }
+    LaunchedEffect(server, directory) {
+        try {
+            val catalog = openCodeClient.modelCatalog(server, directory.ifBlank { null })
+            models = catalog.models
+            catalogDefault = catalog.defaultModel
+        } catch (_: Exception) {
         }
     }
 
@@ -450,14 +484,15 @@ private fun NewAgentGroupScreen(
         ) {
             OpenCodeTextField(
                 value = detail,
-                onValueChange = { detail = it },
+                onValueChange = { detail = sanitizeIncomingTextField(it) },
                 label = stringResource(R.string.session_group_detail_label),
                 placeholder = stringResource(R.string.session_group_detail_placeholder),
                 minLines = 5,
+                modifier = Modifier.groupWordDeleteKeys(detail) { detail = sanitizeIncomingTextField(it) },
             )
             OpenCodeTextField(
                 value = name,
-                onValueChange = { name = it.take(80) },
+                onValueChange = { name = sanitizeGroupInputText(it).take(80) },
                 label = stringResource(R.string.session_group_title_label),
                 placeholder = stringResource(R.string.session_group_title_placeholder),
                 singleLine = true,
@@ -472,60 +507,78 @@ private fun NewAgentGroupScreen(
                         .clip(OpenCodeShape.fill)
                         .background(colors.groupedCard)
                         .clickable(role = Role.Button) { folderPickerOpen = true }
-                        .openCodeTapTarget()
-                        .padding(start = 12.dp),
+                        .border(1.dp, colors.border, OpenCodeShape.fill)
+                        .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(
-                        directory.ifBlank { stringResource(R.string.session_group_folder_not_chosen) },
-                        style = OpenCodeTextStyles.footnote,
-                        fontFamily = ai.opencode.core.ui.OpenCodeFonts.monospace,
-                        color = if (directory.isBlank()) colors.tertiaryText else colors.text,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(onClick = { folderPickerOpen = true }) {
-                        Text(stringResource(R.string.session_group_choose_folder), style = OpenCodeTextStyles.subheadline)
+                    OpenCodeIcon(SFSymbol.Folder, contentDescription = null, size = 22.dp, tint = if (directory.isBlank()) colors.secondaryText else colors.accent)
+                    Column(Modifier.weight(1f)) {
+                        if (directory.isBlank()) {
+                            Text(stringResource(R.string.session_group_no_project), style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
+                        } else {
+                            Text(
+                                directory.substringAfterLast('/').ifEmpty { directory },
+                                style = OpenCodeTextStyles.subheadline,
+                                color = colors.text,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                directory,
+                                style = OpenCodeTextStyles.footnote,
+                                fontFamily = ai.opencode.core.ui.OpenCodeFonts.monospace,
+                                color = colors.secondaryText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
+                    Text(stringResource(R.string.session_group_choose_folder), style = OpenCodeTextStyles.footnote, color = colors.accent)
                 }
             }
 
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(OpenCodeShape.card)
-                    .background(colors.groupedCard)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.session_group_approval_label), style = OpenCodeTextStyles.subheadline, color = colors.text)
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.session_group_approval_detail), style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
-                }
-                OpenCodeSwitch(checked = approveNewAgents, onCheckedChange = { approveNewAgents = it })
-            }
+            ModelSelectRow(
+                server = server,
+                label = stringResource(R.string.session_group_supervisor_model_label),
+                selected = supervisorModel,
+                models = models,
+                defaultModel = catalogDefault,
+                onSelect = { supervisorModel = it },
+            )
+
+            ModelSelectRow(
+                server = server,
+                label = stringResource(R.string.session_group_member_model_label),
+                selected = teamModel,
+                models = models,
+                defaultModel = catalogDefault,
+                onSelect = { teamModel = it },
+            )
 
             OpenCodePrimaryButton(
                 text = stringResource(R.string.session_group_start_button),
                 onClick = {
                     val now = date.now()
-                    val fallbackTitle = detail.trim().lineSequence().firstOrNull().orEmpty().take(40).ifBlank { name.trim() }
+                    val cleanDetail = detail.text.replace("\uFFFD", "").trim()
+                    val cleanName = name.trim()
+                    val fallbackTitle = cleanDetail.lineSequence().firstOrNull().orEmpty().take(40).ifBlank { cleanName }
                     val group = AgentGroup(
                         id = uuid.next().toString(),
                         serverPersistenceID = server.persistenceID,
-                        title = name.trim().ifBlank { fallbackTitle.ifBlank { directory.substringAfterLast('/') } },
+                        title = cleanName.ifBlank { fallbackTitle.ifBlank { directory.substringAfterLast('/') } },
                         directory = directory.trim(),
-                        originalRequest = detail.trim(),
-                        autonomy = if (approveNewAgents) AgentGroupAutonomy.ApproveNewAgents else AgentGroupAutonomy.FullAuto,
+                        originalRequest = cleanDetail,
+                        autonomy = AgentGroupAutonomy.FullAuto,
+                        supervisorModel = supervisorModel,
+                        defaultModel = teamModel,
                         createdAt = now,
                         updatedAt = now,
                     )
                     onCreated(group)
                 },
-                enabled = detail.isNotBlank() && directory.isNotBlank(),
+                enabled = detail.text.isNotBlank(),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -557,6 +610,7 @@ private fun NewAgentGroupScreen(
 private fun GroupInfoScreen(
     store: StoreOf<AgentGroupFeature.State, AgentGroupFeature.Action>,
     onBack: () -> Unit,
+    onOpenMemberDm: (AgentGroupMember) -> Unit,
     onOpenMemberSession: (AgentGroupMember) -> Unit,
     onDeleted: () -> Unit,
 ) {
@@ -568,6 +622,17 @@ private fun GroupInfoScreen(
 
     var showAddMember by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var models by remember { mutableStateOf<List<OpenCodeModel>>(emptyList()) }
+    var catalogDefault by remember { mutableStateOf<OpenCodeModel?>(null) }
+    val openCodeClient = remember { dependency(OpenCodeClient) }
+    LaunchedEffect(state.group.directory) {
+        try {
+            val catalog = openCodeClient.modelCatalog(store.state.server, state.group.directory)
+            models = catalog.models
+            catalogDefault = catalog.defaultModel
+        } catch (_: Exception) {
+        }
+    }
     var memberName by remember { mutableStateOf("") }
     var memberRole by remember { mutableStateOf("") }
     var memberInstructions by remember { mutableStateOf("") }
@@ -596,10 +661,10 @@ private fun GroupInfoScreen(
                     Text(stringResource(R.string.session_group_folder_label), style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        state.group.directory,
+                        state.group.directory.ifBlank { stringResource(R.string.session_group_no_project) },
                         style = OpenCodeTextStyles.footnote,
                         fontFamily = ai.opencode.core.ui.OpenCodeFonts.monospace,
-                        color = colors.text,
+                        color = if (state.group.directory.isBlank()) colors.secondaryText else colors.text,
                     )
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -637,7 +702,12 @@ private fun GroupInfoScreen(
 
             items(state.activeMembers, key = { it.id }) { member ->
                 Column(
-                    Modifier.fillMaxWidth().clip(OpenCodeShape.card).background(colors.groupedCard).padding(14.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(OpenCodeShape.card)
+                        .background(colors.groupedCard)
+                        .clickable(role = Role.Button) { onOpenMemberDm(member) }
+                        .padding(14.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         AgentAvatar(name = member.name, colorIndex = member.colorIndex, isSupervisor = member.isSupervisor)
@@ -649,7 +719,24 @@ private fun GroupInfoScreen(
                                 color = colors.secondaryText,
                             )
                         }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            OpenCodeIcon(SFSymbol.BubbleLeft, contentDescription = null, size = 16.dp, tint = colors.accent)
+                            Text(
+                                stringResource(R.string.session_group_dm_open),
+                                style = OpenCodeTextStyles.caption1,
+                                color = colors.accent,
+                            )
+                        }
                     }
+                    Spacer(Modifier.height(10.dp))
+                    ModelSelectRow(
+                        server = store.state.server,
+                        label = stringResource(R.string.session_group_model_change),
+                        selected = member.model,
+                        models = models,
+                        defaultModel = catalogDefault,
+                        onSelect = { ref -> ref?.let { store.send(AgentGroupFeature.Action.MemberModelChanged(member.id, it)) } },
+                    )
                     Row(
                         Modifier.fillMaxWidth().padding(top = 8.dp),
                         horizontalArrangement = Arrangement.End,
@@ -749,6 +836,7 @@ private fun MemberSessionHost(
     sessionID: String,
     projects: List<OpenCodeProject>,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val client = remember { dependency(OpenCodeClient) }
     var session by remember(sessionID) { mutableStateOf<OpenCodeSession?>(null) }
@@ -770,16 +858,18 @@ private fun MemberSessionHost(
         )
     }
     DisposableEffect(store) { onDispose { store.close() } }
-    SessionView(
-        store = store,
-        onBack = onBack,
-        navigationIcon = {
-            OpenCodeIconButton(
-                symbol = SFSymbol.ChevronLeft,
-                contentDescription = stringResource(CoreR.string.common_back),
-                onClick = onBack,
-                style = OpenCodeIconButtonStyle.Standard,
-            )
-        },
-    )
+    Box(modifier.fillMaxSize()) {
+        SessionView(
+            store = store,
+            onBack = onBack,
+            navigationIcon = {
+                OpenCodeIconButton(
+                    symbol = SFSymbol.ChevronLeft,
+                    contentDescription = stringResource(CoreR.string.common_back),
+                    onClick = onBack,
+                    style = OpenCodeIconButtonStyle.Standard,
+                )
+            },
+        )
+    }
 }

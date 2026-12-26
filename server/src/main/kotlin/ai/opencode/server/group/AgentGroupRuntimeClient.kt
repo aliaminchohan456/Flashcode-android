@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodeSession
@@ -19,13 +20,16 @@ import java.io.File
 import kotlinx.serialization.Serializable
 
 @Serializable
-private data class GroupChildLocation(val directory: String)
+private data class GroupSessionLocation(val directory: String)
 
 @Serializable
-private data class GroupChildCreateBody(
-    val location: GroupChildLocation,
-    val parentID: String,
+private data class GroupPermissionRule(val action: String, val resource: String, val effect: String)
+
+@Serializable
+private data class GroupSessionCreateBody(
+    val location: GroupSessionLocation? = null,
     val title: String,
+    val permissions: List<GroupPermissionRule>,
 )
 
 /** Server operations a group room uses, behind one dependency key so reducers never touch transport singletons. */
@@ -36,7 +40,13 @@ class AgentGroupRuntimeClient(
     val renameSession: suspend (server: OpenCodeServer, sessionID: String, title: String) -> Unit,
     val switchModel: suspend (server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) -> Unit,
     /** Sends a prompt under one deduplicated message ID and returns that ID. */
-    val sendPrompt: suspend (server: OpenCodeServer, sessionID: String, text: String, delivery: OpenCodeDelivery) -> String,
+    val sendPrompt: suspend (
+        server: OpenCodeServer,
+        sessionID: String,
+        text: String,
+        delivery: OpenCodeDelivery,
+        attachments: List<OpenCodeOutgoingAttachment>,
+    ) -> String,
     val interrupt: suspend (server: OpenCodeServer, sessionID: String) -> Boolean,
     val assistantReply: suspend (server: OpenCodeServer, sessionID: String, afterMessageID: String) -> String?,
     val isSessionActive: suspend (server: OpenCodeServer, sessionID: String) -> Boolean,
@@ -50,15 +60,19 @@ class AgentGroupRuntimeClient(
     ) -> Unit,
     val events: (server: OpenCodeServer) -> Flow<ai.opencode.server.OpenCodeServerEvent>,
     /**
-     * Creates a member session under [parentID] when the server supports `parentID` on session
-     * create (keeping member sessions out of the root session list), falling back to a root session.
+     * Creates an independent root session for a group member (never a `parentID` child, so
+     * OpenCode does not inject `<background-result kind="subagent">` notifications into Supervisor),
+     * with permission rules denying native `task`/`browser` delegation. Falls back on older servers.
      */
-    val createMemberSession: suspend (
+    val createGroupSession: suspend (
         server: OpenCodeServer,
         directory: String,
-        parentID: String?,
         title: String,
-    ) -> OpenCodeSession = { server, directory, _, _ -> createSession(server, directory, null) },
+    ) -> OpenCodeSession = { server, directory, title ->
+        val created = createSession(server, directory, null)
+        try { renameSession(server, created.id, title) } catch (_: Exception) {}
+        created.copy(serverTitle = title)
+    },
 ) {
     companion object Key : DependencyKey<AgentGroupRuntimeClient> {
         override val liveValue: AgentGroupRuntimeClient = AgentGroupRuntimeClient(
@@ -67,8 +81,8 @@ class AgentGroupRuntimeClient(
             deleteSession = { server, sessionID -> dependency(OpenCodeClient).deleteSession(server, sessionID) },
             renameSession = { server, sessionID, title -> dependency(OpenCodeClient).renameSession(server, sessionID, title) },
             switchModel = { server, sessionID, model -> dependency(OpenCodeClient).switchModel(server, sessionID, model) },
-            sendPrompt = { server, sessionID, text, delivery ->
-                dependency(OpenCodeClient).sendPromptConfirming(server, sessionID, text, delivery)
+            sendPrompt = { server, sessionID, text, delivery, attachments ->
+                dependency(OpenCodeClient).sendPromptConfirming(server, sessionID, text, delivery, attachments = attachments)
             },
             interrupt = { server, sessionID -> dependency(OpenCodeClient).interrupt(server, sessionID) },
             assistantReply = { server, sessionID, afterMessageID ->
@@ -82,34 +96,31 @@ class AgentGroupRuntimeClient(
                 dependency(OpenCodeClient).replyPermission(server, sessionID, requestID, reply, message)
             },
             events = { server -> dependency(OpenCodeClient).events(server) },
-            createMemberSession = { server, directory, parentID, title ->
-                if (parentID == null) {
+            createGroupSession = { server, directory, title ->
+                try {
+                    val payload = ai.opencode.server.live.request<ai.opencode.server.live.DataPayload<ai.opencode.server.live.SessionPayload>>(
+                        "/api/session",
+                        method = "POST",
+                        body = ai.opencode.server.live.encodedBody(
+                            GroupSessionCreateBody(
+                                location = if (directory.isBlank()) null else GroupSessionLocation(directory),
+                                title = title,
+                                permissions = listOf(
+                                    GroupPermissionRule(action = "subagent", resource = "*", effect = "deny"),
+                                    GroupPermissionRule(action = "browser", resource = "*", effect = "deny"),
+                                ),
+                            ),
+                        ),
+                        idempotency = ai.opencode.server.retry.RequestIdempotency.Unsafe,
+                        server = server,
+                    )
+                    ai.opencode.server.live.session(payload.data).copy(serverTitle = title)
+                } catch (error: ai.opencode.server.OpenCodeClientError) {
+                    val status = error.statusCode
+                    if (status != null && status !in setOf(400, 404, 405, 422)) throw error
                     val created = dependency(OpenCodeClient).createSession(server, directory, null)
                     try { dependency(OpenCodeClient).renameSession(server, created.id, title) } catch (_: Exception) {}
                     created.copy(serverTitle = title)
-                } else {
-                    try {
-                        val payload = ai.opencode.server.live.request<ai.opencode.server.live.DataPayload<ai.opencode.server.live.SessionPayload>>(
-                            "/api/session",
-                            method = "POST",
-                            body = ai.opencode.server.live.encodedBody(
-                                GroupChildCreateBody(
-                                    location = GroupChildLocation(directory),
-                                    parentID = parentID,
-                                    title = title,
-                                ),
-                            ),
-                            idempotency = ai.opencode.server.retry.RequestIdempotency.Unsafe,
-                            server = server,
-                        )
-                        ai.opencode.server.live.session(payload.data).copy(serverTitle = title)
-                    } catch (error: ai.opencode.server.OpenCodeClientError) {
-                        val status = error.statusCode
-                        if (status != null && status !in setOf(400, 404, 405, 422)) throw error
-                        val created = dependency(OpenCodeClient).createSession(server, directory, null)
-                        try { dependency(OpenCodeClient).renameSession(server, created.id, title) } catch (_: Exception) {}
-                        created.copy(serverTitle = title)
-                    }
                 }
             },
         )
@@ -123,7 +134,7 @@ class AgentGroupRuntimeClient(
             deleteSession = { _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.deleteSession") },
             renameSession = { _, _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.renameSession") },
             switchModel = { _, _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.switchModel") },
-            sendPrompt = { _, _, _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.sendPrompt") },
+            sendPrompt = { _, _, _, _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.sendPrompt") },
             interrupt = { _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.interrupt") },
             assistantReply = { _, _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.assistantReply") },
             isSessionActive = { _, _ -> throw AssertionError("Unimplemented: AgentGroupRuntimeClient.isSessionActive") },

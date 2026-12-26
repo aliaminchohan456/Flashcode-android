@@ -3,6 +3,7 @@ package ai.opencode.feature.session.group
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
+import ai.opencode.server.group.AgentDirectMessage
 import ai.opencode.server.group.AgentGroupAutonomy
 import ai.opencode.server.group.AgentGroupMember
 import ai.opencode.server.group.AgentGroupMemberKind
@@ -14,6 +15,7 @@ import ai.opencode.server.group.GroupTool
 import ai.opencode.server.group.GroupToolCall
 import ai.opencode.server.group.GroupToolsClient
 import ai.opencode.server.group.GroupToolsProtocol
+import ai.opencode.server.group.dmThreadKey
 
 internal fun AgentGroupFeature.reduceGroupToolCall(
     state: AgentGroupFeature.State,
@@ -30,8 +32,11 @@ internal fun AgentGroupFeature.reduceGroupToolCall(
     return when (call.tool) {
         GroupTool.members -> reduceMembersTool(call, state)
         GroupTool.say -> reduceSayTool(state, call, caller)
+        GroupTool.dm -> reduceDmTool(state, call, caller)
         GroupTool.request_agent -> reduceRequestAgentTool(state, call, caller)
         GroupTool.spawn_agent -> reduceSpawnAgentTool(state, call, caller)
+        GroupTool.spawn_team -> reduceSpawnTeamTool(state, call, caller)
+        GroupTool.send_image -> reduceSendImageTool(state, call, caller)
         GroupTool.finish -> reduceFinishTool(state, call, caller)
     }
 }
@@ -94,9 +99,15 @@ private fun AgentGroupFeature.reduceSayTool(
         .filterNot { it.equals("all", ignoreCase = true) || it == "*" }
         .mapNotNull { state.memberByName(it) }
     val mentionTargets = GroupPrompts.extractMentionNames(message).mapNotNull { state.memberByName(it) }
-    val targets = (if (allRequested) state.activeMembers else explicitTargets + mentionTargets)
+    val candidates = (if (allRequested) state.activeMembers else explicitTargets + mentionTargets)
         .distinctBy { it.id }
         .filter { it.id != sender.id }
+    // Turn-taking: one message wakes at most ONE next speaker (never the whole room at once).
+    val targets = if (allRequested && explicitTargets.isEmpty() && mentionTargets.isEmpty()) {
+        listOfNotNull(candidates.minByOrNull { member -> state.lastDeliveredAt[member.id] ?: kotlin.time.Duration.ZERO })
+    } else {
+        candidates.take(1)
+    }
 
     val now = now()
     var next = state.withTimeline(
@@ -119,15 +130,71 @@ private fun AgentGroupFeature.reduceSayTool(
         isUser = false,
         priority = false,
         createdAt = now,
+        isBroadcast = allRequested,
     )
     for (target in targets) {
         next = next.withEnqueued(target.id, envelope)
     }
+    if (targets.isNotEmpty()) next = next.copy(isPacing = true)
 
     val scheduled = scheduleDeliveries(next)
     val reply = replyToolEffect(call, GroupToolsProtocol.textResult("Posted to the group."))
     return Reduced(scheduled.state, Effect.merge(reply, scheduled.effect))
 }
+
+private fun AgentGroupFeature.reduceDmTool(
+    state: AgentGroupFeature.State,
+    call: GroupToolCall,
+    sender: AgentGroupMember,
+): Reduced<AgentGroupFeature.State, AgentGroupFeature.Action> {
+    val toName = call.stringArg("to")?.removePrefix("@")?.trim()
+    val message = call.stringArg("message")?.replace("\uFFFD", "")?.trim()?.take(MAX_DM_CHARS)
+    val recipient = toName?.let { state.memberByName(it) }?.takeIf { it.id != sender.id }
+    if (recipient == null) {
+        return Reduced(
+            state,
+            replyToolEffect(
+                call,
+                GroupToolsProtocol.textResult("Name ONE other group member in `to` (exactly one person for a private message).", isError = true),
+            ),
+        )
+    }
+    if (message.isNullOrEmpty()) {
+        return Reduced(state, replyToolEffect(call, GroupToolsProtocol.textResult("`message` must be non-empty.", isError = true)))
+    }
+    if (GroupPrompts.isSilentReply(message)) {
+        return Reduced(
+            state,
+            replyToolEffect(call, GroupToolsProtocol.textResult("Don't send NO_REPLY as a private message.", isError = true)),
+        )
+    }
+
+    val now = now()
+    val key = dmThreadKey(sender.id, recipient.id)
+    val direct = AgentDirectMessage(id = newID(), fromMemberID = sender.id, text = message, createdAt = now)
+    val thread = (state.dmThreads[key].orEmpty() + direct).takeLast(AgentGroupFeature.MAX_DM_THREAD_MESSAGES)
+    val currentTurn = state.activeTurns[sender.id]
+    var next = state.copy(
+        dmThreads = state.dmThreads + (key to thread),
+        activeTurns = if (currentTurn != null) state.activeTurns + (sender.id to currentTurn.copy(spokeViaTool = true)) else state.activeTurns,
+    ).withEnqueued(
+        recipient.id,
+        GroupEnvelope(
+            id = newID(),
+            senderLabel = sender.name,
+            text = message,
+            createdAt = now,
+            isDm = true,
+            dmFromMemberID = sender.id,
+        ),
+    )
+    next = next.copy(isPacing = true)
+    val scheduled = scheduleDeliveries(next)
+    val reply = replyToolEffect(call, GroupToolsProtocol.textResult("Sent private message to ${recipient.name}."))
+    return Reduced(scheduled.state, Effect.merge(reply, scheduled.effect))
+}
+
+private const val MAX_DM_CHARS = 2000
 
 private fun AgentGroupFeature.reduceRequestAgentTool(
     state: AgentGroupFeature.State,
@@ -308,6 +375,145 @@ private fun AgentGroupFeature.reduceSpawnAgentTool(
     )
     val next = state.copy(reservedNames = state.reservedNames + name.lowercase())
     return Reduced(next, memberSpawnEffect(state, draft, call))
+}
+
+private fun AgentGroupFeature.reduceSpawnTeamTool(
+    state: AgentGroupFeature.State,
+    call: GroupToolCall,
+    caller: AgentGroupMember,
+): Reduced<AgentGroupFeature.State, AgentGroupFeature.Action> {
+    if (!caller.isSupervisor) {
+        return Reduced(
+            state,
+            replyToolEffect(
+                call,
+                GroupToolsProtocol.textResult("Only the Supervisor can create a team with group_spawn_team.", isError = true),
+            ),
+        )
+    }
+    val rawItems = call.objectListArg("members")
+    if (rawItems.isEmpty() || rawItems.size > 6) {
+        return Reduced(
+            state,
+            replyToolEffect(call, GroupToolsProtocol.textResult("`members` must contain between 1 and 6 teammates.", isError = true)),
+        )
+    }
+
+    val usedLower = (state.members.map { it.name.lowercase() } + state.reservedNames + "supervisor").toMutableSet()
+    val drafts = mutableListOf<AgentGroupFeature.MemberSpawnDraft>()
+    for ((index, item) in rawItems.withIndex()) {
+        val obj = call.copy(arguments = item)
+        val name = obj.stringArg("name")?.take(40)
+        val role = obj.stringArg("role")?.take(80)
+        val instructions = obj.stringArg("instructions")?.take(5000)
+        if (name.isNullOrBlank() || role.isNullOrBlank() || instructions.isNullOrBlank() || '\n' in name) {
+            return Reduced(
+                state,
+                replyToolEffect(
+                    call,
+                    GroupToolsProtocol.textResult("Each member needs single-line `name`, `role` and non-empty `instructions` (invalid entry #${index + 1}).", isError = true),
+                ),
+            )
+        }
+        if (name.lowercase() in usedLower) {
+            return Reduced(
+                state,
+                replyToolEffect(
+                    call,
+                    GroupToolsProtocol.textResult("\"$name\" is already in the group or repeated in this batch. Give each teammate a distinct name.", isError = true),
+                ),
+            )
+        }
+        usedLower += name.lowercase()
+        val matchingRequest = state.timeline.filterIsInstance<AgentGroupTimelineItem.AgentRequestItem>()
+            .firstOrNull {
+                (it.status == AgentRequestStatus.PendingSupervisor || it.status == AgentRequestStatus.PendingUser) &&
+                    (it.suggestedName?.equals(name, ignoreCase = true) == true || it.role.equals(role, ignoreCase = true))
+            }
+        drafts += AgentGroupFeature.MemberSpawnDraft(
+            spawnKey = newID(),
+            name = name,
+            role = role,
+            instructions = instructions,
+            kind = AgentGroupMemberKind.Member,
+            model = obj.modelArg("model") ?: state.group.defaultModel,
+            firstTask = obj.stringArg("first_task")?.take(4000),
+            firstTaskSender = GroupPrompts.senderLabelFor(caller),
+            isUserRequest = false,
+            colorIndex = (state.members.size + drafts.size) % 8,
+            sourceRequestID = matchingRequest?.requestID,
+            introKickoff = true,
+        )
+    }
+
+    if (state.activeMembers.size + state.reservedNames.size + drafts.size > state.group.maxMembers) {
+        return Reduced(
+            state,
+            replyToolEffect(
+                call,
+                GroupToolsProtocol.textResult(
+                    "Group would exceed its limit of ${state.group.maxMembers} members. Add fewer teammates.",
+                    isError = true,
+                ),
+            ),
+        )
+    }
+
+    val next = state.copy(reservedNames = state.reservedNames + drafts.map { it.name.lowercase() })
+    return Reduced(next, teamSpawnEffect(state, drafts, call))
+}
+
+private fun AgentGroupFeature.reduceSendImageTool(
+    state: AgentGroupFeature.State,
+    call: GroupToolCall,
+    caller: AgentGroupMember,
+): Reduced<AgentGroupFeature.State, AgentGroupFeature.Action> {
+    val caption = call.stringArg("caption")?.take(600)
+    val websiteUrl = call.stringArg("website_url")
+    val imagePath = call.stringArg("image_path")
+    if (websiteUrl.isNullOrBlank() && imagePath.isNullOrBlank()) {
+        return Reduced(
+            state,
+            replyToolEffect(
+                call,
+                GroupToolsProtocol.textResult("Pass `website_url` (HTML file path or http URL) to screenshot, or `image_path` to share an image file.", isError = true),
+            ),
+        )
+    }
+
+    val imageClient = dependency(ai.opencode.server.group.AgentGroupImageClient)
+    val groupTools = dependency(GroupToolsClient)
+    val groupID = state.group.id
+    val directory = state.group.directory
+    val memberID = caller.id
+    val memberName = caller.name
+
+    val effect = Effect.run<AgentGroupFeature.Action>(
+        onError = { error, send ->
+            if (error is kotlinx.coroutines.CancellationException) throw error
+            send(AgentGroupFeature.Action.AgentImageShareFailed(memberID))
+        },
+    ) { send ->
+        try {
+            val saved = if (!websiteUrl.isNullOrBlank()) {
+                imageClient.captureWebsite(websiteUrl, groupID, directory)
+            } else {
+                imageClient.importImageFile(imagePath!!, groupID)
+            }
+            groupTools.reply(call, GroupToolsProtocol.textResult("Posted the image/screenshot to the group chat."))
+            send(AgentGroupFeature.Action.AgentImagePosted(memberID, saved, caption))
+        } catch (cancellation: kotlinx.coroutines.CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            val reason = (error.message ?: "capture failed").take(200)
+            try {
+                groupTools.reply(call, GroupToolsProtocol.textResult("Couldn't post screenshot: $reason", isError = true))
+            } catch (_: Exception) {
+            }
+            send(AgentGroupFeature.Action.AgentImageShareFailed(memberID))
+        }
+    }
+    return Reduced(state, effect)
 }
 
 private fun AgentGroupFeature.reduceFinishTool(
