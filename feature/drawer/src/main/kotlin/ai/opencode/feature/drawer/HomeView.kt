@@ -95,6 +95,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -122,6 +123,7 @@ fun HomeView(
 
     val settingsShown by store.observe { it.settings != null }
     val settingsAtRoot by store.observe { it.settings?.path?.isEmpty() ?: true }
+    var agentGroupsOpen by remember { mutableStateOf(false) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         // A large window lists the sessions in a sidebar beside the session and floats
         // Settings over them; anything smaller slides the phone's drawer under it.
@@ -140,10 +142,22 @@ fun HomeView(
             ai.opencode.feature.composer.OpenCodeSheetHost {
                 Box(Modifier.fillMaxSize()) {
                     SideEffect { view.usesSidebar = usesSidebar }
-                    if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion)
+                    if (hasDetail) {
+                        HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion) { agentGroupsOpen = true }
+                    }
                     HomeSidebarEffects(store, view, usesSidebar)
                 }
             }
+        }
+        if (agentGroupsOpen) {
+            val groupServer by store.observe { it.server }
+            val groupProjects by store.observe { it.projects }
+            ai.opencode.feature.session.group.AgentGroupHubOverlay(
+                server = groupServer,
+                projects = groupProjects,
+                onClose = { agentGroupsOpen = false },
+                modifier = Modifier.zIndex(2f),
+            )
         }
     }
     HomeSettingsBack(store)
@@ -164,6 +178,7 @@ private fun HomeLayout(
     usesSidebar: Boolean,
     drawerWidth: Dp,
     reducedMotion: Boolean,
+    onOpenAgentGroups: () -> Unit,
 ) {
     val controller = rememberSessionDrawerController(view.isSessionDrawerPresented)
     val haptics = remember { dependency(HapticsClient) }
@@ -257,7 +272,13 @@ private fun HomeLayout(
         // the rows' checks, which wave out from the held row.
         drawer = {
             CompositionLocalProvider(LocalDrawerSelection provides view.selection) {
-                HomeDrawer(store, view, Modifier.fillMaxSize(), hostsDeleteConfirmation = false)
+                HomeDrawer(
+                    store,
+                    view,
+                    Modifier.fillMaxSize(),
+                    hostsDeleteConfirmation = false,
+                    onOpenAgentGroups = onOpenAgentGroups,
+                )
             }
         },
         chrome = {

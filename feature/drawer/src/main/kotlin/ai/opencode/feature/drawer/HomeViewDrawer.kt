@@ -6,6 +6,7 @@ import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.feature.drawer.list.DrawerOtherServer
@@ -105,6 +106,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -177,6 +179,7 @@ fun HomeDrawer(
     viewState: HomeViewState,
     modifier: Modifier = Modifier,
     hostsDeleteConfirmation: Boolean = true,
+    onOpenAgentGroups: (() -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val colors = OpenCodeTheme.colors
@@ -468,15 +471,35 @@ fun HomeDrawer(
             Column(
                 Modifier
                     .fillMaxWidth()
+                    .onSizeChanged { controlsHeight = it.height / density.density }
                     .padding(horizontal = DrawerMetrics.rowEdge)
                     .padding(bottom = insetBottom + footerBottom)
                     // Their band takes its own touches, the disabled pill's included.
                     .swallowingTouches(),
             ) {
+            if (onOpenAgentGroups != null && !selection.isActive) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .clip(OpenCodeShape.control)
+                        .background(colors.groupedCard)
+                        .clickable(role = Role.Button, onClick = onOpenAgentGroups)
+                        .openCodeTapTarget()
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    OpenCodeIcon(SFSymbol.Person2, contentDescription = null, size = 20.dp, tint = colors.accent)
+                    Text(
+                        stringResource(R.string.drawer_agent_groups),
+                        style = OpenCodeTextStyles.subheadline,
+                        color = colors.text,
+                    )
+                }
+            }
             Row(
-                Modifier
-                    .fillMaxWidth()
-                    .onSizeChanged { controlsHeight = it.height / density.density },
+                Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
