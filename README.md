@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-3DDC84?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=android" alt="Compose">
-  <a href="../../releases/tag/v1.2.5"><img src="https://img.shields.io/badge/release-v1.2.5-blue" alt="Release"></a>
+  <a href="../../releases/tag/v1.2.6"><img src="https://img.shields.io/badge/release-v1.2.6-blue" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
@@ -41,7 +41,7 @@ It starts offline, including in airplane mode. No account, cloud relay or compan
 | **Full tool surface** | Reads, writes, edits, greps, globs, shell fallbacks, inline diffs and file previews, question forms, todos, skills, MCP and MCP Apps, goals, and real `rpc.opencode.goal` APIs. |
 | **Agent controls** | Agent/model pickers, slash palette, provider setup, custom providers, permission prompts, reasoning display controls, transcript verbosity with per-detail Expanded/Collapsed choices at High, and inline tool disclosure. |
 | **Subagents** | Real `task` tool runs, live background-work capsule and panel, pushed subagent pages with predictive back. |
-| **Android-native UI** | Antigravity-inspired dark visual refresh: near-black canvas, graphite rounded cards, Outfit display titles with airy Inter body copy at Antigravity’s lighter weight ladder, circular send/voice controls and blue accents. Empty New Session opens on Antigravity’s near-black-to-midnight-navy gradient with FlashCode’s own logo centred in a blue glow, a time-aware “Evening, Ali” Outfit greeting, “What should we work on?” subtitle, Antigravity-style project pills (`home` + `All Projects`), and a navy translucent, hairline-bordered “Ask anything, @ to mention, / for actions” composer. The model picker is a raised round capsule with a coloured sparkle, compact model name and reasoning level (for example “DeepSeek V4.1 Max”) and no chevron; the Build/Plan agent now lives in Settings › Agent rather than the prompt box. Settings uses Antigravity’s deeper #070708 canvas, #131317 graphite cards, compact 48 dp rows with centered titles and circular back/X controls; Resonance onboarding layers a midnight-blue backdrop, a 30 sp Outfit Bold heading, graphite numbered step cards, a bordered dark-glass capsule CTA and a top-right glass Cancel pill. Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser and media viewer all stay FlashCode-native. |
+| **Android-native UI** | Antigravity-inspired dark visual refresh: near-black canvas, graphite rounded cards, Outfit display titles with airy Inter body copy at Antigravity’s lighter weight ladder, circular send/voice controls and blue accents. Empty New Session opens on Antigravity’s near-black-to-midnight-navy gradient with FlashCode’s new neon chevron-and-bars logo centred in a glow (also the launcher, splash, onboarding, notification, widget and connection-screen mark), a time-aware “Evening, Ali” Outfit greeting, “What should we work on?” subtitle, Antigravity-style project pills (`home` + `All Projects`), and a navy translucent, hairline-bordered “Ask anything, @ to mention, / for actions” composer. The model picker is a raised round capsule with a coloured sparkle, compact model name and reasoning level (for example “DeepSeek V4.1 Max”) and no chevron; the Build/Plan agent now lives in Settings › Agent rather than the prompt box. Settings uses Antigravity’s deeper #070708 canvas, #131317 graphite cards, compact 48 dp rows with centered titles and circular back/X controls; Resonance onboarding layers a midnight-blue backdrop, a 30 sp Outfit Bold heading, graphite numbered step cards, a bordered dark-glass capsule CTA and a top-right glass Cancel pill. Edge-to-edge Compose, phone-portrait layout, adaptive window layouts, TalkBack, system back, 48 dp targets, font scaling, share-sheet import, voice calls, in-app browser and media viewer all stay FlashCode-native. |
 | **Release-ready** | R8-minified APK, baseline profiles, locale filters for 50 languages, pinned runtime manifest. |
 
 ## Architecture
@@ -71,10 +71,10 @@ The module graph is acyclic: `:app` → feature modules → `:server` → `:core
 
 ## Quick start
 
-Download the installable APK from [Releases](../../releases/tag/v1.2.5), or build from source.
+Download the installable APK from [Releases](../../releases/tag/v1.2.6), or build from source.
 
 ```powershell
-adb install -r flashcode-v1.2.5.apk
+adb install -r flashcode-v1.2.6.apk
 adb shell am start -n ai.flashcode.android/ai.opencode.app.MainActivity
 ```
 
@@ -128,7 +128,9 @@ The in-app updater checks the latest stable GitHub release on launch and accepts
 
 ## Release artifact
 
-**FlashCode v1.2.5** - `flashcode-v1.2.5.apk`, 159,327,568 bytes, SHA-256 `37AE7A44D85A96A718C500596D1FE07610DAFB689319237E97D17D1B368C814A` (versionCode `115`, versionName `1.2.5`). Restores scrolling on every compact-header Settings page by attaching Material's collapsible large-top-bar nested-scroll connection only where that bar is actually drawn; Settings root now scrolls down to Experimental/Developer/version and Sessions scrolls to its footer. Includes all v1.2.4 new-session UI and agent-setting changes.
+**FlashCode v1.2.6** - `flashcode-v1.2.6.apk`, 159,737,392 bytes, SHA-256 `6E6C095A41460D2611EE20C4BB3CD59B0E293E6D35B4DD5B1AE1B05806101BD8` (versionCode `116`, versionName `1.2.6`). New cyan→blue→violet→orange neon FlashCode logo applied across hero, onboarding, adaptive/themed launcher and splash icons, notifications, voice-call notification, widgets and connection screen; onboarding Cancel moved to the true top-right Skip position. Update banner now labels the action **Install**, shows a circular loading spinner on the button while the system installer is open, and stays visible until the user taps X or the app is actually updated (cancelling the installer returns to Ready/Install). Includes v1.2.5 Settings scrolling fix and all prior Antigravity UI work.
+
+**v1.2.5** - `flashcode-v1.2.5.apk`, 159,327,568 bytes, SHA-256 `37AE7A44D85A96A718C500596D1FE07610DAFB689319237E97D17D1B368C814A` (versionCode `115`, versionName `1.2.5`). Restores scrolling on every compact-header Settings page by attaching Material's collapsible large-top-bar nested-scroll connection only where that bar is actually drawn; Settings root now scrolls down to Experimental/Developer/version and Sessions scrolls to its footer. Includes all v1.2.4 new-session UI and agent-setting changes.
 
 **v1.2.4** - `flashcode-v1.2.4.apk`, 159,327,568 bytes, SHA-256 `7F24CD6F45B8A2712AFE8D2230626E5AF4B0A8966172BBE92BEEE401F8259069` (versionCode `114`, versionName `1.2.4`). Green build of the Antigravity new-session pass: FlashCode's own logo centred in a blue glow over the near-black-to-midnight-navy backdrop, time-aware “Evening, Ali” greeting with “What should we work on?”, navy-glass project capsules (`home` + `All Projects`), navy translucent composer with visible hairline and no black container behind it, round model capsule with coloured sparkle + compact model name + reasoning level (e.g. `DeepSeek V4.1 Max`) and no chevron, and the Build/Plan agent selector moved from the prompt box to Settings › Agent. Also fixes agent-list refresh after the chip removal (`AgentSelectionComposerTests`).
 
