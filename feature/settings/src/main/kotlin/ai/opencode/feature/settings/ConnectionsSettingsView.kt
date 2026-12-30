@@ -11,9 +11,11 @@ import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.serverdetails.CustomProviderEditorAlert
 import ai.opencode.feature.settings.serverdetails.methodTitle
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
+import ai.opencode.server.model.OpenCodeCustomProvider
 import ai.opencode.server.model.OpenCodeIntegration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -158,18 +160,14 @@ fun AddProviderSettingsView(store: SettingsStore) {
     val connectedHeader = stringResource(R.string.settings_connections_connected_header)
     val popularHeader = stringResource(R.string.settings_connections_popular_header)
     val allHeader = stringResource(R.string.settings_connections_all_header)
+    val customHeader = stringResource(R.string.settings_custom_providers_title)
+    val addCustom = stringResource(R.string.settings_connections_add_custom_provider)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_connections_add_provider), store = store) {
         val state = stateOrNull ?: return@SettingsPageScaffold
         val integrations = state.integrations
         if (integrations == null) {
             item(key = "loading") { LoadingRow() }
-            return@SettingsPageScaffold
-        }
-        if (integrations.isEmpty()) {
-            item(key = "empty") {
-                OpenCodeContentUnavailable(SFSymbol.KeyFill, stringResource(R.string.settings_connections_no_providers), Modifier.fillMaxWidth().padding(top = 48.dp))
-            }
             return@SettingsPageScaffold
         }
         item(key = "search") {
@@ -180,8 +178,20 @@ fun AddProviderSettingsView(store: SettingsStore) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
+        val trimmed = query.trim()
+        val custom = state.customProviders.filter {
+            trimmed.isEmpty() || it.name.contains(trimmed, ignoreCase = true) || it.id.contains(trimmed, ignoreCase = true)
+        }
+        customProviderSection(
+            key = "custom",
+            header = customHeader,
+            addLabel = addCustom,
+            providers = custom,
+            onAdd = { send(ConnectionsFeature.Action.CustomProviderAddTapped) },
+            onEdit = { send(ConnectionsFeature.Action.CustomProviderEditTapped(it.id)) },
+        )
         val pick: (OpenCodeIntegration) -> Unit = { send(ConnectionsFeature.Action.ProviderTapped(it.id)) }
-        if (query.isBlank()) {
+        if (trimmed.isEmpty()) {
             val connected = state.connectedIntegrations
             if (connected.isNotEmpty()) {
                 providerSection("connected", connectedHeader, connected, pick)
@@ -194,18 +204,82 @@ fun AddProviderSettingsView(store: SettingsStore) {
             if (others.isNotEmpty()) {
                 providerSection("all", allHeader, others, pick)
             }
+            if (connected.isEmpty() && popular.isEmpty() && others.isEmpty() && state.customProviders.isEmpty()) {
+                item(key = "empty") {
+                    OpenCodeContentUnavailable(SFSymbol.KeyFill, stringResource(R.string.settings_connections_no_providers), Modifier.fillMaxWidth().padding(top = 48.dp))
+                }
+            }
             return@SettingsPageScaffold
         }
-        val results = state.searchResults(query)
-        if (results.isEmpty()) {
+        val results = state.searchResults(trimmed)
+        if (results.isEmpty() && custom.isEmpty()) {
             item(key = "no-results") {
                 OpenCodeContentUnavailable(SFSymbol.Magnifyingglass, stringResource(R.string.settings_connections_no_results), Modifier.fillMaxWidth().padding(top = 48.dp))
             }
-        } else {
+        } else if (results.isNotEmpty()) {
             providerSection("results", null, results, pick)
         }
     }
     stateOrNull?.let { ConnectProviderSheet(it, send) }
+    stateOrNull?.let { state ->
+        if (state.isAddingCustomProvider || state.editingCustomProvider != null) {
+            CustomProviderEditorAlert(
+                existing = state.editingCustomProvider,
+                isSaving = state.isSavingCustomProvider,
+                error = state.customProviderError,
+                onDismiss = { send(ConnectionsFeature.Action.CustomProviderEditorDismissed) },
+                onSave = { id, name, baseURL, key, modelIDs ->
+                    send(ConnectionsFeature.Action.CustomProviderSaveTapped(id, name, baseURL, key, modelIDs))
+                },
+            )
+        }
+    }
+}
+
+private fun LazyListScope.customProviderSection(
+    key: String,
+    header: String,
+    addLabel: String,
+    providers: List<OpenCodeCustomProvider>,
+    onAdd: () -> Unit,
+    onEdit: (OpenCodeCustomProvider) -> Unit,
+) {
+    item(key = "$key-header", contentType = "provider-header") {
+        Text(
+            header,
+            style = SettingsText.header,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 16.dp, bottom = 8.dp).semantics { heading() },
+        )
+    }
+    item(key = "$key-add", contentType = "custom-provider-add") {
+        Column(Modifier.padding(horizontal = 16.dp)) {
+            SettingsButtonRow(addLabel, onClick = onAdd, symbol = SFSymbol.Plus)
+        }
+    }
+    itemsIndexed(providers, key = { _, provider -> "$key-${provider.id}" }, contentType = { _, _ -> "custom-provider-row" }) { index, provider ->
+        Column(
+            Modifier
+                .padding(start = 16.dp, end = 16.dp, bottom = if (index == providers.lastIndex) 8.dp else 0.dp)
+                .cardSlice(isFirst = true, isLast = true),
+        ) {
+            CustomProviderRow(provider, onEdit)
+        }
+    }
+}
+
+@Composable
+private fun CustomProviderRow(provider: OpenCodeCustomProvider, onEdit: (OpenCodeCustomProvider) -> Unit) {
+    SettingsRowFrame(onClick = { onEdit(provider) }) {
+        OpenCodeIcon(SFSymbol.ServerRack, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.text)
+        SettingsRowText(
+            provider.name,
+            stringResource(R.string.settings_custom_provider_summary, provider.modelIDs.size),
+            Modifier.weight(1f),
+            summaryLines = 1,
+        )
+        OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
+    }
 }
 
 @Composable

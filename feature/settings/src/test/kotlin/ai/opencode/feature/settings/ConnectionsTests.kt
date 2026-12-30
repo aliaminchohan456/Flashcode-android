@@ -22,14 +22,18 @@ import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.server.model.OpenCodeFormFieldType
 import ai.opencode.server.model.OpenCodeFormOption
 import ai.opencode.server.model.OpenCodeFormValue
+import ai.opencode.server.model.OpenCodeCustomProvider
 import ai.opencode.server.model.OpenCodeIntegration
 import ai.opencode.server.model.OpenCodeIntegration.Method
+import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeOAuthAttempt
 import ai.opencode.server.model.OpenCodeOAuthStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -446,5 +450,51 @@ class ConnectionsTests {
         }
         store.finish()
         assertEquals(listOf("activate cred_home", "rename cred_work Office", "remove cred_work", "remove cred_home"), calls.value)
+    }
+
+    @Test fun customProvidersCanBeAddedFromAddProvider() = runTest {
+        val persisted = Locked(listOf<Pair<String, JsonObject?>>())
+        var customProviders = emptyList<OpenCodeCustomProvider>()
+        val store = TestStore(State(server), ConnectionsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                integrations = { listOf(openAI) },
+                serverCapabilities = { OpenCodeServerCapabilities.empty.copy(customProviders = customProviders) },
+                persistCustomProvider = { _, id, raw ->
+                    persisted.update { it + (id to raw) }
+                    customProviders = listOf(
+                        OpenCodeCustomProvider(
+                            id = id,
+                            name = "Local LLM",
+                            baseURL = "http://127.0.0.1:11434/v1",
+                            apiKey = "sk-test",
+                            modelIDs = listOf("qwen"),
+                            raw = raw ?: JsonObject(emptyMap()),
+                        ),
+                    )
+                },
+            )
+        }
+
+        store.send(Action.Task) { it.copy(isLoading = true) }
+        store.receive(Action.Loaded(listOf(openAI), emptyList())) {
+            it.copy(isLoading = false, integrations = listOf(openAI))
+        }
+        store.send(Action.CustomProviderAddTapped) { it.copy(isAddingCustomProvider = true) }
+        store.send(
+            Action.CustomProviderSaveTapped("local", "Local LLM", "http://127.0.0.1:11434/v1", "sk-test", listOf("qwen")),
+        ) { it.copy(isSavingCustomProvider = true) }
+        store.receive(Action.CustomProviderSaveFinished("local", null)) {
+            it.copy(isLoading = true, isAddingCustomProvider = false, isSavingCustomProvider = false)
+        }
+        val saved = customProviders.single()
+        store.receive(Action.Loaded(listOf(openAI), listOf(saved))) {
+            it.copy(isLoading = false, integrations = listOf(openAI), customProviders = listOf(saved))
+        }
+        store.finish()
+        val raw = persisted.value.single().second ?: error("No custom provider payload")
+        assertEquals(JsonPrimitive("Local LLM"), raw["name"])
+        assertEquals(JsonPrimitive("http://127.0.0.1:11434/v1"), (raw["settings"] as JsonObject)["baseURL"])
+        assertEquals(JsonPrimitive("sk-test"), (raw["settings"] as JsonObject)["apiKey"])
+        assertTrue((raw["models"] as JsonObject).containsKey("qwen"))
     }
 }

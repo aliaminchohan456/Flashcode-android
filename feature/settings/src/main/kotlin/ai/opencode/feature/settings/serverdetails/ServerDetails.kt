@@ -12,6 +12,8 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.settings.R
+import ai.opencode.feature.settings.customProviderRaw
+import ai.opencode.feature.settings.customProviderValidationError
 import ai.opencode.core.store.cancellable
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -733,36 +735,9 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
         val name = action.name.trim()
         val baseURL = action.baseURL.trim()
         val modelIDs = action.modelIDs.map(String::trim).filter(String::isNotEmpty).distinct()
-        val error = when {
-            id.isEmpty() -> localized(R.string.settings_custom_provider_id_required)
-            !Regex("[a-zA-Z0-9_.-]+").matches(id) -> localized(R.string.settings_custom_provider_id_invalid)
-            name.isEmpty() -> localized(R.string.settings_custom_provider_name_required)
-            baseURL.isEmpty() -> localized(R.string.settings_custom_provider_url_required)
-            !baseURL.startsWith("http://") && !baseURL.startsWith("https://") -> localized(R.string.settings_custom_provider_url_invalid)
-            modelIDs.isEmpty() -> localized(R.string.settings_custom_provider_models_required)
-            else -> null
-        }
+        val error = customProviderValidationError(id, name, baseURL, modelIDs)
         if (error != null) return Reduced(state.copy(customProviderError = error))
-        val existing = state.editingCustomProvider?.raw ?: JsonObject(emptyMap())
-        val existingSettings = existing["settings"] as? JsonObject ?: JsonObject(emptyMap())
-        val existingModels = existing["models"] as? JsonObject ?: JsonObject(emptyMap())
-        val settings = buildJsonObject {
-            existingSettings.forEach { put(it.key, it.value) }
-            put("baseURL", JsonPrimitive(baseURL))
-            if (action.key.isNotBlank()) put("apiKey", JsonPrimitive(action.key.trim()))
-        }
-        val models = buildJsonObject {
-            modelIDs.forEach { modelID ->
-                put(modelID, existingModels[modelID] ?: buildJsonObject { put("name", JsonPrimitive(modelID)) })
-            }
-        }
-        val raw = buildJsonObject {
-            existing.forEach { put(it.key, it.value) }
-            put("name", JsonPrimitive(name))
-            put("package", existing["package"] ?: JsonPrimitive("aisdk:@ai-sdk/openai-compatible"))
-            put("settings", settings)
-            put("models", models)
-        }
+        val raw = customProviderRaw(state.editingCustomProvider?.raw, name, baseURL, action.key, modelIDs)
         val server = state.server
         return Reduced(
             state.copy(isSavingCustomProvider = true, savingCustomProviderID = id, customProviderError = null),

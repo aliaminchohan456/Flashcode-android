@@ -13,6 +13,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.settings.serverdetails.OpenURLClient
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.model.OpenCodeCustomProvider
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeFormAnswer
@@ -103,6 +104,12 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val isLoading: Boolean = false,
         val error: String? = null,
         val sheet: Sheet? = null,
+        /** OpenAI-compatible providers saved in this server's configuration. */
+        val customProviders: List<OpenCodeCustomProvider> = emptyList(),
+        val isAddingCustomProvider: Boolean = false,
+        val editingCustomProvider: OpenCodeCustomProvider? = null,
+        val isSavingCustomProvider: Boolean = false,
+        val customProviderError: String? = null,
     ) {
         val connectedIntegrations: List<OpenCodeIntegration>
             get() = integrations.orEmpty().filter { it.isConnected }
@@ -151,7 +158,10 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
     sealed interface Action {
         data object Task : Action
         data object RefreshPulled : Action
-        data class Loaded(val integrations: List<OpenCodeIntegration>) : Action
+        data class Loaded(
+            val integrations: List<OpenCodeIntegration>,
+            val customProviders: List<OpenCodeCustomProvider> = emptyList(),
+        ) : Action
         data class LoadFailed(val message: String) : Action
 
         /** A provider's row: its accounts when it has any, else the ways to connect it. */
@@ -189,9 +199,21 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         data class ModelsLoaded(val integrationID: String, val models: List<OpenCodeModel>) : Action
         /** A model picked after connecting; SettingsFeature hands it to the session. */
         data class ModelPicked(val model: OpenCodeModel) : Action
+
+        data object CustomProviderAddTapped : Action
+        data class CustomProviderEditTapped(val id: String) : Action
+        data object CustomProviderEditorDismissed : Action
+        data class CustomProviderSaveTapped(
+            val id: String,
+            val name: String,
+            val baseURL: String,
+            val key: String,
+            val modelIDs: List<String>,
+        ) : Action
+        data class CustomProviderSaveFinished(val id: String, val error: String?) : Action
     }
 
-    private enum class CancelID { Load, Connect, Submit, Key, Models, Account }
+    private enum class CancelID { Load, Connect, Submit, Key, Models, Account, CustomProvider }
 
     companion object {
         /** Well-known providers, listed first in Add Provider when the server has them, in the desktop app's order. */
@@ -223,7 +245,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
         Action.RefreshPulled -> load(state)
 
-        is Action.Loaded -> loaded(state, action.integrations)
+        is Action.Loaded -> loaded(state, action.integrations, action.customProviders)
 
         is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message))
 
@@ -320,6 +342,28 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         }
 
         is Action.ModelPicked -> Reduced(state.copy(sheet = null))
+
+        Action.CustomProviderAddTapped -> Reduced(
+            state.copy(isAddingCustomProvider = true, editingCustomProvider = null, customProviderError = null),
+        )
+
+        is Action.CustomProviderEditTapped -> Reduced(
+            state.copy(
+                isAddingCustomProvider = false,
+                editingCustomProvider = state.customProviders.firstOrNull { it.id == action.id },
+                customProviderError = null,
+            ),
+        )
+
+        Action.CustomProviderEditorDismissed ->
+            if (state.isSavingCustomProvider) Reduced(state) else Reduced(
+                state.copy(isAddingCustomProvider = false, editingCustomProvider = null, customProviderError = null),
+                Effect.cancel(CancelID.CustomProvider),
+            )
+
+        is Action.CustomProviderSaveTapped -> saveCustomProvider(state, action)
+
+        is Action.CustomProviderSaveFinished -> customProviderSaved(state, action)
     }
 
     private fun play(haptic: Haptic): Effect<Action> = Effect.run { _ -> dependency(HapticsClient).play(haptic) }
@@ -750,8 +794,12 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     // Reading
 
-    private fun loaded(state: State, integrations: List<OpenCodeIntegration>): Reduced<State, Action> {
-        var next = state.copy(isLoading = false, error = null, integrations = integrations)
+    private fun loaded(
+        state: State,
+        integrations: List<OpenCodeIntegration>,
+        customProviders: List<OpenCodeCustomProvider>,
+    ): Reduced<State, Action> {
+        var next = state.copy(isLoading = false, error = null, integrations = integrations, customProviders = customProviders)
         val sheet = next.sheet
         // The last account went: there is nothing left to manage.
         if (sheet != null && sheet.step is Step.Accounts && next.integration(sheet.integrationID)?.isConnected != true) next = next.copy(sheet = null)
@@ -764,12 +812,43 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             state.copy(isLoading = true),
             Effect.run<Action> { send ->
                 try {
-                    send(Action.Loaded(dependency(OpenCodeClient).integrations(server)))
+                    val client = dependency(OpenCodeClient)
+                    val customProviders = runCatching { client.serverCapabilities(server).customProviders }.getOrDefault(emptyList())
+                    send(Action.Loaded(client.integrations(server), customProviders))
                 } catch (error: OpenCodeClientError) {
                     send(Action.LoadFailed(error.message))
                 }
             }.cancellable(CancelID.Load, cancelInFlight = true),
         )
+    }
+
+    private fun saveCustomProvider(state: State, action: Action.CustomProviderSaveTapped): Reduced<State, Action> {
+        if (state.isSavingCustomProvider) return Reduced(state)
+        val id = action.id.trim()
+        val name = action.name.trim()
+        val baseURL = action.baseURL.trim()
+        val modelIDs = action.modelIDs.map(String::trim).filter(String::isNotEmpty).distinct()
+        val error = customProviderValidationError(id, name, baseURL, modelIDs)
+        if (error != null) return Reduced(state.copy(customProviderError = error))
+        val raw = customProviderRaw(state.editingCustomProvider?.raw, name, baseURL, action.key, modelIDs)
+        val server = state.server
+        return Reduced(
+            state.copy(isSavingCustomProvider = true, customProviderError = null),
+            Effect.run<Action> { send ->
+                try {
+                    dependency(OpenCodeClient).persistCustomProvider(server, id, raw)
+                    send(Action.CustomProviderSaveFinished(id, null))
+                } catch (error: OpenCodeClientError) {
+                    send(Action.CustomProviderSaveFinished(id, error.message))
+                }
+            }.cancellable(CancelID.CustomProvider, cancelInFlight = true),
+        )
+    }
+
+    private fun customProviderSaved(state: State, action: Action.CustomProviderSaveFinished): Reduced<State, Action> {
+        val next = state.copy(isSavingCustomProvider = false, customProviderError = action.error)
+        if (action.error != null) return Reduced(next)
+        return load(next.copy(isAddingCustomProvider = false, editingCustomProvider = null))
     }
 
     /** The provider's models, for the list shown after connecting. An empty list when they can't be read. */

@@ -211,8 +211,28 @@ fun ServerDetailsPage(store: SettingsStore) {
     state.editingMCPConfig?.let { config -> MCPEditorAlert(state.editingMCPName.orEmpty(), config, state, send) }
     state.pendingRemoveMCP?.let { name -> MCPRemoveAlert(name, state, send) }
     state.pendingRemoveAccount?.let { account -> AccountRemoveAlert(account, state, send) }
-    if (state.isAddingCustomProvider) CustomProviderEditorAlert(null, state, send)
-    state.editingCustomProvider?.let { provider -> CustomProviderEditorAlert(provider, state, send) }
+    if (state.isAddingCustomProvider) {
+        CustomProviderEditorAlert(
+            existing = null,
+            isSaving = state.isSavingCustomProvider,
+            error = state.customProviderError,
+            onDismiss = { send(ServerDetailsFeature.Action.CustomProviderEditorDismissed) },
+            onSave = { id, name, baseURL, key, modelIDs ->
+                send(ServerDetailsFeature.Action.CustomProviderSaveTapped(id, name, baseURL, key, modelIDs))
+            },
+        )
+    }
+    state.editingCustomProvider?.let { provider ->
+        CustomProviderEditorAlert(
+            existing = provider,
+            isSaving = state.isSavingCustomProvider,
+            error = state.customProviderError,
+            onDismiss = { send(ServerDetailsFeature.Action.CustomProviderEditorDismissed) },
+            onSave = { id, name, baseURL, key, modelIDs ->
+                send(ServerDetailsFeature.Action.CustomProviderSaveTapped(id, name, baseURL, key, modelIDs))
+            },
+        )
+    }
     state.pendingRemoveCustomProvider?.let { provider -> CustomProviderRemoveAlert(provider, state, send) }
     if (state.skillCreateOpen) SkillCreateAlert(state, send)
     if (state.isAddingSkillSource) SkillSourceAlert(state, send)
@@ -311,10 +331,12 @@ private fun SkillSourceRemoveAlert(source: String, state: ServerDetailsFeature.S
 }
 
 @Composable
-private fun CustomProviderEditorAlert(
+internal fun CustomProviderEditorAlert(
     existing: OpenCodeCustomProvider?,
-    state: ServerDetailsFeature.State,
-    send: (ServerDetailsFeature.Action) -> Unit,
+    isSaving: Boolean,
+    error: String?,
+    onDismiss: () -> Unit,
+    onSave: (id: String, name: String, baseURL: String, key: String, modelIDs: List<String>) -> Unit,
 ) {
     val key = existing?.id ?: "new"
     var id by rememberSaveable(key) { mutableStateOf(existing?.id.orEmpty()) }
@@ -322,9 +344,8 @@ private fun CustomProviderEditorAlert(
     var baseURL by rememberSaveable(key) { mutableStateOf(existing?.baseURL.orEmpty()) }
     var apiKey by rememberSaveable(key) { mutableStateOf("") }
     var models by rememberSaveable(key) { mutableStateOf(existing?.modelIDs?.joinToString("\n").orEmpty()) }
-    val dismiss = { send(ServerDetailsFeature.Action.CustomProviderEditorDismissed) }
     OpenCodeAlertDialog(
-        onDismissRequest = { if (!state.isSavingCustomProvider) dismiss() },
+        onDismissRequest = { if (!isSaving) onDismiss() },
         title = { Text(stringResource(if (existing == null) R.string.settings_custom_provider_add else R.string.settings_custom_provider_edit)) },
         text = {
             Column(
@@ -369,26 +390,24 @@ private fun CustomProviderEditorAlert(
                     maxLines = 6,
                     textStyle = OpenCodeTextStyles.footnote.copy(fontFamily = OpenCodeFonts.monospace),
                 )
-                state.customProviderError?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.danger) }
+                error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.danger) }
             }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    send(
-                        ServerDetailsFeature.Action.CustomProviderSaveTapped(
-                            id = id.trim(),
-                            name = name.trim(),
-                            baseURL = baseURL.trim(),
-                            key = apiKey,
-                            modelIDs = models.lines().map(String::trim).filter(String::isNotEmpty),
-                        ),
+                    onSave(
+                        id.trim(),
+                        name.trim(),
+                        baseURL.trim(),
+                        apiKey,
+                        models.lines().map(String::trim).filter(String::isNotEmpty),
                     )
                 },
-                enabled = id.isNotBlank() && name.isNotBlank() && baseURL.isNotBlank() && models.isNotBlank() && !state.isSavingCustomProvider,
+                enabled = id.isNotBlank() && name.isNotBlank() && baseURL.isNotBlank() && models.isNotBlank() && !isSaving,
             ) { Text(stringResource(CoreR.string.common_save)) }
         },
-        dismissButton = { TextButton(onClick = dismiss, enabled = !state.isSavingCustomProvider) { Text(stringResource(CoreR.string.common_cancel)) } },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !isSaving) { Text(stringResource(CoreR.string.common_cancel)) } },
     )
 }
 
